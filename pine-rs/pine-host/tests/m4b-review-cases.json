@@ -5271,16 +5271,8 @@
   {
    "name": "f040 div-udt-if (review of the second part of M4)",
    "source": "//@version=6\nindicator(\"t\", dynamic_requests=true)\ntype T\n    float v\nvar T o = T.new(1.0)\no.v := nz(request.dividends(syminfo.tickerid), o.v)\nfloat r = na\nif bar_index % 4 == 2\n    r := o.v[1]\nplot(r)\n",
-   "plots": [
-    [
-     "#0",
-     "NaN|NaN|13.9143|NaN|NaN|NaN|13.9143|NaN|NaN|NaN|13.9143|NaN"
-    ]
-   ],
-   "drawings": [],
-   "data": [
-    "events dividends TWSE:2330 gross"
-   ],
+   "error": "第 9 行，第 10 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
+   "data": [],
    "reads": []
   },
   {
@@ -5830,16 +5822,8 @@
   {
    "name": "f070 earn-udt-if (review of the second part of M4)",
    "source": "//@version=6\nindicator(\"t\", dynamic_requests=true)\ntype T\n    float v\nvar T o = T.new(1.0)\no.v := nz(request.earnings(syminfo.tickerid), o.v)\nfloat r = na\nif bar_index % 4 == 2\n    r := o.v[1]\nplot(r)\n",
-   "plots": [
-    [
-     "#0",
-     "NaN|NaN|15.497|NaN|NaN|NaN|-1.9784|NaN|NaN|NaN|-1.9784|NaN"
-    ]
-   ],
-   "drawings": [],
-   "data": [
-    "events earnings TWSE:2330 actual"
-   ],
+   "error": "第 9 行，第 10 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
+   "data": [],
    "reads": []
   },
   {
@@ -6520,16 +6504,8 @@
   {
    "name": "f107 fin-udt-if (review of the second part of M4)",
    "source": "//@version=6\nindicator(\"t\", dynamic_requests=true)\ntype T\n    float v\nvar T o = T.new(1.0)\no.v := nz(request.financial(syminfo.tickerid, \"TOTAL_REVENUE\", \"FQ\"), o.v)\nfloat r = na\nif bar_index % 4 == 2\n    r := o.v[1]\nplot(r)\n",
-   "plots": [
-    [
-     "#0",
-     "NaN|NaN|123708.686|NaN|NaN|NaN|123708.686|NaN|NaN|NaN|123708.686|NaN"
-    ]
-   ],
-   "drawings": [],
-   "data": [
-    "events financial TWSE:2330 TOTAL_REVENUE FQ"
-   ],
+   "error": "第 9 行，第 10 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
+   "data": [],
    "reads": []
   },
   {
@@ -7288,16 +7264,8 @@
   {
    "name": "f147 rate-udt-if (review of the second part of M4)",
    "source": "//@version=6\nindicator(\"t\", dynamic_requests=true)\ntype T\n    float v\nvar T o = T.new(1.0)\no.v := nz(request.currency_rate(\"TWD\", \"USD\"), o.v)\nfloat r = na\nif bar_index % 4 == 2\n    r := o.v[1]\nplot(r)\n",
-   "plots": [
-    [
-     "#0",
-     "NaN|NaN|0.030756|NaN|NaN|NaN|0.031413|NaN|NaN|NaN|0.031831|NaN"
-    ]
-   ],
-   "drawings": [],
-   "data": [
-    "events currency_rate TWD USD"
-   ],
+   "error": "第 9 行，第 10 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
+   "data": [],
    "reads": []
   },
   {
@@ -7847,16 +7815,8 @@
   {
    "name": "f177 split-udt-if (review of the second part of M4)",
    "source": "//@version=6\nindicator(\"t\", dynamic_requests=true)\ntype T\n    float v\nvar T o = T.new(1.0)\no.v := nz(request.splits(syminfo.tickerid), o.v)\nfloat r = na\nif bar_index % 4 == 2\n    r := o.v[1]\nplot(r)\n",
-   "plots": [
-    [
-     "#0",
-     "NaN|NaN|-0.8565|NaN|NaN|NaN|2.2576|NaN|NaN|NaN|-0.4147|NaN"
-    ]
-   ],
-   "drawings": [],
-   "data": [
-    "events splits TWSE:2330 numerator"
-   ],
+   "error": "第 9 行，第 10 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
+   "data": [],
    "reads": []
   },
   {

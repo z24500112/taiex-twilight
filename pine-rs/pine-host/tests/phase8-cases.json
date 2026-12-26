@@ -215,17 +215,24 @@
   {
    "name": "bare names and objects (T142, T143) 1",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new()\nf(x) => o[1].a\nplot(f(1))\n",
-   "error": "Undeclared identifier \"o\""
+   "error": "Error on bar 0: Cannot access the 'T.a' field of an undefined object. The object is 'na'."
   },
   {
    "name": "bare names and objects (T142, T143) 2",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\no = T.new(close)\nf(x) => o[1].a\nplot(f(1))\n",
-   "error": "Undeclared identifier \"o\""
+   "error": "Error on bar 0: Cannot access the 'T.a' field of an undefined object. The object is 'na'."
   },
   {
    "name": "bare names and objects (T142, T143) 3",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new()\nf(x) => o[1].a\nplot(close)\n",
-   "error": "Undeclared identifier \"o\""
+   "plots": [
+    [
+     "#0",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 4",
@@ -250,34 +257,34 @@
   {
    "name": "bare names and objects (T142, T143) 8",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new()\nf(x) =>\n    if x > 0\n        o[1].a\n    else\n        2.0\nplot(f(1))\n",
-   "error": "Undeclared identifier \"o\""
+   "error": "Error on bar 0: Cannot access the 'T.a' field of an undefined object. The object is 'na'."
   },
   {
    "name": "bare names and objects (T142, T143) 9",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new()\nf(x) => o.a[1]\nplot(f(1))\n",
+   "error": "第 6 行，第 9 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)"
+  },
+  {
+   "name": "bare names and objects (T142, T143) 10",
+   "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new()\nf(x) => o[x].a\nplot(f(1))\n",
+   "error": "Error on bar 0: Cannot access the 'T.a' field of an undefined object. The object is 'na'."
+  },
+  {
+   "name": "bare names and objects (T142, T143) 11",
+   "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new()\nf(x) => o[0].a\nplot(f(1))\n",
    "plots": [
     [
      "#0",
-     "NaN \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
     ]
    ],
    "labels": 0,
    "texts": []
   },
   {
-   "name": "bare names and objects (T142, T143) 10",
-   "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new()\nf(x) => o[x].a\nplot(f(1))\n",
-   "error": "dynamic computed member access is not allowed"
-  },
-  {
-   "name": "bare names and objects (T142, T143) 11",
-   "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new()\nf(x) => o[0].a\nplot(f(1))\n",
-   "error": "Undeclared identifier \"o\""
-  },
-  {
    "name": "bare names and objects (T142, T143) 12",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new()\nplot(o[1].a)\n",
-   "error": "Undeclared identifier \"o\""
+   "error": "Error on bar 0: Cannot access the 'T.a' field of an undefined object. The object is 'na'."
   },
   {
    "name": "bare names and objects (T142, T143) 13",
@@ -297,7 +304,7 @@
   {
    "name": "bare names and objects (T142, T143) 16",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nf(x) =>\n    var q = T.new(x)\n    q[1].a\nplot(f(1))\n",
-   "error": "Undeclared identifier \"q\""
+   "error": "Error on bar 0: Cannot access the 'T.a' field of an undefined object. The object is 'na'."
   },
   {
    "name": "bare names and objects (T142, T143) 17",
@@ -307,7 +314,7 @@
   {
    "name": "bare names and objects (T142, T143) 18",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new()\nf(x) => nz(o[1].a)\nplot(f(1))\n",
-   "error": "Undeclared identifier \"o\""
+   "error": "Error on bar 0: Cannot access the 'T.a' field of an undefined object. The object is 'na'."
   },
   {
    "name": "bare names and objects (T142, T143) 19",
@@ -332,12 +339,14 @@
   {
    "name": "bare names and objects (T142, T143) 23",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar arr = array.new<T>(0)\nif barstate.isfirst\n    arr.push(T.new())\nf(x) => arr.get(0).a\nplot(f(1))\n",
-   "error": "Undeclared identifier \"arr\""
-  },
-  {
-   "name": "bare names and objects (T142, T143) 24",
-   "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar arr = array.new<T>(0)\nif barstate.isfirst\n    arr.push(T.new())\nf(x) => arr[1].get(0).a\nplot(f(1))\n",
-   "error": "Undeclared identifier \"arr\""
+   "plots": [
+    [
+     "#0",
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 25",
@@ -347,7 +356,7 @@
   {
    "name": "bare names and objects (T142, T143) 26",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\ntype U\n    T t\nvar o = U.new(T.new())\nf(x) => o[1].t.a\nplot(f(1))\n",
-   "error": "Undeclared identifier \"o\""
+   "error": "Error on bar 0: Cannot access the 'U.t' field of an undefined object. The object is 'na'."
   },
   {
    "name": "bare names and objects (T142, T143) 27",
@@ -364,17 +373,7 @@
   {
    "name": "bare names and objects (T142, T143) 28",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvarip o = T.new()\nf(x) => o[1].a\nplot(f(1))\n",
-   "error": "Undeclared identifier \"o\""
-  },
-  {
-   "name": "bare names and objects (T142, T143) 29",
-   "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new()\nf(x) =>\n    o[1].a := 3\n    1\nplot(f(1))\n",
-   "error": "Undeclared identifier \"o\""
-  },
-  {
-   "name": "bare names and objects (T142, T143) 30",
-   "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new()\no[1].a := 3\nplot(o.a)\n",
-   "error": "Undeclared identifier \"o\""
+   "error": "Error on bar 0: Cannot access the 'T.a' field of an undefined object. The object is 'na'."
   },
   {
    "name": "bare names and objects (T142, T143) 31",
@@ -401,32 +400,74 @@
   {
    "name": "bare names and objects (T142, T143) 1",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nf(T p) => p[0].a\nvar o = T.new()\nplot(f(o))\n",
-   "error": "Error on bar 0: Cannot access the 'T.a' field of an undefined object. The object is 'na'."
+   "plots": [
+    [
+     "#0",
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 2",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nf(T p, int n) => p[n].a\nvar o = T.new()\nplot(f(o, 0))\n",
-   "error": "dynamic computed member access is not allowed"
+   "plots": [
+    [
+     "#0",
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 3",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nf(p) => T.new(p).a\nplot(f(1))\n",
-   "error": "Undeclared identifier \"T\""
+   "plots": [
+    [
+     "#0",
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 4",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar arr = array.new<T>(1, T.new())\nf(x) => array.get(arr, 0).a\nplot(f(1))\n",
-   "error": "Undeclared identifier \"arr\""
+   "plots": [
+    [
+     "#0",
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 5",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nf(x) =>\n    q = array.new<T>(1, T.new())\n    q.get(0).a\nplot(f(1))\n",
-   "error": "Undeclared identifier \"q\""
+   "plots": [
+    [
+     "#0",
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 6",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar m = map.new<string, T>()\nm.put(\"a\", T.new())\nf(x) => m.get(\"a\").a\nplot(f(1))\n",
-   "error": "Undeclared identifier \"m\""
+   "plots": [
+    [
+     "#0",
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 7",
@@ -443,7 +484,14 @@
   {
    "name": "bare names and objects (T142, T143) 8",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nf(x) =>\n    q = T.new(3)\n    if x > 0\n        q[0].a\n    else if x > 5\n        q.a\n    else\n        q[1].a\nplot(f(1))\n",
-   "error": "Undeclared identifier \"q\""
+   "plots": [
+    [
+     "#0",
+     "3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 9",
@@ -472,7 +520,14 @@
   {
    "name": "bare names and objects (T142, T143) 11",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nq = T.new(3)\nf(x) => (q[0]).a\nplot(f(1))\n",
-   "error": "Undeclared identifier \"q\""
+   "plots": [
+    [
+     "#0",
+     "3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 12",
@@ -552,52 +607,110 @@
   {
    "name": "bare names and objects (T142, T143) 20",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nq = T.new(3)\nz = nz(q[0].a) + 1\nplot(z)\n",
-   "error": "Undeclared identifier \"q\""
+   "plots": [
+    [
+     "#0",
+     "4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 21",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nq = T.new(3)\nz = bar_index > 0 ? nz(q[0].a) : 1\nplot(z)\n",
-   "error": "Undeclared identifier \"q\""
+   "plots": [
+    [
+     "#0",
+     "1 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 22",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nq = T.new(3)\nz = nz(1 + q[0].a)\nplot(z)\n",
-   "error": "Undeclared identifier \"q\""
-  },
-  {
-   "name": "bare names and objects (T142, T143) 23",
-   "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nq = T.new(3)\nz = (q[0].a + 1)[1]\nplot(z)\n",
-   "error": "Undeclared identifier \"q\""
+   "plots": [
+    [
+     "#0",
+     "4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 24",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nq = T.new(3)\nz = math.max(q[0].a, 1)\nplot(z)\n",
-   "error": "Undeclared identifier \"q\""
+   "plots": [
+    [
+     "#0",
+     "3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 25",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nq = T.new(3)\nz = str.tostring(q[0].a)\nplot(str.length(z))\n",
-   "error": "Undeclared identifier \"q\""
+   "plots": [
+    [
+     "#0",
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 26",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nq = T.new(3)\nf(x) => x\nz = f(q[0].a)\nplot(z)\n",
-   "error": "Undeclared identifier \"q\""
+   "plots": [
+    [
+     "#0",
+     "3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 27",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nq = T.new(3)\nf(x) => x\nz = f(q[0].a * 2)\nplot(z)\n",
-   "error": "Undeclared identifier \"q\""
+   "plots": [
+    [
+     "#0",
+     "6 \"#2962ff\"|6 \"#2962ff\"|6 \"#2962ff\"|6 \"#2962ff\"|6 \"#2962ff\"|6 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 28",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nq = T.new(3)\nz = ta.sma(q[0].a, 2)\nplot(z)\n",
-   "error": "Undeclared identifier \"q\""
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 29",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nq = T.new(3)\nz = array.from(q[0].a, 2)\nplot(z.get(0))\n",
-   "error": "Undeclared identifier \"q\""
+   "plots": [
+    [
+     "#0",
+     "3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 30",
@@ -624,14 +737,16 @@
    "texts": []
   },
   {
-   "name": "bare names and objects (T142, T143) 32",
-   "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nq = T.new(3)\nq[1] := T.new(4)\nplot(q.a)\n",
-   "error": "Undeclared identifier \"q\""
-  },
-  {
    "name": "bare names and objects (T142, T143) 1",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\ntype U\n    T t\nq = U.new(T.new(4))\nplot(nz(q[0].t.a))\n",
-   "error": "Undeclared identifier \"q\""
+   "plots": [
+    [
+     "#0",
+     "4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 2",
@@ -672,17 +787,38 @@
   {
    "name": "bare names and objects (T142, T143) 5",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nq = T.new(4)\nplot(nz(q[bar_index % 2].a))\n",
-   "error": "dynamic computed member access is not allowed"
+   "plots": [
+    [
+     "#0",
+     "4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 6",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nq = T.new(4)\nf(T p) => nz(p[0].a)\nplot(f(q))\n",
-   "error": "Error on bar 0: Cannot access the 'T.a' field of an undefined object. The object is 'na'."
+   "plots": [
+    [
+     "#0",
+     "4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 7",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nf(x) =>\n    q = T.new(4)\n    nz(q[0].a) + 1\nplot(f(1))\n",
-   "error": "Undeclared identifier \"q\""
+   "plots": [
+    [
+     "#0",
+     "5 \"#2962ff\"|5 \"#2962ff\"|5 \"#2962ff\"|5 \"#2962ff\"|5 \"#2962ff\"|5 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 8",
@@ -693,11 +829,6 @@
    "name": "bare names and objects (T142, T143) 9",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nq = array.new<T>(1, T.new(4))\narray.get(q, 0).a := 5\nplot(q.get(0).a)\n",
    "error": "Unable to determine the object for the field assignment. Try putting the object into a separate variable before assigning values to its fields. at 6:1"
-  },
-  {
-   "name": "bare names and objects (T142, T143) 10",
-   "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nq = T.new(4)\nq.a += 2\nq[0].a += 2\nplot(q.a)\n",
-   "error": "Undeclared identifier \"q\""
   },
   {
    "name": "bare names and objects (T142, T143) 1",
@@ -726,7 +857,14 @@
   {
    "name": "bare names and objects (T142, T143) 3",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new()\nf(x) =>\n    if x > 0\n        nz(o[0].a)\n    else\n        2\nplot(close)\n",
-   "error": "Undeclared identifier \"o\""
+   "plots": [
+    [
+     "#0",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 1",
@@ -755,12 +893,26 @@
   {
    "name": "bare names and objects (T142, T143) 3",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new(4)\nf(p) => p\nz = bar_index > 1 ? f(o[0].a) : 2\nplot(z)\n",
-   "error": "Undeclared identifier \"o\""
+   "plots": [
+    [
+     "#0",
+     "2 \"#2962ff\"|2 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 4",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new(4)\nf(p) => p\nz = bar_index > 1 ? f(o[0].a + 1) : 2\nplot(z)\n",
-   "error": "Undeclared identifier \"o\""
+   "plots": [
+    [
+     "#0",
+     "2 \"#2962ff\"|2 \"#2962ff\"|5 \"#2962ff\"|5 \"#2962ff\"|5 \"#2962ff\"|5 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 5",
@@ -789,12 +941,26 @@
   {
    "name": "bare names and objects (T142, T143) 7",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new(4)\nf(p) => p\nz = bar_index > 1 ? nz(o[0].a) : 2\nplot(z)\n",
-   "error": "Undeclared identifier \"o\""
+   "plots": [
+    [
+     "#0",
+     "2 \"#2962ff\"|2 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 8",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new(4)\nf(p) => p\nz = bar_index > 1 ? nz(o[0].a + 1) : 2\nplot(z)\n",
-   "error": "Undeclared identifier \"o\""
+   "plots": [
+    [
+     "#0",
+     "2 \"#2962ff\"|2 \"#2962ff\"|5 \"#2962ff\"|5 \"#2962ff\"|5 \"#2962ff\"|5 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 9",
@@ -847,17 +1013,26 @@
   {
    "name": "bare names and objects (T142, T143) 13",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new(4)\nf(p) => p\nz = bar_index > 1 ? math.abs(o[0].a) : 2\nplot(z)\n",
-   "error": "Undeclared identifier \"o\""
+   "plots": [
+    [
+     "#0",
+     "2 \"#2962ff\"|2 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 14",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new(4)\nf(p) => p\nz = bar_index > 1 ? math.abs(o[0].a * 2) : 2\nplot(z)\n",
-   "error": "Undeclared identifier \"o\""
-  },
-  {
-   "name": "bare names and objects (T142, T143) 15",
-   "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new(4)\nf(p) => p\nz = bar_index > 1 ? (o[0].a + 1)[1] : 2\nplot(z)\n",
-   "error": "Undeclared identifier \"o\""
+   "plots": [
+    [
+     "#0",
+     "2 \"#2962ff\"|2 \"#2962ff\"|8 \"#2962ff\"|8 \"#2962ff\"|8 \"#2962ff\"|8 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 16",
@@ -874,17 +1049,38 @@
   {
    "name": "bare names and objects (T142, T143) 17",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new(4)\nf(p) => p\nz = bar_index > 1 ? ta.sma(o[0].a, 2) : 2\nplot(z)\n",
-   "error": "Undeclared identifier \"o\""
+   "plots": [
+    [
+     "#0",
+     "2 \"#2962ff\"|2 \"#2962ff\"|NaN \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 18",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new(4)\nf(p) => p\nz = bar_index > 1 and nz(o[0].a) > 1 ? 1 : 2\nplot(z)\n",
-   "error": "Undeclared identifier \"o\""
+   "plots": [
+    [
+     "#0",
+     "2 \"#2962ff\"|2 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 19",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new(4)\nf(p) => p\nz = bar_index > 1 ? f(nz(o[0].a)) : 2\nplot(z)\n",
-   "error": "Undeclared identifier \"o\""
+   "plots": [
+    [
+     "#0",
+     "2 \"#2962ff\"|2 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 20",
@@ -913,12 +1109,26 @@
   {
    "name": "bare names and objects (T142, T143) 22",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new(4)\nf(p) => p\nz = bar_index > 1 ? f(bar_index > 2 ? nz(o[0].a) : 1) : 2\nplot(z)\n",
-   "error": "Undeclared identifier \"o\""
+   "plots": [
+    [
+     "#0",
+     "2 \"#2962ff\"|2 \"#2962ff\"|1 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 23",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new(4)\nf(p) => p\nz = bar_index > 1 ? f(-(bar_index > 2 ? o[0].a : 1)) : 2\nplot(z)\n",
-   "error": "Undeclared identifier \"o\""
+   "plots": [
+    [
+     "#0",
+     "2 \"#2962ff\"|2 \"#2962ff\"|-1 \"#2962ff\"|-4 \"#2962ff\"|-4 \"#2962ff\"|-4 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 24",
@@ -935,32 +1145,74 @@
   {
    "name": "bare names and objects (T142, T143) 1",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new(4)\nf(p) => p\nz = f(bar_index > 2 and o[0].a > 1) ? 1 : 0\nplot(z)\n",
-   "error": "Undeclared identifier \"o\""
+   "plots": [
+    [
+     "#0",
+     "0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 2",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new(4)\nf(p) => p\nz = f(o[0].a > 1 or bar_index > 2) ? 1 : 0\nplot(z)\n",
-   "error": "Undeclared identifier \"o\""
+   "plots": [
+    [
+     "#0",
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 3",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new(4)\nf(p) => p\nz = str.length(str.tostring(bar_index > 2 and o[0].a > 1))\nplot(z)\n",
-   "error": "Undeclared identifier \"o\""
+   "plots": [
+    [
+     "#0",
+     "5 \"#2962ff\"|5 \"#2962ff\"|5 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 4",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new(4)\nf(p) => p\nz = bar_index > 0 ? (f(bar_index > 2 and o[0].a > 1) ? 1 : 0) : 3\nplot(z)\n",
-   "error": "Undeclared identifier \"o\""
+   "plots": [
+    [
+     "#0",
+     "3 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 5",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new(4)\nf(p) => p\nz = f(not (o[0].a > 1)) ? 1 : 0\nplot(z)\n",
-   "error": "Undeclared identifier \"o\""
+   "plots": [
+    [
+     "#0",
+     "0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 6",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new(4)\nf(p) => p\nz = bool(o[0].a > 1 and bar_index > 2) ? 1 : 0\nplot(z)\n",
-   "error": "Undeclared identifier \"o\""
+   "plots": [
+    [
+     "#0",
+     "0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 7",
@@ -989,17 +1241,24 @@
   {
    "name": "bare names and objects (T142, T143) 1",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new()\nf(x) => o[1].a\nplot(f(1))\n",
-   "error": "Undeclared identifier \"o\""
+   "error": "Error on bar 0: Cannot access the 'T.a' field of an undefined object. The object is 'na'."
   },
   {
    "name": "bare names and objects (T142, T143) 2",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\no = T.new(close)\nf(x) => o[1].a\nplot(f(1))\n",
-   "error": "Undeclared identifier \"o\""
+   "error": "Error on bar 0: Cannot access the 'T.a' field of an undefined object. The object is 'na'."
   },
   {
    "name": "bare names and objects (T142, T143) 3",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new()\nf(x) => o[1].a\nplot(close)\n",
-   "error": "Undeclared identifier \"o\""
+   "plots": [
+    [
+     "#0",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 4",
@@ -1024,34 +1283,34 @@
   {
    "name": "bare names and objects (T142, T143) 8",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new()\nf(x) =>\n    if x > 0\n        o[1].a\n    else\n        2.0\nplot(f(1))\n",
-   "error": "Undeclared identifier \"o\""
+   "error": "Error on bar 0: Cannot access the 'T.a' field of an undefined object. The object is 'na'."
   },
   {
    "name": "bare names and objects (T142, T143) 9",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new()\nf(x) => o.a[1]\nplot(f(1))\n",
+   "error": "第 6 行，第 9 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)"
+  },
+  {
+   "name": "bare names and objects (T142, T143) 10",
+   "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new()\nf(x) => o[x].a\nplot(f(1))\n",
+   "error": "Error on bar 0: Cannot access the 'T.a' field of an undefined object. The object is 'na'."
+  },
+  {
+   "name": "bare names and objects (T142, T143) 11",
+   "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new()\nf(x) => o[0].a\nplot(f(1))\n",
    "plots": [
     [
      "#0",
-     "NaN \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
     ]
    ],
    "labels": 0,
    "texts": []
   },
   {
-   "name": "bare names and objects (T142, T143) 10",
-   "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new()\nf(x) => o[x].a\nplot(f(1))\n",
-   "error": "dynamic computed member access is not allowed"
-  },
-  {
-   "name": "bare names and objects (T142, T143) 11",
-   "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new()\nf(x) => o[0].a\nplot(f(1))\n",
-   "error": "Undeclared identifier \"o\""
-  },
-  {
    "name": "bare names and objects (T142, T143) 12",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new()\nplot(o[1].a)\n",
-   "error": "Undeclared identifier \"o\""
+   "error": "Error on bar 0: Cannot access the 'T.a' field of an undefined object. The object is 'na'."
   },
   {
    "name": "bare names and objects (T142, T143) 13",
@@ -1071,7 +1330,7 @@
   {
    "name": "bare names and objects (T142, T143) 16",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nf(x) =>\n    var q = T.new(x)\n    q[1].a\nplot(f(1))\n",
-   "error": "Undeclared identifier \"q\""
+   "error": "Error on bar 0: Cannot access the 'T.a' field of an undefined object. The object is 'na'."
   },
   {
    "name": "bare names and objects (T142, T143) 17",
@@ -1081,7 +1340,7 @@
   {
    "name": "bare names and objects (T142, T143) 18",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new()\nf(x) => nz(o[1].a)\nplot(f(1))\n",
-   "error": "Undeclared identifier \"o\""
+   "error": "Error on bar 0: Cannot access the 'T.a' field of an undefined object. The object is 'na'."
   },
   {
    "name": "bare names and objects (T142, T143) 19",
@@ -1106,12 +1365,14 @@
   {
    "name": "bare names and objects (T142, T143) 23",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar arr = array.new<T>(0)\nif barstate.isfirst\n    arr.push(T.new())\nf(x) => arr.get(0).a\nplot(f(1))\n",
-   "error": "Undeclared identifier \"arr\""
-  },
-  {
-   "name": "bare names and objects (T142, T143) 24",
-   "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar arr = array.new<T>(0)\nif barstate.isfirst\n    arr.push(T.new())\nf(x) => arr[1].get(0).a\nplot(f(1))\n",
-   "error": "Undeclared identifier \"arr\""
+   "plots": [
+    [
+     "#0",
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 25",
@@ -1121,7 +1382,7 @@
   {
    "name": "bare names and objects (T142, T143) 26",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\ntype U\n    T t\nvar o = U.new(T.new())\nf(x) => o[1].t.a\nplot(f(1))\n",
-   "error": "Undeclared identifier \"o\""
+   "error": "Error on bar 0: Cannot access the 'U.t' field of an undefined object. The object is 'na'."
   },
   {
    "name": "bare names and objects (T142, T143) 27",
@@ -1138,17 +1399,7 @@
   {
    "name": "bare names and objects (T142, T143) 28",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvarip o = T.new()\nf(x) => o[1].a\nplot(f(1))\n",
-   "error": "Undeclared identifier \"o\""
-  },
-  {
-   "name": "bare names and objects (T142, T143) 29",
-   "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new()\nf(x) =>\n    o[1].a := 3\n    1\nplot(f(1))\n",
-   "error": "Undeclared identifier \"o\""
-  },
-  {
-   "name": "bare names and objects (T142, T143) 30",
-   "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar o = T.new()\no[1].a := 3\nplot(o.a)\n",
-   "error": "Undeclared identifier \"o\""
+   "error": "Error on bar 0: Cannot access the 'T.a' field of an undefined object. The object is 'na'."
   },
   {
    "name": "bare names and objects (T142, T143) 31",
@@ -1175,32 +1426,74 @@
   {
    "name": "bare names and objects (T142, T143) 34",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nf(T p) => p[0].a\nvar o = T.new()\nplot(f(o))\n",
-   "error": "Error on bar 0: Cannot access the 'T.a' field of an undefined object. The object is 'na'."
+   "plots": [
+    [
+     "#0",
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 35",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nf(T p, int n) => p[n].a\nvar o = T.new()\nplot(f(o, 0))\n",
-   "error": "dynamic computed member access is not allowed"
+   "plots": [
+    [
+     "#0",
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 36",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nf(p) => T.new(p).a\nplot(f(1))\n",
-   "error": "Undeclared identifier \"T\""
+   "plots": [
+    [
+     "#0",
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 37",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar arr = array.new<T>(1, T.new())\nf(x) => array.get(arr, 0).a\nplot(f(1))\n",
-   "error": "Undeclared identifier \"arr\""
+   "plots": [
+    [
+     "#0",
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 38",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nf(x) =>\n    q = array.new<T>(1, T.new())\n    q.get(0).a\nplot(f(1))\n",
-   "error": "Undeclared identifier \"q\""
+   "plots": [
+    [
+     "#0",
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 39",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nvar m = map.new<string, T>()\nm.put(\"a\", T.new())\nf(x) => m.get(\"a\").a\nplot(f(1))\n",
-   "error": "Undeclared identifier \"m\""
+   "plots": [
+    [
+     "#0",
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 40",
@@ -1217,7 +1510,14 @@
   {
    "name": "bare names and objects (T142, T143) 41",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nf(x) =>\n    q = T.new(3)\n    if x > 0\n        q[0].a\n    else if x > 5\n        q.a\n    else\n        q[1].a\nplot(f(1))\n",
-   "error": "Undeclared identifier \"q\""
+   "plots": [
+    [
+     "#0",
+     "3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 42",
@@ -1246,7 +1546,14 @@
   {
    "name": "bare names and objects (T142, T143) 44",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nq = T.new(3)\nf(x) => (q[0]).a\nplot(f(1))\n",
-   "error": "Undeclared identifier \"q\""
+   "plots": [
+    [
+     "#0",
+     "3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 45",
@@ -1326,52 +1633,110 @@
   {
    "name": "bare names and objects (T142, T143) 53",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nq = T.new(3)\nz = nz(q[0].a) + 1\nplot(z)\n",
-   "error": "Undeclared identifier \"q\""
+   "plots": [
+    [
+     "#0",
+     "4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 54",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nq = T.new(3)\nz = bar_index > 0 ? nz(q[0].a) : 1\nplot(z)\n",
-   "error": "Undeclared identifier \"q\""
+   "plots": [
+    [
+     "#0",
+     "1 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 55",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nq = T.new(3)\nz = nz(1 + q[0].a)\nplot(z)\n",
-   "error": "Undeclared identifier \"q\""
-  },
-  {
-   "name": "bare names and objects (T142, T143) 56",
-   "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nq = T.new(3)\nz = (q[0].a + 1)[1]\nplot(z)\n",
-   "error": "Undeclared identifier \"q\""
+   "plots": [
+    [
+     "#0",
+     "4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 57",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nq = T.new(3)\nz = math.max(q[0].a, 1)\nplot(z)\n",
-   "error": "Undeclared identifier \"q\""
+   "plots": [
+    [
+     "#0",
+     "3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 58",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nq = T.new(3)\nz = str.tostring(q[0].a)\nplot(str.length(z))\n",
-   "error": "Undeclared identifier \"q\""
+   "plots": [
+    [
+     "#0",
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 59",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nq = T.new(3)\nf(x) => x\nz = f(q[0].a)\nplot(z)\n",
-   "error": "Undeclared identifier \"q\""
+   "plots": [
+    [
+     "#0",
+     "3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 60",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nq = T.new(3)\nf(x) => x\nz = f(q[0].a * 2)\nplot(z)\n",
-   "error": "Undeclared identifier \"q\""
+   "plots": [
+    [
+     "#0",
+     "6 \"#2962ff\"|6 \"#2962ff\"|6 \"#2962ff\"|6 \"#2962ff\"|6 \"#2962ff\"|6 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 61",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nq = T.new(3)\nz = ta.sma(q[0].a, 2)\nplot(z)\n",
-   "error": "Undeclared identifier \"q\""
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 62",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nq = T.new(3)\nz = array.from(q[0].a, 2)\nplot(z.get(0))\n",
-   "error": "Undeclared identifier \"q\""
+   "plots": [
+    [
+     "#0",
+     "3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "bare names and objects (T142, T143) 63",
@@ -1396,11 +1761,6 @@
    ],
    "labels": 0,
    "texts": []
-  },
-  {
-   "name": "bare names and objects (T142, T143) 65",
-   "source": "//@version=6\nindicator(\"t\")\ntype T\n    float a = 1\nq = T.new(3)\nq[1] := T.new(4)\nplot(q.a)\n",
-   "error": "Undeclared identifier \"q\""
   },
   {
    "name": "calendar, timeframes, logs (phase 8 B) 1",
@@ -2862,7 +3222,18 @@
   {
    "name": "overloads (T103) 14",
    "source": "//@version=6\nindicator(\"t\")\nf(map<string, int> x) => x.size()\nf(map<string, float> x) => x.size() + 1\np = map.new<string, float>()\nplot(f(p))\nplot(f(p[1]))\n",
-   "error": "Failed to transpile Pine Script version 6: 無法判定函式 f() 的覆載"
+   "plots": [
+    [
+     "#0",
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "overloads (T103) 15",
@@ -3100,7 +3471,7 @@
     ],
     [
      "#2",
-     "3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\""
+     "NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\""
     ],
     [
      "#3",
@@ -3132,7 +3503,7 @@
     ],
     [
      "#2",
-     "3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\""
+     "NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\""
     ],
     [
      "#3",
@@ -3164,7 +3535,7 @@
     ],
     [
      "#1",
-     "4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\""
+     "NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -3188,18 +3559,18 @@
    "plots": [
     [
      "#0",
-     "4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\""
+     "NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\""
     ]
    ],
    "logs": [
-    "log [2026-01-05T09:00:00.000+08:00] 4",
-    "log [2026-01-06T09:00:00.000+08:00] 4",
-    "log [2026-01-07T09:00:00.000+08:00] 4",
-    "log [2026-01-07T09:00:00.000+08:00] 3",
-    "log [2026-01-08T09:00:00.000+08:00] 4",
-    "log [2026-01-09T09:00:00.000+08:00] 4",
-    "log [2026-01-09T09:00:00.000+08:00] 3",
-    "log [2026-01-10T09:00:00.000+08:00] 4"
+    "log [2026-01-05T09:00:00.000+08:00] NaN",
+    "log [2026-01-06T09:00:00.000+08:00] NaN",
+    "log [2026-01-07T09:00:00.000+08:00] NaN",
+    "log [2026-01-07T09:00:00.000+08:00] NaN",
+    "log [2026-01-08T09:00:00.000+08:00] NaN",
+    "log [2026-01-09T09:00:00.000+08:00] NaN",
+    "log [2026-01-09T09:00:00.000+08:00] NaN",
+    "log [2026-01-10T09:00:00.000+08:00] NaN"
    ],
    "labels": 0,
    "texts": []
@@ -3210,7 +3581,7 @@
    "plots": [
     [
      "#0",
-     "196 \"#2962ff\"|202 \"#2962ff\"|208 \"#2962ff\"|204 \"#2962ff\"|210 \"#2962ff\"|206 \"#2962ff\""
+     "NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\""
     ],
     [
      "#1",
@@ -3222,7 +3593,7 @@
     ],
     [
      "#3",
-     "2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\""
+     "NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -3274,7 +3645,7 @@
     ],
     [
      "#6",
-     "NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\""
+     "8 \"#2962ff\"|8 \"#2962ff\"|8 \"#2962ff\"|8 \"#2962ff\"|8 \"#2962ff\"|8 \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -3307,14 +3678,7 @@
   {
    "name": "tuples passed on 2",
    "source": "//@version=6\nindicator(\"t\")\nmethod pair(float x) => [x, x * 2]\nf(x) =>\n    y = x.pair()\n    y\nh(x) => \n    [a, b] = x.pair()\n    a + b\nplot(h(close))\n",
-   "plots": [
-    [
-     "#0",
-     "294 \"#2962ff\"|303 \"#2962ff\"|312 \"#2962ff\"|306 \"#2962ff\"|315 \"#2962ff\"|309 \"#2962ff\""
-    ]
-   ],
-   "labels": 0,
-   "texts": []
+   "error": "第 4 行，第 1 欄：Invalid assignment. Cannot assign a tuple to a variable \"y\". (CE10092)"
   },
   {
    "name": "tuples passed on 3",
@@ -4068,18 +4432,6 @@
    ]
   },
   {
-   "name": "methods of the script on collections and labels (T166) 1",
-   "source": "//@version=6\nindicator(\"t\")\ng(array<label> ls) =>\n    for l in ls\n        l.delete()\nvar x = array.new<label>()\nx.push(label.new(bar_index, 1, \"a\"))\nq = g(x)\nplot(na(q) ? 1 : 0)\n",
-   "plots": [
-    [
-     "#0",
-     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
-    ]
-   ],
-   "labels": 0,
-   "texts": []
-  },
-  {
    "name": "methods of the script on collections and labels (T166) 2",
    "source": "//@version=6\nindicator(\"t\")\ng(array<label> ls) =>\n    for l in ls\n        label.set_y(l, close)\nvar x = array.new<label>()\nx.push(label.new(bar_index, 1, \"a\"))\ng(x)\nplot(x.get(0).get_y())\n",
    "plots": [
@@ -4172,20 +4524,6 @@
    ],
    "labels": 0,
    "texts": []
-  },
-  {
-   "name": "methods of the script on collections and labels (T166) 9",
-   "source": "//@version=6\nindicator(\"t\")\nvar l = label.new(bar_index, 1, \"a\")\nx = switch bar_index % 3\n    0 => l.set_y(close)\n    1 => label.set_text(l, \"z\")\n    => l.set_x(bar_index)\nplot(na(x) ? 1 : 0)\n",
-   "plots": [
-    [
-     "#0",
-     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
-    ]
-   ],
-   "labels": 1,
-   "texts": [
-    "z"
-   ]
   },
   {
    "name": "methods of the script on collections and labels (T166) 10",
@@ -4376,8 +4714,8 @@
     ]
    ],
    "logs": [
-    "log [2026-01-05T09:00:00.000+08:00] NaNz",
-    "log [2026-01-06T09:00:00.000+08:00] NaNz",
+    "log [2026-01-05T09:00:00.000+08:00] z",
+    "log [2026-01-06T09:00:00.000+08:00] z",
     "log [2026-01-07T09:00:00.000+08:00] az",
     "log [2026-01-08T09:00:00.000+08:00] az",
     "log [2026-01-09T09:00:00.000+08:00] az",
@@ -5286,14 +5624,7 @@
   {
    "name": "a bool where a number is declared (T165) 7",
    "source": "//@version=6\nindicator(\"t\")\nf(int x) => x + 1\nplot(f(close > open))\n",
-   "plots": [
-    [
-     "#0",
-     "1 \"#2962ff\"|1 \"#2962ff\"|2 \"#2962ff\"|1 \"#2962ff\"|2 \"#2962ff\"|1 \"#2962ff\""
-    ]
-   ],
-   "labels": 0,
-   "texts": []
+   "error": "第 4 行，第 8 欄：Cannot call \"f\" with argument \"x\"=\"call \"operator >\" (series bool)\". An argument of \"series bool\" type was used but a \"series int\" is expected. (CE10123)"
   },
   {
    "name": "a bool where a number is declared (T165) 8",
@@ -5679,7 +6010,7 @@
    "plots": [
     [
      "#0",
-     "3 \"#2962ff\"|undefined \"#2962ff\"|3 \"#2962ff\"|5 \"#2962ff\"|3 \"#2962ff\"|5 \"#2962ff\""
+     "3 \"#2962ff\"|NaN \"#2962ff\"|3 \"#2962ff\"|5 \"#2962ff\"|3 \"#2962ff\"|5 \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -5691,7 +6022,7 @@
    "plots": [
     [
      "#0",
-     "3 \"#2962ff\"|5 \"#2962ff\"|3 \"#2962ff\"|5 \"#2962ff\"|3 \"#2962ff\"|5 \"#2962ff\""
+     "3 \"#2962ff\"|NaN \"#2962ff\"|3 \"#2962ff\"|5 \"#2962ff\"|3 \"#2962ff\"|5 \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -5703,7 +6034,7 @@
    "plots": [
     [
      "#0",
-     "NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\""
+     "3 \"#2962ff\"|NaN \"#2962ff\"|3 \"#2962ff\"|5 \"#2962ff\"|3 \"#2962ff\"|5 \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -5715,7 +6046,7 @@
    "plots": [
     [
      "#0",
-     "3 \"#2962ff\"|5 \"#2962ff\"|3 \"#2962ff\"|5 \"#2962ff\"|3 \"#2962ff\"|5 \"#2962ff\""
+     "3 \"#2962ff\"|0 \"#2962ff\"|3 \"#2962ff\"|5 \"#2962ff\"|3 \"#2962ff\"|5 \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -5727,7 +6058,7 @@
    "plots": [
     [
      "#0",
-     "3 \"#2962ff\"|5 \"#2962ff\"|3 \"#2962ff\"|5 \"#2962ff\"|3 \"#2962ff\"|5 \"#2962ff\""
+     "3 \"#2962ff\"|0 \"#2962ff\"|3 \"#2962ff\"|5 \"#2962ff\"|3 \"#2962ff\"|5 \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -5739,7 +6070,7 @@
    "plots": [
     [
      "#0",
-     "6 \"#2962ff\"|8 \"#2962ff\"|6 \"#2962ff\"|8 \"#2962ff\"|6 \"#2962ff\"|8 \"#2962ff\""
+     "6 \"#2962ff\"|3 \"#2962ff\"|6 \"#2962ff\"|8 \"#2962ff\"|6 \"#2962ff\"|8 \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -5751,7 +6082,7 @@
    "plots": [
     [
      "#0",
-     "3 \"#2962ff\"|5 \"#2962ff\"|3 \"#2962ff\"|5 \"#2962ff\"|3 \"#2962ff\"|5 \"#2962ff\""
+     "3 \"#2962ff\"|0 \"#2962ff\"|3 \"#2962ff\"|5 \"#2962ff\"|3 \"#2962ff\"|5 \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -5935,7 +6266,7 @@
    "plots": [
     [
      "#0",
-     "0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\""
+     "0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -6025,7 +6356,7 @@
    "plots": [
     [
      "#0",
-     "NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\""
+     "NaN \"#2962ff\"|0.01 \"#2962ff\"|0.01 \"#2962ff\"|0.01 \"#2962ff\"|0.01 \"#2962ff\"|0.01 \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -6037,7 +6368,7 @@
    "plots": [
     [
      "#0",
-     "NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\"|NaN \"#2962ff\""
+     "NaN \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -6049,7 +6380,7 @@
    "plots": [
     [
      "#0",
-     "0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\""
+     "0 \"#2962ff\"|1 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -6080,24 +6411,12 @@
    "texts": []
   },
   {
-   "name": "flags of the session in functions (T147) 8",
-   "source": "//@version=6\nindicator(\"t\")\nf() => chart.is_standard[1] ? 1 : 0\nplot(f())\n",
-   "plots": [
-    [
-     "#0",
-     "0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\""
-    ]
-   ],
-   "labels": 0,
-   "texts": []
-  },
-  {
    "name": "flags of the session in functions (T147) 9",
    "source": "//@version=6\nindicator(\"t\")\nf() => timeframe.isdaily[1] ? 1 : 0\nplot(f())\n",
    "plots": [
     [
      "#0",
-     "0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\""
+     "0 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -6121,11 +6440,11 @@
    "plots": [
     [
      "#0",
-     "0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\""
+     "0 \"#2962ff\"|1 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\""
     ],
     [
      "#1",
-     "0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\""
+     "0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|1 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -6789,16 +7108,7 @@
   {
    "name": "the history of a call that gives a string or a colour (T167) 6",
    "source": "//@version=6\nindicator(\"t\")\nc = close > open ? str.tostring(bar_index)[1] : \"z\"\nd = nz(str.tostring(bar_index)[1], \"first\")\nlabel.new(bar_index, 1, c + d)\nw = switch bar_index % 2\n    0 => str.tostring(close)[1]\n    => str.tostring(open)[1]\nlabel.new(bar_index, 2, w)\n",
-   "plots": [],
-   "labels": 12,
-   "texts": [
-    "zfirst",
-    "",
-    "z0",
-    "11",
-    "98",
-    "z2"
-   ]
+   "error": "第 4 行，第 8 欄：Cannot call \"nz\" with argument \"source\"=\"\". An argument of \"series string\" type was used but a \"simple int\" is expected. (CE10123)"
   },
   {
    "name": "the history of a call that gives a string or a colour (T167) 7",
@@ -6826,16 +7136,7 @@
   {
    "name": "the history of a call that gives a string or a colour (T167) 8",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    string s = \"a\"\nvar T o = T.new(\"b\")\no.s := str.tostring(bar_index)\nlabel.new(bar_index, 1, o.s[1])\ng(x) =>\n    s = str.tostring(x)\n    s[1]\nlabel.new(bar_index, 1, g(bar_index))\nstring k = str.tostring(bar_index)\nf(x) => k[1]\nlabel.new(bar_index, 1, f(1))\n",
-   "plots": [],
-   "labels": 18,
-   "texts": [
-    "0",
-    "",
-    "1",
-    "2",
-    "3",
-    "4"
-   ]
+   "error": "第 7 行，第 25 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)"
   },
   {
    "name": "the history of a call that gives a string or a colour (T167) 9",
@@ -6875,11 +7176,11 @@
   },
   {
    "name": "for in: for in over a call",
-   "source": "//@version=6\nindicator(\"t\")\ns = 0.0\nfor x in array.from(1, 2)\n    w = close * x + bar_index\n    s += nz(w[1])\nfor y in array.from(3, 4)\n    w = open * y\n    s += nz(w[1])\nplot(s)\n",
+   "source": "//@version=6\nindicator(\"t\")\ns = 0.0\nfor x in array.from(1, 2)\n    w1 = close * x + bar_index\n    s += nz(w1[1])\nfor y in array.from(3, 4)\n    w2 = open * y\n    s += nz(w2[1])\nplot(s)\n",
    "plots": [
     [
      "#0",
-     "0 \"#2962ff\"|1600 \"#2962ff\"|1616 \"#2962ff\"|1632 \"#2962ff\"|1648 \"#2962ff\"|1664 \"#2962ff\""
+     "0 \"#2962ff\"|1192 \"#2962ff\"|1214 \"#2962ff\"|1236 \"#2962ff\"|1238 \"#2962ff\"|1260 \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -6887,11 +7188,11 @@
   },
   {
    "name": "for in: for in over a variable",
-   "source": "//@version=6\nindicator(\"t\")\ns = 0.0\na = array.from(1, 2)\nfor x in a\n    w = close * x + bar_index\n    s += nz(w[1])\nfor y in a\n    w = open * y\n    s += nz(w[1])\nplot(s)\n",
+   "source": "//@version=6\nindicator(\"t\")\ns = 0.0\na = array.from(1, 2)\nfor x in a\n    w1 = close * x + bar_index\n    s += nz(w1[1])\nfor y in a\n    w2 = open * y\n    s += nz(w2[1])\nplot(s)\n",
    "plots": [
     [
      "#0",
-     "0 \"#2962ff\"|800 \"#2962ff\"|808 \"#2962ff\"|816 \"#2962ff\"|824 \"#2962ff\"|832 \"#2962ff\""
+     "0 \"#2962ff\"|792 \"#2962ff\"|810 \"#2962ff\"|828 \"#2962ff\"|826 \"#2962ff\"|844 \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -6899,11 +7200,11 @@
   },
   {
    "name": "for in: for in then a declaration of the name after it",
-   "source": "//@version=6\nindicator(\"t\")\ns = 0.0\nfor x in array.from(1, 2)\n    w = close * x + bar_index\n    s += nz(w[1])\nw = open * 3\nplot(s)\nplot(w)\nplot(w[1])\n",
+   "source": "//@version=6\nindicator(\"t\")\ns = 0.0\nfor x in array.from(1, 2)\n    w1 = close * x + bar_index\n    s += nz(w1[1])\nw = open * 3\nplot(s)\nplot(w)\nplot(w[1])\n",
    "plots": [
     [
      "#0",
-     "0 \"#2962ff\"|600 \"#2962ff\"|606 \"#2962ff\"|612 \"#2962ff\"|618 \"#2962ff\"|624 \"#2962ff\""
+     "0 \"#2962ff\"|392 \"#2962ff\"|406 \"#2962ff\"|420 \"#2962ff\"|414 \"#2962ff\"|428 \"#2962ff\""
     ],
     [
      "#1",
@@ -6919,11 +7220,11 @@
   },
   {
    "name": "for in: var in for in bodies",
-   "source": "//@version=6\nindicator(\"t\")\ns = 0.0\nfor x in array.from(1, 2)\n    var w = 0\n    w += 1\n    s += w\nfor y in array.from(3, 4)\n    var w = 100\n    w += 1\n    s += w\nplot(s)\n",
+   "source": "//@version=6\nindicator(\"t\")\ns = 0.0\nfor x in array.from(1, 2)\n    var w1 = 0\n    w1 += 1\n    s += w1\nfor y in array.from(3, 4)\n    var w2 = 100\n    w2 += 1\n    s += w2\nplot(s)\n",
    "plots": [
     [
      "#0",
-     "10 \"#2962ff\"|26 \"#2962ff\"|42 \"#2962ff\"|58 \"#2962ff\"|74 \"#2962ff\"|90 \"#2962ff\""
+     "206 \"#2962ff\"|214 \"#2962ff\"|222 \"#2962ff\"|230 \"#2962ff\"|238 \"#2962ff\"|246 \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -6943,21 +7244,21 @@
   },
   {
    "name": "for in: in a function and a block, with a switch",
-   "source": "//@version=6\nindicator(\"t\")\nf(a) =>\n    s = 0.0\n    for x in array.from(1, 2)\n        w = close * x + a\n        if x > 1\n            z = w[1]\n            s += nz(z)\n        switch x\n            1 =>\n                k = w\n                s += nz(k[1])\n    for y in array.from(1, 2)\n        w = open * y\n        s += nz(w[1])\n    s\nplot(f(1))\nif close > open\n    t = 0.0\n    for [i, x] in array.from(5, 6)\n        w = i + x + bar_index\n        t += nz(w[1])\n    for x in array.from(7)\n        w = x\n        t += nz(w[1])\n    label.new(bar_index, t, str.tostring(t))\nplot(f(2))\n",
+   "source": "//@version=6\nindicator(\"t\")\nf(a) =>\n    s = 0.0\n    for x in array.from(1, 2)\n        w1 = close * x + a\n        if x > 1\n            z = w1[1]\n            s += nz(z)\n        switch x\n            1 =>\n                k = w1\n                s += nz(k[1])\n    for y in array.from(1, 2)\n        w2 = open * y\n        s += nz(w2[1])\n    s\nplot(f(1))\nif close > open\n    t = 0.0\n    for [i, x] in array.from(5, 6)\n        w3 = i + x + bar_index\n        t += nz(w3[1])\n    for x in array.from(7)\n        w4 = x\n        t += nz(w4[1])\n    label.new(bar_index, t, str.tostring(t))\nplot(f(2))\n",
    "plots": [
     [
      "#0",
-     "0 \"#2962ff\"|699 \"#2962ff\"|708 \"#2962ff\"|717 \"#2962ff\"|721 \"#2962ff\"|730 \"#2962ff\""
+     "0 \"#2962ff\"|696 \"#2962ff\"|709 \"#2962ff\"|722 \"#2962ff\"|720 \"#2962ff\"|733 \"#2962ff\""
     ],
     [
      "#1",
-     "0 \"#2962ff\"|700 \"#2962ff\"|709 \"#2962ff\"|718 \"#2962ff\"|722 \"#2962ff\"|731 \"#2962ff\""
+     "0 \"#2962ff\"|698 \"#2962ff\"|711 \"#2962ff\"|724 \"#2962ff\"|722 \"#2962ff\"|735 \"#2962ff\""
     ]
    ],
    "labels": 2,
    "texts": [
     "0",
-    "21"
+    "25"
    ]
   },
   {
@@ -6966,7 +7267,7 @@
    "plots": [
     [
      "#0",
-     "0 \"#2962ff\"|100 \"#2962ff\"|202 \"#2962ff\"|102 \"#2962ff\"|206 \"#2962ff\"|104 \"#2962ff\""
+     "0 \"#2962ff\"|100 \"#2962ff\"|297 \"#2962ff\"|102 \"#2962ff\"|311 \"#2962ff\"|104 \"#2962ff\""
     ],
     [
      "#1",
@@ -8576,11 +8877,11 @@
   },
   {
    "name": "for in: a var and a plain variable of one name",
-   "source": "//@version=6\nindicator(\"t\")\ns = 0.0\nfor x in array.from(1, 2)\n    var w = 0.0\n    w += x\n    s += nz(w[1])\nfor y in array.from(3, 4)\n    w = open * y\n    s += nz(w[1])\nfor [i, y] in array.from(3, 4)\n    var w = 9.0\n    w += 1\n    s += w\nplot(s)\n",
+   "source": "//@version=6\nindicator(\"t\")\ns = 0.0\nfor x in array.from(1, 2)\n    var w1 = 0.0\n    w1 += x\n    s += nz(w1[1])\nfor y in array.from(3, 4)\n    w2 = open * y\n    s += nz(w2[1])\nfor [i, y] in array.from(3, 4)\n    var w3 = 9.0\n    w3 += 1\n    s += w3\nplot(s)\n",
    "plots": [
     [
      "#0",
-     "9 \"#2962ff\"|829 \"#2962ff\"|857 \"#2962ff\"|885 \"#2962ff\"|913 \"#2962ff\"|941 \"#2962ff\""
+     "21 \"#2962ff\"|831 \"#2962ff\"|849 \"#2962ff\"|867 \"#2962ff\"|885 \"#2962ff\"|903 \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -8999,7 +9300,7 @@
     ],
     [
      "#1",
-     "\"1.0|-3.0\" \"#2962ff\"|\"1.0|-3.0|-4.0\" \"#2962ff\"|\"1.0|-3.0|-4.0\" \"#2962ff\"|\"1.0|-3.0\" \"#2962ff\"|\"1.0|-3.0|-4.0\" \"#2962ff\"|\"1.0|-3.0|-4.0\" \"#2962ff\""
+     "\"1|-3\" \"#2962ff\"|\"1|-3|-4\" \"#2962ff\"|\"1|-3|-4\" \"#2962ff\"|\"1|-3\" \"#2962ff\"|\"1|-3|-4\" \"#2962ff\"|\"1|-3|-4\" \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -9015,7 +9316,7 @@
     ],
     [
      "#1",
-     "\"1.0|-3.0\" \"#2962ff\"|\"1.0|-3.0|-4.0\" \"#2962ff\"|\"1.0|-3.0|-4.0\" \"#2962ff\"|\"1.0|-3.0\" \"#2962ff\"|\"1.0|-3.0|-4.0\" \"#2962ff\"|\"1.0|-3.0|-4.0\" \"#2962ff\""
+     "\"1|-3\" \"#2962ff\"|\"1|-3|-4\" \"#2962ff\"|\"1|-3|-4\" \"#2962ff\"|\"1|-3\" \"#2962ff\"|\"1|-3|-4\" \"#2962ff\"|\"1|-3|-4\" \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -9031,7 +9332,7 @@
     ],
     [
      "#1",
-     "\"3\" \"#2962ff\"|\"1.0|-3.0\" \"#2962ff\"|\"1.0|-3.0\" \"#2962ff\"|\"1.0|-3.0|3.0\" \"#2962ff\"|\"1.0|-3.0\" \"#2962ff\"|\"1.0|-3.0\" \"#2962ff\""
+     "\"3\" \"#2962ff\"|\"1|-3\" \"#2962ff\"|\"1|-3\" \"#2962ff\"|\"1|-3|3\" \"#2962ff\"|\"1|-3\" \"#2962ff\"|\"1|-3\" \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -9063,7 +9364,7 @@
     ],
     [
      "#1",
-     "\"1.0|-3.0\" \"#2962ff\"|\"4.0|5.0\" \"#2962ff\"|\"4.0|5.0\" \"#2962ff\"|\"1.0|-3.0\" \"#2962ff\"|\"4.0|5.0\" \"#2962ff\"|\"4.0|5.0\" \"#2962ff\""
+     "\"1|-3\" \"#2962ff\"|\"4|5\" \"#2962ff\"|\"4|5\" \"#2962ff\"|\"1|-3\" \"#2962ff\"|\"4|5\" \"#2962ff\"|\"4|5\" \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -9079,7 +9380,7 @@
     ],
     [
      "#1",
-     "\"1.0|-3.0\" \"#2962ff\"|\"4.0|5.0\" \"#2962ff\"|\"4.0|5.0\" \"#2962ff\"|\"1.0|-3.0\" \"#2962ff\"|\"4.0|5.0\" \"#2962ff\"|\"4.0|5.0\" \"#2962ff\""
+     "\"1|-3\" \"#2962ff\"|\"4|5\" \"#2962ff\"|\"4|5\" \"#2962ff\"|\"1|-3\" \"#2962ff\"|\"4|5\" \"#2962ff\"|\"4|5\" \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -9111,7 +9412,7 @@
     ],
     [
      "#1",
-     "\"1.0|-3.0\" \"#2962ff\"|\"-4\" \"#2962ff\"|\"\" \"#2962ff\"|\"1.0|-3.0\" \"#2962ff\"|\"-4\" \"#2962ff\"|\"\" \"#2962ff\""
+     "\"1|-3\" \"#2962ff\"|\"-4\" \"#2962ff\"|\"\" \"#2962ff\"|\"1|-3\" \"#2962ff\"|\"-4\" \"#2962ff\"|\"\" \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -9127,7 +9428,7 @@
     ],
     [
      "#1",
-     "\"3.0|1.0\" \"#2962ff\"|\"3.0|1.0|-4.0\" \"#2962ff\"|\"3.0|1.0|-4.0\" \"#2962ff\"|\"3.0|1.0\" \"#2962ff\"|\"3.0|1.0|-4.0\" \"#2962ff\"|\"3.0|1.0|-4.0\" \"#2962ff\""
+     "\"3|1\" \"#2962ff\"|\"3|1|-4\" \"#2962ff\"|\"3|1|-4\" \"#2962ff\"|\"3|1\" \"#2962ff\"|\"3|1|-4\" \"#2962ff\"|\"3|1|-4\" \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -9155,11 +9456,11 @@
    "plots": [
     [
      "#0",
-     "\"[6, 2]\" \"#2962ff\"|\"[6, 2]\" \"#2962ff\"|\"[6, 2]\" \"#2962ff\"|\"[6, 2]\" \"#2962ff\"|\"[6, 2]\" \"#2962ff\"|\"[6, 2]\" \"#2962ff\""
+     "\"[2, 2]\" \"#2962ff\"|\"[2, 2]\" \"#2962ff\"|\"[2, 2]\" \"#2962ff\"|\"[2, 2]\" \"#2962ff\"|\"[2, 2]\" \"#2962ff\"|\"[2, 2]\" \"#2962ff\""
     ],
     [
      "#1",
-     "\"6|2\" \"#2962ff\"|\"6|2\" \"#2962ff\"|\"6|2\" \"#2962ff\"|\"6|2\" \"#2962ff\"|\"6|2\" \"#2962ff\"|\"6|2\" \"#2962ff\""
+     "\"2|2\" \"#2962ff\"|\"2|2\" \"#2962ff\"|\"2|2\" \"#2962ff\"|\"2|2\" \"#2962ff\"|\"2|2\" \"#2962ff\"|\"2|2\" \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -9191,7 +9492,7 @@
     ],
     [
      "#1",
-     "\"2.0|2.0\" \"#2962ff\"|\"2.0|2.0\" \"#2962ff\"|\"2.0|2.0\" \"#2962ff\"|\"2.0|2.0\" \"#2962ff\"|\"2.0|2.0\" \"#2962ff\"|\"2.0|2.0\" \"#2962ff\""
+     "\"2|2\" \"#2962ff\"|\"2|2\" \"#2962ff\"|\"2|2\" \"#2962ff\"|\"2|2\" \"#2962ff\"|\"2|2\" \"#2962ff\"|\"2|2\" \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -9207,7 +9508,7 @@
     ],
     [
      "#1",
-     "\"2.0|2.0\" \"#2962ff\"|\"2.0|2.0\" \"#2962ff\"|\"2.0|2.0\" \"#2962ff\"|\"2.0|2.0\" \"#2962ff\"|\"2.0|2.0\" \"#2962ff\"|\"2.0|2.0\" \"#2962ff\""
+     "\"2|2\" \"#2962ff\"|\"2|2\" \"#2962ff\"|\"2|2\" \"#2962ff\"|\"2|2\" \"#2962ff\"|\"2|2\" \"#2962ff\"|\"2|2\" \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -9255,23 +9556,7 @@
     ],
     [
      "#1",
-     "\"1.0|2.0\" \"#2962ff\"|\"1.0|2.0\" \"#2962ff\"|\"3.0|1.0\" \"#2962ff\"|\"1.0|2.0\" \"#2962ff\"|\"3.0|1.0\" \"#2962ff\"|\"1.0|2.0\" \"#2962ff\""
-    ]
-   ],
-   "labels": 0,
-   "texts": []
-  },
-  {
-   "name": "int arrays (T92): b_ifelseif2",
-   "source": "//@version=6\nindicator(\"t\")\na = if close > open\n    array.from(3, 1)\nelse if close < open\n    k = 4\n    array.from(k, 1)\nelse\n    array.from(5, 1)\nplot(str.tostring(a))\nplot(a.join(\"|\"))\n",
-   "plots": [
-    [
-     "#0",
-     "\"[4, 1]\" \"#2962ff\"|\"[5, 1]\" \"#2962ff\"|\"[3, 1]\" \"#2962ff\"|\"[4, 1]\" \"#2962ff\"|\"[3, 1]\" \"#2962ff\"|\"[4, 1]\" \"#2962ff\""
-    ],
-    [
-     "#1",
-     "\"4.0|1.0\" \"#2962ff\"|\"5.0|1.0\" \"#2962ff\"|\"3|1\" \"#2962ff\"|\"4.0|1.0\" \"#2962ff\"|\"3|1\" \"#2962ff\"|\"4.0|1.0\" \"#2962ff\""
+     "\"1|2\" \"#2962ff\"|\"1|2\" \"#2962ff\"|\"3|1\" \"#2962ff\"|\"1|2\" \"#2962ff\"|\"3|1\" \"#2962ff\"|\"1|2\" \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -9287,7 +9572,7 @@
     ],
     [
      "#1",
-     "\"1.0|2.0\" \"#2962ff\"|\"1.0|2.0\" \"#2962ff\"|\"3.0|1.0\" \"#2962ff\"|\"1.0|2.0\" \"#2962ff\"|\"3.0|1.0\" \"#2962ff\"|\"1.0|2.0\" \"#2962ff\""
+     "\"1|2\" \"#2962ff\"|\"1|2\" \"#2962ff\"|\"3|1\" \"#2962ff\"|\"1|2\" \"#2962ff\"|\"3|1\" \"#2962ff\"|\"1|2\" \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -9335,7 +9620,7 @@
     ],
     [
      "#1",
-     "\"3.0|4.0\" \"#2962ff\"|\"3.0|4.0\" \"#2962ff\"|\"3.0|4.0\" \"#2962ff\"|\"3.0|4.0\" \"#2962ff\"|\"3.0|4.0\" \"#2962ff\"|\"3.0|4.0\" \"#2962ff\""
+     "\"3|4\" \"#2962ff\"|\"3|4\" \"#2962ff\"|\"3|4\" \"#2962ff\"|\"3|4\" \"#2962ff\"|\"3|4\" \"#2962ff\"|\"3|4\" \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -9379,7 +9664,7 @@
    "plots": [
     [
      "#0",
-     "\"1.0|3.0\" \"#2962ff\"|\"1.0|3.0\" \"#2962ff\"|\"1.0|2.0\" \"#2962ff\"|\"1.0|3.0\" \"#2962ff\"|\"1.0|2.0\" \"#2962ff\"|\"1.0|3.0\" \"#2962ff\""
+     "\"1|3\" \"#2962ff\"|\"1|3\" \"#2962ff\"|\"1|2\" \"#2962ff\"|\"1|3\" \"#2962ff\"|\"1|2\" \"#2962ff\"|\"1|3\" \"#2962ff\""
     ],
     [
      "#1",
@@ -9423,7 +9708,7 @@
     ],
     [
      "#1",
-     "\"1|2\" \"#2962ff\"|\"1|2\" \"#2962ff\"|\"3.0|1.0\" \"#2962ff\"|\"1|2\" \"#2962ff\"|\"3.0|1.0\" \"#2962ff\"|\"1|2\" \"#2962ff\""
+     "\"1|2\" \"#2962ff\"|\"1|2\" \"#2962ff\"|\"3|1\" \"#2962ff\"|\"1|2\" \"#2962ff\"|\"3|1\" \"#2962ff\"|\"1|2\" \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -9439,7 +9724,7 @@
     ],
     [
      "#1",
-     "\"1|2\" \"#2962ff\"|\"1|2\" \"#2962ff\"|\"3.0|1.0\" \"#2962ff\"|\"1|2\" \"#2962ff\"|\"3.0|1.0\" \"#2962ff\"|\"1|2\" \"#2962ff\""
+     "\"1|2\" \"#2962ff\"|\"1|2\" \"#2962ff\"|\"3|1\" \"#2962ff\"|\"1|2\" \"#2962ff\"|\"3|1\" \"#2962ff\"|\"1|2\" \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -9455,7 +9740,7 @@
     ],
     [
      "#1",
-     "\"3.0|1.0\" \"#2962ff\"|\"3.0|1.0\" \"#2962ff\"|\"3.0|1.0\" \"#2962ff\"|\"3.0|1.0\" \"#2962ff\"|\"3.0|1.0\" \"#2962ff\"|\"3.0|1.0\" \"#2962ff\""
+     "\"3|1\" \"#2962ff\"|\"3|1\" \"#2962ff\"|\"3|1\" \"#2962ff\"|\"3|1\" \"#2962ff\"|\"3|1\" \"#2962ff\"|\"3|1\" \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -9471,7 +9756,7 @@
     ],
     [
      "#1",
-     "\"0.0|1.0\" \"#2962ff\"|\"0.0|1.0\" \"#2962ff\"|\"0.0|1.0\" \"#2962ff\"|\"0.0|1.0\" \"#2962ff\"|\"0.0|1.0\" \"#2962ff\"|\"0.0|1.0\" \"#2962ff\""
+     "\"0|1\" \"#2962ff\"|\"0|1\" \"#2962ff\"|\"0|1\" \"#2962ff\"|\"0|1\" \"#2962ff\"|\"0|1\" \"#2962ff\"|\"0|1\" \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -9483,11 +9768,11 @@
    "plots": [
     [
      "#0",
-     "\"undefined\" \"#2962ff\"|\"undefined\" \"#2962ff\"|\"undefined\" \"#2962ff\"|\"undefined\" \"#2962ff\"|\"undefined\" \"#2962ff\"|\"undefined\" \"#2962ff\""
+     "\"[1, 2]\" \"#2962ff\"|\"[1, 2]\" \"#2962ff\"|\"[1, 2]\" \"#2962ff\"|\"[1, 2]\" \"#2962ff\"|\"[1, 2]\" \"#2962ff\"|\"[1, 2]\" \"#2962ff\""
     ],
     [
      "#1",
-     "undefined \"#2962ff\"|undefined \"#2962ff\"|undefined \"#2962ff\"|undefined \"#2962ff\"|undefined \"#2962ff\"|undefined \"#2962ff\""
+     "\"1|2\" \"#2962ff\"|\"1|2\" \"#2962ff\"|\"1|2\" \"#2962ff\"|\"1|2\" \"#2962ff\"|\"1|2\" \"#2962ff\"|\"1|2\" \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -9503,7 +9788,7 @@
     ],
     [
      "#1",
-     "\"1.0|2.0\" \"#2962ff\"|\"1.0|2.0\" \"#2962ff\"|\"1.0|2.0\" \"#2962ff\"|\"1.0|2.0\" \"#2962ff\"|\"1.0|2.0\" \"#2962ff\"|\"1.0|2.0\" \"#2962ff\""
+     "\"1|2\" \"#2962ff\"|\"1|2\" \"#2962ff\"|\"1|2\" \"#2962ff\"|\"1|2\" \"#2962ff\"|\"1|2\" \"#2962ff\"|\"1|2\" \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -9567,7 +9852,7 @@
     ],
     [
      "#1",
-     "\"1|2\" \"#2962ff\"|\"1|2\" \"#2962ff\"|\"3.0|1.0\" \"#2962ff\"|\"1|2\" \"#2962ff\"|\"3.0|1.0\" \"#2962ff\"|\"1|2\" \"#2962ff\""
+     "\"1|2\" \"#2962ff\"|\"1|2\" \"#2962ff\"|\"3|1\" \"#2962ff\"|\"1|2\" \"#2962ff\"|\"3|1\" \"#2962ff\"|\"1|2\" \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -9583,7 +9868,7 @@
     ],
     [
      "#1",
-     "\"1.0|2.0\" \"#2962ff\"|\"1.0|2.0\" \"#2962ff\"|\"3.0|1.0\" \"#2962ff\"|\"1.0|2.0\" \"#2962ff\"|\"3.0|1.0\" \"#2962ff\"|\"1.0|2.0\" \"#2962ff\""
+     "\"1|2\" \"#2962ff\"|\"1|2\" \"#2962ff\"|\"3|1\" \"#2962ff\"|\"1|2\" \"#2962ff\"|\"3|1\" \"#2962ff\"|\"1|2\" \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -9615,7 +9900,7 @@
     ],
     [
      "#1",
-     "\"3.0|1.0\" \"#2962ff\"|\"3.0|1.0\" \"#2962ff\"|\"2.0|1.0\" \"#2962ff\"|\"3.0|1.0\" \"#2962ff\"|\"2.0|1.0\" \"#2962ff\"|\"3.0|1.0\" \"#2962ff\""
+     "\"3|1\" \"#2962ff\"|\"3|1\" \"#2962ff\"|\"2|1\" \"#2962ff\"|\"3|1\" \"#2962ff\"|\"2|1\" \"#2962ff\"|\"3|1\" \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -9662,27 +9947,48 @@
   {
    "name": "a history in an arm (T83): top_expr_dyn",
    "source": "//@version=6\nindicator(\"t\")\nv0 = close + 1\nvar n = 2\nz = 0.0\nswitch bar_index % 2\n    0 => (2 + v0)[bar_index % 3]\n    => 1.0\nplot(v0)\n",
-   "error": "dynamic computed member access is not allowed"
+   "plots": [
+    [
+     "#0",
+     "99 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\"|106 \"#2962ff\"|104 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "a history in an arm (T83): top_expr_neg",
    "source": "//@version=6\nindicator(\"t\")\nv0 = close + 1\nvar n = 2\nz = 0.0\nswitch bar_index % 2\n    0 => (2 + v0)[-1]\n    => 1.0\nplot(v0)\n",
-   "error": "dynamic computed member access is not allowed"
+   "error": "RE10008 · Error on bar 0: The script attempts to reference historical data that is too far from the current bar (-1 bars back). The history-referencing length for the expression must be a value between 0 and 5000.（第 7 行）"
   },
   {
    "name": "a history in an arm (T83): top_expr_c5001",
    "source": "//@version=6\nindicator(\"t\")\nv0 = close + 1\nvar n = 2\nz = 0.0\nswitch bar_index % 2\n    0 => (2 + v0)[5001]\n    => 1.0\nplot(v0)\n",
-   "error": "dynamic computed member access is not allowed"
+   "error": "RE10008 · Error on bar 0: The script attempts to reference historical data that is too far from the current bar (5001 bars back). The history-referencing length for the expression must be a value between 0 and 5000.（第 7 行）"
   },
   {
    "name": "a history in an arm (T83): top_expr_c5000",
    "source": "//@version=6\nindicator(\"t\")\nv0 = close + 1\nvar n = 2\nz = 0.0\nswitch bar_index % 2\n    0 => (2 + v0)[5000]\n    => 1.0\nplot(v0)\n",
-   "error": "Undeclared identifier \"v0\""
+   "plots": [
+    [
+     "#0",
+     "99 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\"|106 \"#2962ff\"|104 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "a history in an arm (T83): top_ser_ident",
    "source": "//@version=6\nindicator(\"t\")\nv0 = close + 1\nvar n = 2\nz = 0.0\nswitch bar_index % 2\n    0 => (high - low)[n]\n    => 1.0\nplot(v0)\n",
-   "error": "dynamic computed member access is not allowed"
+   "plots": [
+    [
+     "#0",
+     "99 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\"|106 \"#2962ff\"|104 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "a history in an arm (T83): top_ser_c1",
@@ -9699,12 +10005,26 @@
   {
    "name": "a history in an arm (T83): fn_expr_dyn",
    "source": "//@version=6\nindicator(\"t\")\nv0 = close + 1\nvar n = 2\nz = 0.0\nf(p) =>\n    if p > 1\n        switch bar_index % 4\n            0 =>\n                bar_index\n                0.5\n            1 =>\n                close\n                (2 + v0)[bar_index % 3]\n            =>\n                7\n                hlcc4\n    true\nplot(f(v0) ? 1 : 0)\n",
-   "error": "dynamic computed member access is not allowed"
+   "plots": [
+    [
+     "#0",
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "a history in an arm (T83): fn_nz_sum",
    "source": "//@version=6\nindicator(\"t\")\nv0 = close + 1\nvar n = 2\nz = 0.0\nf(p) =>\n    if p > 1\n        switch bar_index % 4\n            0 =>\n                bar_index\n                0.5\n            1 =>\n                close\n                nz(v0)[1 + 1]\n            =>\n                7\n                hlcc4\n    true\nplot(f(v0) ? 1 : 0)\n",
-   "error": "dynamic computed member access is not allowed"
+   "plots": [
+    [
+     "#0",
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   },
   {
    "name": "a history in an arm (T83): ft_expr_dyn",
@@ -9721,7 +10041,14 @@
   {
    "name": "a history in an arm (T83): top_idx_na",
    "source": "//@version=6\nindicator(\"t\")\nv0 = close + 1\nvar n = 2\nz = 0.0\nswitch bar_index % 2\n    0 => (v0[1] + 1)[na]\n    => 1.0\nplot(v0)\n",
-   "error": "dynamic computed member access is not allowed"
+   "plots": [
+    [
+     "#0",
+     "99 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\"|106 \"#2962ff\"|104 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
   }
  ]
 }

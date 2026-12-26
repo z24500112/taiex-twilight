@@ -304,9 +304,11 @@ export function generateScript(rnd, index) {
     // The counts of trades, objects that act as numbers.
     count: form => {
       tag('count', form)
-      const kind = `strategy.${which()}`, v = id('k'), pattern = pick(['"#.##"', '"0.000"', 'format.percent', 'format.mintick', 'format.volume'])
+      // A pattern that writes a whole number without decimals: JavaScript has an
+      // object there and prints its text, whatever the pattern (DESIGN.md §4 T216).
+      const kind = `strategy.${which()}`, v = id('k'), pattern = pick(['"#.##"', '"#"', '"#.#"'])
       switch (form) {
-        case 'format': say(`${v} = ${kind}\nlog.info(${pick([`str.tostring(${v}, ${pattern})`, `str.tostring(${kind}, ${pattern})`, `str.tostring(${kind}[1], ${pattern})`, `str.tostring(${v}[1], ${pattern})`, `str.tostring(nz(${v}), ${pattern})`, `str.format("{0}|{1,number,0.00}", ${v}, ${kind})`, `"{0}|{1,number,#.0}", ${v}, ${kind}`, `str.tostring(close > open ? ${v} : ${v}, ${pattern})`])})`); break
+        case 'format': say(`${v} = ${kind}\nlog.info(${pick([`str.tostring(${v}, ${pattern})`, `str.tostring(${kind}, ${pattern})`, `str.tostring(${kind}[1], ${pattern})`, `str.tostring(${v}[1], ${pattern})`, `str.tostring(nz(${v}), ${pattern})`, `str.format("{0}|{1,number,#.##}", ${v}, ${kind})`, `"{0}|{1,number,#.#}", ${v}, ${kind}`, `str.tostring(close > open ? ${v} : ${v}, ${pattern})`])})`); break
         case 'joined': say(`${v} = close > open ? ${kind} : ${pick(['1', '0.5', 'na', kind, 'nz(' + kind + ')'])}\nlog.info(str.tostring(${v}${pick(['', '', ', ' + pattern])}))`); plot(v); break
         case 'assigned': say(`var ${v} = 0\nif ${kind} > ${v}\n    ${v} := ${kind}\n    label.new(bar_index, close, str.tostring(${v}${pick(['', '', ', ' + pattern])}))`); plot(v); plot(`${v}[1] + 1`); break
         case 'passed': say(`${v}f(x) => str.tostring(x, ${pattern})\n${v} = ${kind}\nlog.info(${v}f(${pick([v, kind, `${v}[1]`, `${kind}[1]`, `nz(${v})`, `${v} + 1`])}))`); break

@@ -455,12 +455,39 @@
   },
   {
    "name": "b20 a local position variable beside the namespace",
-   "source": "//@version=6\nindicator(\"t\", overlay = true)\nposition = 0\nposition := close > open ? position + 1 : position[1]\nvar table t = table.new(position.top_right, 1, 1)\nplot(position)\n",
+   "source": "//@version=6\nindicator(\"t\", overlay = true)\nposition = 0\nposition := close > open ? position + 1 : position[1]\nvar table t = table.new(position.top_right, 1, 1)\nt.cell(0, 0, \"x\")\nplot(position)\n",
    "plots": [
     [
      "#0",
      "NaN|1|1|1|1|1|1|1|1|1|1|1"
     ]
+   ],
+   "tables": [
+    {
+     "paneId": "unrouted",
+     "position": "top_right",
+     "columns": 1,
+     "rows": 1,
+     "frameWidth": 0,
+     "borderWidth": 0,
+     "cells": [
+      [
+       {
+        "text": "x",
+        "textColor": "#363a45",
+        "hAlign": "center",
+        "vAlign": "center",
+        "textSize": "auto",
+        "fontFamily": "default",
+        "bold": false,
+        "italic": false,
+        "merged": false
+       }
+      ]
+     ],
+     "merges": [],
+     "overlay": false
+    }
    ],
    "reads": []
   },

@@ -84,6 +84,7 @@
 
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
+import {typedNa} from './typed-na.mjs'
 import {historyTail} from './gen-history.mjs'
 import {scopeTail} from './gen-scopes.mjs'
 import {orderTail} from './gen-order.mjs'
@@ -282,9 +283,17 @@ export function generateScript(r, index = 0, {maxDepth = 4} = {}) {
       const locals = visible().filter(v => (v.kind === 'counter' || v.kind === 'local') && v.type === type)
       if (locals.length) return `${pick(locals).name}[${pick(['0', '1', '2'])}]`
     }
-    if (k < 0.82 && type !== 'string') return `(${recordExpr(type, d + 1)})[${pick(['1', '2', '0', 'bar_index % 3', '4'])}]`
+    if (k < 0.82 && type !== 'string') {
+      // The past of an expression with `(o[1]).f` in it is an error in JavaScript (DESIGN.md §4.17).
+      const e = recordExpr(type, d + 1), n = pick(['1', '2', '0', 'bar_index % 3', '4'])
+      return /\]\)?\.\w/.test(e) ? `(${e})` : `(${e})[${n}]`
+    }
     // The history of a literal (DESIGN.md §4 T58), rare.
-    if (k < 0.84 && type !== 'string') return `(${type === 'bool' ? pick(['true', 'false']) : pick(['5', '1.5', '-2'])})[${pick(['0', '1', '2'])}]`
+    if (k < 0.84 && type !== 'string') {
+      const literal = type === 'bool' ? pick(['true', 'false']) : pick(['5', '1.5', '-2'])
+      // The end of the script since M7 (CE10167).
+      return chance(0.04) ? `(${literal})[${pick(['0', '1', '2'])}]` : literal
+    }
     if (slots.length) return `${pick(slots).name}[${pick(['1', '2'])}]`
     return type === 'bool' ? `(close > open)[1]` : type === 'string' ? '"s"' : `close[1]`
   }
@@ -762,7 +771,8 @@ export function generateScript(r, index = 0, {maxDepth = 4} = {}) {
     // An object the transformer does not type by name (`o.copy()`, a
     // function's local): its field history is refused.
     if (o.untyped) return `${o.name}.${f.name}`
-    if (k < 0.92 && type !== 'color') return late(`${o.name}.${f.name}[${pick(['1', '2'])}]`)
+    // `o.f[1]` is an error since M7 (CE10290).
+    if (k < 0.92 && type !== 'color') return late(chance(0.03) ? `${o.name}.${f.name}[${pick(['1', '2'])}]` : `(${o.name}[${pick(['1', '2'])}]).${f.name}`)
     return late(`${o.name}[1].${f.name}`)
   }
 
@@ -1587,7 +1597,7 @@ export function generateScript(r, index = 0, {maxDepth = 4} = {}) {
   lines.push(...historyTail(lines.join('\n')))
   // Names and scopes (gen-scopes.mjs).
   lines.push(...scopeTail(lines.join('\n')))
-  return lines.join('\n') + '\n'
+  return typedNa(lines.join('\n') + '\n', index)
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

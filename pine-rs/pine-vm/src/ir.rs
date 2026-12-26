@@ -4,9 +4,9 @@
 //! evaluation schedule of the generated JavaScript explicit. Each statement
 //! has a prelude of hoisted steps (`const temp_N = ns.f(...)`, `const pN =
 //! $.param(...)`), run in order before the statement; calls inside lazy
-//! operands stay in the expression tree. Blocks of statements (`if`, loops)
-//! and the JavaScript IIFEs of switches, if-expressions with statements and
-//! loops used as values are statements and expressions of their own.
+//! operands stay in the expression tree. Blocks (`if`, loops) are statements;
+//! one with a value has been written out as such before it comes here
+//! (`pine-sema/src/blocks.rs`).
 
 use std::fmt::{self, Write as _};
 use std::rc::Rc;
@@ -19,8 +19,8 @@ use crate::value::Value;
 /// A series store: a variable's slot, a record, a tuple slot.
 pub type SlotId = u32;
 pub type TempId = u32;
-/// A JavaScript local (`let` in an IIFE, a loop counter, a switch
-/// discriminant, a loop's `__result`).
+/// A JavaScript local: a loop's counter or element, a value kept for the
+/// statement.
 pub type LocalId = u32;
 pub type SiteId = u32;
 /// A user function (one specialisation of a declaration, DESIGN.md §1.11.3).
@@ -63,6 +63,8 @@ pub struct Program {
     /// Number of written user-function calls (`_fnN`): a call path is the
     /// caller's path and the call's number.
     pub calls: u32,
+    /// Those written in the script's body.
+    pub main_calls: Calls,
     /// The global variables that marked functions which could not be compiled,
     /// and that nothing calls, may read ([`Function::marked`]).
     pub unseen: Vec<SlotId>,
@@ -88,6 +90,44 @@ pub struct Program {
     /// `dynamic_requests = false`: a request's symbol and timeframe are those
     /// the chart gives it, wherever it is made (§M15).
     pub fixed_requests: bool,
+    /// Of a slice: the calls that do on every bar what an earlier one did
+    /// (`pine-sema/src/same.rs`).
+    pub same: Vec<SameCall>,
+}
+
+/// The numbers of the calls written in a body, from the lowest to behind the
+/// highest: a table of them needs no more places.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct Calls {
+    pub first: u32,
+    pub end: u32,
+}
+
+impl Calls {
+    pub fn count(self) -> usize {
+        (self.end - self.first) as usize
+    }
+
+    pub fn add(&mut self, call: u32) {
+        *self = match self.count() {
+            0 => Calls {
+                first: call,
+                end: call + 1,
+            },
+            _ => Calls {
+                first: self.first.min(call),
+                end: self.end.max(call + 1),
+            },
+        };
+    }
+}
+
+/// A call path, as the numbers of its calls from the script's body on, that takes
+/// the value the call of `first` gave on the same bar.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SameCall {
+    pub path: Rc<[u32]>,
+    pub first: Rc<[u32]>,
 }
 
 /// One written `request.security()` call.
@@ -366,6 +406,8 @@ pub struct Function {
     /// The states of the stateful built-in sites of the body, one set per
     /// call path (`$$.id + "_taN"`).
     pub ta_states: u32,
+    /// The calls of user functions written in the body.
+    pub calls: Calls,
     /// Where it is declared (line, column; in a script with libraries which of
     /// the statements it is), and which of its compiled bodies it is
     /// (`name$typeN`).
@@ -569,25 +611,8 @@ pub enum StmtKind {
         slot: SlotId,
         value: Expr,
     },
-    /// `$.var.x = $.initVar($.var.x, value)`: the value is evaluated on
-    /// every execution, stored on the first.
+    /// `var x = value`: evaluated and stored on the first execution only.
     InitVar {
-        slot: SlotId,
-        value: Expr,
-    },
-    /// `$.var.x = $.stockInitializedLoop($.var.x) || $.stockInitLoopResult(
-    /// $.var.x, <loop>, varip)`: the loop runs until it yields a value. The
-    /// loop expression returns a one-element tuple holding the value, or
-    /// `undefined` when no iteration reached the tail.
-    InitVarLoop {
-        slot: SlotId,
-        value: Expr,
-    },
-    /// `$.var.x = $.initVar($.var.x, temp)` where `temp` is a factory
-    /// call wrapped in a thunk (`const temp = () => label.new(...)`,
-    /// PineTS `FACTORY_METHODS`): the value is evaluated on the first
-    /// execution only (DESIGN.md §4 T21).
-    InitVarThunk {
         slot: SlotId,
         value: Expr,
     },
@@ -617,10 +642,6 @@ pub enum StmtKind {
         local: LocalId,
         value: Expr,
     },
-    /// `$.var.x = undefined`.
-    Destroy {
-        slot: SlotId,
-    },
     /// An expression evaluated for its effect.
     Expr(Expr),
     If {
@@ -637,7 +658,7 @@ pub enum StmtKind {
     },
     Break,
     Continue,
-    /// `return value` of an IIFE.
+    /// `return value` of a function.
     Return(Expr),
 }
 
@@ -787,11 +808,6 @@ pub enum Expr {
         left: Box<Expr>,
         right: Box<Expr>,
     },
-    /// `a === b`: a switch arm against its discriminant.
-    StrictEq {
-        left: Box<Expr>,
-        right: Box<Expr>,
-    },
     /// `&&` / `||`: JavaScript values, the right operand lazy (§4 T6).
     Logical {
         and: bool,
@@ -811,9 +827,6 @@ pub enum Expr {
         site: SiteId,
         args: Vec<Expr>,
     },
-    /// An IIFE (`(() => {...})()`): the value of its `return`, `undefined`
-    /// when it falls off the end.
-    Block(Box<Body>),
     /// `T.new(...)` (`$.get($.const.T, 0)?.new?.(args)`): the supplied
     /// fields in the order written, the others by default.
     New {
@@ -867,17 +880,6 @@ pub enum Expr {
         tuple: Box<Expr>,
         index: usize,
     },
-    /// `local = value` used as a value (a loop value's `__result = t = v`).
-    AssignLocal {
-        local: LocalId,
-        value: Box<Expr>,
-    },
-    /// `$.set(slot, value)` used as a value (a switch arm's `return
-    /// $.set(...)`): `undefined`.
-    SetSlot {
-        slot: SlotId,
-        value: Box<Expr>,
-    },
     /// A stateful built-in (`ta.sma(p1, p2, "_ta0")`, `fixnan(p, "fixnan#0")`):
     /// the arguments are taken in order (records written), then `f` runs
     /// with the site's state `state` of the running frame, or of the script
@@ -923,6 +925,26 @@ pub enum Expr {
         /// One for each of its parameters, `undefined` for one left out.
         args: Vec<Expr>,
     },
+    /// The value a variable has now: `Read` at 0. This one and the three below are
+    /// made last (`pine-sema/src/short.rs`), of the commonest expressions, for the
+    /// VM to take in one step; nothing else sees them.
+    Now(Place),
+    /// `Read` a literal number of bars back.
+    Back {
+        place: Place,
+        back: u32,
+    },
+    /// `Series` a literal number of bars back.
+    Price {
+        series: BuiltinSeries,
+        back: u32,
+    },
+    /// `Binary` of two of the smallest.
+    Two {
+        op: BinOp,
+        left: Leaf,
+        right: Leaf,
+    },
     /// [`Expr::Request`] on the bars of another request, which does not need it: no
     /// request is made, the call gives its operand's value where that runs,
     /// else na. On a bar still forming the JavaScript engine refuses one it
@@ -933,6 +955,34 @@ pub enum Expr {
         timeframe: Box<Expr>,
         value: Box<Expr>,
     },
+}
+
+/// Where a slot's store is: the script's own, or of the running frame.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Place {
+    pub index: u32,
+    pub framed: bool,
+}
+
+impl Place {
+    pub fn of(slot: SlotId, info: &SlotInfo) -> Place {
+        Place {
+            index: if info.func.is_none() {
+                slot
+            } else {
+                info.index
+            },
+            framed: info.func.is_some(),
+        }
+    }
+}
+
+/// An operand of [`Expr::Two`].
+#[derive(Debug, Clone, Copy)]
+pub enum Leaf {
+    Now(Place),
+    Num(f64),
+    Price(BuiltinSeries, u32),
 }
 
 impl Program {
@@ -971,6 +1021,9 @@ impl Program {
         }
         let _ = writeln!(out, "main");
         self.dump_body(&self.main, 1, &mut out);
+        for s in &self.same {
+            let _ = writeln!(out, "call {:?} is {:?}", s.path, s.first);
+        }
         for (i, r) in self.requests.iter().enumerate() {
             let _ = writeln!(
                 out,
@@ -1069,22 +1122,6 @@ impl Program {
                         ExprDump(value, self)
                     );
                 }
-                StmtKind::InitVarThunk { slot, value } => {
-                    let _ = writeln!(
-                        out,
-                        "{pad}{line}: initvar {} = () => {}",
-                        name(slot),
-                        ExprDump(value, self)
-                    );
-                }
-                StmtKind::InitVarLoop { slot, value } => {
-                    let _ = writeln!(
-                        out,
-                        "{pad}{line}: initvar-loop {} = {}",
-                        name(slot),
-                        ExprDump(value, self)
-                    );
-                }
                 StmtKind::Set { slot, value } => {
                     let _ = writeln!(
                         out,
@@ -1095,9 +1132,6 @@ impl Program {
                 }
                 StmtKind::SetLocal { local, value } => {
                     let _ = writeln!(out, "{pad}{line}: local{local} = {}", ExprDump(value, self));
-                }
-                StmtKind::Destroy { slot } => {
-                    let _ = writeln!(out, "{pad}{line}: destroy {}", name(slot));
                 }
                 StmtKind::SetField {
                     object,
@@ -1195,15 +1229,6 @@ impl Program {
                 }
             }
             match &stmt.kind {
-                StmtKind::Init { value, .. }
-                | StmtKind::InitVar { value, .. }
-                | StmtKind::InitVarLoop { value, .. }
-                | StmtKind::InitVarThunk { value, .. }
-                | StmtKind::Set { value, .. }
-                | StmtKind::SetLocal { value, .. }
-                | StmtKind::Expr(value)
-                | StmtKind::SetField { value, .. }
-                | StmtKind::Return(value) => self.hoisted_in_expr(value, out),
                 StmtKind::If {
                     then, otherwise, ..
                 } => {
@@ -1215,16 +1240,8 @@ impl Program {
                 StmtKind::For(f) => self.hoisted_in(&f.body, out),
                 StmtKind::ForIn(f) => self.hoisted_in(&f.body, out),
                 StmtKind::While { body, .. } => self.hoisted_in(body, out),
-                StmtKind::Destroy { .. } | StmtKind::Break | StmtKind::Continue => {}
+                _ => {}
             }
-        }
-    }
-
-    fn hoisted_in_expr(&self, e: &Expr, out: &mut Vec<String>) {
-        match e {
-            Expr::Block(body) => self.hoisted_in(body, out),
-            Expr::ToTuple { value, .. } => self.hoisted_in_expr(value, out),
-            _ => {}
         }
     }
 }
@@ -1286,6 +1303,10 @@ impl fmt::Display for ExprDump<'_> {
             ),
             Expr::BarState(s) => write!(f, "barstate.{}", s.name()),
             Expr::Leftover => f.write_str("undefined"),
+            // Only of a program that is not dumped ([`Expr::Now`]).
+            Expr::Now(_) | Expr::Back { .. } | Expr::Price { .. } | Expr::Two { .. } => {
+                write!(f, "{:?}", self.0)
+            }
             Expr::Env(i) => write!(f, "env{i}"),
             Expr::Unary { op, arg } => write!(f, "{}({})", op.name(), ExprDump(arg, p)),
             Expr::Binary { op, left, right } => write!(
@@ -1302,9 +1323,6 @@ impl fmt::Display for ExprDump<'_> {
                 op.name(),
                 ExprDump(right, p)
             ),
-            Expr::StrictEq { left, right } => {
-                write!(f, "({} === {})", ExprDump(left, p), ExprDump(right, p))
-            }
             Expr::Logical { and, left, right } => write!(
                 f,
                 "({} {} {})",
@@ -1336,11 +1354,6 @@ impl fmt::Display for ExprDump<'_> {
                     write!(f, "{}", ExprDump(arg, p))?;
                 }
                 f.write_str(")")
-            }
-            Expr::Block(body) => {
-                let mut text = String::new();
-                p.dump_body(body, 3, &mut text);
-                write!(f, "(() => {{\n{text}    }})()")
             }
             Expr::New { udt, args } => {
                 write!(f, "{}.new(", p.types[*udt as usize].name)?;
@@ -1406,15 +1419,6 @@ impl fmt::Display for ExprDump<'_> {
                 write!(f, "toTuple({}, {arity})", ExprDump(value, p))
             }
             Expr::TupleGet { tuple, index } => write!(f, "{}[{index}]", ExprDump(tuple, p)),
-            Expr::AssignLocal { local, value } => {
-                write!(f, "(local{local} = {})", ExprDump(value, p))
-            }
-            Expr::SetSlot { slot, value } => write!(
-                f,
-                "set({}, {})",
-                p.slots[*slot as usize].name,
-                ExprDump(value, p)
-            ),
             Expr::Ta {
                 site,
                 state,

@@ -34,7 +34,7 @@ import {readdirSync, readFileSync} from 'node:fs'
 import {createInterface} from 'node:readline'
 import path from 'node:path'
 import {createRequire} from 'node:module'
-import {defaultRustHost, random, root, runtimeOption} from './diff-run.mjs'
+import {declaredInLoops, defaultRustHost, random, root, runtimeOption} from './diff-run.mjs'
 const require = createRequire(import.meta.url)
 const acorn = createRequire(path.join(root, 'web', 'package.json'))('acorn')
 const {Oracle} = require('./engine-oracle.cjs')
@@ -371,7 +371,7 @@ function rustRequests(dump, text, named) {
   link(text)
   const borrowed = s => !linked.size || asks(text, s) ? 0 : [...linked].findIndex(path => asks(libraries.get(path), s)) - linked.size
   // One in the condition of a `while` has no name in the JavaScript text (§4 T234).
-  const tested = s => [text, ...libraries.values()].some(t => { const line = t?.split('\n')[s.at[0] - 1] ?? ''; return /^\s*(?:\S+ := )?while\b/.test(line) && line.slice(s.at[1] - 1).startsWith('request.') })
+  const tested = s => [text, ...libraries.values()].some(t => { const line = t?.split('\n')[s.at[0] - 1] ?? ''; return /^\s*(?:(?:(?:var|varip) )?(?:\w+ )?(?:\[[^\]]*\]|\S+) :?= )?while\b/.test(line) && line.slice(s.at[1] - 1).startsWith('request.') })
   // The JavaScript text has one function for all signatures: the first way to it.
   const earlier = (a, b) => { const i = a.way.findIndex((w, i) => w !== b.way[i]); return i < 0 ? a.way.length - b.way.length : a.way[i] - (b.way[i] ?? -1) }
   const requests = [...sites.values()].map(copies => ({...copies.filter(c => c.columns || c.compiled.length).sort(earlier)[0], copies: copies.map(c => c.index), called: copies.some(c => c.called)})).filter(s => s.at && !(named && tested(s) && ++tally.tested))
@@ -393,7 +393,7 @@ const chart = market({from: '2025-12-15', to: '2026-02-11'})
 const answer = answers(chart, {'TWSE:2317': market({from: '2025-12-15', to: '2026-02-11', symbol: 'TWSE:2317'}), 'TPEX:6488': market({from: '2025-12-15', to: '2026-02-11', symbol: 'TPEX:6488'})})
 const js = new Oracle({engine: 'js', runtime: await runtimeOption('plain'), dump: true})
 const bars = chart.chart('1D', 3)
-const tally = {scripts: 0, unsupported: 0, notCompiled: 0, unmatched: 0, tested: 0, requests: 0, slices: 0, columns: 0, same: 0, reordered: 0, different: 0, onlyJs: 0, everywhere: 0, unread: 0, otherWay: 0, places: 0, kinds: {}}
+const tally = {scripts: 0, unsupported: 0, notCompiled: 0, unmatched: 0, tested: 0, requests: 0, slices: 0, columns: 0, same: 0, reordered: 0, different: 0, onlyJs: 0, everywhere: 0, unread: 0, ended: 0, projected: 0, tables: 0, twice: 0, inPlace: 0, otherWay: 0, places: 0, kinds: {}}
 const seen = new Map()
 // JavaScript locals (loop counters, discriminants, the results of loops), pure
 // functions of a loop's header, casts (`box(na)`) and constant getters have no fixed place in the
@@ -409,7 +409,62 @@ const seen = new Map()
 // name of an `array.from` of ints is array.__from_int (T92).
 const variables = /^call ta\.(?:tr|iii|wvad|obv|pvt|accdist|nvi|pvi|wad)$/
 const stateful = tokens => new Set(tokens.filter(t => variables.test(t) && !/\.(?:tr|iii|wvad)$/.test(t)))
-const plain = tokens => tokens.map(t => t.replace('color._stockTint', 'color.new').replace('array.__from_int', 'array.from').replace(/^call syminfo\.__(prefix|ticker)$/, 'call syminfo.$1'))
+// The variables a block with a value is written with (DESIGN.md §1.10.1) have
+// numbers of each engine's own. The JavaScript text puts what a function or a
+// branch at its end gives into one more, for the past in it (`ownVariable`),
+// which nothing sets again: the Rust text, where a past is the function's
+// anyway, has none, and the functions called in it stand behind the `return`.
+// What stands in it is compared. What the body of a `for … in` declares is the
+// block's around it in the JavaScript text and the loop's in the Rust one
+// (§4 T261): its name alone counts.
+let looped = new Set()
+const made = tokens => {
+  const set = new Set(tokens.filter(t => t.startsWith('set ')).map(t => t.slice(4))), out = []
+  let behind
+  for (const t of tokens) {
+    if (/^init \w*__stock_value\d+$/.test(t) && !set.has(t.slice(5))) behind ??= []
+    else if (behind && t.startsWith('user ')) behind.push(t)
+    else { out.push(t.replace(/__stock_(value|first|switch|part|state)\d+/g, '__stock_$1')); if (behind && !t.startsWith('call ')) { out.push(...behind); behind = undefined } }
+  }
+  return out.map(t => t.replace(/^(init|initvar|set) [a-zA-Z]+\d*_(\w+?)(?:\$\d+)?$/, (all, how, name) => looped.has(name) || name === 'temp' && looped.size || name.startsWith('__stock_') ? `${how} ${name}` : all))
+}
+// `var t = table.new(…)`: the JavaScript text hands `$.initVar` a function that
+// makes it, whose call is none here, behind what its arguments call; the Rust one
+// makes it in the `if` of a first value (`tables` counts those).
+const tableOnce = tokens => {
+  const out = []
+  for (let i = 0; i < tokens.length; i++) {
+    const name = /^initvar (\w+)$/.exec(tokens[i + 1] ?? '')?.[1]
+    if (tokens[i] === 'initvar __stock_first' && name && tokens[i + 2] === 'if' && tokens[i + 3] === 'set __stock_first') {
+      const end = tokens.indexOf('set ' + name, i + 4)
+      if (end > 0 && tokens[end - 1] === 'call table.new') { out.push(...tokens.slice(i + 4, end - 1), 'initvar ' + name); i = end; tally.tables++; continue }
+    }
+    out.push(tokens[i])
+  }
+  return out
+}
+// `if c: a else: b` at a function's end either returns from its branches or sets a
+// variable that is returned: the same steps in the same order. By then the
+// JavaScript text has put `a` into a variable of its own, the Rust text has not,
+// so one may do the first and the other the second, and what a part of a tuple
+// calls may stand ahead of all of it or of the part (`ended` counts those).
+const direct = tokens => tokens.filter(t => t !== 'init __stock_value').map(t => t === 'set __stock_value' ? 'return' : t).filter((t, i, all) => t !== 'return' || all[i - 1] !== 'return')
+const settled = tokens => {
+  const out = []
+  let run = []
+  const end = () => { if (run.length) out.push(...run.filter(t => t !== 'return').sort(), ...run.includes('return') ? ['return'] : []); run = [] }
+  for (const t of direct(tokens)) if (t.startsWith('call ') || t === 'return') run.push(t); else { end(); out.push(t) }
+  end()
+  return out
+}
+// `plot(f(x).a.b)`: the JavaScript text calls `f` twice (§4 T262), the Rust one
+// once (`twice` counts those).
+const single = (tokens, source) => tokens.filter((t, i) => {
+  if (!t.startsWith('user ') || t !== tokens[i - 1]) return true
+  const name = base(t.slice(5)).split('$').at(-1)
+  return !new RegExp(`\\b${name}\\(.*\\)\\.\\w+\\.\\w`).test(source)
+})
+const plain = tokens => tableOnce(made(tokens)).map(t => t.replace('color._stockTint', 'color.new').replace('array.__from_int', 'array.from').replace(/^call syminfo\.__(prefix|ticker)$/, 'call syminfo.$1'))
   .filter(t => !t.startsWith('place ') && !t.startsWith('read ') && !enums.has(t.slice(5)) && !variables.test(t) && !/^call (?:request\.(?:merge|unmade|intrabar)|bgcolor|barcolor|plot(?:shape|char|arrow)|alertcondition)$/.test(t) && t !== 'local' && t !== 'setfield' && !/^call (?:fixnan$|(?:box|label|line|linefill|polyline|table)$|color\.[a-z]+|math\.(?!sum$|random$)\w+)$/.test(t) || /^call color\.(?:new|rgb|from_gradient)$/.test(t))
 const places = tokens => tokens.filter(t => t.startsWith('place ')).sort()
 /** A function's Pine name: overloads and specialisations are one name, their bodies together. */
@@ -428,6 +483,7 @@ const first = (a, b) => { const i = Array.from({length: Math.max(a.length, b.len
 for (let i = 0; i < (files.length || count); i++) {
   const source = files.length ? readFileSync(files[i], 'utf8') : generateScript(random(seed * 100003 + i), i)
   tally.scripts++
+  looped = declaredInLoops(source)
   fixed = /^(?:indicator|strategy)\(.*\bdynamic_requests\s*=\s*false/m.test(source)
   const rust = await rustIr(source)
   if (rust.error) { tally[rust.error.startsWith('not supported') ? 'unsupported' : 'notCompiled']++; continue }
@@ -442,6 +498,10 @@ for (let i = 0; i < (files.length || count); i++) {
     if (request.everywhere) tally.everywhere++
     const report = (kind, name, at, x, y) => { if (show || tally.different <= 8) console.log(`script ${files[i] ?? i} request ${k} (${request.key}) ${kind} ${name}, statement ${at}\n  js:   ${x.slice(Math.max(0, at - 3), at + 5).join(' | ')}\n  rust: ${y.slice(Math.max(0, at - 3), at + 5).join(' | ')}`) }
     const kinds = [compiled, request.compiled].map(c => c.map(p => p.kind).join(' '))
+    // What a function ends with stands in a variable of its own in the JavaScript
+    // text, for the past in it, and then the operand is no longer taken out: the
+    // slice runs, the Rust program the operand alone.
+    if (kinds[0] === 'Slice' && kinds[1] === 'Projected' && Object.values(compiled[0].functions).flat().some(t => /__stock_value/.test(t))) { tally.projected++; return }
     if (kinds[0] !== kinds[1]) { tally.different++; report('plan', kinds.join(' against '), 0, [], []); return }
     compiled.forEach((a, n) => {
       const b = request.compiled[n], kind = a.kind
@@ -475,6 +535,15 @@ for (let i = 0; i < (files.length || count); i++) {
         return n === 'main' ? first(x, kept(y)) === undefined : x.every(t => y.some(u => kept(u.split(' | ')).join(' | ') === t))
       }
       if (bad.length && ownReads.size && /strategy\.(?:open|closed)trades\.\w+\(/.test(source) && bad.some(unread)) { tally.unread++; bad = bad.filter(p => !unread(p)) }
+      const closes = ([n, x, y]) => { const list = t => settled(t.split(' | ')).join(' | '); return n === 'main' ? list(x.join(' | ')) === list(y.join(' | ')) : x.every(t => y.some(u => list(u) === list(t))) }
+      if (bad.length && bad.some(closes)) { tally.ended++; bad = bad.filter(p => !closes(p)) }
+      const doubled = ([n, x, y]) => { const list = t => single(t.split(' | '), source).join(' | '); return n === 'main' ? list(x.join(' | ')) === list(y.join(' | ')) : x.every(t => y.some(u => list(u) === list(t))) }
+      if (bad.length && bad.some(doubled)) { tally.twice++; bad = bad.filter(p => !doubled(p)) }
+      // `c ? a : switch …` (CE10150 on TradingView) stays a function called in place
+      // in the JavaScript text: what is called is compared, not the statements.
+      const called = tokens => tokens.filter(t => /^(?:call|user) /.test(t)).sort().join(' | ')
+      const placeless = ([n, x, y]) => n === 'main' && /\? .* : (?:switch|if)\b/.test(source) && called(x) === called(y)
+      if (bad.length && bad.some(placeless)) { tally.inPlace++; bad = bad.filter(p => !placeless(p)) }
       const placed = (s, f) => s.places.functions.filter(([n]) => n === f).map(([, t]) => t)
       if (a.places.main || b.places.main) tally.places++
       if (a.places.main !== b.places.main) bad.push(['places', [a.places.main], [b.places.main]])

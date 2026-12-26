@@ -103,7 +103,7 @@ for (let i = start; i < start + count; i++) {
       t.same++
       if (trace) {
         t.traced++
-        const d = compareTraces(js.trace, rust.trace)
+        const d = compareTraces(js.trace, rust.trace, source)
         if (d) {
           t.traceDifferent++
           differences.push({index: i, bars: set.spec, detail: {kind: 'trace', ...d}})

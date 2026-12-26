@@ -5,7 +5,7 @@
 //! (`pine-rs/tools/dump-transpiled.mjs <script> 6 --raw`, the bars of
 //! DESIGN.md §0.3). Each test names the trap of DESIGN.md §4 it pins.
 
-use pine_sema::{compile, CompileError};
+use pine_sema::{compile, readable, CompileError};
 use pine_vm::{Bar, BarData, Value, Vm};
 
 fn bars(n: usize) -> Vec<Bar> {
@@ -104,11 +104,8 @@ fn frames_per_call_path() {
     );
 }
 
-/// §4 T74: `x[k]` returned. As the function's own last statement, the
-/// history of a variable is a record of its value per path (`k(p) =>
-/// v1[2]`); as a branch's value it stays a JavaScript member of the value
-/// (`undefined`, NaN once returned). §4 T76: a loop ending a function
-/// returns its last iteration's value, NaN after a `break` before the end.
+/// `x[k]` returned, also by a branch. §4 T76: a loop ending a function returns
+/// its last iteration's value, the one before after a `break` ahead of the end.
 #[test]
 fn returned_history_and_loops() {
     let plots = run(
@@ -122,18 +119,17 @@ fn returned_history_and_loops() {
     );
     check(&plots[0], &[NAN, 196.0, 202.0, 208.0, 204.0, 210.0]);
     check(&plots[1], &[NAN, NAN, 0.0, 10.0, 20.0, 30.0]);
-    check(&plots[2], &[NAN, 1.0, NAN, 3.0, NAN, 5.0]);
-    check(&plots[3], &[0.0, 1.0, NAN, 0.0, 1.0, NAN]);
-    // A computed offset there is a member the sandbox refuses.
-    assert_eq!(
-        compile_error("f(p) =>\n    if p > 1\n        p[bar_index % 4]\n    else\n        1\nplot(f(bar_index))"),
-        "dynamic computed member access is not allowed"
+    check(&plots[2], &[NAN, 1.0, 2.0, 3.0, 4.0, 5.0]);
+    check(&plots[3], &[0.0, 1.0, 1.0, 0.0, 1.0, 1.0]);
+    let plots = run(
+        "f(p) =>\n    if p > 1\n        p[p % 3]\n    else\n        close * 2 + open\nplot(f(bar_index))",
+        6,
     );
+    check(&plots[0], &[296.0, 303.0, 0.0, 3.0, 3.0, 3.0]);
 }
 
-/// §4 T75: in an argument whose root is `and`/`or`, a history reference
-/// operand stays a member of the series object (`undefined`); below
-/// another operator it is read. Named arguments bind in parameter order.
+/// A history as an operand of an argument's `and`/`or` is read as anywhere else.
+/// Named arguments bind in parameter order.
 #[test]
 fn logical_arguments_and_named_arguments() {
     let plots = run(
@@ -146,7 +142,7 @@ fn logical_arguments_and_named_arguments() {
          plot(g(z = 3, x = 2))",
         6,
     );
-    check(&plots[0], &[0.0; 6]);
+    check(&plots[0], &[0.0, 0.0, 0.0, 1.0, 0.0, 1.0]);
     check(&plots[1], &[0.0, 0.0, 0.0, 1.0, 0.0, 1.0]);
     check(&plots[2], &[120.0; 6]);
     check(&plots[3], &[218.0; 6]);
@@ -168,7 +164,7 @@ fn tuples_returned_from_branches() {
 /// alone (the variable it assigns is removed).
 #[test]
 fn dead_code_in_function_bodies() {
-    let program = compile(&source(
+    let program = readable(&source(
         "f(x) =>\n    var n = 0\n    n += 1\n    d = x * 2\n    x + 1\n\
          g(x) =>\n    var m = 1\n    m += math.min(m[5], 10 - bar_index[bar_index % 4])\n    x\n\
          plot(f(close) + g(open))",
@@ -197,16 +193,6 @@ fn refusals() {
             "g = 0.0\nf(x) =>\n    g := x\n    x\nplot(f(1))",
             "assigning a global",
         ),
-        (
-            "f(x) => [na, x]\n[a, b] = f(1)\nplot(a)",
-            "na as an element",
-        ),
-        (
-            "f(x) =>\n    if x > 1\n        close + 1\n    else\n        2\nplot(f(1))",
-            "built-in series inside an operator",
-        ),
-        ("f(x) => x\nplot(f(1, 2))", "with 2 arguments"),
-        ("f(x, y) => x\nplot(f(1))", "without its argument"),
     ] {
         let message = refused(body);
         assert!(message.contains(what), "{body}: {message}");
@@ -223,62 +209,49 @@ fn a_dead_statement_keeps_its_offset_check() {
     );
     let program = compile(&source).unwrap();
     let mut vm = Vm::new(&program, BarData::new(bars(6)));
-    let err = vm.run().unwrap_err().message;
+    let err = vm.run().unwrap_err().message.clone();
     assert!(err.starts_with("RE10008 · Error on bar 0: "), "{err}");
 }
 
-/// §4 T83: a switch statement's arm returning a history record keeps the
-/// record's names bare, except directly in a function's body; in a
-/// function an arm returning `x[k]` does not capture `x` (T74).
+/// The arms of a `switch` statement have variables of their own, and what they
+/// end in is an expression like any other.
 #[test]
-fn switch_statement_arms_returning_records() {
-    assert_eq!(
-        compile_error(
-            "v0 = open[1]\nswitch bar_index % 4\n    0 => (v0 - 1)[1]\n    => 1\nplot(v0)"
-        ),
-        "Undeclared identifier \"v0\""
+fn arms_of_a_switch_statement() {
+    let plots = run(
+        "v0 = open[1]\ns = 0.0\nt = 0.0\nswitch bar_index % 2\n    0 =>\n        var n = 0\n        x = bar_index\n        n += 1\n        s := n\n        t := nz(x[1], -1)\n        (v0 - 1)[1]\n    =>\n        var n = 100\n        x = bar_index\n        n += 1\n        s := n\n        t := nz(x[1], -1)\n        close[bar_index % 2]\nplot(s)\nplot(t)",
+        6,
     );
-    assert_eq!(
-        compile_error("v0 = open[1]\nf(p) =>\n    if p > 1\n        switch bar_index % 4\n            0 =>\n                (v0 - p)[0]\n            => 1\n    p\nplot(f(2))"),
-        "Undeclared identifier \"v0\""
-    );
-    let program = compile(&source(
-        "v0 = open[1]\nf(p) =>\n    switch bar_index % 4\n        0 => v0[1]\n        => (v0 - 1)[1]\n    p\nplot(f(2))",
-    ))
-    .unwrap();
-    assert!(program.functions[0].captures.is_empty());
+    check(&plots[0], &[1.0, 101.0, 2.0, 102.0, 3.0, 103.0]);
+    check(&plots[1], &[-1.0, -1.0, 0.0, 1.0, 2.0, 3.0]);
 }
 
-/// A function body lowered from inside an argument's expression keeps its
-/// own rules: `v[j]` of a loop value's counter is still offset 0 (T60).
+/// A function body lowered from inside an argument's expression.
 #[test]
 fn a_body_first_lowered_inside_an_argument() {
     let plots = run(
         "v = close * 2\nf(p) =>\n    lv = for j = 0 to 2\n        v[j] + p\n    lv\nplot(math.max(f(1) + 1, 0))\nplot(f(2))",
         6,
     );
-    check(&plots[0], &[198.0, 204.0, 210.0, 206.0, 212.0, 208.0]);
-    check(&plots[1], &[198.0, 204.0, 210.0, 206.0, 212.0, 208.0]);
+    check(&plots[0], &[NAN, NAN, 198.0, 204.0, 210.0, 206.0]);
+    check(&plots[1], &[NAN, NAN, 198.0, 204.0, 210.0, 206.0]);
 }
 
-/// §4 T84: a function's own `return` is transformed twice: a lazy
-/// argument `close[2]` or `p[1]` there is a record of the current value,
-/// taken only when the operand runs.
+/// The history of a price and of a parameter in a function's last expression.
 #[test]
-fn lazy_arguments_in_a_function_s_return_are_records() {
+fn history_in_a_function_s_last_expression() {
     let plots = run(
-        "f(p) => p > 0 ? nz(close[2]) : 0\ng(p) => p > 0 ? nz(p[1]) : -1\nplot(f(bar_index % 3))\nplot(g(bar_index % 2))",
+        "f(p) => p > 0 ? nz(close[2]) : 0\ng(p) => p > 0 ? nz(p[1]) : -1\nplot(f(bar_index % 3))\nplot(g(bar_index * 10))",
         8,
     );
-    check(&plots[0], &[0.0, 0.0, 0.0, 0.0, 104.0, 104.0, 0.0, 103.0]);
-    check(&plots[1], &[-1.0, 0.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]);
+    check(&plots[0], &[0.0, 0.0, 98.0, 0.0, 104.0, 102.0, 0.0, 103.0]);
+    check(&plots[1], &[-1.0, 0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0]);
 }
 
 /// §4 T85: `int(...)` in a `for` header is `$.get(int, 0)(...)`, an
-/// unknown call: the unused loop stays; `na(...)` there would throw.
+/// unknown call: the unused loop stays.
 #[test]
 fn plain_calls_in_for_headers() {
-    let program = compile(&source(
+    let program = readable(&source(
         "x = close * 1.0\nfor i = 0 to int(x) % 2\n    t = 1\nfor i = 0 to math.abs(x) % 2\n    t = 1\nplot(close)",
     ))
     .unwrap();
@@ -288,22 +261,9 @@ fn plain_calls_in_for_headers() {
         "{}",
         program.dump()
     );
-    assert!(
-        refused("x = close\nfor i = 0 to (na(x) ? 1 : 2)\n    t = 1\nplot(close)")
-            .contains("na() in a for loop header")
+    let plots = run(
+        "x = close[1]\ns = 0\nfor i = 0 to (na(x) ? 1 : 2)\n    s += 1\nplot(s)",
+        2,
     );
-}
-
-/// §4 T83: in the same arms, `x[i]` with a tagged offset is a computed
-/// member.
-#[test]
-fn switch_statement_arms_returning_computed_members() {
-    assert_eq!(
-        compile_error("switch bar_index % 4\n    0 => close[bar_index % 2]\n    => 1\nplot(close)"),
-        "dynamic computed member access is not allowed"
-    );
-    assert!(compile(&source(
-        "f(p) =>\n    switch bar_index % 4\n        0 => p[na]\n        => 1\n    p\nplot(f(1))"
-    ))
-    .is_ok());
+    check(&plots[0], &[2.0, 3.0]);
 }

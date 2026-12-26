@@ -363,7 +363,7 @@ pub fn snapshot(value: &Value) -> Result<Value, RunError> {
             Value::Tuple(items) => {
                 let items = items.iter().map(|v| copy(v, seen));
                 let items = items.collect::<Result<Vec<Value>, RunError>>()?;
-                return Ok(Value::Tuple(Rc::from(items)));
+                return Ok(Value::tuple(items));
             }
             _ => return Ok(value.clone()),
         };

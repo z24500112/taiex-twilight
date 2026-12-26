@@ -62,12 +62,23 @@ impl Notes {
         self.plans.extend(other.plans);
         self.sites.extend(other.sites);
         self.carry_if.extend(other.carry_if);
-        self.boolean_switches.extend(other.boolean_switches);
-        self.false_ifs.extend(other.false_ifs);
+        self.boolean_blocks.extend(other.boolean_blocks);
+        self.text_blocks.extend(other.text_blocks);
         self.empty_strings.extend(other.empty_strings);
         self.guards.extend(other.guards);
         self.merges.extend(other.merges);
     }
+}
+
+/// `missingOverloads`: the argument no variant takes a bool for, and what is
+/// expected.
+pub(super) fn missing_overload(name: &str) -> Option<(&'static str, &'static str)> {
+    Some(match name {
+        "na" => ("x", "simple float"),
+        "nz" => ("source", "simple int"),
+        "fixnan" => ("source", "series float"),
+        _ => return None,
+    })
 }
 
 /// What the checks leave for the later stages.
@@ -82,11 +93,11 @@ pub struct Notes {
     /// The color site of every call that has one.
     pub sites: HashMap<Id, u32>,
     /// `_stockCarryIf`: the declarators of the carry-if rewrite.
-    pub carry_if: HashMap<Id, Cow<'static, str>>,
-    /// `_stockBooleanSwitch`.
-    pub boolean_switches: HashSet<Id>,
-    /// The else-less if-expressions whose value is `false` without a match.
-    pub false_ifs: HashSet<Id>,
+    pub carry_if: HashSet<Id>,
+    /// `_stockBooleanBlock`: an `if` or a `switch` that gives a bool.
+    pub boolean_blocks: HashSet<Id>,
+    /// Those that give a text.
+    pub text_blocks: HashSet<Id>,
     /// The `na` branches written `""`.
     pub empty_strings: HashSet<Id>,
     /// `_stockObjectField`: the field accesses that check their object.
@@ -1609,10 +1620,14 @@ impl Booleans<'_> {
                 self.visit(test, scope, position, false, false)?;
                 let a = self.visit(then, scope, position, false, returns)?;
                 let b = self.visit(other, scope, position, false, returns)?;
-                if returns {
-                    return self.unify_returns(id, &[a, b], position);
+                if !returns {
+                    return Ok(None);
                 }
-                return Ok(None);
+                let ty = match other.is_some() {
+                    true => self.unify_returns(id, &[a, b], position)?,
+                    false => self.only_branch(id, a),
+                };
+                return Ok(self.block_type(id, ty));
             }
             K::WhileStatement => {
                 let test = self.t[id].a;
@@ -1730,10 +1745,7 @@ impl Booleans<'_> {
         plain: bool,
     ) -> Result<(), Fail> {
         let (name, init) = (self.t[id].a.expect("a name"), self.t[id].b);
-        let defaultless = init.is_some_and(|i| {
-            let n = &self.t[i];
-            n.if_block && !n.needs_iife && self.empty_branch(n.c)
-        });
+        let defaultless = init.is_some_and(|i| self.t[i].if_block && !self.complete_if(i));
         self.visit(init, scope, position, false, true)?;
         let (ty, qual) = self.declared(id);
         let value = self.type_of(init, scope);
@@ -1776,9 +1788,9 @@ impl Booleans<'_> {
             };
             let carries = plain
                 && defaultless
-                && bound
-                    .as_ref()
-                    .is_some_and(|b| matches!(&*b.ty, "int" | "float" | "bool"));
+                && bound.as_ref().is_some_and(|b| {
+                    matches!(&*b.ty, "int" | "float" | "string" | "color" | "bool")
+                });
             let bind = self.set(scope, &text, bound);
             if let (true, Some(bind)) = (carries, bind) {
                 self.binds[bind].branch = Some(id);
@@ -1879,8 +1891,7 @@ impl Booleans<'_> {
                 let name = self.t[object].name.clone();
                 if let Some(Some(b)) = self.get(scope, &name) {
                     if let Some(d) = self.binds[b].branch {
-                        let ty = self.binds[b].ty.ty.clone();
-                        self.notes.carry_if.insert(d, ty);
+                        self.notes.carry_if.insert(d);
                     }
                 }
             }
@@ -1932,6 +1943,37 @@ impl Booleans<'_> {
         Ok(())
     }
 
+    /// The type of an `if` without an `else` is that of its one branch.
+    fn only_branch(&mut self, id: Id, result: Typed) -> Typed {
+        let result = result.filter(|t| !t.is("na") && !t.is("void"))?;
+        self.branch_results.insert(id, result.clone());
+        Some(result)
+    }
+
+    /// Notes the block that gives a bool or a text (`markEmpty`).
+    fn block_type(&mut self, id: Id, ty: Typed) -> Typed {
+        if ty.as_ref().is_some_and(|t| t.is("bool")) {
+            self.notes.boolean_blocks.insert(id);
+        }
+        if ty.as_ref().is_some_and(|t| t.is("string")) {
+            self.notes.text_blocks.insert(id);
+        }
+        ty
+    }
+
+    /// `completeIf`: an `if` with a value that has an `else` at its end.
+    fn complete_if(&self, id: Id) -> bool {
+        let n = &self.t[id];
+        if n.k != K::ConditionalExpression || !n.if_block {
+            return !self.empty_branch(Some(id));
+        }
+        match n.extra {
+            Some(e) => self.complete_if(e),
+            None if n.needs_iife => !n.stmts2.is_empty(),
+            None => n.c.is_some_and(|c| self.complete_if(c)),
+        }
+    }
+
     fn visit_conditional(
         &mut self,
         id: Id,
@@ -1957,10 +1999,15 @@ impl Booleans<'_> {
                     self.visit_block(stmts2, local, position, true)?
                 }
             };
-            if if_block {
-                return self.unify_returns(id, &[a, b], position);
+            if !if_block {
+                return Ok(None);
             }
-            return Ok(None);
+            let n = &self.t[id];
+            let ty = match n.extra.is_some() || !n.stmts2.is_empty() {
+                true => self.unify_returns(id, &[a, b], position)?,
+                false => self.only_branch(id, a),
+            };
+            return Ok(self.block_type(id, ty));
         }
         let a = self.visit(then, scope, position, false, true)?;
         let b = self.visit(other, scope, position, false, true)?;
@@ -1970,13 +2017,19 @@ impl Booleans<'_> {
         {
             let no = self.t.literal(Lit::Bool(false));
             self.t[id].c = Some(no);
-            self.notes.false_ifs.insert(id);
         }
         let void = |t: &Typed| t.as_ref().is_some_and(|t| t.is("void"));
         if if_block && !self.empty_branch(self.t[id].c) && (void(&a) || void(&b)) {
             self.unify_returns(id, &[a, b], position)?;
         }
         let result = self.type_of(Some(id), scope);
+        if if_block {
+            let ty = match &result {
+                Some(_) => result.clone(),
+                None => self.type_of(then, scope),
+            };
+            self.block_type(id, ty);
+        }
         if result.as_ref().is_some_and(|t| t.is("string")) {
             for branch in 0..2 {
                 let slot = if branch == 0 {
@@ -2042,10 +2095,7 @@ impl Booleans<'_> {
             Some(t) => Some(t),
             None => self.type_of(Some(id), scope),
         };
-        if ty.as_ref().is_some_and(|t| t.is("bool")) {
-            self.notes.boolean_switches.insert(id);
-        }
-        Ok(ty)
+        Ok(self.block_type(id, ty))
     }
 
     fn visit_call(&mut self, id: Id, scope: ScopeId) -> Result<(), Fail> {
@@ -2179,13 +2229,7 @@ impl Booleans<'_> {
                 }
             }
         }
-        let missing = match name.as_str() {
-            "na" => Some(("x", "simple float")),
-            "nz" => Some(("source", "simple int")),
-            "fixnan" => Some(("source", "series float")),
-            _ => None,
-        };
-        if let Some((argument, expected)) = missing {
+        if let Some((argument, expected)) = missing_overload(&name) {
             let value = self.arg(id, Some(0), argument);
             if let (Some(value), Some(t)) = (value, self.type_of(value, scope)) {
                 if t.is("bool") {

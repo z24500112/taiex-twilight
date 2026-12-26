@@ -8,29 +8,35 @@ use std::rc::Rc;
 use std::time::{Duration, Instant};
 
 use crate::again::{lasting, Contents};
-use crate::bars::BarData;
+use crate::bars::{BarData, BuiltinSeries};
 use crate::broker::finer::{self, FinerBars};
 use crate::broker::{Broker, Candle, Now};
 use crate::ir::{
-    Body, CallSite, Capture, DataKind, Expr, ForInLoop, FuncId, Offset, Program, RequestOption,
-    SlotId, Step, StmtKind, TaArg, TaSource,
+    Body, CallSite, Capture, DataKind, Expr, ForInLoop, ForLoop, FuncId, Leaf, Offset, Place,
+    Program, RequestOption, SlotId, Step, StmtKind, TaArg, TaSource, TempId,
 };
 use crate::ir::{FieldKind, SlotKind, UdtInfo};
 use crate::object::{ElemKind, ObjRef, Object, UdtObject, POINT};
-use crate::ops::{self, BinOp};
+use crate::ops::{self, BinOp, UnOp};
 use crate::plots::PlotStore;
 use crate::request::{Captured, DataCall, Flags, Requests, SecurityCall};
 use crate::store::{Kept, Store};
 use crate::ta::{TaCall, TaSeries, TaState};
-use crate::value::Value;
+use crate::value::{Tuple, Value};
 
 /// A built-in's implementation: the run state, the call site, the argument
 /// values (one per entry of `CallSite::params`).
 pub type BuiltinFn = fn(&mut State, &CallSite, &[Value]) -> Result<Value, RunError>;
 
-/// A runtime error with the text the JavaScript engine reports.
+/// A runtime error with the text the JavaScript engine reports. One pointer:
+/// every value the interpreter hands on is a `Result` with it, which is then
+/// no larger than the value.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct RunError {
+pub struct RunError(Box<Failure>);
+
+/// What there is to say of an error.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Failure {
     pub message: String,
     /// `error.stockBuiltinFrames`: the source frames (`"f():4"`) of an error
     /// raised by `stockBuiltinRuntimeError` with a location, to which every
@@ -50,15 +56,29 @@ pub struct RunError {
     pub rate: bool,
 }
 
+impl std::ops::Deref for RunError {
+    type Target = Failure;
+
+    fn deref(&self) -> &Failure {
+        &self.0
+    }
+}
+
+// What the interpreter hands on fits two registers.
+const _: () = assert!(size_of::<Result<Value, RunError>>() == 16);
+
 impl RunError {
+    #[cold]
+    pub fn of(failure: Failure) -> RunError {
+        RunError(Box::new(failure))
+    }
+
+    #[cold]
     pub fn new(message: impl Into<String>) -> RunError {
-        RunError {
+        RunError::of(Failure {
             message: message.into(),
-            frames: Vec::new(),
-            year: None,
-            status: None,
-            rate: false,
-        }
+            ..Failure::default()
+        })
     }
 
     /// `stockBuiltinRuntimeError(context, code, message, operation, frame)`:
@@ -84,13 +104,11 @@ impl RunError {
             }
             _ => String::new(),
         };
-        RunError {
+        RunError::of(Failure {
             message: format!("{code} · Error on bar {bar}: {message}{location}{main}"),
             frames: frame.map(|f| vec![Rc::clone(f)]).unwrap_or_default(),
-            year: None,
-            status: None,
-            rate: false,
-        }
+            ..Failure::default()
+        })
     }
 
     /// `stockAppendBuiltinFrame(error, frame)`: a tagged user call the error
@@ -99,17 +117,17 @@ impl RunError {
         let Some(frame) = frame else {
             return self;
         };
-        if self.frames.is_empty() {
+        let e = &mut *self.0;
+        if e.frames.is_empty() {
             return self;
         }
-        if self.frames.len() == 1 {
-            let first = Rc::clone(&self.frames[0]);
-            self.message.push_str(" at ");
-            self.message.push_str(&first);
+        if e.frames.len() == 1 {
+            e.message.push_str(" at ");
+            e.message.push_str(&e.frames[0]);
         }
-        self.message.push_str(" at ");
-        self.message.push_str(frame);
-        self.frames.push(Rc::clone(frame));
+        e.message.push_str(" at ");
+        e.message.push_str(frame);
+        e.frames.push(Rc::clone(frame));
         self
     }
 }
@@ -168,10 +186,11 @@ impl Clock {
         let year = crate::calendar::civil(day as f64).0 as i64;
         match self.years.borrow().get(&year) {
             Some(days) => Ok(days.get(&day).copied()),
-            None => Err(RunError {
+            None => Err(RunError::of(Failure {
+                message: "not supported yet: the exchange's calendar here".into(),
                 year: Some(year),
-                ..RunError::new("not supported yet: the exchange's calendar here")
-            }),
+                ..Failure::default()
+            })),
         }
     }
 }
@@ -304,33 +323,98 @@ pub struct Frame {
     /// The frame of the caller, and the written call.
     pub caller: u32,
     pub call: u32,
-    /// The function's slots, in frame order.
-    pub stores: Vec<Store>,
-    /// The states of the function's stateful built-in sites on this path.
-    pub ta: Vec<TaState>,
+    /// Where the function's slots, in frame order, the states of its stateful
+    /// built-in sites on this path and the calls it makes begin among all of
+    /// them.
+    stores: usize,
+    ta: usize,
+    paths: usize,
+    /// Where the value of a call goes that others take ([`SameCall`]).
+    shared: Option<u32>,
 }
 
 /// The frame the script's body runs in.
 pub const MAIN: u32 = u32::MAX;
 
+/// The built-ins this file does itself where all is plain: the commonest methods
+/// of an array, and an input, which is asked once a run.
+#[derive(Clone, Copy, PartialEq)]
+enum Quick {
+    Size,
+    Get,
+    Input,
+}
+
+impl Quick {
+    fn of(site: &CallSite) -> Option<Quick> {
+        match &*site.name {
+            "array.size" => Some(Quick::Size),
+            "array.get" => Some(Quick::Get),
+            "input" => Some(Quick::Input),
+            name if name.starts_with("input.") => Some(Quick::Input),
+            _ => None,
+        }
+    }
+}
+
+/// What a call has to do with others ([`SameCall`]).
+#[derive(Clone, Copy)]
+enum Shared {
+    Takes(u32),
+    Gives(u32),
+}
+
+/// Of an entry of [`Vm::paths`]: no frame, a value another call gives.
+const TAKEN: u32 = 1 << 31;
+/// A call that was not made yet.
+const NEW: u32 = u32::MAX;
+
 /// One run of a program over the bars.
 pub struct Vm<'p> {
     program: &'p Program,
     pub state: State,
+    /// The script's stores by slot (one that is a function's is never used),
+    /// then those of every frame.
     stores: Vec<Store>,
+    /// By slot.
+    places: Vec<Place>,
+    /// The stores that the end of a bar changes.
+    carried: Vec<u32>,
     temps: Vec<Value>,
     /// For each record temporary: `$.param` returned its argument itself (a
     /// string or `null`), not a series over the record.
     passed: Vec<bool>,
     locals: Vec<Value>,
+    /// The arguments of the calls being made, where they are more than a few
+    /// ([`Vm::call_wide`]).
+    stack: Vec<Value>,
+    /// Tuples that are done with, empty.
+    spare: Vec<Tuple>,
+    /// By call site, the built-ins that are done here.
+    quick: Vec<Option<Quick>>,
+    /// What the inputs gave, by call site; empty where none was asked.
+    inputs: Vec<Option<Value>>,
     /// The frames of the call paths, in creation order (`context.lctx`).
     frames: Vec<Frame>,
-    /// `(caller's frame, call)` to the callee's frame: the interned call
-    /// paths (`parent + '|' + id`).
-    paths: HashMap<(u32, u32), u32>,
-    /// The frame of the code running now (`MAIN` for the script body).
+    /// The callee's frame of every call written in the script's body, then in each
+    /// frame's function ([`Calls`]): the interned call paths (`parent + '|' +
+    /// id`); or, with [`TAKEN`], the value it takes; [`NEW`]: not called yet.
+    paths: Vec<u32>,
+    /// By path what [`Program::same`] says of it: the value it takes, or the
+    /// one it gives.
+    same: HashMap<&'p [u32], Shared>,
+    /// Those values, and the bars they are of.
+    values: Vec<(usize, Value)>,
+    /// The frame of the code running now (`MAIN` for the script body), and
+    /// where its stores and states begin.
     frame: u32,
-    /// The states of the script body's stateful built-in sites.
+    own: usize,
+    own_ta: usize,
+    /// Where the calls it makes begin in `paths`, and the number of the first.
+    own_paths: usize,
+    own_calls: u32,
+    /// The states of the stateful built-in sites: of the script's body, then of
+    /// every frame.
     ta: Vec<TaState>,
     /// What answers the script's requests (`None`: nothing does).
     requests: Option<&'p dyn Requests>,
@@ -342,6 +426,10 @@ pub struct Vm<'p> {
     /// The finer bars of the chart's, once a bar needed them
     /// (`use_bar_magnifier`).
     finer: Option<FinerBars>,
+    /// The time as a loop last read it, and how many turns ago
+    /// ([`Vm::check_loop`]).
+    clock: Instant,
+    turns: u32,
 }
 
 /// What a calculation on a fill puts back ([`crate::again`]).
@@ -350,6 +438,12 @@ struct Before<'p> {
     /// Those of each frame there was.
     frames: Vec<Vec<Option<Kept>>>,
     contents: Contents<'p>,
+}
+
+/// The stores from `from` on that the end of a bar changes, by their places.
+fn with_past(stores: &[Store], from: usize) -> impl Iterator<Item = u32> + '_ {
+    let new = stores.iter().enumerate().skip(from);
+    new.filter(|(_, s)| s.has_past()).map(|(at, _)| at as u32)
 }
 
 const NO_DATA: &str = "not supported yet: a request of data here";
@@ -396,25 +490,55 @@ fn next_item(
 
 impl<'p> Vm<'p> {
     pub fn new(program: &'p Program, bars: impl Into<Rc<BarData>>) -> Vm<'p> {
+        let slots = &program.slots;
+        let stores = slots.iter();
+        let stores: Vec<Store> = stores
+            .map(|s| Store::new(if s.func.is_none() { s.history } else { 0 }))
+            .collect();
+        let places = slots.iter().enumerate();
+        let places = places.map(|(slot, s)| Place::of(slot as SlotId, s));
+        let mut same = HashMap::new();
+        let mut values = 0;
+        for s in &program.same {
+            let at = match same.get(&*s.first) {
+                Some(Shared::Gives(at)) => *at,
+                _ => {
+                    values += 1;
+                    same.insert(&*s.first, Shared::Gives(values - 1));
+                    values - 1
+                }
+            };
+            same.insert(&*s.path, Shared::Takes(at));
+        }
         Vm {
             program,
             state: State::new(bars),
-            stores: program
-                .slots
-                .iter()
-                .map(|s| Store::new(if s.func.is_none() { s.history } else { 0 }))
-                .collect(),
+            places: places.collect(),
+            carried: with_past(&stores, 0).collect(),
+            stores,
             temps: vec![Value::Undef; program.temps as usize],
             passed: vec![false; program.temps as usize],
             locals: vec![Value::Undef; program.locals as usize],
+            stack: Vec::new(),
+            spare: Vec::new(),
+            quick: program.sites.iter().map(Quick::of).collect(),
+            inputs: Vec::new(),
             frames: Vec::new(),
-            paths: HashMap::new(),
+            paths: vec![NEW; program.main_calls.count()],
+            same,
+            values: vec![(usize::MAX, Value::Undef); values as usize],
             frame: MAIN,
+            own: 0,
+            own_ta: 0,
+            own_paths: 0,
+            own_calls: program.main_calls.first,
             ta: (0..program.ta_states).map(|_| None).collect(),
             requests: None,
             captured: Captured::default(),
             met: HashSet::new(),
             finer: None,
+            clock: Instant::now(),
+            turns: 0,
         }
     }
 
@@ -432,85 +556,267 @@ impl<'p> Vm<'p> {
         Ok(self.captured)
     }
 
-    /// The store of a slot: the script's, or the running frame's.
-    fn store(&self, slot: SlotId) -> &Store {
-        let info = &self.program.slots[slot as usize];
-        match info.func {
-            None => &self.stores[slot as usize],
-            Some(_) => &self.frames[self.frame as usize].stores[info.index as usize],
-        }
+    /// Where a slot's store is: the script's, or the running frame's.
+    #[inline(always)]
+    fn at(&self, slot: SlotId) -> usize {
+        self.find(self.places[slot as usize])
     }
 
+    #[inline(always)]
+    fn find(&self, place: Place) -> usize {
+        place.index as usize + if place.framed { self.own } else { 0 }
+    }
+
+    #[inline(always)]
+    fn store(&self, slot: SlotId) -> &Store {
+        &self.stores[self.at(slot)]
+    }
+
+    #[inline(always)]
     fn store_mut(&mut self, slot: SlotId) -> &mut Store {
-        let info = &self.program.slots[slot as usize];
-        match info.func {
-            None => &mut self.stores[slot as usize],
-            Some(_) => &mut self.frames[self.frame as usize].stores[info.index as usize],
-        }
+        let at = self.at(slot);
+        &mut self.stores[at]
     }
 
     /// `$.call(f, id, ...args)` (`web/pine-execution-build.ts:328-339`):
     /// the callee runs in the frame of the path `caller | call`, binds the
     /// captured outer values and its parameters
     /// (`$.stockFunctionParameter`), and an `undefined` result is NaN.
-    fn call_user(&mut self, func: FuncId, call: u32, args: Vec<Value>) -> Result<Value, RunError> {
+    /// The arguments are on top of the stack, from `base` on.
+    fn call_user(&mut self, func: FuncId, call: u32, base: usize) -> Result<Value, RunError> {
         let program = self.program;
         let function = &program.functions[func as usize];
         let caller = self.frame;
-        let frame = match self.paths.get(&(caller, call)) {
-            Some(&f) => f,
-            None => {
-                let f = self.frames.len() as u32;
-                self.frames.push(Frame {
-                    func,
-                    caller,
-                    call,
-                    stores: function
-                        .slots
-                        .iter()
-                        .map(|s| Store::new(program.slots[*s as usize].history))
-                        .collect(),
-                    ta: (0..function.ta_states).map(|_| None).collect(),
-                });
-                self.paths.insert((caller, call), f);
-                f
-            }
+        let place = self.own_paths + (call - self.own_calls) as usize;
+        let frame = match self.paths[place] {
+            NEW => self.make_frame(func, call, place),
+            f => f,
         };
-        // The captures read the caller's view of the globals and the bar.
-        let mut captured = Vec::with_capacity(function.captures.len());
+        if frame & TAKEN != 0 {
+            self.stack.truncate(base);
+            let (bar, value) = &self.values[(frame & !TAKEN) as usize];
+            assert_eq!(*bar, self.state.idx, "the call it takes its value from");
+            return Ok(value.clone());
+        }
+        let (own, own_ta, own_paths, shared) = {
+            let own = &self.frames[frame as usize];
+            debug_assert_eq!(own.func, func, "one path, one function");
+            (own.stores, own.ta, own.paths, own.shared)
+        };
+        // The captures read the caller's view of the globals and the bar; what
+        // they are written into is the frame's own.
         for (slot, capture) in &function.captures {
             let (value, before_false) = match capture {
                 Capture::BarIndex => (Value::Num(self.state.idx as f64), false),
                 Capture::Global(g) => {
                     let store = &self.stores[*g as usize];
-                    let value = if store.created() {
-                        store.current().clone()
-                    } else {
-                        Value::Undef
-                    };
-                    (value, store.created() && store.before_start_is_false())
+                    (
+                        store.now(),
+                        store.created() && store.before_start_is_false(),
+                    )
                 }
                 Capture::Flag(i) => (self.environment(*i), false),
             };
-            captured.push((*slot, value, before_false));
+            let at = own + self.places[*slot as usize].index as usize;
+            self.stores[at].bind(value, before_false);
         }
-        debug_assert_eq!(
-            self.frames[frame as usize].func, func,
-            "one path, one function"
-        );
+        for (slot, value) in function.params.iter().zip(self.stack.drain(base..)) {
+            let at = own + self.places[*slot as usize].index as usize;
+            self.stores[at].bind(value, false);
+        }
+        let outer = (self.own, self.own_ta, self.own_paths, self.own_calls);
         self.frame = frame;
-        for (slot, value, before_false) in captured {
-            self.store_mut(slot).bind(value, before_false);
-        }
-        for (slot, value) in function.params.iter().zip(args) {
-            self.store_mut(*slot).bind(value, false);
-        }
+        (self.own, self.own_ta) = (own, own_ta);
+        (self.own_paths, self.own_calls) = (own_paths, function.calls.first);
         let result = self.exec(&function.body);
         self.frame = caller;
-        Ok(match result? {
+        (self.own, self.own_ta, self.own_paths, self.own_calls) = outer;
+        let value = match result? {
             Flow::Return(Value::Undef) | Flow::Normal | Flow::Break | Flow::Continue => Value::NA,
             Flow::Return(v) => v,
-        })
+        };
+        if let Some(at) = shared {
+            let given = (self.state.idx, value.clone());
+            let (_, old) = std::mem::replace(&mut self.values[at as usize], given);
+            self.retire(old);
+        }
+        Ok(value)
+    }
+
+    /// The frame of a call path, on its first call; or the value it takes.
+    #[cold]
+    fn make_frame(&mut self, func: FuncId, call: u32, place: usize) -> u32 {
+        let program = self.program;
+        let mut shared = None;
+        if !self.same.is_empty() {
+            let mut path = crate::request::path(&self.frames, self.frame);
+            path.push(call);
+            match self.same.get(&path[..]) {
+                Some(Shared::Takes(at)) => {
+                    self.paths[place] = at | TAKEN;
+                    return at | TAKEN;
+                }
+                Some(Shared::Gives(at)) => shared = Some(*at),
+                None => {}
+            }
+        }
+        let function = &program.functions[func as usize];
+        let f = self.frames.len() as u32;
+        let stores = self.stores.len();
+        self.frames.push(Frame {
+            func,
+            caller: self.frame,
+            call,
+            stores,
+            ta: self.ta.len(),
+            paths: self.paths.len(),
+            shared,
+        });
+        let calls = self.paths.len() + function.calls.count();
+        self.paths.resize(calls, NEW);
+        let own = function.slots.iter();
+        let own = own.map(|s| Store::new(program.slots[*s as usize].history));
+        self.stores.extend(own);
+        self.carried.extend(with_past(&self.stores, stores));
+        self.ta.extend((0..function.ta_states).map(|_| None));
+        self.paths[place] = f;
+        f
+    }
+
+    /// Evaluates the arguments of a call onto the stack and says where they
+    /// start; after an error the stack is what it was.
+    fn push_args(&mut self, args: &'p [Expr]) -> Result<usize, RunError> {
+        let base = self.stack.len();
+        for arg in args {
+            match self.eval(arg) {
+                Ok(value) => self.stack.push(value),
+                Err(e) => {
+                    self.stack.truncate(base);
+                    return Err(e);
+                }
+            }
+        }
+        Ok(base)
+    }
+
+    /// The values of a call's few arguments, in the caller's own frame.
+    #[inline(always)]
+    fn few_args<const N: usize>(&mut self, args: &'p [Expr]) -> Result<[Value; N], RunError> {
+        let mut values = [const { Value::Undef }; N];
+        for (value, arg) in values.iter_mut().zip(args) {
+            *value = self.eval(arg)?;
+        }
+        Ok(values)
+    }
+
+    /// A built-in ([`Expr::Call`]).
+    fn call_builtin(
+        &mut self,
+        f: BuiltinFn,
+        site: u32,
+        args: &'p [Expr],
+    ) -> Result<Value, RunError> {
+        if self.quick[site as usize] == Some(Quick::Input) {
+            return self.input(f, site, args);
+        }
+        match args.len() {
+            0 => self.answer(f, site, &[]),
+            1 => self.call_few::<1>(f, site, args),
+            2 => self.call_few::<2>(f, site, args),
+            3 => self.call_few::<3>(f, site, args),
+            4 => self.call_few::<4>(f, site, args),
+            _ => self.call_wide(f, site, args),
+        }
+    }
+
+    /// An input of constants gives the same on every bar.
+    #[inline(never)]
+    fn input(&mut self, f: BuiltinFn, site: u32, args: &'p [Expr]) -> Result<Value, RunError> {
+        if let Some(Some(v)) = self.inputs.get(site as usize) {
+            return Ok(v.clone());
+        }
+        let value = self.call_wide(f, site, args)?;
+        let constant = |a: &Expr| matches!(a, Expr::Const(_) | Expr::Named { .. });
+        if args.iter().all(constant) {
+            self.inputs.resize(self.program.sites.len(), None);
+            self.inputs[site as usize] = Some(value.clone());
+        }
+        Ok(value)
+    }
+
+    #[inline(never)]
+    fn call_few<const N: usize>(
+        &mut self,
+        f: BuiltinFn,
+        site: u32,
+        args: &'p [Expr],
+    ) -> Result<Value, RunError> {
+        let values = self.few_args::<N>(args)?;
+        self.answer(f, site, &values)
+    }
+
+    #[inline(never)]
+    fn call_wide(&mut self, f: BuiltinFn, site: u32, args: &'p [Expr]) -> Result<Value, RunError> {
+        let base = self.push_args(args)?;
+        // The built-in sees the run's state alone, never this stack.
+        let stack = std::mem::take(&mut self.stack);
+        let value = self.answer(f, site, &stack[base..]);
+        self.stack = stack;
+        self.stack.truncate(base);
+        value
+    }
+
+    /// A method: the object, then the arguments.
+    fn call_method(
+        &mut self,
+        f: BuiltinFn,
+        site: &'p CallSite,
+        object: Value,
+        args: &'p [Expr],
+    ) -> Result<Value, RunError> {
+        match args {
+            [] => f(&mut self.state, site, &[object]),
+            [a] => {
+                let values = [object, self.eval(a)?];
+                f(&mut self.state, site, &values)
+            }
+            [a, b] => {
+                let values = [object, self.eval(a)?, self.eval(b)?];
+                f(&mut self.state, site, &values)
+            }
+            _ => {
+                let mut values = Vec::with_capacity(args.len() + 1);
+                values.push(object);
+                for arg in args {
+                    values.push(self.eval(arg)?);
+                }
+                f(&mut self.state, site, &values)
+            }
+        }
+    }
+
+    /// Calls a built-in, once more where it needed something read first.
+    #[inline]
+    fn answer(&mut self, f: BuiltinFn, site: u32, values: &[Value]) -> Result<Value, RunError> {
+        let site = &self.program.sites[site as usize];
+        let mut result = f(&mut self.state, site, values);
+        while let Err(e) = &result {
+            if let Some(year) = e.year {
+                if !self.read_year(year)? {
+                    result = Ok(Value::NA);
+                    break;
+                }
+            } else if e.rate {
+                self.read_rate()?;
+            } else {
+                break;
+            }
+            result = f(&mut self.state, site, values);
+        }
+        if self.state.drawings.due && result.is_ok() {
+            self.settle_polylines();
+        }
+        result
     }
 
     /// The market's value `i` of [`Program::env`] at this bar.
@@ -529,6 +835,12 @@ impl<'p> Vm<'p> {
     /// The frames of the call paths, in creation order, for the L2 trace.
     pub fn frames(&self) -> &[Frame] {
         &self.frames
+    }
+
+    /// The stores of one of them, in frame order.
+    pub fn frame_stores(&self, frame: &Frame) -> &[Store] {
+        let count = self.program.functions[frame.func as usize].slots.len();
+        &self.stores[frame.stores..][..count]
     }
 
     /// Runs every bar, first to last.
@@ -557,13 +869,8 @@ impl<'p> Vm<'p> {
             after_bar(self);
             // The carry (`PTS/PineTS.class.ts:1387-1410`, §4 T16), every
             // frame included.
-            for store in &mut self.stores {
-                store.carry();
-            }
-            for frame in &mut self.frames {
-                for store in &mut frame.stores {
-                    store.carry();
-                }
+            for at in &self.carried {
+                self.stores[*at as usize].carry();
             }
         }
         Ok(())
@@ -683,7 +990,7 @@ impl<'p> Vm<'p> {
             }
             Ok(Some(store.keep()))
         };
-        let stores = self.stores.iter().enumerate();
+        let stores = self.stores().iter().enumerate();
         let stores = stores
             .map(|(slot, s)| keep(slot as SlotId, s))
             .collect::<Result<_, _>>()?;
@@ -692,7 +999,7 @@ impl<'p> Vm<'p> {
             let slots = &program.functions[frame.func as usize].slots;
             let kept = slots
                 .iter()
-                .zip(&frame.stores)
+                .zip(self.frame_stores(frame))
                 .map(|(slot, s)| keep(*slot, s));
             frames.push(kept.collect::<Result<_, _>>()?);
         }
@@ -714,14 +1021,16 @@ impl<'p> Vm<'p> {
             }
             Ok::<bool, RunError>(info.kind != SlotKind::Record && !info.varip)
         };
-        for (slot, store) in self.stores.iter_mut().enumerate() {
+        let own = &mut self.stores[..program.slots.len()];
+        for (slot, store) in own.iter_mut().enumerate() {
             if goes_back(slot as SlotId, store)? {
                 store.put_back(before.stores[slot].as_ref());
             }
         }
-        for (i, frame) in self.frames.iter_mut().enumerate() {
+        for (i, frame) in self.frames.iter().enumerate() {
             let slots = &program.functions[frame.func as usize].slots;
-            for (k, (slot, store)) in slots.iter().zip(&mut frame.stores).enumerate() {
+            let own = &mut self.stores[frame.stores..];
+            for (k, (slot, store)) in slots.iter().zip(own).enumerate() {
                 if goes_back(*slot, store)? {
                     store.put_back(before.frames.get(i).and_then(|f| f[k].as_ref()));
                 }
@@ -751,7 +1060,8 @@ impl<'p> Vm<'p> {
             Step::Operand(_) => unreachable!("an operand in a program"),
             Step::Temp { id, expr } => {
                 let value = self.eval(expr)?;
-                self.temps[*id as usize] = value;
+                let old = std::mem::replace(&mut self.temps[*id as usize], value);
+                self.retire(old);
             }
             Step::Record {
                 slot,
@@ -779,33 +1089,13 @@ impl<'p> Vm<'p> {
             match &stmt.kind {
                 StmtKind::Init { slot, value } => {
                     let value = self.eval(value)?;
-                    self.store_mut(*slot).init(value);
+                    let old = self.store_mut(*slot).init(value);
+                    self.retire(old);
                 }
                 StmtKind::InitVar { slot, value } => {
-                    let value = self.eval(value)?;
-                    self.store_mut(*slot).init_var(value);
-                }
-                StmtKind::InitVarThunk { slot, value } => {
-                    // `$.initVar(x, () => label.new(...))`: the drawing is
-                    // made on the first execution only.
                     if !self.store(*slot).created() {
                         let value = self.eval(value)?;
                         self.store_mut(*slot).init_var(value);
-                    }
-                }
-                StmtKind::InitVarLoop { slot, value } => {
-                    let store = self.store(*slot);
-                    if !store.created() || store.pending {
-                        let result = self.eval(value)?;
-                        let store = self.store_mut(*slot);
-                        match result {
-                            Value::Tuple(items) => store
-                                .resolve_pending(items.first().cloned().unwrap_or(Value::Undef)),
-                            _ => {
-                                store.init_var(Value::NA);
-                                store.pending = true;
-                            }
-                        }
                     }
                 }
                 StmtKind::Set { slot, value } => {
@@ -830,7 +1120,6 @@ impl<'p> Vm<'p> {
                         self.locals[*local as usize] = v;
                     }
                 }
-                StmtKind::Destroy { slot } => self.store_mut(*slot).destroy(),
                 StmtKind::Expr(expr) => {
                     self.eval(expr)?;
                 }
@@ -839,7 +1128,7 @@ impl<'p> Vm<'p> {
                     then,
                     otherwise,
                 } => {
-                    let flow = if self.eval(test)?.truthy() {
+                    let flow = if self.truth(test)? {
                         self.exec(then)?
                     } else if let Some(otherwise) = otherwise {
                         self.exec(otherwise)?
@@ -851,46 +1140,9 @@ impl<'p> Vm<'p> {
                     }
                 }
                 StmtKind::For(f) => {
-                    let mut i = self.eval(&f.from)?;
-                    let to = self.eval(&f.to)?;
-                    let up = ops::native_compare(BinOp::Le, &i, &to);
-                    let step = match &f.step {
-                        Some(s) => {
-                            let s = self.eval(s)?;
-                            Some(self.loop_step(s)?)
-                        }
-                        None => None,
-                    };
-                    let deadline = self.deadline();
-                    loop {
-                        let to = self.eval(&f.to)?;
-                        let go = if up {
-                            ops::native_compare(BinOp::Le, &i, &to)
-                        } else {
-                            ops::native_compare(BinOp::Ge, &i, &to)
-                        };
-                        if !go {
-                            break;
-                        }
-                        self.check_loop(&deadline)?;
-                        self.locals[f.counter as usize] = i.clone();
-                        match self.exec(&f.body)? {
-                            Flow::Break => break,
-                            Flow::Return(v) => return Ok(Flow::Return(v)),
-                            Flow::Normal | Flow::Continue => {}
-                        }
-                        i = match (&step, up) {
-                            (Some(s), true) => {
-                                let v = ops::js_add(&i, s);
-                                self.check_string_length(&v)?;
-                                v
-                            }
-                            (Some(s), false) => Value::Num(ops::arith(BinOp::Sub, &i, s)),
-                            (None, true) => Value::Num(i.to_number() + 1.0),
-                            (None, false) => Value::Num(i.to_number() - 1.0),
-                        };
+                    if let Some(flow) = self.for_to(f)? {
+                        return Ok(flow);
                     }
-                    self.check_loop(&deadline)?;
                 }
                 StmtKind::ForIn(f) => {
                     if let Some(v) = self.for_in(f)? {
@@ -898,16 +1150,9 @@ impl<'p> Vm<'p> {
                     }
                 }
                 StmtKind::While { test, body } => {
-                    let deadline = self.deadline();
-                    while self.eval(test)?.truthy() {
-                        self.check_loop(&deadline)?;
-                        match self.exec(body)? {
-                            Flow::Break => break,
-                            Flow::Return(v) => return Ok(Flow::Return(v)),
-                            Flow::Normal | Flow::Continue => {}
-                        }
+                    if let Some(flow) = self.while_so(test, body)? {
+                        return Ok(flow);
                     }
-                    self.check_loop(&deadline)?;
                 }
                 StmtKind::Break => return Ok(Flow::Break),
                 StmtKind::Continue => return Ok(Flow::Continue),
@@ -920,19 +1165,84 @@ impl<'p> Vm<'p> {
         Ok(Flow::Normal)
     }
 
+    /// `for i = from to to by step`. `Some(flow)` when the body returned.
+    #[inline(never)]
+    fn for_to(&mut self, f: &'p ForLoop) -> Result<Option<Flow>, RunError> {
+        let mut i = self.eval(&f.from)?;
+        // The end may name the counter (`for i = 0 to i`).
+        let counter = f.counter as usize;
+        self.locals[counter] = i.clone();
+        let to = self.eval(&f.to)?;
+        let up = ops::native_compare(BinOp::Le, &i, &to);
+        let step = match &f.step {
+            Some(s) => {
+                let s = self.eval(s)?;
+                Some(self.loop_step(s)?)
+            }
+            None => None,
+        };
+        let deadline = self.deadline();
+        loop {
+            let to = self.eval(&f.to)?;
+            let go = if up {
+                ops::native_compare(BinOp::Le, &i, &to)
+            } else {
+                ops::native_compare(BinOp::Ge, &i, &to)
+            };
+            if !go {
+                break;
+            }
+            self.check_loop(&deadline)?;
+            match self.exec(&f.body)? {
+                Flow::Break => break,
+                Flow::Return(v) => return Ok(Some(Flow::Return(v))),
+                Flow::Normal | Flow::Continue => {}
+            }
+            i = match (&step, up) {
+                (Some(s), true) => {
+                    let v = ops::js_add(&i, s);
+                    self.check_string_length(&v)?;
+                    v
+                }
+                (Some(s), false) => Value::Num(ops::arith(BinOp::Sub, &i, s)),
+                (None, true) => Value::Num(i.to_number() + 1.0),
+                (None, false) => Value::Num(i.to_number() - 1.0),
+            };
+            self.locals[counter] = i.clone();
+        }
+        self.check_loop_end(&deadline)?;
+        Ok(None)
+    }
+
+    #[inline(never)]
+    fn while_so(&mut self, test: &'p Expr, body: &'p Body) -> Result<Option<Flow>, RunError> {
+        let deadline = self.deadline();
+        while self.truth(test)? {
+            self.check_loop(&deadline)?;
+            match self.exec(body)? {
+                Flow::Break => break,
+                Flow::Return(v) => return Ok(Some(Flow::Return(v))),
+                Flow::Normal | Flow::Continue => {}
+            }
+        }
+        self.check_loop_end(&deadline)?;
+        Ok(None)
+    }
+
     /// `for (const x of $.iter(id))`: the array iterator reads the live
     /// array at every step. `Some(flow)` when the body returned.
+    #[inline(never)]
     fn for_in(&mut self, f: &'p ForInLoop) -> Result<Option<Flow>, RunError> {
         let collection = self.eval(&f.iterable)?;
         let deadline = self.deadline();
         let object = match collection {
             Value::Obj(o) => o,
             Value::Undef | Value::Null => {
-                self.check_loop(&deadline)?;
+                self.check_loop_end(&deadline)?;
                 return Ok(None);
             }
             _ if f.entries => {
-                self.check_loop(&deadline)?;
+                self.check_loop_end(&deadline)?;
                 return Ok(None);
             }
             _ => return Err(RunError::new(NOT_ITERABLE)),
@@ -955,7 +1265,7 @@ impl<'p> Vm<'p> {
                 Flow::Normal | Flow::Continue => {}
             }
         }
-        self.check_loop(&deadline)?;
+        self.check_loop_end(&deadline)?;
         Ok(None)
     }
 
@@ -997,15 +1307,18 @@ impl<'p> Vm<'p> {
         };
         let (stores, frames) = (&self.stores, &self.frames);
         let functions = &self.program.functions;
+        let script = &stores[..slots.len()];
         self.state.drawings.settle(|| -> Vec<ObjRef> {
-            let global = stores
+            let global = script
                 .iter()
                 .enumerate()
                 .filter(|(slot, _)| slots[*slot].func.is_none() && is_var(*slot as SlotId));
             let mut held: Vec<ObjRef> = global.filter_map(|(_, s)| polyline(s)).collect();
             for frame in frames {
                 let own = functions[frame.func as usize].slots.iter();
-                let vars = own.zip(&frame.stores).filter(|(slot, _)| is_var(**slot));
+                let vars = own
+                    .zip(&stores[frame.stores..])
+                    .filter(|(slot, _)| is_var(**slot));
                 held.extend(vars.filter_map(|(_, s)| polyline(s)));
             }
             held
@@ -1048,6 +1361,7 @@ impl<'p> Vm<'p> {
         }
     }
 
+    #[inline(never)]
     fn set_field(
         &mut self,
         object: &'p Expr,
@@ -1061,7 +1375,8 @@ impl<'p> Vm<'p> {
         if guard {
             self.object_guard(&target, udt, field)?;
         }
-        let name = self.program.types[udt as usize].names[field as usize].clone();
+        let names = &self.program.types[udt as usize].names;
+        let name = &names[field as usize];
         let v = match op {
             None => {
                 let v = self.eval(value)?;
@@ -1073,7 +1388,7 @@ impl<'p> Vm<'p> {
                 v
             }
             Some(op) => {
-                let current = self.member(&target, &name)?;
+                let current = self.member(&target, name)?;
                 let rhs = self.eval(value)?;
                 let v = ops::binary(op, &current, &rhs);
                 if op == BinOp::Add {
@@ -1085,7 +1400,11 @@ impl<'p> Vm<'p> {
         // A primitive's property is not kept (sloppy mode).
         if let Value::Obj(o) = &target {
             if let Object::Udt(u) = &mut *o.borrow_mut() {
-                if let Some(i) = u.names.iter().position(|n| *n == name) {
+                let at = match Rc::ptr_eq(&u.names, names) {
+                    true => Some(field as usize),
+                    false => u.names.iter().position(|n| n == name),
+                };
+                if let Some(i) = at {
                     u.values[i] = v.clone();
                     u.own[i] = true;
                 }
@@ -1163,60 +1482,363 @@ impl<'p> Vm<'p> {
         }
     }
 
+    /// Evaluates an expression: the smallest ones on the spot.
+    #[inline(always)]
     fn eval(&mut self, expr: &'p Expr) -> Result<Value, RunError> {
-        Ok(match expr {
-            Expr::Const(v) | Expr::Named { value: v, .. } => v.clone(),
-            Expr::Temp(id) => self.temps[*id as usize].clone(),
-            Expr::Local(id) => self.locals[*id as usize].clone(),
+        match expr {
+            Expr::Const(Value::Num(n)) => Ok(Value::Num(*n)),
+            Expr::Local(id) => Ok(self.locals[*id as usize].clone()),
+            Expr::Now(place) => Ok(self.stores[self.find(*place)].now()),
+            _ => self.eval_more(expr),
+        }
+    }
+
+    /// The others: the common ones here, each of the rest in a function of its
+    /// own, so that what they need of the machine's stack is not taken at every
+    /// step down the tree.
+    fn eval_more(&mut self, expr: &'p Expr) -> Result<Value, RunError> {
+        match expr {
+            Expr::Const(v) | Expr::Named { value: v, .. } => Ok(v.clone()),
+            Expr::Temp(id) => Ok(self.temps[*id as usize].clone()),
+            Expr::Local(id) => Ok(self.locals[*id as usize].clone()),
             Expr::Read { slot, offset } => {
                 let k = self.offset(offset)?;
-                self.store(*slot).get(k)
+                Ok(self.store(*slot).get(k))
             }
             Expr::Series { series, offset } => {
                 let k = self.offset(offset)?;
                 let idx = self.state.idx as f64;
-                if k < 0.0 || k > idx {
+                Ok(if k < 0.0 || k > idx {
                     // Past the end, or before the first bar (`beforeStart`).
                     Value::NA
                 } else {
                     Value::Num(self.state.bars.series(*series, (idx - k) as usize))
-                }
+                })
             }
-            Expr::RecordRead { slot, temp, offset } => {
-                let k = self.offset(offset)?;
-                if self.passed[*temp as usize] {
-                    self.temps[*temp as usize].clone()
-                } else {
-                    let store = self.store(*slot);
-                    let before = if matches!(store.current(), Value::Bool(_)) {
-                        Value::Bool(false)
-                    } else {
-                        Value::NA
-                    };
-                    store.get_with(k, &before)
-                }
+            Expr::Now(place) => Ok(self.stores[self.find(*place)].now()),
+            Expr::Two { op, left, right } => self.two(*op, *left, *right),
+            Expr::Price { series, back } => Ok(Value::Num(self.price(*series, *back))),
+            Expr::Back { place, back } => Ok(self.stores[self.find(*place)].get(f64::from(*back))),
+            Expr::Unary { op: UnOp::Not, arg } => Ok(Value::Bool(!self.truth(arg)?)),
+            Expr::Unary { op, arg } => {
+                let a = self.eval(arg)?;
+                Ok(ops::unary(*op, &a))
             }
+            Expr::Binary { op, left, right } => {
+                let a = self.eval(left)?;
+                let b = self.eval(right)?;
+                if let (Value::Num(x), Value::Num(y)) = (&a, &b) {
+                    return Ok(ops::numbers(*op, *x, *y));
+                }
+                self.binary(*op, a, b)
+            }
+            Expr::Native { op, left, right } => {
+                let a = self.eval(left)?;
+                let b = self.eval(right)?;
+                Ok(Value::Bool(ops::native_compare(*op, &a, &b)))
+            }
+            Expr::Logical { and, left, right } => {
+                let a = self.eval(left)?;
+                if a.truthy() != *and {
+                    return Ok(a);
+                }
+                self.eval(right)
+            }
+            Expr::Cond {
+                test,
+                then,
+                otherwise,
+            } => match self.truth(test)? {
+                true => self.eval(then),
+                false => self.eval(otherwise),
+            },
+            Expr::Call { f, site, args } => self.call_builtin(*f, *site, args),
+            Expr::Ta {
+                f,
+                site,
+                state,
+                main,
+                args,
+            } => self.ta_call(*f, *site, *state, *main, args),
+            Expr::Field {
+                object,
+                udt,
+                field,
+                guard,
+            } => self.field(object, *udt, *field, *guard),
+            Expr::RecordRead { slot, temp, offset } => self.record_read(*slot, *temp, offset),
             Expr::Record {
                 slot,
                 value,
                 offset,
                 typed,
-            } => {
-                let v = self.eval(value)?;
-                let k = self.offset(offset)?;
-                if passes(&v) {
-                    v
-                } else {
-                    let before = if *typed && matches!(v, Value::Bool(_)) {
-                        Value::Bool(false)
-                    } else {
-                        Value::NA
-                    };
-                    let store = self.store_mut(*slot);
-                    store.record(v);
-                    store.get_with(k, &before)
+            } => self.record(*slot, value, offset, *typed),
+            Expr::CallUser {
+                func,
+                call,
+                args,
+                frame,
+            } => self.call_path(*func, *call, args, frame.as_ref()),
+            Expr::TupleGet { tuple, index } => self.tuple_get(tuple, *index),
+            Expr::Tuple(items) => self.tuple(items),
+            Expr::Method {
+                f,
+                site,
+                receiver,
+                args,
+                optional,
+            } => self.method(*f, *site, receiver, args, *optional),
+            _ => self.eval_rare(expr),
+        }
+    }
+
+    /// A collection's method, called on the collection.
+    #[inline(never)]
+    fn method(
+        &mut self,
+        f: BuiltinFn,
+        site: u32,
+        receiver: &'p Expr,
+        args: &'p [Expr],
+        optional: bool,
+    ) -> Result<Value, RunError> {
+        let object = self.eval(receiver)?;
+        if let (Value::Obj(o), Some(quick)) = (&object, self.quick[site as usize]) {
+            // The size and an element of an array, on the spot; whatever is not
+            // plain is left to the built-in.
+            match (quick, args) {
+                (Quick::Size, []) => {
+                    if let Object::Array(a) = &*o.borrow() {
+                        if !a.is_view() {
+                            return Ok(Value::Num(a.items.len() as f64));
+                        }
+                    }
+                }
+                (Quick::Get, [index]) => {
+                    let i = self.eval(index)?;
+                    if let (Value::Num(n), Object::Array(a)) = (&i, &*o.borrow()) {
+                        if !a.is_view() && *n >= 0.0 && n.fract() == 0.0 {
+                            if let Some(v) = a.items.get(*n as usize) {
+                                return Ok(v.clone());
+                            }
+                        }
+                    }
+                    let site = &self.program.sites[site as usize];
+                    return f(&mut self.state, site, &[object, i]);
+                }
+                _ => {}
+            }
+        }
+        let site = &self.program.sites[site as usize];
+        if optional {
+            // `$.get(id, 0)?.get?.(...)`: only an object has the
+            // method.
+            if !matches!(object, Value::Obj(_)) {
+                return Ok(Value::Undef);
+            }
+        } else if object.is_missing() && site.id.starts_with(CHAINED) {
+            // A TypeError of JavaScript.
+            let method = site.name.rsplit('.').next().unwrap_or("");
+            return Err(RunError::new(match (&object, &site.id[CHAINED.len()..]) {
+                (Value::Undef | Value::Null, _) => {
+                    format!("Cannot read properties of {object} (reading '{method}')")
+                }
+                (_, "") => format!(
+                    "not supported yet: a method of a na collection at {}:0",
+                    site.line
+                ),
+                (_, of) => format!("{of}.{method} is not a function"),
+            }));
+        } else if object.is_missing() {
+            // `stockNaMap`: the size of a na map is 0.
+            if &*site.name == "map.size" {
+                return Ok(Value::Num(0.0));
+            }
+            return Err(collection_na(self.state.idx, site));
+        }
+        self.call_method(f, site, object, args)
+    }
+
+    #[inline(never)]
+    fn tuple(&mut self, items: &'p [Expr]) -> Result<Value, RunError> {
+        let mut tuple = self.spare.pop().unwrap_or_default();
+        for item in items {
+            tuple.push(self.eval(item)?);
+        }
+        Ok(Value::Tuple(tuple))
+    }
+
+    /// A value nothing holds any more: a tuple's memory serves the next.
+    #[inline(always)]
+    fn retire(&mut self, old: Value) {
+        if let Value::Tuple(tuple) = old {
+            self.keep_spare(tuple);
+        }
+    }
+
+    fn keep_spare(&mut self, tuple: Tuple) {
+        if self.spare.len() < 32 {
+            self.spare.extend(tuple.emptied());
+        }
+    }
+
+    /// A price `back` bars ago; NaN before the first bar.
+    #[inline(always)]
+    fn price(&self, series: BuiltinSeries, back: u32) -> f64 {
+        match self.state.idx.checked_sub(back as usize) {
+            Some(idx) => self.state.bars.series(series, idx),
+            None => f64::NAN,
+        }
+    }
+
+    /// The number a small operand is; `None`: something else.
+    #[inline(always)]
+    fn leaf(&self, leaf: Leaf) -> Option<f64> {
+        match leaf {
+            Leaf::Now(place) => match self.stores[self.find(place)].current() {
+                Value::Num(n) => Some(*n),
+                _ => None,
+            },
+            Leaf::Num(n) => Some(n),
+            Leaf::Price(series, back) => Some(self.price(series, back)),
+        }
+    }
+
+    #[cold]
+    fn leaf_value(&self, leaf: Leaf) -> Value {
+        match leaf {
+            Leaf::Now(place) => self.stores[self.find(place)].now(),
+            Leaf::Num(n) => Value::Num(n),
+            Leaf::Price(series, back) => Value::Num(self.price(series, back)),
+        }
+    }
+
+    #[inline(always)]
+    fn two(&mut self, op: BinOp, left: Leaf, right: Leaf) -> Result<Value, RunError> {
+        if let (Some(x), Some(y)) = (self.leaf(left), self.leaf(right)) {
+            return Ok(ops::numbers(op, x, y));
+        }
+        let (a, b) = (self.leaf_value(left), self.leaf_value(right));
+        self.binary(op, a, b)
+    }
+
+    /// Whether an expression is true, without the value of what stands within it.
+    fn truth(&mut self, expr: &'p Expr) -> Result<bool, RunError> {
+        match expr {
+            Expr::Logical { and, left, right } => match self.truth(left)? {
+                a if a != *and => Ok(a),
+                _ => self.truth(right),
+            },
+            Expr::Unary { op: UnOp::Not, arg } => Ok(!self.truth(arg)?),
+            Expr::Binary { op, left, right } => {
+                let a = self.eval(left)?;
+                let b = self.eval(right)?;
+                match ops::holds(*op, &a, &b) {
+                    Some(holds) => Ok(holds),
+                    None => Ok(self.binary(*op, a, b)?.truthy()),
                 }
             }
+            _ => Ok(self.eval(expr)?.truthy()),
+        }
+    }
+
+    /// Two operands that are not both numbers.
+    #[inline(never)]
+    fn binary(&mut self, op: BinOp, a: Value, b: Value) -> Result<Value, RunError> {
+        let value = ops::binary(op, &a, &b);
+        if op == BinOp::Add {
+            self.check_string_length(&value)?;
+        }
+        Ok(value)
+    }
+
+    #[inline(never)]
+    fn call_path(
+        &mut self,
+        func: FuncId,
+        call: u32,
+        args: &'p [Expr],
+        frame: Option<&Rc<str>>,
+    ) -> Result<Value, RunError> {
+        let base = self.push_args(args)?;
+        self.call_user(func, call, base)
+            .map_err(|e| e.through_call(frame))
+    }
+
+    #[inline(never)]
+    fn record_read(
+        &mut self,
+        slot: SlotId,
+        temp: TempId,
+        offset: &'p Offset,
+    ) -> Result<Value, RunError> {
+        let k = self.offset(offset)?;
+        if self.passed[temp as usize] {
+            return Ok(self.temps[temp as usize].clone());
+        }
+        let store = self.store(slot);
+        Ok(store.get_with(k, matches!(store.current(), Value::Bool(_))))
+    }
+
+    #[inline(never)]
+    fn record(
+        &mut self,
+        slot: SlotId,
+        value: &'p Expr,
+        offset: &'p Offset,
+        typed: bool,
+    ) -> Result<Value, RunError> {
+        let v = self.eval(value)?;
+        let k = self.offset(offset)?;
+        if passes(&v) {
+            return Ok(v);
+        }
+        let before_false = typed && matches!(v, Value::Bool(_));
+        let store = self.store_mut(slot);
+        store.record(v);
+        Ok(store.get_with(k, before_false))
+    }
+
+    #[inline(never)]
+    fn field(
+        &mut self,
+        object: &'p Expr,
+        udt: u32,
+        field: u32,
+        guard: bool,
+    ) -> Result<Value, RunError> {
+        let o = self.eval(object)?;
+        let names = &self.program.types[udt as usize].names;
+        if let Value::Obj(o) = &o {
+            if let Object::Udt(u) = &*o.borrow() {
+                // An object of this very type has the field in its place.
+                if Rc::ptr_eq(&u.names, names) {
+                    return Ok(u.values[field as usize].clone());
+                }
+            }
+        }
+        if guard {
+            self.object_guard(&o, udt, field)?;
+        }
+        self.member(&o, &names[field as usize])
+    }
+
+    #[inline(never)]
+    fn tuple_get(&mut self, tuple: &'p Expr, index: usize) -> Result<Value, RunError> {
+        match self.eval(tuple)? {
+            Value::Tuple(items) => Ok(items.get(index).cloned().unwrap_or(Value::Undef)),
+            // A JavaScript member of `undefined`/`null` is a TypeError.
+            v @ (Value::Undef | Value::Null) => Err(RunError::new(format!(
+                "Cannot read properties of {} (reading '{index}')",
+                v
+            ))),
+            _ => Ok(Value::Undef),
+        }
+    }
+
+    #[inline(never)]
+    fn eval_rare(&mut self, expr: &'p Expr) -> Result<Value, RunError> {
+        Ok(match expr {
             Expr::Env(i) => match self.state.env.get(*i as usize) {
                 Some(EnvValue::Forecast(space, field)) => match self.requests {
                     Some(requests) => Value::Num(requests.forecast(space, field)?),
@@ -1226,87 +1848,7 @@ impl<'p> Vm<'p> {
             },
             Expr::Leftover => Value::Undef,
             Expr::BarState(state) => Value::Bool(self.state.bars.bar_state(*state, self.state.idx)),
-            Expr::Unary { op, arg } => {
-                let a = self.eval(arg)?;
-                ops::unary(*op, &a)
-            }
-            Expr::Binary { op, left, right } => {
-                let a = self.eval(left)?;
-                let b = self.eval(right)?;
-                let value = ops::binary(*op, &a, &b);
-                if *op == BinOp::Add {
-                    self.check_string_length(&value)?;
-                }
-                value
-            }
-            Expr::Native { op, left, right } => {
-                let a = self.eval(left)?;
-                let b = self.eval(right)?;
-                Value::Bool(ops::native_compare(*op, &a, &b))
-            }
-            Expr::StrictEq { left, right } => {
-                let a = self.eval(left)?;
-                let b = self.eval(right)?;
-                Value::Bool(a.strict_eq(&b))
-            }
-            Expr::Logical { and, left, right } => {
-                let a = self.eval(left)?;
-                if a.truthy() != *and {
-                    a
-                } else {
-                    self.eval(right)?
-                }
-            }
-            Expr::Cond {
-                test,
-                then,
-                otherwise,
-            } => {
-                if self.eval(test)?.truthy() {
-                    self.eval(then)?
-                } else {
-                    self.eval(otherwise)?
-                }
-            }
-            Expr::Call { f, site, args } => {
-                let mut values = Vec::with_capacity(args.len());
-                for arg in args {
-                    values.push(self.eval(arg)?);
-                }
-                let site = &self.program.sites[*site as usize];
-                let value = loop {
-                    match f(&mut self.state, site, &values) {
-                        Err(RunError {
-                            year: Some(year), ..
-                        }) if !self.read_year(year)? => break Value::NA,
-                        Err(RunError { year: Some(_), .. }) => {}
-                        Err(RunError { rate: true, .. }) => self.read_rate()?,
-                        result => break result?,
-                    }
-                };
-                if self.state.drawings.due {
-                    self.settle_polylines();
-                }
-                value
-            }
-            Expr::Block(body) => match self.exec(body)? {
-                Flow::Return(v) => v,
-                _ => Value::Undef,
-            },
             Expr::New { udt, args } => self.new_object(*udt, args)?,
-            Expr::Field {
-                object,
-                udt,
-                field,
-                guard,
-            } => {
-                let o = self.eval(object)?;
-                if *guard {
-                    self.object_guard(&o, *udt, *field)?;
-                }
-                let name = self.program.types[*udt as usize].names[*field as usize].clone();
-                self.member(&o, &name)?
-            }
             Expr::First { iterable, entries } => {
                 let first = match self.eval(iterable)? {
                     Value::Obj(o) => next_item(&o, &mut 0)?,
@@ -1315,9 +1857,9 @@ impl<'p> Vm<'p> {
                     _ => return Err(RunError::new(NOT_ITERABLE)),
                 };
                 match (first, entries) {
-                    (Some((key, item)), true) => Value::Tuple(vec![key, item].into()),
+                    (Some((key, item)), true) => Value::tuple(vec![key, item]),
                     (Some((_, item)), false) => item,
-                    (None, true) => Value::Tuple(Vec::new().into()),
+                    (None, true) => Value::tuple(Vec::new()),
                     (None, false) => Value::Undef,
                 }
             }
@@ -1328,103 +1870,13 @@ impl<'p> Vm<'p> {
                 },
                 _ => Value::Undef,
             },
-            Expr::Method {
-                f,
-                site,
-                receiver,
-                args,
-                optional,
-            } => {
-                let object = self.eval(receiver)?;
-                let site = &self.program.sites[*site as usize];
-                if *optional {
-                    // `$.get(id, 0)?.get?.(...)`: only an object has the
-                    // method.
-                    if !matches!(object, Value::Obj(_)) {
-                        return Ok(Value::Undef);
-                    }
-                } else if object.is_missing() && site.id.starts_with(CHAINED) {
-                    // A TypeError of JavaScript.
-                    let method = site.name.rsplit('.').next().unwrap_or("");
-                    return Err(RunError::new(match (&object, &site.id[CHAINED.len()..]) {
-                        (Value::Undef | Value::Null, _) => {
-                            format!("Cannot read properties of {object} (reading '{method}')")
-                        }
-                        (_, "") => format!(
-                            "not supported yet: a method of a na collection at {}:0",
-                            site.line
-                        ),
-                        (_, of) => format!("{of}.{method} is not a function"),
-                    }));
-                } else if object.is_missing() {
-                    // `stockNaMap`: the size of a na map is 0.
-                    if &*site.name == "map.size" {
-                        return Ok(Value::Num(0.0));
-                    }
-                    return Err(collection_na(self.state.idx, site));
-                }
-                let mut values = Vec::with_capacity(args.len() + 1);
-                values.push(object);
-                for arg in args {
-                    values.push(self.eval(arg)?);
-                }
-                f(&mut self.state, site, &values)?
-            }
-            Expr::Tuple(items) => {
-                let mut values = Vec::with_capacity(items.len());
-                for item in items {
-                    values.push(self.eval(item)?);
-                }
-                Value::Tuple(Rc::from(values))
-            }
             Expr::ToTuple { value, arity, .. } => match self.eval(value)? {
                 Value::Tuple(items) => match items.first() {
-                    Some(Value::Tuple(inner)) => Value::Tuple(Rc::clone(inner)),
+                    Some(Value::Tuple(inner)) => Value::Tuple(inner.clone()),
                     _ => Value::Tuple(items),
                 },
-                _ => Value::Tuple(Rc::from(vec![Value::NA; *arity])),
+                _ => Value::tuple(vec![Value::NA; *arity]),
             },
-            Expr::TupleGet { tuple, index } => match self.eval(tuple)? {
-                Value::Tuple(items) => items.get(*index).cloned().unwrap_or(Value::Undef),
-                // A JavaScript member of `undefined`/`null` is a TypeError.
-                v @ (Value::Undef | Value::Null) => {
-                    return Err(RunError::new(format!(
-                        "Cannot read properties of {} (reading '{index}')",
-                        v
-                    )))
-                }
-                _ => Value::Undef,
-            },
-            Expr::AssignLocal { local, value } => {
-                let v = self.eval(value)?;
-                self.locals[*local as usize] = v.clone();
-                v
-            }
-            Expr::SetSlot { slot, value } => {
-                let v = self.eval(value)?;
-                self.store_mut(*slot).set(v);
-                Value::Undef
-            }
-            Expr::Ta {
-                f,
-                site,
-                state,
-                main,
-                args,
-            } => self.ta_call(*f, *site, *state, *main, args)?,
-            Expr::CallUser {
-                func,
-                call,
-                args,
-                frame,
-            } => {
-                let mut values = Vec::with_capacity(args.len());
-                for arg in args {
-                    values.push(self.eval(arg)?);
-                }
-                self.call_user(*func, *call, values)
-                    .map_err(|e| e.through_call(frame.as_ref()))?
-            }
             Expr::Data { kind, site, args } => {
                 let mut values = Vec::with_capacity(args.len());
                 for arg in args {
@@ -1503,6 +1955,7 @@ impl<'p> Vm<'p> {
                     frames: &self.frames,
                 })?
             }
+            _ => unreachable!("evaluated above"),
         })
     }
 
@@ -1554,12 +2007,36 @@ impl<'p> Vm<'p> {
         main: bool,
         args: &'p [TaArg],
     ) -> Result<Value, RunError> {
-        let mut values: Vec<Option<Value>> = Vec::with_capacity(args.len());
-        let mut offsets: Vec<f64> = Vec::with_capacity(args.len());
-        for arg in args {
+        match args.len() {
+            0 => self.ta_few::<0>(f, site, state, main, args),
+            1 => self.ta_few::<1>(f, site, state, main, args),
+            2 => self.ta_few::<2>(f, site, state, main, args),
+            3 => self.ta_few::<3>(f, site, state, main, args),
+            4 => self.ta_few::<4>(f, site, state, main, args),
+            5 => self.ta_few::<5>(f, site, state, main, args),
+            6 => self.ta_few::<6>(f, site, state, main, args),
+            7 => self.ta_few::<7>(f, site, state, main, args),
+            8 => self.ta_few::<8>(f, site, state, main, args),
+            _ => unreachable!("a stateful built-in of more than eight arguments"),
+        }
+    }
+
+    #[inline(never)]
+    fn ta_few<const N: usize>(
+        &mut self,
+        f: crate::ta::TaFn,
+        site: u32,
+        state: u32,
+        main: bool,
+        args: &'p [TaArg],
+    ) -> Result<Value, RunError> {
+        // A value without a series, and how far back the series starts.
+        let mut values: [(Option<Value>, f64); N] = [const { (None, 0.0) }; N];
+        for (value, arg) in values.iter_mut().zip(args) {
             // `const temp = $.stockHistoryOffset(...)` first, then
             // `ta.param(x, temp)`: na is the series itself (offset 0).
-            offsets.push(match &arg.dynamic {
+            value.1 = match &arg.dynamic {
+                None => arg.offset,
                 Some(Offset::Checked {
                     value,
                     limit,
@@ -1573,29 +2050,23 @@ impl<'p> Vm<'p> {
                     }
                 }
                 Some(Offset::Const(n)) => *n,
-                None => arg.offset,
-            });
-            values.push(match &arg.source {
+            };
+            match &arg.source {
                 TaSource::Record { slot, value } => {
                     let v = self.eval(value)?;
                     self.store_mut(*slot).record(v);
-                    None
                 }
-                TaSource::Value(value) => Some(self.eval(value)?),
-                TaSource::Series(_) | TaSource::Slot(_) => None,
-            });
+                TaSource::Value(v) => value.0 = Some(self.eval(v)?),
+                TaSource::Series(_) | TaSource::Slot(_) => {}
+            }
         }
-        let frame = if main { MAIN } else { self.frame };
-        let mut taken = match frame {
-            MAIN => std::mem::take(&mut self.ta[state as usize]),
-            f => std::mem::take(&mut self.frames[f as usize].ta[state as usize]),
-        };
+        let state = state as usize + if main { 0 } else { self.own_ta };
+        let mut taken = self.ta[state].take();
         let idx = self.state.idx;
-        let series: Vec<TaSeries<'_>> = args
-            .iter()
-            .zip(values)
-            .zip(offsets)
-            .map(|((arg, value), offset)| match (&arg.source, value) {
+        let mut at = args.iter().zip(values);
+        let series: [TaSeries<'_>; N] = std::array::from_fn(|_| {
+            let (arg, (value, offset)) = at.next().expect("an argument");
+            match (&arg.source, value) {
                 (_, Some(v)) => TaSeries::Value(v),
                 (TaSource::Series(series), None) => TaSeries::Bars {
                     bars: &self.state.bars,
@@ -1608,8 +2079,8 @@ impl<'p> Vm<'p> {
                     offset,
                 },
                 (TaSource::Value(_), None) => TaSeries::Value(Value::Undef),
-            })
-            .collect();
+            }
+        });
         let result = f(&mut TaCall {
             idx,
             tick: self.state.tick,
@@ -1620,28 +2091,41 @@ impl<'p> Vm<'p> {
             syminfo: &self.state.syminfo,
         });
         drop(series);
-        match frame {
-            MAIN => self.ta[state as usize] = taken,
-            f => self.frames[f as usize].ta[state as usize] = taken,
-        }
+        self.ta[state] = taken;
         result
     }
 
-    fn deadline(&self) -> Deadline {
+    fn deadline(&mut self) -> Deadline {
+        self.clock = Instant::now();
         Deadline {
-            at: Instant::now() + LOOP_LIMIT,
+            at: self.clock + LOOP_LIMIT,
             requests: self.requests.map_or(Duration::ZERO, |r| r.elapsed()),
         }
     }
 
-    /// `$.stockCheckLoop(deadline)`.
-    fn check_loop(&self, deadline: &Deadline) -> Result<(), RunError> {
-        let now = Instant::now();
-        if now <= deadline.at {
+    /// `$.stockCheckLoop(deadline)` ahead of a turn. The clock is read at every
+    /// sixty-fourth turn of whatever loop and behind each loop
+    /// ([`Vm::check_loop_end`]): reading it costs more than a short turn.
+    #[inline]
+    fn check_loop(&mut self, deadline: &Deadline) -> Result<(), RunError> {
+        self.turns = self.turns.wrapping_add(1);
+        if self.turns.is_multiple_of(64) {
+            self.clock = Instant::now();
+        }
+        match self.clock <= deadline.at {
+            true => Ok(()),
+            false => self.check_loop_end(deadline),
+        }
+    }
+
+    /// The same by the time of now.
+    fn check_loop_end(&mut self, deadline: &Deadline) -> Result<(), RunError> {
+        self.clock = Instant::now();
+        if self.clock <= deadline.at {
             return Ok(());
         }
         let requests = self.requests.map_or(Duration::ZERO, |r| r.elapsed());
-        if now > deadline.at + (requests - deadline.requests) {
+        if self.clock > deadline.at + (requests - deadline.requests) {
             return Err(too_long());
         }
         Ok(())
@@ -1664,7 +2148,7 @@ impl<'p> Vm<'p> {
 
     /// The program's series stores, by slot.
     pub fn stores(&self) -> &[Store] {
-        &self.stores
+        &self.stores[..self.program.slots.len()]
     }
 
     pub fn into_state(self) -> State {

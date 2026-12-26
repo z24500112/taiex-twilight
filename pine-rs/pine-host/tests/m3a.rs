@@ -6,7 +6,9 @@
 //! clock, tables; §M14), `m3d-cases.txt` (tickers, gaps, the bars within a
 //! bar, no dynamic requests; §M15), `m3-review-cases.txt` and `m3d-review-cases.txt` (of the reviews of phases B and D), `m4a-cases.txt` (drawings, outputs and the rest of the core),
 //! `m5-cases.txt`, `m5-forms-cases.txt` and `m5-forms-review-cases.txt` (strategies),
-//! `m6-cases.txt` (libraries, `indicator(timeframe=)`, footprints) and
+//! `m6-cases.txt` (libraries, `indicator(timeframe=)`, footprints),
+//! `m7-cases.txt` (blocks with a value, first values, the past, the compiler's errors
+//! that TradingView has too), `m8-cases.txt` (calls that take the value of another) and
 //! `m3-tv-cases.txt` (checked on TradingView) give what the JavaScript engine
 //! gave for them (`*.json`, written by `tools/pin-m3.mjs`), with the same
 //! reads, each made once, over the host's protocol; and again with every call
@@ -257,6 +259,10 @@ const FORMS: &str = include_str!("m5-forms-cases.json");
 const REVIEW_STRATEGIES: &str = include_str!("m5-forms-review-cases.json");
 /// Libraries, `indicator(timeframe=)`, footprints and the odds and ends (M6).
 const LIBRARIES: &str = include_str!("m6-cases.json");
+/// Blocks with a value, first values, the past, the compiler's errors (M7).
+const BLOCKS: &str = include_str!("m7-cases.json");
+/// Calls that take the value of another or go where nothing needs them (M8).
+const CALLS: &str = include_str!("m8-cases.json");
 const TRADINGVIEW: &str = include_str!("m3-tv-cases.json");
 
 fn replay(cases: &str, args: &[&str]) {
@@ -372,6 +378,20 @@ fn and_with_libraries() {
     replay(LIBRARIES, &[]);
 }
 
+/// M7: blocks with a value, first values, the past, the compiler's errors.
+#[test]
+fn and_as_tradingview_has_it() {
+    replay(BLOCKS, &[]);
+}
+
+/// M8: two calls in a slice that do the same or may not, `ta.*` whose values nothing
+/// needs, with every length.
+#[test]
+fn and_of_calls_that_do_the_same() {
+    replay(CALLS, &[]);
+    replay(CALLS, &["--keep-calls"]);
+}
+
 #[test]
 fn and_what_the_reviews_asked() {
     replay(REVIEW, &[]);
@@ -483,45 +503,29 @@ fn refused_so_far() {
             "i = 0\nwhile i < request.security(\"X\", \"D\", close + i)\n    i += 1\nplot(i)",
             "request.security() in the condition of a loop that changes it at 4:11",
         ),
-        // The history of a field has no methods in JavaScript (T236).
         (
-            "type T\n    volume_row r\nfp = request.footprint(5)\nvar t = T.new()\nplot(na(t.r[1]) ? na : t.r[1].up_price())",
-            "this call at 7:24",
+            "k = 0\nv = while k < 9 and k < request.security(\"X\", \"W\", ta.cum(1) + k)\n    k += 1\n    k * 10\nplot(v)",
+            "request.security() in the condition of a loop that changes it at 4:25",
         ),
-        // The function that reads the value, not the value (T86).
         (
-            "f() => strategy.position_size\nplot(f())",
-            "a function returning a constant getter (the getter function itself) at 3:8",
+            "k = 0\nv = while k < array.size(request.security_lower_tf(\"X\", \"60\", close))\n    k += 1\nplot(v)",
+            "request.security_lower_tf() of these arguments in the condition of a loop at 4:26",
         ),
-        // A field of what a method gives (T233).
+        // The site's engine finds nothing it reads (DESIGN.md §4.17).
         (
-            "type P\n    float x = 1\nmethod m(P this) => this\nf(P p) => p.m().x\nplot(f(P.new()))",
-            "a field of what a method gives as a function's result at 6:11",
+            "type B\n    float v\nmk(float v) => B.new(v)\ns = close + 1\n[a, b] = request.security(\"X\", \"D\", [mk(s).v, close])\nplot(a + b)",
+            "request.security() of this expression in a block or a function at 7:10",
         ),
         // A footprint is no number, na or not.
         (
             "c() => ta.cum(1)\nf(string id) =>\n    a = request.security(syminfo.tickerid, \"60\", c())\n    b = request.footprint(100, 70)\n    nz(a) + nz(b)\nv = 0.0\nfor id in array.from(\"TOTAL_REVENUE\", \"NET_INCOME\")\n    v += f(id) + f(id)\nplot(v)",
             "an operator on a object value at 7:5",
         ),
-        // In a loop's header next to a request the calls are hoisted.
-        (
-            "for i = 0 to int(ta.cum(1))\n    x = i",
-            "ta.cum() in a loop header at 3:18",
-        ),
         // A variable named like a namespace has no fields, and out of its
         // scope the name alone is nobody's (T148).
         (
             "type P\n    float x = 1\nposition = P.new(3)\nplot(position.x)",
             "\"position.x\" at 6:6",
-        ),
-        (
-            "f(v) =>\n    dayofweek = v * 2\n    dayofweek\nplot(f(1))\nplot(dayofweek)",
-            "\"dayofweek\" with another meaning beside it at 7:6",
-        ),
-        // Only a declaration takes it apart.
-        (
-            "x = request.security(\"X\", \"D\", [close, open])\nplot(close)",
-            "the tuple of a request outside a tuple declaration at 3:5",
         ),
         // The arguments of a `ta.*` keep no place of their own (R36).
         (
@@ -532,46 +536,24 @@ fn refused_so_far() {
             "plot(request.splits(syminfo.tickerid, close))",
             "request.splits() with a float field at 3:39",
         ),
-        (
-            "x = request.security(\"X\", \"D\", ta.tr)\nplot(x)",
-            "request.security() of ta.tr itself at 3:32",
-        ),
         // Its text names what it reads, though nothing calls it: those
         // statements run (T174). One that is not compiled may read anything.
         (
             "a = array.from(1.0)\nx = a.get(bar_index)\nf(float v) => ta.sma(x) + v\nplot(close)",
             "a function nothing calls that reads what may fail at 1:1",
         ),
-        // The counts of trades are objects (T216).
+        // The past of what is known ahead (DESIGN.md §4.17).
         (
-            "var last = 0\nif bar_index == 3\n    last := strategy.closedtrades\nlog.info(str.tostring(last, \"0.0\"))",
-            "str.tostring() of a unknown value at 6:23",
+            "plot(earnings.future_eps[1])",
+            "the history of a coming event at 3:6",
         ),
         (
-            "x = switch strategy.closedtrades\n    0 => 1\n    => 2\nplot(x)",
-            "a switch over a count of trades at 3:12",
+            "label.new(bar_index, close)[1].delete()",
+            "the history of this drawing here at 3:1",
         ),
         (
-            "x = strategy.closedtrades\nplot(ta.sma(x, 3))",
-            "ta.sma() of a trades value at 4:13",
-        ),
-        (
-            "a = array.new<int>()\na.push(strategy.closedtrades)\nplot(a.size())",
-            "array.push() of a trades value at 4:8",
-        ),
-        // The request does not find the getter (T226).
-        (
-            "plot(request.security(syminfo.tickerid, \"D\", strategy.equity))",
-            "request.security() of strategy.equity itself at 3:46",
-        ),
-        // Found on the way, of the language core (R34, R31).
-        (
-            "if close > 1\n    var v = 1\nv = 2\nplot(v)",
-            "a var named like \"v\" of the block around it at 4:9",
-        ),
-        (
-            "f(x) => (x[1])[2]\nplot(close)",
-            "the history of a history at 3:10",
+            "ls = array.from(line.new(1, 2, 3, 4))\narray.get(ls, 0)[1].delete()",
+            "the history of this drawing here at 4:1",
         ),
     ] {
         let source = format!("//@version=6\nindicator(\"t\")\n{body}\n");

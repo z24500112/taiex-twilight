@@ -288,12 +288,6 @@ impl<'p> Facts<'p> {
                     let v = self.value(value);
                     changed |= self.assign(*slot, &v);
                 }
-                StmtKind::InitVarLoop { slot, .. } | StmtKind::InitVarThunk { slot, .. } => {
-                    changed |= self.slots[*slot as usize].join(&Abs::of(ANY));
-                }
-                StmtKind::Destroy { slot } => {
-                    changed |= self.slots[*slot as usize].join(&Abs::of(UNDEF));
-                }
                 StmtKind::SetField {
                     into: Some(local), ..
                 } => {
@@ -372,16 +366,11 @@ impl<'p> Facts<'p> {
         }
     }
 
-    /// What an expression passes on besides its value: arguments, records,
-    /// the statements of its IIFEs.
+    /// What an expression passes on besides its value: arguments, records.
     fn calls(&mut self, e: &'p Expr) -> bool {
         let mut changed = false;
         let mut found: Vec<&'p Expr> = Vec::new();
-        let mut blocks: Vec<&'p Body> = Vec::new();
-        irwalk::expr_parts(e, &mut |x| found.push(x), &mut |b| blocks.push(b));
-        for b in blocks {
-            changed |= self.body(b, None);
-        }
+        irwalk::expr(e, &mut |x| found.push(x));
         for x in found {
             match x {
                 Expr::CallUser { func, args, .. } => {
@@ -391,7 +380,7 @@ impl<'p> Facts<'p> {
                         changed |= self.assign(*slot, &v);
                     }
                 }
-                Expr::Record { slot, value, .. } | Expr::SetSlot { slot, value } => {
+                Expr::Record { slot, value, .. } => {
                     let v = self.value(value);
                     changed |= self.assign(*slot, &v);
                 }
@@ -402,10 +391,6 @@ impl<'p> Facts<'p> {
                             changed |= self.assign(*slot, &v);
                         }
                     }
-                }
-                Expr::AssignLocal { local, value } => {
-                    let v = self.value(value);
-                    changed |= self.assign_local(*local, &v);
                 }
                 _ => {}
             }
@@ -443,7 +428,10 @@ impl<'p> Facts<'p> {
             Expr::RecordRead { temp, offset, .. } => self.history(&self.temp(*temp), offset),
             Expr::Record { value, offset, .. } => self.history(&self.value(value), offset),
             Expr::Leftover => Abs::of(UNDEF),
-            Expr::BarState(_) | Expr::Native { .. } | Expr::StrictEq { .. } => Abs::of(BOOL),
+            Expr::Now(_) | Expr::Back { .. } | Expr::Price { .. } | Expr::Two { .. } => {
+                unreachable!("made behind every analysis")
+            }
+            Expr::BarState(_) | Expr::Native { .. } => Abs::of(BOOL),
             // A field the symbol does not have is `undefined`.
             Expr::Env(i) => match pine_std::environment::ty(&self.program.env[*i as usize]) {
                 Some(Ty::Bool) => Abs::of(BOOL | UNDEF),
@@ -492,11 +480,6 @@ impl<'p> Facts<'p> {
                 }
             }
             Expr::CallUser { func, .. } => self.returns[*func as usize].clone(),
-            Expr::Block(b) => {
-                let mut out = Abs::of(UNDEF);
-                self.block_returns(b, &mut out);
-                out
-            }
             Expr::New { .. } => Abs::of(OBJ),
             Expr::CopyObject(_) => Abs::of(OBJ | UNDEF),
             Expr::First { .. } => Abs::of(ANY),
@@ -510,8 +493,7 @@ impl<'p> Facts<'p> {
                     _ => Abs::of(ANY),
                 }
             }
-            Expr::AssignLocal { value, .. } | Expr::Skipped { value, .. } => self.value(value),
-            Expr::SetSlot { .. } => Abs::of(UNDEF),
+            Expr::Skipped { value, .. } => self.value(value),
             Expr::Field { .. } | Expr::Method { .. } | Expr::Request { .. } => Abs::of(ANY),
         }
     }
@@ -571,18 +553,6 @@ impl<'p> Facts<'p> {
             _ => items,
         };
         Abs::tuple(items.iter().map(|i| i.clone().joined(&Abs::na())).collect())
-    }
-
-    /// The `return`s of an IIFE (not those of IIFEs within it).
-    fn block_returns(&self, b: &Body, out: &mut Abs) {
-        for s in &b.stmts {
-            if let StmtKind::Return(e) = &s.kind {
-                out.join(&self.value(e));
-            }
-            for b in irwalk::blocks(s) {
-                self.block_returns(b, out);
-            }
-        }
     }
 
     fn argument(&self, a: &TaArg) -> Abs {
@@ -646,8 +616,6 @@ impl<'p> Facts<'p> {
                     | StmtKind::ForIn(_)
                     | StmtKind::While { .. }
                     | StmtKind::SetField { .. }
-                    | StmtKind::InitVarLoop { .. }
-                    | StmtKind::InitVarThunk { .. }
             ) || s.prelude.iter().any(|step| match step {
                 Step::Temp { expr, .. } | Step::Record { expr, .. } => self.fails(expr),
                 Step::Capture { .. } | Step::Operand(_) => true,
@@ -670,10 +638,7 @@ impl<'p> Facts<'p> {
     /// that other code can see.
     pub fn fails(&self, e: &Expr) -> bool {
         let mut failing = false;
-        irwalk::children(e, &mut |c| failing = failing || self.fails(c), &mut |_| {});
-        if let Expr::Block(b) = e {
-            failing = failing || self.body_fails(b);
-        }
+        irwalk::children(e, &mut |c| failing = failing || self.fails(c));
         if failing {
             return true;
         }
@@ -737,6 +702,11 @@ impl<'p> Facts<'p> {
             Some(a) => self.argument(a).numbers(),
         };
         let whole = |n: &f64| n.fract() == 0.0 && (1.0..=5000.0).contains(n);
+        if name == "ta.supertrend"
+            && !constants(0).is_some_and(|n| !n.is_empty() && n.iter().all(|n| *n > 0.0))
+        {
+            return false;
+        }
         lengths
             .iter()
             .all(|i| constants(*i).is_some_and(|n| n.iter().all(whole)))
@@ -792,6 +762,25 @@ const SAFE_TA: &[(&str, &[usize], &[usize])] = &[
     ("math.sum", &[1], &[]),
     ("ta.max", &[], &[]),
     ("ta.min", &[], &[]),
+    // Of these the ones that fail at all do so for a length that is no whole
+    // number from 1 on, or one longer than any here (`pine-std/src/ta.rs`).
+    ("ta.percentrank", &[1], &[]),
+    ("ta.percentile_linear_interpolation", &[1], &[2]),
+    ("ta.percentile_nearest_rank", &[1], &[2]),
+    ("ta.mode", &[1], &[]),
+    ("ta.rci", &[1], &[]),
+    ("ta.cog", &[1], &[]),
+    ("ta.cmo", &[1], &[]),
+    ("ta.tsi", &[1, 2], &[]),
+    ("ta.hma", &[1], &[]),
+    ("ta.alma", &[1], &[2, 3]),
+    ("ta.dmi", &[0, 1], &[]),
+    ("ta.sar", &[], &[0, 1, 2]),
+    ("ta.pivothigh", &[1, 2], &[]),
+    ("ta.pivotlow", &[1, 2], &[]),
+    ("ta.valuewhen", &[], &[2]),
+    // And for a factor that is not above 0 ([`Facts::safe_ta`]).
+    ("ta.supertrend", &[1], &[0]),
 ];
 
 /// `input.*()`: the default, as the notification service runs a script.

@@ -24,15 +24,14 @@ use std::collections::{HashMap, HashSet};
 use pine_std::catalogue::{Accepts, Drawing, FunctionDef, Returns};
 use pine_std::{Elem, Ty};
 use pine_syntax::ast::{
-    self, BinaryOp, DeclMode, Else, ElseExpr, ExprKind, ForTarget, Pos, StmtKind as AstStmt,
-    UnaryOp,
+    self, BinaryOp, DeclMode, Else, ExprKind, ForTarget, Pos, StmtKind as AstStmt, UnaryOp,
 };
 use pine_vm::interp::CHAINED;
 use pine_vm::ir::{Body, Expr, ForInLoop, Offset, StmtKind};
 use pine_vm::BuiltinFn;
 
 use crate::control::Tails;
-use crate::lower::{unsupported, Binding, Cx, Lowering, Storage};
+use crate::lower::{assignable, unsupported, Binding, Cx, Lowering};
 use crate::CompileError;
 
 // ---------------------------------------------------------------------
@@ -116,12 +115,6 @@ pub(crate) fn from_int_sites(
         }
         _ => {}
     });
-    // Loops used as values hold their counters too.
-    crate::walk::expressions(stmts, &mut |e| {
-        if let ExprKind::ForRange(f) = &e.kind {
-            assigned.insert(f.var.text.clone());
-        }
-    });
     let mut pj = Pj {
         stack: vec![HashMap::new()],
         assigned,
@@ -129,7 +122,7 @@ pub(crate) fn from_int_sites(
         intrabars: HashMap::new(),
         zero: HashMap::new(),
     };
-    pj.stmts(stmts, false);
+    pj.stmts(stmts);
     (pj.sites, pj.intrabars)
 }
 
@@ -155,52 +148,20 @@ impl Pj {
         self.set(name, hx(v, v));
     }
 
-    /// `tail`: the value of the last one is used (a function's, the branch
-    /// of a declaration's `if`).
-    fn stmts(&mut self, stmts: &[ast::Stmt], tail: bool) {
-        for (i, s) in stmts.iter().enumerate() {
-            self.stmt(s, tail && i + 1 == stmts.len());
+    fn stmts(&mut self, stmts: &[ast::Stmt]) {
+        for s in stmts {
+            self.stmt(s);
         }
     }
 
-    /// PineTS visits the arguments of a call and the object of its callee,
-    /// not a function called where it is written: what is inside
-    /// `(() => {…})()` is not seen at all ([`Pj::expr`]). An `if`, a `while`,
-    /// a `for` and a `switch` without a discriminant are JavaScript
-    /// statements where nothing reads their value.
-    fn stmt(&mut self, s: &ast::Stmt, tail: bool) {
+    /// PineTS visits the arguments of a call and the object of its callee.
+    fn stmt(&mut self, s: &ast::Stmt) {
         match &s.kind {
-            AstStmt::Expr(e) => match &e.pinets_node().kind {
-                ExprKind::Switch(sw) if sw.discriminant.is_none() && !tail => {
-                    for c in &sw.cases {
-                        if let Some(t) = &c.test {
-                            self.expr(t);
-                        }
-                        self.stmts(&c.body, false);
-                    }
-                }
-                _ => {
-                    self.expr(e);
-                }
-            },
+            AstStmt::Expr(e) => {
+                self.expr(e);
+            }
             AstStmt::VarDecl(d) => {
                 for x in &d.declarators {
-                    // `x = NaN; if (c) {…; x = v} else {…}`.
-                    if let ExprKind::If(ifx) = &x.init.pinets_node().kind {
-                        if crate::lower::needs_iife(ifx) {
-                            self.set(&x.name.text, IntNess::Not);
-                            self.expr(&ifx.test);
-                            self.stmts(&ifx.then, true);
-                            match &ifx.otherwise {
-                                Some(ElseExpr::If(e)) => {
-                                    self.expr(e);
-                                }
-                                Some(ElseExpr::Block(b)) => self.stmts(b, true),
-                                None => {}
-                            }
-                            continue;
-                        }
-                    }
                     let mut p = self.expr(&x.init);
                     if p == IntNess::Const
                         && (x.mode != DeclMode::Plain || self.assigned.contains(&x.name.text))
@@ -237,7 +198,7 @@ impl Pj {
                             continue;
                         }
                     }
-                    self.stmt(st, tail);
+                    self.stmt(st);
                 }
                 self.stack.pop();
                 if f.params.is_empty() {
@@ -249,37 +210,37 @@ impl Pj {
                     self.zero.insert(name.clone(), int);
                 }
             }
-            AstStmt::If(i) => self.if_stmt(i, tail),
-            AstStmt::ForRange(f) => self.for_range(f, tail),
-            AstStmt::ForIn(f) => self.for_in(f, tail),
+            AstStmt::If(i) => self.if_stmt(i),
+            AstStmt::ForRange(f) => self.for_range(f),
+            AstStmt::ForIn(f) => self.for_in(f),
             AstStmt::While(w) => {
                 self.expr(&w.test);
-                self.stmts(&w.body, tail);
+                self.stmts(&w.body);
             }
             AstStmt::Once(o) => {
                 if let Some(t) = &o.test {
                     self.expr(t);
                 }
-                self.stmts(&o.body, false);
+                self.stmts(&o.body);
             }
-            AstStmt::Sequence(items) => self.stmts(items, tail),
+            AstStmt::Sequence(items) => self.stmts(items),
             _ => {}
         }
     }
 
-    fn if_stmt(&mut self, i: &ast::IfStmt, tail: bool) {
+    fn if_stmt(&mut self, i: &ast::IfStmt) {
         self.expr(&i.test);
-        self.stmts(&i.then, tail);
+        self.stmts(&i.then);
         match i.otherwise.as_deref() {
-            Some(Else::If(inner)) => self.if_stmt(inner, tail),
-            Some(Else::Block(b)) => self.stmts(b, tail),
+            Some(Else::If(inner)) => self.if_stmt(inner),
+            Some(Else::Block(b)) => self.stmts(b),
             None => {}
         }
     }
 
     /// `for (let i = from; i <= to; i++)`: the counter is assigned, so a
     /// constant start makes it an int.
-    fn for_range(&mut self, f: &ast::ForRange, tail: bool) {
+    fn for_range(&mut self, f: &ast::ForRange) {
         let mut p = self.expr(&f.from);
         if p == IntNess::Const {
             p = IntNess::Int;
@@ -289,15 +250,15 @@ impl Pj {
         if let Some(s) = &f.step {
             self.expr(s);
         }
-        self.stmts(&f.body, tail);
+        self.stmts(&f.body);
     }
 
-    fn for_in(&mut self, f: &ast::ForIn, tail: bool) {
+    fn for_in(&mut self, f: &ast::ForIn) {
         if let ForTarget::Name(n) = &f.target {
             self.set(&n.text, IntNess::Not);
         }
         self.expr(&f.iterable);
-        self.stmts(&f.body, tail);
+        self.stmts(&f.body);
     }
 
     fn expr(&mut self, e: &ast::Expr) -> IntNess {
@@ -382,6 +343,7 @@ impl Pj {
                 }
                 if name == "int"
                     || INT_CALLS.contains(&name.as_str())
+                    || name == "math.round" && args.len() == 1
                     || (args.is_empty() && self.zero.get(&name) == Some(&true))
                 {
                     IntNess::Int
@@ -404,19 +366,6 @@ impl Pj {
                 }
                 IntNess::Not
             }
-            // `test ? a : b`; without an `else`, `null` or `false`.
-            ExprKind::If(ifx) if !crate::lower::needs_iife(ifx) => {
-                self.expr(&ifx.test);
-                let a = self.branch(&ifx.then);
-                let b = match &ifx.otherwise {
-                    Some(ElseExpr::If(e)) => self.expr(e),
-                    Some(ElseExpr::Block(b)) => self.branch(b),
-                    None => IntNess::Not,
-                };
-                hx(a, b)
-            }
-            // Any other `if`, a `switch` and a loop used as a value are
-            // `(() => {…})()`.
             _ => IntNess::Not,
         }
     }
@@ -435,17 +384,6 @@ impl Pj {
         };
         if ints.contains(&true) {
             self.intrabars.insert(pos, ints);
-        }
-    }
-
-    /// The one expression of a branch.
-    fn branch(&mut self, stmts: &[ast::Stmt]) -> IntNess {
-        match crate::lower::single_value(stmts) {
-            Some(e) => self.expr(e),
-            None => {
-                self.stmts(stmts, true);
-                IntNess::Not
-            }
         }
     }
 }
@@ -725,7 +663,9 @@ impl Lowering {
         match &e.pinets_node().kind {
             ExprKind::Call { callee, .. } => match &callee.pinets_node().kind {
                 ExprKind::Ident { .. } => true,
-                ExprKind::Member { object, property } => {
+                ExprKind::Member {
+                    object, property, ..
+                } => {
                     matches!(property.as_str(), "new" | "copy")
                         && matches!(&object.pinets_node().kind, ExprKind::Ident { name, .. }
                             if self.udts.by_name.contains_key(name))
@@ -795,6 +735,7 @@ impl Lowering {
         if let ExprKind::Member {
             object: owner,
             property: field,
+            ..
         } = &object.pinets_node().kind
         {
             return self.field_method_call(object, owner, field, property, args, cx, pos);
@@ -819,8 +760,7 @@ impl Lowering {
     }
 
     /// `values[1].size()`: checked as `values.size()` is; where it is a
-    /// statement, `$.get(values, 1)?.size?.()`; no check in the bounds of a
-    /// `for`.
+    /// statement, `$.get(values, 1)?.size?.()`.
     #[allow(clippy::too_many_arguments)]
     fn past_method_call(
         &mut self,
@@ -835,9 +775,6 @@ impl Lowering {
         let collection = |ty| matches!(ty, Ty::Array(_) | Ty::Map(..) | Ty::Matrix(_));
         if !self.lookup(name).is_some_and(|b| collection(b.ty())) {
             return Ok(None);
-        }
-        if cx.header {
-            return Err(unsupported("a method of a history in a loop header", pos));
         }
         let (receiver, ty) = self.expr(object, cx)?;
         self.held_method_call(name, receiver, ty, property, args, cx, pos, bare)
@@ -890,7 +827,7 @@ impl Lowering {
             Some(d) if is_method(property) => d,
             _ => return Err(unsupported(format!("the {kind} method {property}()"), pos)),
         };
-        self.no_lost_local(args)?;
+        let written = args;
         let named = by_name(def, args, 1)?;
         let args = named.as_deref().unwrap_or(args);
         if args.len() + 1 < def.min_args || args.len() + 1 > def.params.len() {
@@ -929,13 +866,7 @@ impl Lowering {
         let optional = bare
             || self.static_arrays.get(name) != Some(&kind)
             || self.known.contains_key(&object_key(name));
-        // A user method of this name: the transformer may dispatch an
-        // untyped receiver's call at run time (`$.callMethod`), and calls
-        // it on an array of objects (`$M_last$overload1`, probe).
-        let objects = matches!(held, Ty::Array(Elem::Udt(_)) | Ty::Map(_, Elem::Udt(_)));
-        if (optional || objects)
-            && (self.funcs.declared(property) || self.funcs.overloads.contains_key(property))
-        {
+        if self.own_method_takes(property, held, written, &types[1..]) {
             return Err(unsupported(
                 format!("{property}() on \"{name}\" with a user method of the same name"),
                 pos,
@@ -959,23 +890,45 @@ impl Lowering {
         )))
     }
 
-    /// An argument of a collection method, inline: when it reads a history
-    /// (`x[k]`), an IIFE's local named in it is `$.get($.let.t, 0)`,
-    /// `undefined` (§4 T60; `for i … ⏎ a.indexof(i % v[1])` in a loop
-    /// value, phase-5 fuzzer `seed 5`).
-    fn method_argument(&mut self, e: &ast::Expr, cx: Cx) -> Result<(Expr, Ty), CompileError> {
-        self.no_bare_series(e)?;
-        let mut history = false;
-        crate::walk::expression(e, &mut |x| {
-            if matches!(x.kind, ExprKind::Index { .. }) {
-                history = true;
+    /// Whether a method of the script of this name may take such an object with these
+    /// arguments: which of the two is meant is for the overload resolution. One that
+    /// cannot leaves the call to the built-in.
+    fn own_method_takes(&self, method: &str, held: Ty, args: &[ast::Arg], types: &[Ty]) -> bool {
+        let empty = Vec::new();
+        let overloads = self.funcs.overloads.get(method).unwrap_or(&empty);
+        let mut names = overloads.iter().map(String::as_str).chain([method]);
+        let fits =
+            |p: &ast::Param, ty: Ty| match p.ty.as_deref().and_then(|t| self.annotation_ty(t)) {
+                // As the overload resolution has it: a bool is no number, a number no bool.
+                Some(Ty::Bool) => matches!(ty, Ty::Bool | Ty::Na),
+                Some(Ty::Int | Ty::Float) if ty == Ty::Bool => false,
+                Some(takes) => assignable(takes, ty),
+                None => true,
+            };
+        names.any(|n| {
+            let this = self.funcs.declared.get(n).filter(|d| d.decl.method);
+            let Some((first, rest)) = this.and_then(|d| d.decl.params.split_first()) else {
+                return false;
+            };
+            let needed = rest.iter().filter(|p| p.default.is_none()).count();
+            if !fits(first, held) || args.len() > rest.len() || args.len() < needed {
+                return false;
             }
-        });
-        let saved = self.in_offset;
-        self.in_offset = saved || history;
-        let lowered = self.in_a_return(|me| me.expr(&crate::reassoc::reassociate(e), cx));
-        self.in_offset = saved;
-        lowered
+            // Named ones are in the built-in's order by now: their names tell.
+            if args.iter().any(|a| a.name.is_some()) {
+                let known = |a: &ast::Arg| {
+                    let name = a.name.as_ref();
+                    name.is_none_or(|n| rest.iter().any(|p| p.name.text == n.text))
+                };
+                return args.iter().all(known);
+            }
+            rest.iter().zip(types).all(|(p, ty)| fits(p, *ty))
+        })
+    }
+
+    /// An argument of a collection method, inline.
+    fn method_argument(&mut self, e: &ast::Expr, cx: Cx) -> Result<(Expr, Ty), CompileError> {
+        self.expr(&crate::reassoc::reassociate(e), cx)
     }
 
     /// `call(...).m(args)` of a collection a call returns.
@@ -987,7 +940,7 @@ impl Lowering {
         cx: Cx,
         pos: Pos,
     ) -> Result<Option<(Expr, Ty)>, CompileError> {
-        let (receiver, ty) = self.method_receiver(object, cx)?;
+        let (receiver, ty) = self.expr(object, cx)?;
         let kind = match ty {
             Ty::Array(_) => "array",
             Ty::Map(..) => "map",
@@ -1009,7 +962,6 @@ impl Lowering {
             Some(d) if is_method(property) => d,
             _ => return Err(unsupported(format!("the {kind} method {property}()"), pos)),
         };
-        self.no_lost_local(args)?;
         let named = by_name(def, args, 1)?;
         let args = named.as_deref().unwrap_or(args);
         if args.len() + 1 < def.min_args || args.len() + 1 > def.params.len() {
@@ -1082,10 +1034,7 @@ impl Lowering {
             },
             // `f().items.size()`: the call tells the type.
             None if self.is_made(owner) => {
-                let bare = std::mem::replace(&mut self.bare_fields, false);
-                let receiver = self.expr(object, cx);
-                self.bare_fields = bare;
-                let (receiver, ty) = receiver?;
+                let (receiver, ty) = self.expr(object, cx)?;
                 if let Ty::Drawing(drawing) = ty {
                     let call =
                         self.method_of(receiver, drawing, object, property, args, cx, pos)?;
@@ -1124,15 +1073,7 @@ impl Lowering {
             Some(d) if is_method(property) => d,
             _ => return Err(unsupported(format!("the {kind} method {property}()"), pos)),
         };
-        if !checked
-            && (self.funcs.declared(property) || self.funcs.overloads.contains_key(property))
-        {
-            return Err(unsupported(
-                format!("{property}() on a field with a user method of the same name"),
-                pos,
-            ));
-        }
-        self.no_lost_local(args)?;
+        let written = args;
         let named = by_name(def, args, 1)?;
         let args = named.as_deref().unwrap_or(args);
         if args.len() + 1 < def.min_args || args.len() + 1 > def.params.len() {
@@ -1141,16 +1082,9 @@ impl Lowering {
                 pos,
             ));
         }
-        // `q[1].v.size()` is one even in a `param` (`$.get(q, 1).v?.size?.()`),
-        // where `q[1].v` alone is not (§4 T97).
         let receiver = match made {
             Some(receiver) => receiver,
-            None => {
-                let bare = std::mem::replace(&mut self.bare_fields, false);
-                let receiver = self.expr(object, cx);
-                self.bare_fields = bare;
-                receiver?.0
-            }
+            None => self.expr(object, cx)?.0,
         };
         // `$.get(a, 0)?.get?.(0).v?.size?.()`: a chain with a `?.` goes on so.
         if form == FieldForm::Plain(String::new()) && in_optional_chain(&receiver) {
@@ -1173,6 +1107,12 @@ impl Lowering {
             values.push(v);
             types.push(t);
             params.push(def.params[i + 1]);
+        }
+        if !checked && self.own_method_takes(property, ty, written, &types[1..]) {
+            return Err(unsupported(
+                format!("{property}() on a field with a user method of the same name"),
+                pos,
+            ));
         }
         if !matrix_ok(&def_name, &types) {
             return Err(unsupported(format!("{def_name}() of these types"), pos));
@@ -1215,7 +1155,10 @@ impl Lowering {
         let owner = owner.pinets_node();
         let mut root = owner;
         let mut path = field.to_string();
-        while let ExprKind::Member { object, property } = &root.kind {
+        while let ExprKind::Member {
+            object, property, ..
+        } = &root.kind
+        {
             path = format!("{property}.{path}");
             root = object.pinets_node();
         }
@@ -1274,8 +1217,7 @@ impl Lowering {
     /// `for x in id`, `for [i, x] in id` over a name holding an array
     /// (`for (const x of $.iter(id))`, `$.entries(id)`).
     pub(crate) fn for_in_statement(&mut self, f: &ast::ForIn) -> Result<StmtKind, CompileError> {
-        let storage = self.nested_storage();
-        self.for_in(f, storage, &mut |me, stmts, out| {
+        self.for_in(f, &mut |me, stmts, out| {
             let mut tails = Tails::default();
             me.tail_statements(stmts, crate::control::Tail::None, &mut tails, out)
         })
@@ -1285,12 +1227,14 @@ impl Lowering {
     pub(crate) fn for_in(
         &mut self,
         f: &ast::ForIn,
-        storage: Storage,
         body: &mut crate::control::LowerBody<'_>,
     ) -> Result<StmtKind, CompileError> {
         // A collection field of a variable (`for x in o.items`: the field
         // read, guarded as any, then `$.iter`).
-        if let ExprKind::Member { object, property } = &f.iterable.pinets_node().kind {
+        if let ExprKind::Member {
+            object, property, ..
+        } = &f.iterable.pinets_node().kind
+        {
             if let ExprKind::Ident { .. } = &object.pinets_node().kind {
                 let ty = self
                     .udt_of(object)
@@ -1299,14 +1243,14 @@ impl Lowering {
                 if let Some(ty @ (Ty::Array(_) | Ty::Map(..) | Ty::Matrix(_))) = ty {
                     let (index_ty, value_ty) = for_in_types(ty, f, f.iterable.pos)?;
                     let (iterable, _) = self.expr(&f.iterable, Cx::STATEMENT)?;
-                    return self.for_in_loop(f, iterable, (index_ty, value_ty), storage, body);
+                    return self.for_in_loop(f, iterable, (index_ty, value_ty), body);
                 }
             }
         }
         let ExprKind::Ident { name, .. } = &f.iterable.pinets_node().kind else {
             let (iterable, ty) = self.expr(&f.iterable, Cx::STATEMENT)?;
             let (index_ty, value_ty) = for_in_types(ty, f, f.iterable.pos)?;
-            return self.for_in_loop(f, iterable, (index_ty, value_ty), storage, body);
+            return self.for_in_loop(f, iterable, (index_ty, value_ty), body);
         };
         let Some(binding) = self.lookup(name).cloned() else {
             return Err(unsupported(format!("the name \"{name}\""), f.iterable.pos));
@@ -1319,7 +1263,7 @@ impl Lowering {
             },
             Binding::Local { local, .. } => Expr::Local(*local),
         };
-        self.for_in_loop(f, iterable, (index_ty, value_ty), storage, body)
+        self.for_in_loop(f, iterable, (index_ty, value_ty), body)
     }
 
     /// The loop of `for … in` over a lowered collection.
@@ -1328,7 +1272,6 @@ impl Lowering {
         f: &ast::ForIn,
         iterable: Expr,
         (index_ty, value_ty): (Ty, Ty),
-        storage: Storage,
         body: &mut crate::control::LowerBody<'_>,
     ) -> Result<StmtKind, CompileError> {
         let names: Vec<&ast::Name> = match &f.target {
@@ -1342,22 +1285,12 @@ impl Lowering {
             }
         };
         for n in &names {
-            self.check_new_name(&n.text, n.pos)?;
-            if self.lookup(&n.text).is_some() {
-                return Err(unsupported(
-                    format!("a loop variable \"{}\" shadowing a variable", n.text),
-                    n.pos,
-                ));
-            }
+            self.check_loop_name(&n.text, n.pos)?;
         }
-        let storage = match storage {
-            Storage::Slot => Storage::Shared,
-            other => other,
-        };
         let index = (names.len() == 2).then(|| self.new_local(&names[0].text));
         let value = self.new_local(&names[names.len() - 1].text);
         let loop_body = self.nested(|me| {
-            me.push_scope(storage, "for");
+            me.push_scope("for");
             let bound: Vec<(&ast::Name, u32, Ty)> = match index {
                 Some(i) => vec![(names[0], i, index_ty), (names[1], value, value_ty)],
                 None => vec![(names[0], value, value_ty)],
@@ -1372,7 +1305,6 @@ impl Lowering {
                         declared: None,
                         key,
                         counter: true,
-                        iife: storage == Storage::Local,
                     },
                 );
             }
@@ -1406,10 +1338,6 @@ fn for_in_types(ty: Ty, f: &ast::ForIn, pos: Pos) -> Result<(Ty, Ty), CompileErr
 
 /// Whether a value of type `ty` may be passed where `kind` is expected.
 pub(crate) fn accepts(kind: Accepts, ty: Ty) -> bool {
-    // An object where a number is meant ([`crate::strategy::takes_trades`]).
-    if ty.is_trades() {
-        return false;
-    }
     match kind {
         Accepts::Numeric => ty.is_numeric(),
         Accepts::NotBool => !matches!(ty, Ty::Bool | Ty::Unknown),
@@ -1430,6 +1358,7 @@ pub(crate) fn accepts(kind: Accepts, ty: Ty) -> bool {
                                 | Elem::Str
                                 | Elem::Color
                                 | Elem::Udt(_)
+                                | Elem::Enum(_)
                                 | Elem::Any
                         )
                         | Ty::Enum(_)
@@ -1486,6 +1415,7 @@ pub(crate) fn matrix_value_fits(elem: Elem, ty: Ty) -> bool {
         Elem::Color => matches!(ty, Ty::Color | Ty::Na),
         Elem::Udt(id) => ty == Ty::Udt(id) || ty == Ty::Na,
         Elem::Drawing(kind) => accepts_drawing(kind, ty),
+        Elem::Enum(id) => ty == Ty::Enum(id),
         Elem::Any => false,
     }
 }
@@ -1585,7 +1515,7 @@ pub(crate) fn returns(def: &FunctionDef, types: &[Ty]) -> Ty {
         Returns::Int => Ty::Int,
         Returns::Float => Ty::Float,
         Returns::Numeric => {
-            if types.iter().all(|t| t.counted() == Ty::Int) {
+            if types.iter().all(|t| *t == Ty::Int) {
                 Ty::Int
             } else {
                 Ty::Float
@@ -1657,6 +1587,11 @@ pub(crate) fn from_elem(types: &[Ty], int: bool) -> Elem {
             Elem::Udt(*id)
         } else {
             Elem::Any
+        }
+    } else if let Some(Ty::Enum(id)) = types.first() {
+        match types.iter().all(|t| *t == Ty::Enum(*id)) {
+            true => Elem::Enum(*id),
+            false => Elem::Any,
         }
     } else {
         Elem::Any

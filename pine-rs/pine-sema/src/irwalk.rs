@@ -1,15 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
-//! Walks over the IR (`pine_vm::ir`): every expression of a body, IIFE
-//! bodies included; and the renumbering of what a program's code refers to
-//! (slots, functions, built-in states, environment values).
+//! Walks over the IR (`pine_vm::ir`): every expression of a body; and the
+//! renumbering of what a program's code refers to (slots, functions,
+//! built-in states, environment values).
 
 use pine_vm::ir::{
-    Body, Capture, Expr, Function, Offset, Operand, Program, SlotId, Step, Stmt, StmtKind, TaSource,
+    Body, Calls, Capture, Expr, Function, Offset, Operand, Program, SlotId, Step, Stmt, StmtKind,
+    TaSource,
 };
 
 /// Every expression of a body in the order it is written, parents first;
-/// those of nested blocks and IIFEs included.
+/// those of nested blocks included.
 pub fn body<'a>(b: &'a Body, f: &mut dyn FnMut(&'a Expr)) {
     for s in &b.stmts {
         stmt(s, f);
@@ -79,8 +80,6 @@ pub fn own(s: &Stmt) -> Vec<&Expr> {
     match &s.kind {
         StmtKind::Init { value, .. }
         | StmtKind::InitVar { value, .. }
-        | StmtKind::InitVarLoop { value, .. }
-        | StmtKind::InitVarThunk { value, .. }
         | StmtKind::Set { value, .. }
         | StmtKind::SetLocal { value, .. }
         | StmtKind::Expr(value)
@@ -93,7 +92,7 @@ pub fn own(s: &Stmt) -> Vec<&Expr> {
             out
         }
         StmtKind::ForIn(l) => vec![&l.iterable],
-        StmtKind::Destroy { .. } | StmtKind::Break | StmtKind::Continue => Vec::new(),
+        StmtKind::Break | StmtKind::Continue => Vec::new(),
     }
 }
 
@@ -114,17 +113,14 @@ pub fn blocks(s: &Stmt) -> Vec<&Body> {
     }
 }
 
-/// An expression and its sub-expressions, offsets and IIFE bodies included.
+/// An expression and its sub-expressions, offsets included.
 pub fn expr<'a>(e: &'a Expr, f: &mut dyn FnMut(&'a Expr)) {
     f(e);
-    children(e, &mut |c| expr(c, f), &mut |_| {});
-    if let Expr::Block(b) = e {
-        body(b, f);
-    }
+    children(e, &mut |c| expr(c, f));
 }
 
-/// The direct sub-expressions, and the IIFE body of a block.
-pub fn children<'a>(e: &'a Expr, f: &mut dyn FnMut(&'a Expr), block: &mut dyn FnMut(&'a Body)) {
+/// The direct sub-expressions.
+pub fn children<'a>(e: &'a Expr, f: &mut dyn FnMut(&'a Expr)) {
     fn offset<'a>(o: &'a Offset, f: &mut dyn FnMut(&'a Expr)) {
         if let Offset::Checked { value, .. } = o {
             f(value);
@@ -137,6 +133,10 @@ pub fn children<'a>(e: &'a Expr, f: &mut dyn FnMut(&'a Expr), block: &mut dyn Fn
         | Expr::Local(_)
         | Expr::BarState(_)
         | Expr::Leftover
+        | Expr::Now(_)
+        | Expr::Back { .. }
+        | Expr::Price { .. }
+        | Expr::Two { .. }
         | Expr::Env(_) => {}
         Expr::Read { offset: o, .. }
         | Expr::Series { offset: o, .. }
@@ -150,7 +150,6 @@ pub fn children<'a>(e: &'a Expr, f: &mut dyn FnMut(&'a Expr), block: &mut dyn Fn
         Expr::Unary { arg, .. } => f(arg),
         Expr::Binary { left, right, .. }
         | Expr::Native { left, right, .. }
-        | Expr::StrictEq { left, right }
         | Expr::Logical { left, right, .. } => {
             f(left);
             f(right);
@@ -172,17 +171,13 @@ pub fn children<'a>(e: &'a Expr, f: &mut dyn FnMut(&'a Expr), block: &mut dyn Fn
             f(receiver);
             args.iter().for_each(f);
         }
-        Expr::Block(b) => block(b),
         Expr::New { args, .. } => args.iter().for_each(|(_, a)| f(a)),
         Expr::Field { object, .. }
         | Expr::CopyObject(object)
         | Expr::First {
             iterable: object, ..
         } => f(object),
-        Expr::ToTuple { value, .. }
-        | Expr::TupleGet { tuple: value, .. }
-        | Expr::AssignLocal { value, .. }
-        | Expr::SetSlot { value, .. } => f(value),
+        Expr::ToTuple { value, .. } | Expr::TupleGet { tuple: value, .. } => f(value),
         Expr::Ta { args, .. } => {
             for a in args {
                 if let Some(o) = &a.dynamic {
@@ -225,11 +220,27 @@ pub trait Renumber {
     /// A built-in's state, of the running frame or of the script (`main`).
     fn state(&mut self, _: &mut u32, _main: bool) {}
     fn environment(&mut self, _: &mut u32) {}
-    /// The statements of a body, a nested block or an IIFE, before they are
-    /// visited.
+    /// The statements of a body or a nested block, before they are visited.
     fn block(&mut self, _: &mut Body) {}
     /// An expression, after its parts.
     fn expression(&mut self, _: &mut Expr) {}
+}
+
+/// Notes which calls every body has ([`Calls`]).
+pub fn note_calls(p: &mut Program) {
+    let of = |b: &Body| {
+        let mut calls = Calls::default();
+        body(b, &mut |e| {
+            if let Expr::CallUser { call, .. } = e {
+                calls.add(*call);
+            }
+        });
+        calls
+    };
+    p.main_calls = of(&p.main);
+    for f in &mut p.functions {
+        f.calls = of(&f.body);
+    }
 }
 
 /// The code of a whole program.
@@ -265,8 +276,6 @@ pub fn renumber_body(b: &mut Body, r: &mut impl Renumber) {
         match &mut s.kind {
             StmtKind::Init { slot, value }
             | StmtKind::InitVar { slot, value }
-            | StmtKind::InitVarLoop { slot, value }
-            | StmtKind::InitVarThunk { slot, value }
             | StmtKind::Set { slot, value } => {
                 r.slot(slot);
                 renumber_expr(value, r);
@@ -278,7 +287,6 @@ pub fn renumber_body(b: &mut Body, r: &mut impl Renumber) {
             StmtKind::SetLocal { value, .. } | StmtKind::Expr(value) | StmtKind::Return(value) => {
                 renumber_expr(value, r)
             }
-            StmtKind::Destroy { slot } => r.slot(slot),
             StmtKind::If {
                 test,
                 then,
@@ -339,7 +347,11 @@ pub fn renumber_expr(e: &mut Expr, r: &mut impl Renumber) {
         | Expr::Temp(_)
         | Expr::Local(_)
         | Expr::BarState(_)
-        | Expr::Leftover => {}
+        | Expr::Leftover
+        | Expr::Now(_)
+        | Expr::Back { .. }
+        | Expr::Price { .. }
+        | Expr::Two { .. } => {}
         Expr::Env(i) => r.environment(i),
         Expr::Read { slot, offset } => {
             r.slot(slot);
@@ -363,7 +375,6 @@ pub fn renumber_expr(e: &mut Expr, r: &mut impl Renumber) {
         Expr::Unary { arg, .. } => renumber_expr(arg, r),
         Expr::Binary { left, right, .. }
         | Expr::Native { left, right, .. }
-        | Expr::StrictEq { left, right }
         | Expr::Logical { left, right, .. } => {
             renumber_expr(left, r);
             renumber_expr(right, r);
@@ -388,19 +399,14 @@ pub fn renumber_expr(e: &mut Expr, r: &mut impl Renumber) {
             renumber_expr(receiver, r);
             args.iter_mut().for_each(|a| renumber_expr(a, r));
         }
-        Expr::Block(b) => renumber_body(b, r),
         Expr::New { args, .. } => args.iter_mut().for_each(|(_, a)| renumber_expr(a, r)),
         Expr::Field { object, .. }
         | Expr::CopyObject(object)
         | Expr::First {
             iterable: object, ..
         } => renumber_expr(object, r),
-        Expr::ToTuple { value, .. }
-        | Expr::TupleGet { tuple: value, .. }
-        | Expr::AssignLocal { value, .. } => renumber_expr(value, r),
-        Expr::SetSlot { slot, value } => {
-            r.slot(slot);
-            renumber_expr(value, r);
+        Expr::ToTuple { value, .. } | Expr::TupleGet { tuple: value, .. } => {
+            renumber_expr(value, r)
         }
         Expr::Ta {
             state, main, args, ..
@@ -443,15 +449,4 @@ pub fn renumber_expr(e: &mut Expr, r: &mut impl Renumber) {
         }
     }
     r.expression(e);
-}
-
-/// An expression and its sub-expressions, not entering the IIFEs, whose
-/// bodies `block` gets.
-pub fn expr_parts<'a>(e: &'a Expr, f: &mut dyn FnMut(&'a Expr), block: &mut dyn FnMut(&'a Body)) {
-    f(e);
-    let mut inner: Vec<&'a Expr> = Vec::new();
-    children(e, &mut |c| inner.push(c), block);
-    for c in inner {
-        expr_parts(c, f, block);
-    }
 }

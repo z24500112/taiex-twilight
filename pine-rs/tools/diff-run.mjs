@@ -279,11 +279,37 @@ export function compareRuns(js, rust, bars) {
   return {status: 'same'}
 }
 
+/** The names declared in the bodies of `for … in` loops. */
+export function declaredInLoops(source) {
+  const names = new Set(), lines = source.split('\n'), depth = l => /^ */.exec(l)[0].length
+  for (const [i, line] of lines.entries()) {
+    if (!/^ *for .* in /.test(line)) continue
+    for (let k = i + 1; k < lines.length && (!lines[k].trim() || depth(lines[k]) > depth(line)); k++) {
+      const name = /^ *(?:(?:var|varip) )?(?:[\w<>.]+ )?(\w+) = /.exec(lines[k])
+      if (name) names.add(name[1])
+      for (const [, tuple] of lines[k].matchAll(/^ *\[([^\]]*)\] = /g)) for (const n of tuple.split(',')) names.add(n.trim())
+    }
+  }
+  return names
+}
+
+/** A variable of the engines' own that a block with a value is written with
+    (DESIGN.md §1.10.1): each numbers its own, and drops those it does not need. */
+const MADE = /(^|_|\.)__stock_(value|first|switch|part|state)\d+$/
+/** What a function keeps of a global whose past it reads: under this name in one
+    place and not in another. */
+const KEPT = /\.\$argument_(let|var)\./
+
 /**
  * Compares the L2 traces (the global variables after every bar, DESIGN.md
  * §3): undefined when identical, else the first difference {bar, name, js, rust}.
+ * Of the variables of the script, each has to be there and to be the same; those
+ * above are of the engines' own, and what they hold reaches the script's. In
+ * JavaScript what the body of a `for … in` declares is the block's around it
+ * (DESIGN.md §4 T261), so it is listed there; in Rust it is the loop's: `source`.
  */
-export function compareTraces(jsTrace, rustTrace) {
+export function compareTraces(jsTrace, rustTrace, source = '') {
+  const looped = declaredInLoops(source)
   if (!jsTrace || !rustTrace) return {bar: -1, name: '(trace)', js: jsTrace ? 'trace' : 'none', rust: rustTrace ? 'trace' : 'none'}
   if (jsTrace.length !== rustTrace.length) return {bar: -1, name: '(bars)', js: jsTrace.length, rust: rustTrace.length}
   for (let bar = 0; bar < jsTrace.length; bar++) {
@@ -293,6 +319,8 @@ export function compareTraces(jsTrace, rustTrace) {
     const of = (list, name) => list.find(x => x[0] === name)
     for (const name of names) {
       const x = of(a, name), y = of(b, name)
+      if (MADE.test(name) || KEPT.test(name) && (!x || !y)) continue
+      if (!y && looped.has(name.replace(/^(glb1_|@\d+\.(fn\d+_)?)/, ''))) continue
       if (!x || !y) return {bar, name, js: x ? show(x[1]) : '(absent)', rust: y ? show(y[1]) : '(absent)'}
       // A `display.*` value: a JavaScript symbol, compared where it is used.
       if (x[1] !== '<symbol>' && !Object.is(x[1], y[1])) return {bar, name, js: show(x[1]), rust: show(y[1])}

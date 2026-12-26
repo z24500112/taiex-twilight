@@ -128,7 +128,6 @@ impl Lowering {
         skip: usize,
         hoisted: bool,
     ) -> Result<(Vec<&'static str>, Vec<Expr>), CompileError> {
-        self.no_lost_local(args)?;
         let mut names: Vec<&'static str> = Vec::new();
         let mut values = Vec::new();
         let mut named = false;
@@ -191,9 +190,6 @@ impl Lowering {
         let Some(function) = function(method) else {
             return refused("");
         };
-        if cx.header {
-            return refused("in a loop header");
-        }
         let (names, values) = self.table_arguments(method, &function, args, cx, 0, true)?;
         let site = self.site(&format!("table.{method}"), String::new(), names, e.pos.line);
         let call = Expr::Call {
@@ -210,30 +206,6 @@ impl Lowering {
             true => (call, ty),
             false => (Expr::Temp(self.temp(call, node_id(e))), ty),
         })
-    }
-
-    /// `var t = table.new(…)`: the call for the thunk, its arguments hoisted.
-    pub(crate) fn table_thunk(
-        &mut self,
-        init: &ast::Expr,
-        args: &[ast::Arg],
-    ) -> Result<Lowered, CompileError> {
-        let new = function("new").expect("a function");
-        let (names, values) = self.table_arguments("new", &new, args, Cx::STATEMENT, 0, true)?;
-        let values = values
-            .into_iter()
-            .map(|v| match v {
-                Expr::Const(_) | Expr::Temp(_) => v,
-                v => Expr::Temp(self.temp(v, node_id(init))),
-            })
-            .collect();
-        let site = self.site("table.new", String::new(), names, init.pos.line);
-        let call = Expr::Call {
-            f: new.f,
-            site,
-            args: values,
-        };
-        Ok((call, Ty::Drawing(Drawing::Table)))
     }
 
     /// `t.cell(…)`: `$.get(t, 0)?.cell?.(…)`, the arguments in place and only

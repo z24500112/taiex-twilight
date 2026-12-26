@@ -491,7 +491,7 @@ fn candles(
         },
         PlotPoint {
             time,
-            value: Value::Tuple(Rc::from(candle)),
+            value: Value::tuple(candle.to_vec()),
             options: PointOptions::Fields(options),
         },
     );

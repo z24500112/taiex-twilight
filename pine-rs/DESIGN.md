@@ -12,7 +12,8 @@ engine's output is identical to the JavaScript engine's** (plot values and
 label texts bit for bit, the same errors). The reference is therefore not
 TradingView and not upstream PineTS, but the engine as this site builds it.
 Where the two disagree with the Pine manual, this document follows the
-engine and says so.
+engine and says so. Since M7 both follow TradingView where it was asked (§1.10.1,
+§1.11.7); what is left apart is in §4.17.
 
 Contents
 
@@ -187,14 +188,12 @@ Every Pine variable lives in an object keyed by a generated name:
 | `var x = …` / `varip x = …` | `$.var.glb1_x = $.initVar($.var.glb1_x, …[, true])` | varip sets `series.varip` |
 | `type T` | `$.const.glb1_T = $.init($.const.glb1_T, Type({...}, "T"))` | |
 | `enum E` | `$.let.glb1_E = $.init($.let.glb1_E, {up: 'Up', down: 'down'})` | members are their **titles** (§1.8) |
-| declaration in a statement block (`if`, `for`, `while`, `once` statements, the arms of a `switch` statement without discriminant; the `then`/`else` branches of an if-expression that initialises a declaration, which is lowered to an `if` statement) | `$.let.if2_t`, `$.let.for1_x`, `$.var.for1_c`, … | its own slot, distinct from a same-named global (a block local may shadow an outer name) |
-| declaration in an arm of a `switch` statement **with** a discriminant (an IIFE whose value is discarded) | `$.let.glb1_t`: a slot of the **enclosing** block, by name | every arm (and every such switch) declaring `t` in that block shares the slot (§4 T65) |
-| declaration inside an IIFE (a `switch` used as a value, an if-expression with statements in any other position, the `else if` part of a declaration's if-expression, a loop used as a value, and every block nested in them) | **plain JavaScript `let`**, no series | `t[1]` there reads `undefined`; named in a history offset `t` is `undefined` too (§4 T7, T60) |
+| declaration in a block (all are statements, §1.10.1) | `$.let.if2_t`, `$.let.for1_x`, `$.var.for1_c`, … | its own slot, distinct from a same-named global (a block local may shadow an outer name) |
 | declaration in a function | `$$.let.fn1_x`, `$$.var.fn1_c`, block inside a function `$$.let.if2_t` | `$$ = $.peekCtx()`, one frame per call path |
 | function parameter | `x = $.stockFunctionParameter($$, k, x)` → `$$.let["$argument_k"]` | §1.6 |
 | tuple declaration `[a, b] = f()` | `$.let.glb1_temp_1 = $.init(…, $.toTuple(f(), 2))`, then `$.let.glb1_a = $.init(…, $.get(temp_1, 0)[0])` | the tuple itself is a slot |
 | expression record `(e)[n]`, call argument `f(e)` | `const pN = $.param(e, undefined, 'pN')` → `$.params.pN` (array) | inside a function the key is `$$.id + 'pN'` but the array still lives in the **global** `$.params` |
-| `for i = a to b` counter, `for x in xs` element | **plain JavaScript `let`/`const`**, no series | `i[1]` is JavaScript `undefined` (§4 T7) |
+| `for i = a to b` counter, `for x in xs` element | **plain JavaScript `let`/`const`**, no series | `i[1]` is CE10070 (§4 T59) |
 
 Names are `${scopeType}${scopeCount}_${name}` (`PTS/transpiler/analysis/ScopeManager.ts:555-568`).
 The counts are per scope type over the whole script, so every lexical
@@ -307,10 +306,8 @@ Rules (`PTS/transpiler/transformers/ExpressionTransformer.ts`,
    for a `var` instance or a parameter, a record of `b.c` hoisted to the
    function's or script's top-level statement (`udtFieldHistory`,
    `ExpressionTransformer.ts:222-260`).
-8. Switch bodies, loop-value bodies and if-expressions with statement
-   branches (except when they initialise a declaration, which is lowered to an
-   `if` statement assigning the variable, §1.10) become IIFEs with their own
-   hoisting scope; they run only when selected.
+8. Blocks with a value are statements before the code is generated (§1.10.1);
+   what they hoist runs only when their branch does.
 9. Dead-code removal (§1.11.4) runs after all this and may delete any of the
    hoisted statements whose value no output needs.
 
@@ -399,12 +396,12 @@ fuzzer; implemented in `pine-sema/src/func.rs`):
 - **Return value** of the last statement: an expression is returned; a
   declaration or an assignment (`:=`, `+=`, `var`) runs and returns
   `$.get(x, 0)`; an `if` statement returns from each branch the same way
-  (an assignment in a branch: `$.set(x, v); return $.get(x, 0)`) and falls
-  off (NaN) without `else`; a `switch` is the value IIFE; a tuple literal is
-  `[[a, b]]`; a loop is the `__loopValue` slot (T76). A bare built-in
-  series is read (`return $.get(close, 0)`). The branch returns of a
-  function's last `if` are transformed differently from the top-level
-  `return` (T74, T78).
+  (an assignment in a branch: `$.set(x, v); return $.get(x, 0)`) and gives
+  na without `else`; a tuple literal is `[[a, b]]`; a `switch` or a loop is
+  written out as statements (§1.10.1). A bare built-in series is read
+  (`return $.get(close, 0)`). An expression with a past or a call in a `?:`,
+  an `and` or an `or` is a variable of its own first, so its past counts
+  every turn of the function.
 - **Captures** (`stockScopeFunctionHistory`) rewrite only `$.get(X, n)`
   and `$.param(X, n)` (callee object `$`): `math.abs(g[1])` (`math.param`)
   and `na(g[1])` read the global's real history. `bar_index` is captured
@@ -698,34 +695,46 @@ differs is how it is *seen*:
 
 ### 1.10 Control flow
 
-What PineTS's code generator writes (`generateIfStatementWithAssignment`,
-`generateIIFEIfBlock`, `generateSwitchExpression`, `generateSwitchAsIfElse`,
-`generateLoopAsExpression`, the site's `rangeHeader` and
-`writeNaForMissingDefault` patches, `web/pine-execution-build.ts:425-470`),
+What PineTS's code generator writes for statements (the site's `rangeHeader`,
+`web/pine-execution-build.ts:425-470`; blocks with a value are statements by then, §1.10.1),
 then what the transformer makes of it; every row was probed with
 `pine-rs/tools/dump-transpiled.mjs` (M2 phase 3) and is implemented in
 `pine-sema/src/control.rs`.
 
 | Construct | Generated | Value / semantics |
 |---|---|---|
-| `if` statement | JS `if (test)`; test by truthiness (`__gt` etc. give booleans), its calls hoisted ahead of the `if` | blocks get their own slots (`if2_x`, `els1_x`). `else if c2` is `else { <c2's prelude>; if (c2) … }`, except history records of `c2` (`(e)[n]`), which go ahead of the whole statement (§1.5 rule 5); among an IIFE's locals the whole prelude does (§4 T169) |
-| if-expression of one expression per branch | `test ? a : b` (`needsIIFE` false: no branch has more than one statement or an `if`/`for`/`while`) | lazy branches, wrapped reads (`$.get(close, 0)`). **No `else` → `null`** (`c + 1` is `1`; plotted, `null` is unbound: `undefined`, T63), except a bool consequent → `false` (`pine-booleans.ts:667-668`) and carry-if (below). A string-typed one writes literal `na` branches `""`. `else if` nests another `?:` (or an IIFE). A one-statement branch that is a declaration or an assignment is not a value (`c ? (b = 1) : 2` → sandbox error, T62) |
-| if-expression with statements, as a plain declaration's value | `let x;` → `$.init(x, NaN)`, then `if (c) {…; x = v} else {…; x = w}` | branch blocks are slots (`if2_t`, `els1_t`). A branch ending in an expression assigns it; one ending in an `if` statement assigns in that `if`'s branches (`generateNestedIfWithAssignments`, nothing when it has no `else`); one ending otherwise assigns nothing (`x` stays NaN). **No `else` assigns `false`, whatever the type.** **`else if` assigns the value of the rest of the chain, an IIFE** (its locals are JS lets) or a `?:`. A branch ending in `b := v` is `x = b = v`: sandbox error `Undeclared identifier "b"` (T62). Not recorded for `isStringVariable` |
-| the same with `var x = if …` | `$.var.x = undefined` on every bar, then the same `if` | `x` is never a series: every read is `undefined`, the assignments do nothing (T66) |
-| if-expression with statements elsewhere (`:=`, a switch arm's or an IIFE's value, the `else if` above, a tuple) | IIFE `(() => { if (c) {…; return v} else {…; return w} })()` | locals (and those of blocks nested in them) are JS `let`s (T7). No `else` returns **`false`**. A branch ending in an `if` statement returns from its branches and otherwise falls off (`undefined`). In `return`, a bare built-in series (`return close`, also as a `?:` branch) is the series object (T61) |
-| carry-if | `x = if c ⏎ v` (plain declaration, one expression, no `else`, type int/float/bool declared or inferred) and some `x[k]`, literal `k > 0`, later | lowered to `var x = na` (or `false`) + `if (c) x := v`: **keeps the previous value** when `c` is false (`pine-booleans.ts:570-631`, `pine-execution-build.ts:437-446`) |
-| `x = switch …` (a value) | IIFE; the hoisted parts of the discriminant **and of every arm's test** first, then `switch (d) { case t: {…; return v} … }` or `if (t1) {…} else if …` | strict `===` against the discriminant, NaN never matches; tests evaluated in order up to the match. An arm ending in an expression returns it; in `x := v` returns `$.set(…)` (`undefined`); in an `if` statement returns from its branches then `null`; in anything else returns `null` (a trailing loop is rewritten by `_valueOfTrailingLoop`). Arm locals are JS lets. **No default arm**: `false` when every arm's value is a bool (`_stockBooleanSwitch`), `""` when every arm's value is a string (or colour) literal, na otherwise |
-| `switch d` as a statement | the same IIFE, its value discarded | **arm declarations are slots of the enclosing block, shared by name** across arms and switches (`$.let.glb1_t`) — inside an IIFE (a loop value's body) they are JS lets; **built-in series in the discriminant and the arm tests stay series objects** inside operators (`switch bar_index % 3` → `Series % 3`, the current value through `toPrimitive`; `close + 1` → `"[object Object]1"`; `close * 1` → a raw product) (T65) |
-| `switch` (no discriminant) as a statement | a plain `if`/`else if`/`else` chain (`generateSwitchAsIfElse`) | arms are blocks with slots, like `if` statements |
+| `if` statement | JS `if (test)`; test by truthiness (`__gt` etc. give booleans), its calls hoisted ahead of the `if` | blocks get their own slots (`if2_x`, `els1_x`). `else if c2` is `else { <c2's prelude>; if (c2) … }`, except history records of `c2` (`(e)[n]`), which go ahead of the whole statement (§1.5 rule 5) |
 | `for i = a to b [by s]` | `for (let i = a, [__for_read$N = () => b,] __for_up = i <= b, [__for_step$N = $.stockLoopStep(s)]; up ? i <= b : i >= b; up ? i += s : i -= s)` (`i++`/`i--` without `by`) | evaluation order: `a`, `b` (direction), `s`; `b` re-evaluated before **every** test when it is not an identifier or a literal, and an identifier is re-read (iterations + 2 evaluations); direction fixed once; **native** comparisons in the header (no tolerance, NaN → false); calls inline; `s <= 0` throws `Error on bar N: 'step' in loop must be greater than zero.`, a NaN step runs once; `i` is a JS local (`pine-execution-build.ts:450-466`) |
 | `for x in coll`, `for [i, x] in coll` | `for (const x of $.iter(coll))`, `$.entries(coll)` | live iteration over the JS array / Map; a matrix yields rows lazily (`pine-execution-build.ts:597-613`); M2 phase 5 |
 | `while c` | JS `while` | in `c`, **`<`, `<=`, `>`, `>=` are native, `==`/`!=` the engine's** (tolerance, `__eq`/`__neq`), `and`/`or`/`not` as everywhere; calls inline (not hoisted) |
-| loop as a value | IIFE, `let __result = NaN`; a body ending in an expression statement gets `__result = <it>` | zero iterations → NaN; a `break` before the tail keeps the previous iteration's value; a body ending in `t := v` on one of its own locals is `__result = t = v`; on anything else, sandbox error `Undeclared identifier "s"` (T62); a body ending otherwise leaves `__result` NaN. Body declarations are JS lets |
-| `var x = <loop>` | `$.stockInitializedLoop(x) \|\| $.stockInitLoopResult(x, (() => {…; _$0 = {value: <tail>}; break; …; return _$0})(), varip)` | the first iteration reaching the tail gives the value; no value → slot NaN, **pending**: the initialiser runs again on later bars until it yields one or `x` is assigned (`$.set` clears it); once resolved, the loop never runs again (`pine-execution-build.ts:614-636, 893-944`) |
-| `break`, `continue` | native | not across an IIFE |
+| `break`, `continue` | native | |
 | `once` | `var __once_N = false; if (!__once_N) { __once_N := true; … }` | PineTS syntax, not TradingView's |
-| `[a, b] = <if/switch>` | `{ $.let.glb1_temp_N = $.init(…, $.toTuple(<value>, 2)); $.let.glb1_a = $.init(…, $.get(temp, 0)[0]); … }` | a tuple literal on the right is a syntax error; an else-less branch (`null`) or any non-array value gives `[NaN, NaN]` (T23); a bare built-in in a tuple literal is the series object, read by `$.init` |
 | loop time limit | `let g = $.stockLoopDeadline()` before the loop (now + 500 ms), `$.stockCheckLoop(g)` at the start of each iteration and once after the loop | throws `Loop is too long (> 500 ms)` (no `Error on bar`); the clock excludes host-read waits and secondary-context time (`pine-execution-build.ts:1-7, 548-583`). No iteration cap. **Not deterministic** (§5.1) |
+
+#### 1.10.1 Blocks with a value (`pine-value-blocks.ts`, M7)
+
+PineTS writes an `if`, a `switch` or a loop with a value as a function called in place, where a `var` is a JavaScript
+variable and a variable has no past. Since `18361338` every such block is written out as statements before the
+code is generated, by rules tried on TradingView (2026-12-25 and 26); `pine-sema/src/blocks.rs` does the same on
+the syntax tree, behind the checks and ahead of the lowering, so the lowering meets statements only.
+
+| Written | Becomes |
+|---|---|
+| `x = if`, `switch`, loop | `x = na` (`false` for a bool, `""` for a text: `markEmpty`, `Front::boolean_blocks` and `text_blocks`, noted on the last `else if` where each branch is one expression), then the block, whose branches end in `x := v`. An `if` of one expression a branch stays a `?:` |
+| the same where the past of an `if` without a last `else` is read | a `var`: T5. An inner `if` that runs no branch gives na |
+| `x := `, `x += `, `t.v := ` of a block | the block, the assignment at the end of its branches (na, `false` or `""` where none runs); of a loop first into a variable |
+| `[a, b] = ` of a block or of a `?:` | `a = na`, `b = na`, then the block; a branch's tuple one by one, a call's taken apart first |
+| `var x = ` of a block or of what does something (T21) | `var first = true`, `var x = na`, `if first`: the block, whose branches end in `first := false` and `x := v`. No branch of a `switch` or of an inner `if`: na, taken as well. An outer `if` without a last `else` that does not hold is tried again on the next bar |
+| `var x = ` of a loop | the same with `first := false`, `break` at the end of the turn: the first whole turn alone runs, the loops in it to their ends. A turn that `break` leaves is no whole one: the next bar tries again; `continue` goes on to the next turn |
+| the end of a function | where a branch gives more than a name, a literal or a call: a variable, the block, the variable (for tuples one of each part; `Widths` knows how many a function gives). Else the branches return, those of a bool or a text with the `else` they lack |
+| `switch` | `if` … `else if`, the discriminant in a variable (but for a name or a literal), compared with `==` |
+| the last statement of a branch | an expression, what an assignment (of a field too) or a declaration sets, the branches of an `if`, the turns of a loop; else nothing |
+
+A turn that `break` or `continue` leaves gives nothing, so the value of the one before stays; one whose last `if` runs no
+branch gives na. `Pasts` in the same file writes the pasts that are those of a value: `(x[1])[1]`,
+`timenow[1]`, `timeframe.*[1]`, `syminfo.*[1]`, in a function `barstate.*[1]` and `session.*[1]` (a variable at the
+function's start: the past counts its turns, not those of a branch) and the past of a chart's variable that is
+itself an argument of `math.*`, `ta.*`, `str.*`, `color.*`, `array.*`, `matrix.*`, `map.*` (the function's own turns count).
 
 ### 1.11 The compile-time front end: checks and rewrites
 
@@ -820,15 +829,12 @@ Probed in M2 phase 3 (implemented for phases 1–3 in `pine-sema/src/dead.rs`):
 liveness is a fixpoint over readers — a declaration read only by a dead one
 is dead too; a dead `t = s + s` inside a live loop is removed (no string
 error); a dead loop is removed with its `'step' … greater than zero` error
-and its time-out; an unused declaration whose value is an IIFE (a switch, an
-if-expression with statements, a loop value) is **kept** (the IIFE call is
-an effect), and the IIFE is not looked into: every statement in it stays,
-and everything it reads anywhere is read (a dead `var` inside a switch
-statement's arm still exists); a statement holding `$.stockHistoryOffset`
-is kept (`y = s[-1]` unused still throws RE10008); `break`/`continue` are
-live when their loop is (they do not make it live) and keep their enclosing
-`if`s. `$.init($.let.x, v)`/`$.initVar`/`stockInitializedLoop` read `x` itself, so a kept initialiser (an IIFE value) keeps every `x := …` (probe: `x = switch …` unused, `x := s + s` still fails). Only statement units are pruned (`removeUnusedPineCode`: the
-script body, blocks, loop bodies).
+and its time-out; a block with a value is statements like any other (M7: an
+unused `x = switch …` goes, with what only it reads); a statement holding
+`$.stockHistoryOffset` is kept (`y = s[-1]` unused still throws RE10008);
+`break`/`continue` are live when their loop is (they do not make it live)
+and keep their enclosing `if`s. Only statement units are pruned
+(`removeUnusedPineCode`: the script body, blocks, loop bodies).
 
 Extended in M2 phase 7 (`dead.rs`, `outputs::has_effect`): every `label.*`
 call is an effect, the getters included (`label.get_x(lb)` unused stays;
@@ -862,6 +868,47 @@ dropped; its compile diagnostics remain.
 - Plot budget: counted per written call site, dead code included
   (`pine-plot-budget.ts:5-31`); above 64 → `RE10140 · The script creates too
   many plots (N). The limit is 64.` before the first bar.
+
+#### 1.11.7 The compiler errors of TradingView (`pine-calls.ts`, M7)
+
+What the transpiler takes as written and TradingView does not: `front/calls.rs`, on the linked tree, behind the
+checks of types and ahead of the choice of the overloads. All of them are `PineTypeError`s with a place and a code
+(`testdata/pine-tv-taiwan-call-errors-20261225.json`: 150 scripts and what TradingView says of each).
+
+- **How many values** an expression gives (`shape`): a tuple's types, one value, or nothing known. A function is read
+  with the types of its arguments, its last statement gives the shape (an `if` or a `switch` that of its branches where
+  they agree); the variable the parser makes for a loop's value has no place and is no value.
+  `[a, b] = …` of one value is CE10172, of another number of values CE10239, of branches of several sizes
+  CE10235; a tuple given to a variable is CE10092, assigned CE10173 (where the variable has a type), given to a parameter
+  CE10066, plotted CE10123.
+- **The arguments of a function of the script or a library** that is declared once: too many CE10115, a name it has
+  not CE10120, one it needs CE10165, a scalar of another type CE10123 (an int is a float). An imported call is named as
+  it is written (`alias.name`), also within a type's text. What is written in a library is not looked at again
+  (`Node::library`): it was when the library was read.
+- **Methods** (CE10271): of a scalar only the script's own; of an object also `copy`; of a collection or a drawing the
+  built-in ones, whatever it is of. A receiver spelled like a namespace is the namespace.
+- **The history of a constant** is CE10167 (`5[1]`, `color.red[1]`, `E.a[1]`), of a field of a variable CE10290
+  (`t.v[1]`; `(t[1]).v` is meant), an unknown field CE10198, an unknown argument of the declaration CE10120, a field's
+  default that is a variable CE10132. The parser refuses a default that is a call, an operator or a history.
+- **`x = na`** without a type is CE10097 at the statement's start, an `if` or a `switch` whose branches all give na
+  too, and a name that every tuple of a `switch` or of a request gives na (at the name); a function that gives na, alone
+  or in every branch, is CE10096, one that gives it in a tuple CE10097. One without types for its parameters is read
+  only where something calls it.
+- **A drawing's or a collection's function without the one it works on** is CE10165 (`label.get_y()`, also where a
+  variable is named `label`), with a scalar there CE10123.
+- **The past of a loop's counter or element** is CE10070; a copy of it (`j = i`) has one.
+- Types are those of `overloads.rs` (`Overloads::value_type`) with one difference (`certain`): a value that comes from
+  a `ta.*` whose type follows its source has none, where the table says float.
+- The elements of a `for … in` have the types of the collection (`bind_elements`): the index an int, a matrix's rows
+  arrays, a map's pairs its two types; so they choose an overload.
+
+#### 1.11.8 Variables named like a built-in one (`pine-shadows.ts`, M7)
+
+`close = high - low` in a function, a counter `time`: Pine keeps both, the built-in outside the variable's scope. The
+JavaScript engine has one name, so the variable gets one of its own (`close$own`) where the script or a library reads the
+built-in anywhere; `front/shadows.rs` renames in the tree and gives the places, `lib.rs` (`spelled`) renames there in the syntax
+tree. A declaration behind a use of the built-in, by the script itself, is CE10190. Parameters keep their
+names. A function of a library reads the built-in though the script has a variable of that name.
 
 ### 1.12 The output model and what the host reads
 
@@ -1466,11 +1513,11 @@ catalogue in `pine-std`. Built-in implementations do not depend on sema.
 pub enum Value {
     Num(f64),          // int and float alike; na is Num(NaN)
     Bool(bool),
-    Str(JsStr),        // Rc<[u16]>-backed, UTF-16 semantics (length, substring, limits)
+    Str(JsStr),        // one pointer to the text and its UTF-16 length
     Undef,             // JavaScript undefined (a few escapes, §4 T7)
     Null,              // JavaScript null (resolved drawing arguments)
     Obj(ObjRef),       // Rc<RefCell<Object>>: UDT, array, map, matrix, label, line, …
-    Tuple(Rc<[Value]>),// a function's [[a, b]] / a request tuple
+    Tuple(Tuple),      // a function's [[a, b]] / a request tuple, one pointer
 }
 ```
 
@@ -1544,7 +1591,6 @@ pub enum Expr {
     Unary(..), Binary { op: BinOp, l, r },          // op already PineTS's: Mul = stockPineMultiply, …
     Logical { and: bool, l, r },                    // lazy, JS value semantics
     Cond { test, then, otherwise },                 // lazy branches
-    Block(Body, ResultSlot),                        // an IIFE (if/switch/loop value)
     CallUser { func: FuncId, site: CallSiteId, args: Vec<ExprId> },
     CallBuiltin { f: BuiltinId, site: Option<StateSiteId>, args: Vec<Arg> },
     Field { obj, field: FieldId, guard: Option<Str> }, // stockObjectReceiver when guarded
@@ -1562,8 +1608,8 @@ pub struct SeriesRef { pub slot: SlotId, pub offset: i32 }  // slot in the curre
   operands keep their calls inside the expression tree. A record's `Step`
   carries the identity the JavaScript engine uses (`pN` and its frame), so
   traces line up (§3).
-- **Statement granularity** is that of the generated JavaScript, including the
-  IIFEs: an if-expression is `Expr::Block`, not a statement-level `If`.
+- **Statement granularity** is that of the generated JavaScript; blocks with a
+  value are statements (§1.10.1).
 
 Why a tree-walking interpreter over this IR, not bytecode or a JIT:
 
@@ -1658,7 +1704,7 @@ place (`nz(i[1])`, `math.abs(i[1])`, `Expr::Record`) and hoisted ones
 `beforeStart` is computed at each read from the value just written
 (`typedSeries`). The built-in series read the host's bars directly.
 Typed rings (`F64Ring`, `BoolRing`) and the lazy carry of §2.5 are left
-for when profiling asks for them.
+for when profiling asks for them. Since M8 the layout is that of §2.12.1.
 
 ### 2.7 Built-in call sites and their state
 
@@ -1760,6 +1806,96 @@ design leaves room for it:
 | `barstate.isnew`, `isrealtime`, `isconfirmed` per tick; `fixnan`/`timeframe.change` commit on confirmed ticks | `Barstate.ts`, `pine-realtime-build.ts` | `BarContext { confirmed, live, tick }` passed to built-ins |
 | Same-bar recomputation of built-in states | §1.7 bar protocol | already the static rule (recompute from the committed part) |
 | `calc_on_every_tick`, strategies on ticks, `request.*` updates | `pine-realtime-build.ts:76-331` | out of scope |
+
+### 2.12 Speed (M8)
+
+The aim: the notification service runs one script on some 2,000 stocks, and a large rule took
+16.4 s a stock, most of it in the slices of its requests on 48,000 one-minute bars. Nothing here
+changes a value, an error text or the order of the reads: the executable of `62f2ad37`
+(`b6541db2cacc`) and this one are compared in `tools/README.md`.
+
+#### 2.12.1 Values, errors, stores
+
+- `Value` is two words and so is `Result<Value, RunError>` (a compile-time assertion): it
+  travels in registers. A text, a tuple and an error are one pointer each (`JsStr`, `Tuple`,
+  `RunError(Box<Failure>)`).
+- `Store`: the current value lies in the store, the `history` values before it in a ring that
+  grows to its size. It is `undefined` where there is no series, so a read of now asks nothing
+  else. Only stores with a past are carried at a bar's end (`Vm::carried`): a store without one is
+  read at 0 alone, and there the carry changed nothing.
+- The stores of the script and of every frame lie in one vector, those of a frame side by side
+  (`Frame`, `Place`); so do the states of `ta.*`. The callee of a call path is found in a table by
+  the number of the call (`Calls`), not by a hash.
+
+#### 2.12.2 The interpreter
+
+- The few arguments of a built-in lie on the machine's stack, those of a user function and of a
+  wide call on one of the VM's own (`few_args`, `push_args`: after an error it is as before).
+- `eval` handles the smallest expressions on the spot; what is common is in `eval_more`, each of
+  the rest in a function of its own, so that a step down the tree takes little stack.
+  `truth` gives a condition as a `bool`.
+- Two numbers go through `ops::numbers`; a test compares it with the way of two values for every
+  operator and every kind of number.
+- A field of an object of the very type is read by its place (the names are the same pointer);
+  the size and an element of an array that is no slice are read in place, all else by the built-in.
+- An input whose arguments are constants is asked once a run. A tuple nothing holds any more leaves
+  its memory to the next.
+- A loop's time limit (T57) is looked at with the clock as last read: when a loop begins, at every
+  sixty-fourth turn of whatever loop, and behind every loop. A loop that took longer and ends is
+  stopped as before; one that is left by a `return` may go on for up to 63 turns more than it did.
+
+#### 2.12.3 Calls that do the same (`pine-sema/src/same.rs`)
+
+Rules call the same average or the same state in several places, and a slice runs all of them on
+every bar. A later call takes the value of an earlier one (`Program::same`, `Vm::values`) where it
+is proved that both do the same on every bar. A call path is a state of its own (§1.6), and what a
+function gives follows from its state, its arguments, the outer variables it reads and the bar; so
+two paths of one function that are called once on every bar from the first, each time with the same
+arguments and outer variables, have the same state and give the same.
+
+The proof numbers the values (`Walk`): it follows the slice as it runs on a bar, into every function
+called on each, and gives an expression a number made of its operation and the numbers of its parts.
+A variable has the number of its last value; one written in a block gets a new number behind it.
+What is not proved is called as before:
+
+| Not merged | Why |
+|---|---|
+| in a branch, a loop, the right side of `and`/`or`, a branch of `?:`, the start of a `var`, behind a `return` in a block | not once on every bar |
+| an argument, an outer variable or a result that may be an object (`Objects`) | its content may change between the calls; a result would be shared |
+| a function that makes a request or asks for data, logs, reads an input or the strategy, draws random numbers, reads what all paths share (`ta.obv`) | more than its arguments decides, or something else sees it |
+
+An error of the earlier call ends the run before the later one is reached, so its text and place are
+the same. The later call has no frame; when it takes the value, the VM asserts that it is of this very
+bar. Only slices are treated so: the chart's run is short, and its frames are in the L2 trace.
+`--keep-calls` turns it off, so every comparison of the two ways (`fuzz-m3.mjs`) checks it.
+
+#### 2.12.4 Calls that cannot fail (`fallible.rs`, DESIGN-M3 §M8.5.3)
+
+A call kept for its errors alone goes where it is proved to have none. Added: `ta.percentrank`, the
+two `ta.percentile_*`, `mode`, `rci`, `cog`, `cmo`, `tsi`, `hma`, `alma`, `dmi`, `sar`, `pivothigh`,
+`pivotlow`, `valuewhen`, `supertrend`, for lengths known to be whole numbers from 1 to 5000, other
+numbers known, and the factor of `supertrend` above 0. Those that fail at all do so for other lengths
+and factors only; with any other the call stays.
+
+#### 2.12.5 Small expressions as one node (`pine-sema/src/short.rs`)
+
+The last step of the compiler writes a variable, a variable or a price a literal number of bars back,
+and an operation on two variables, prices or numbers as one node (`Expr::Now`, `Back`, `Price`,
+`Two`). No analysis comes behind it; `Options::short` leaves it out where a program is looked at
+(`--ir`, `__ir`, `pine_sema::readable`).
+
+#### 2.12.6 One process for many stocks
+
+The host keeps the program it compiled last. The next `execute` with the same text takes it, once the
+libraries, which are asked for as always, are the same too; what is compiled depends on nothing else
+(the settings of a run are refused, the options are those of the process: whoever adds settings adds
+them to what is compared). A program holds no object a run could change (`holds_no_object`), and
+everything of a run is made anew.
+
+`done` says whether the process may take another stock: `"reusable": true`, unless more than 512 MB
+are still in use. After an error, a time-out or the end of the process its host starts another, as
+before. The memory limit counts from what was in use when the run began, but for the program
+(`memory::begin`), as in a process of its own. `tools/reuse.mjs` compares the two ways.
 
 ---
 
@@ -2371,6 +2507,46 @@ skipped with a reason, and the skip count is reported per phase.
   All of these run in JavaScript with a value that is not what the script says (a series where a number is meant, the text of a
   function, `undefined`), or need its exact order of hoisting: each is a trap to copy for a handful of scripts.
 
+### M7: what TradingView says of it
+
+- **Done (2026-12-26).** The compiler errors (§1.11.7) and the names (§1.11.8) of `pine-calls.ts` and
+  `pine-shadows.ts`; blocks with a value, first values and pasts as on TradingView (§1.10.1), in both engines at once:
+  the comparison found what the JavaScript engine did otherwise, TradingView was asked, both follow it. The traps marked
+  "Gone (M7)" in §4 were copies of the old behaviour.
+- With them went the raw series, the bare objects, the double walk of a `return`, JavaScript locals, the counts of trades
+  as objects, and in the VM `Block`, `StrictEq`, `AssignLocal`, `SetSlot`, `InitVarLoop`, `InitVarThunk` and `Destroy`: a value has no form
+  of its own by where it is written.
+- Taken now: named arguments of methods, calls of `ta.*`, drawings, `strategy.*` and pasts in the header of a loop, a
+  counter named like a variable, a declaration that reads the outer variable of its name, a built-in value itself as an
+  operand or an offset, `(x[1])[1]`, drawings in what a `var` starts with, the field of a field of a call as an
+  argument, `make().items.get(0).v.push(1)`, `array.from(…).get(0).v`, a script's method named like a collection's (the built-in one is called where the
+  script's cannot take the arguments: `own_method_takes`, grid `overlaps`), a function whose last loop,
+  `switch` or `?:` gives tuples or calls a function that does.
+- Verification: `testdata/pine-tv-taiwan-value-blocks-20261226.json` (`tools/value-blocks.mjs`,
+  `pine-host/tests/tradingview.rs`), `testdata/pine-tv-taiwan-call-errors-20261225.json`, `tools/grid-m7.mjs` (seventeen
+  families), `pine-host/tests/m7-cases.txt`. Results in `tools/README.md`.
+- Refused of the generators' scripts: 36 to 39 of 1,600 (seeds 779555 and 779556, a hundred of each of the sixteen):
+  values of the wrong type that TradingView would refuse too, the past of coming events, requests whose locals share
+  their names, a request of a computed past in the condition of an `else if`. New: a request in the condition of a loop
+  with a value whose operand the loop changes, which is a statement now (T234).
+- The last round (`tools/README.md`): some 117,000 runs of the generators' and grids' scripts, the corpus (1,236 of
+  1,237 scripts supported) and TradingView's own results. Three kinds of difference are left, four runs: T214 (since
+  M4), T272 and T274; and one slice with a return nobody uses (since M6).
+- The comparison of both engines does not show what both do worse than before: M6 against M7, the JavaScript engine of
+  before against that of now found four such (`README.md`).
+- Known differences between the engines: §4.17.
+
+### M8: speed
+
+- **Done (2026-12-26).** What was done and why it is safe: §2.12. In the order it was measured on a large rule
+  of a member (170 daily bars, 48,000 one-minute bars, by the coordinator): arguments without a `Vec`, small errors and
+  values, the stores and the ways of numbers, calls that do the same, calls that cannot fail, one process for
+  many stocks, small expressions as one node.
+- Verification: `pine-host/tests/m8-cases.txt`, `tools/grid-m8.mjs`, `tools/reuse.mjs`, the executable of before against
+  this one. Results in `tools/README.md`.
+- Left: one run for several requests on the same bars (DESIGN-M3 §M8.5.2); the bars from the website's host as columns
+  (`tools/columns.cjs`, which the host takes already).
+
 ### Phase 9: market scale
 
 - The user's rules that use no `request.*` on every stock and date of a
@@ -2395,10 +2571,10 @@ entry should cite its number.
 | T1 | **Re-association.** A right operand of the same precedence is not parenthesised for `+` and `*`: `a + (b + c)` → `(a + b) + c`, `a + (b - c)` → `(a + b) - c`, `a * (b * c)` → `(a * b) * c`, `a * (b / c)` → `(a * b) / c`. `-`, `/`, `%` (and `%` under `*`) keep their parentheses. Lower the AST the same way before anything else. Probe. | `PTS/transpiler/pineToJS/codegen.ts:1578-1590`; `pine-direction-build.ts:86-87` |
 | T2 | `*` is `pine_multiply` (finite overflow → NaN); `*=` is a raw product (→ ±Inf). | `pine-execution-build.ts:475-488` |
 | T3 | Comparisons: tolerance `abs(a-b) <= 1e-10` (inclusive); `Inf == Inf` is false; v6 na operand → `false`, or `false` substituted when the other side is a boolean; non-numbers compare with `===`. **Native** comparisons (no tolerance) in `while` conditions, the arguments of the calls there included (`while n < nz(a > b ? 5 : 7)`; `==` and `!=` are not native there), in `switch` arm matching (`===`) and inside the built-ins (crossover etc.). The bounds and the step of a `for` compare as elsewhere: `for i = 0 to a > b ? 3 : 7` with `a = 0.1 + 0.2`, `b = 0.3` runs to 7. Until M4 the Rust engine took them for native: wrong values for nearly equal numbers. | `pine-execution-build.ts:96-118`; `MainTransformer.ts:180-203`; `grid-m4a.mjs` "header" |
-| T4 | Else-less if-expressions: simple branches → **`null`** (acts as 0 in arithmetic, na for `na()`, null when plotted); statement branches → **`false`** for any type; bool type → `false`; string branches that are literally `na` → `""`. | `pine-booleans.ts:667-676`; `codegen.ts:962-975, 1150-1160, 1274-1283, 1363-1372`; probes |
-| T5 | **Carry-if**: `x = if c ⏎ v` (no else, int/float/bool) with any `x[k]`, literal `k > 0`, becomes `var x = na/false; if c: x := v` and keeps its last value. | `pine-booleans.ts:570-631`; `pine-execution-build.ts:437-446` |
+| T4 | **Gone (M7).** An `if` without an `else`: na where no branch runs, `false` for a bool, `""` for a text, one expression or many statements (§1.10.1). A literal `na` branch of a text is still written `""` (T45). | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
+| T5 | **Carry-if**, wider than before (M7): a plain declaration of an `if` without a last `else`, of one expression or of statements, `else if`s too, of type int, float, bool, string or colour, whose past is read with a literal offset above 0, is a `var` and keeps its last value where no branch runs. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
 | T6 | `and`/`or` return JavaScript operand values (`NaN && x` is NaN), not booleans; right operand lazy in v6. | `LazyOperandPass.ts:95-100` |
-| T7 | **History of a JavaScript local.** `for` counters and `for … in` elements are JS locals: `i[n]` is `i[n]` on a number → `undefined` (probe: `s += i[1] + f(close)` plots na). Locals declared inside IIFE bodies (switch value arms, if-expressions with statements outside a declaration, loop values, and every block nested in them) are JS `let`s and `t[n]` reads `$.get($.let.t, n)` → `undefined` (probe). `$.get(scalar, n)` returns the scalar and ignores `n`. **As a call argument** `x[n]` of a local is a record instead (T59). **Named inside a history offset** (`v[i]`, `v[t - 1]`) in an IIFE, a local is `$.get($.let.i, 0)` → `undefined` → offset 0 (T60); in a statement loop or a switch statement's arm the counter is itself. A tagged (dynamic) offset on a statement loop's counter is a computed member: sandbox error. | `ScopeManager.ts:585-597`; `Context.class.ts:858-887`; probes |
+| T7 | **Gone (M7).** The variables a block declares have a past like any other. That of a loop's own counter or element is CE10070. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
 | T8 | `int` is a double: `/` fractional in v6, `int()` truncates, `1` and `1.0` print the same, overflow follows doubles. | `PTS/transpiler/index.ts:186-188` |
 | T9 | **Enums are their title strings** (`Dir.up` is `"Up"`); members with equal titles are equal; `str.tostring` prints the title. | `parser.ts:733-776`; probe |
 | T10 | **No 10-decimal rounding anywhere.** Upstream PineTS rounds `precision()` results, `$.set`, function returns and `ta.sma`; the site removed all of it (the TS source is misleading here). | `pine-math-build.ts:20-21`; `pine-execution-build.ts:468-472, 639-640` |
@@ -2417,7 +2593,7 @@ entry should cite its number.
 | T18 | `x[na]` is `x[0]`; fractional offsets truncate; negative offsets and offsets above 5000 (10000 for the built-in price/time series) throw RE10008/RE10007 at run time, also for literals. | `Series.ts:9-24`; `pine-request-rules.ts:229-240`; `pine-execution-build.ts:221-230` |
 | T19 | `$.param` aliases a series argument (no copy): `nz(c1[1])` is a view of `c1`; a computed argument is a record keyed by the site. A string argument is returned as is (no history) except for namespace history reads. | `Context.class.ts:825-850`; `pine-strings-build.ts:72-75` |
 | T20 | `(expr)[n]` records `expr` **eagerly** ahead of the statement, even in a lazy operand; in an `else if` condition, ahead of the whole `if`. Plain calls in lazy operands stay lazy. | `ExpressionTransformer.ts:591-640`; `ScopeManager.ts:652-664` |
-| T21 | `var` initialisers: the hoisted parts (calls, records) run on **every** bar (a `ta.sma` in a `var` initialiser updates its state every bar); only the final value is used once. Drawing constructors in `var` initialisers are thunked (first bar only). A loop initialiser stays *pending* until it yields a value. | `Context.class.ts:752-796`; `pine-execution-build.ts:614-636, 935-944`; probe |
+| T21 | **Gone (M7).** What a `var` starts with is computed once, where its value does or reads something another bar changes (a drawing, a function of the script, a collection) or is a block; else its hoisted parts still run on every bar, which nothing shows. Of a loop the first whole turn alone runs (§1.10.1); without a value the variable is na. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
 | T22 | UDT field history: per-bar instance → the object stored n bars ago *as it is now*; `var` instance → a per-bar record of the field. | `ExpressionTransformer.ts:222-260` |
 | T23 | Tuples from an `if` that produced nothing are `[NaN, …]`, bool slots included (`str.tostring(b)` is `"NaN"`, probe). | `Context.class.ts:680-688` |
 
@@ -2429,7 +2605,7 @@ entry should cite its number.
 | T25 | Parameters are re-bound to per-path series of argument values (`$argument_k`): `x[1]` is the argument at this path's previous bar, carried when the path was not called. | `pine-execution-build.ts:140-145` |
 | T26 | Inside a function, `bar_index[n]`, `global[n]`, `session.isX[n]` with `n ≠ 0` read a **per-path copy captured at function entry** (`stockScopeFunctionHistory`), while `close[n]` reads the real bar history. | `pine-execution-build.ts:813-861` |
 | T27 | Auto-called built-in variables (`ta.tr`, `ta.obv`, …) and their history use literal ids even inside functions: one state shared by all paths. For which are hoisted with a state of their own, and for their history, T188. | `ExpressionTransformer.ts:1495-1530, 541-560` |
-| T28 | A function falling off the end returns NaN (`undefined` → NaN in `$.call`); an IIFE falling off returns `undefined`. | `pine-execution-build.ts:328-339` |
+| T28 | A function falling off the end returns NaN (`undefined` → NaN in `$.call`). | `pine-execution-build.ts:328-339` |
 | T29 | Overloads are renamed and untyped callers cloned per argument signature; with no match the built-in method of the same name wins. | `pine-overloads.ts:85-373` |
 
 ### 4.4 Built-ins
@@ -2483,21 +2659,21 @@ fuzzer (`tools/fuzz-phase23.mjs`); implemented in `pine-sema/src/lower.rs`,
 
 | # | Trap | Source |
 |---|---|---|
-| T58 | **History of a literal or of a history** (`(5)[1]`, `(true)[2]`, `(x[1])[2]`) is a JavaScript member, not a record: as a plain declaration's value it is `$.init(x, lit, k)`, i.e. the literal (or `x[1]`) itself; anywhere else (`var x = …` included) `lit[k]` → `undefined`; a tagged offset (`(5)[-1]`, `(5)[bar_index % 3]`) makes a computed member: the sandbox refuses the program (`dynamic computed member access is not allowed`) when it is compiled, after the constant checks (`prepare` succeeds). `(-5)[1]` (a unary expression) is a record. | probes |
-| T59 | **An argument `x[n]` whose `x` is not a series** (a loop counter, an IIFE local, a literal) depends on the callee's `param`: `nz`/`int`/`float`/`bool` (`$.param`) and `math.*` (`math.param`) **record** the value under the call site's `pN` and read it `n` back (carried every bar, NaN — `false` for a boolean in `$.param` — before the record's start); `na()` and `plot()` (`Series.from(x).get(n)`) give the value at `n = 0` and NaN further back. Not as an argument, `x[n]` is `undefined` (T7). | `Context.class.ts:825-850`; `rH`, `Vi.param`, `da.param` in the bundle |
-| T60 | **An IIFE's local named in a history offset** (`v[i]`, `v[t - 1]` inside a loop value (but one assigned with `:=`, T179) or a switch value (but a function's own, T189), not as a call argument, not inside a lazy operand such as a `?:` branch, and not inside the expression of a `param` record) is written `$.get($.let.i, 0)` → `undefined` → offset 0. As an argument (`nz(v[i])`) the offset is hoisted with `$.param(i)` and is the counter's value; inside a record's expression or a call's argument below its root (`(v[j] * 2)[1]`, `math.abs(v[j] * 2)`, `f(v[j] * 2)`) it is `$.get(j, 0)`, the counter itself (fuzzer, M2 phase 4 re-run of seed 22, script 1536); in a statement loop or a switch statement's arm the counter is itself. The same holds for an IIFE's locals (loop counters, an arm's or a loop body's declarations) anywhere in the argument of a checked collection method that reads a history (`for i13 … ⏎ arr.indexof(i13 % (10 * v1[1]))` in a loop value is `indexof($.get($.let.i13, 0) % …)`, NaN; phase-5 large comparison `seed 5` script 41). | probes; fuzzer |
-| T61 | **A bare built-in series in an IIFE's `return`** (a switch arm `0 => close`, `c ? a : close` in an arm or an if-expression IIFE, a loop value's tail, a tuple literal element, `let k = close`) is the series object. `$.init`/`$.initVar` read its value, so a declaration gets the right number; `$.set` (`x := switch …`) **stores the object**, whose later reads (the carry copies the object) give the *current* bar's value and whose `+` is `"[object Object]…"`; a bare `time`/`time_close` is a `TimeHelper` object even for `$.init`. The Rust engine refuses these assignments. | probes |
-| T62 | **An assignment used as a value** keeps its target a bare JavaScript name: a loop value's last statement `s += 1` (`__result = s = …`), a declaration-form if-expression's branch ending in `b := 1` (`x = b = 1`), a one-statement if-expression branch `b := 1`. Unless the target is a JavaScript local, the sandbox refuses the program: `Undeclared identifier "s"` (compile time, after the constant checks). A switch arm ending in `b := 1` is `return $.set(…)` (fine, `undefined`). | probes; sandbox validator (`fa` errors) |
+| T58 | **Gone (M7).** A literal has no past (CE10167). `(x[1])[1]` is the past of a value: what `x[1]` was the last time this expression ran. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
+| T59 | **Gone (M7).** A loop's counter has no past (CE10070). | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
+| T60 | **Gone (M7).** A block's variable in an offset is itself. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
+| T61 | **Gone (M7).** A price series a branch gives is its value. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
+| T62 | **Gone (M7).** An assignment that ends a branch, an arm, a loop or a function gives what it sets. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
 | T63 | `plot(x)` of `null` (an else-less if-expression's value) or of an array: the argument binder (`sr`, `rx.series`) leaves the series unbound, so the raw point is `undefined` (the model shows null). | bundle `plot.any`; probe |
 | T64 | `nz(x, r)` with a written `r` whose value is `undefined` returns `undefined`: the argument is a record (`$.param`), so `nz`'s default `r = 0` applies only when `r` is missing. | bundle `nz`; probe |
-| T65 | **`switch` statements with a discriminant**: the arms' declarations are slots of the enclosing block shared by name; built-in series inside operators of the discriminant and of the arm tests are series objects (`%`, `-`, `/` and unary `-` give the value; `+` concatenates `"[object Object]"`; `*` is a raw product without the overflow rule; comparisons lose the tolerance). The Rust engine accepts the safe operators only. | probes |
-| T66 | `var x = if c ⏎ <statements>` sets `$.var.x = undefined` on every bar: `x` reads `undefined` forever and the branches' assignments do nothing (the branches still run). Its history as an argument is no series read: `$.param(undefined, k)` makes a record of `undefined` (NaN on the first bar, `undefined` after; phase-5 fuzzer `seed 130`), `plot.param`/`math.param` read `Series.from(undefined)`, empty: NaN. | probe |
+| T65 | **Gone (M7).** The arms of a `switch` statement have variables of their own, and prices are numbers in it (§1.10.1). | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
+| T66 | **Gone (M7).** `var x = if …` with statements is computed once. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
 | T67 | Loop headers: `for` bounds and steps are evaluated in place (calls not hoisted), relational operators native; `while` conditions likewise, but `==`/`!=` keep the engine's tolerance. A history record in a header (`(e)[n]`) is not hoisted there (not supported by the Rust engine). | probes |
-| T68 | Value switches hoist the calls of **every** arm test at the IIFE's start (evaluated even when an earlier arm matches); tests themselves run in order. `default` must be last (Pine); a switch whose only arm is the default is written `{ … }`. | probe |
+| T68 | **Gone (M7).** The conditions of a `switch` are read one after the other, as far as the first that holds, whether its value is wanted or not. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
 | T69 | `string` na rules follow the code generator's single map of names (`isStringVariable`): a declaration written as an `if` statement (an if-expression with statements, a carry-if) does not record its name, tuple declarations neither. | `codegen.ts` (`generateVariableDeclaration`) |
 | T70 | A declaration's slot exists only once its statement ran (`$.get($.let.x, n)` before that is `undefined`, `$.set` does nothing); from then on the carry gives it a value every bar. A dynamic offset beyond the values so far reads `beforeStart`; `$.stockHistoryOffset` refuses an offset above 5000 (10000 for the built-in price/time series), so 5000 values of history suffice for any slot or record. | `Context.class.ts:695-905`; `Series.ts:9-24` |
 | T71 | **The rewrites that change values use the type checker's types, not real ones** (`typeOf` of `pine-booleans.ts` over PineTS's `inferQualified`): a name whose initialiser it cannot type (`v = na * low`) stays untyped, and so is everything built from it; a history reference is typed only as a whole (`x[1]` has `x`'s type) but is untyped as an operand (`x[1] + 1`); `a / b` of two ints is int; comparisons, `and`/`or`/`not` are bool whatever their operands. So the carry-if rewrite needs a *typed* int/float/bool consequent (`x = if c ⏎ (v1 + v0) / 2` with an untyped `v0` is not rewritten), the else-less if-expression's `false` needs a consequent typed bool, the string `na` → `""` needs the whole `?:` typed string, a bool switch needs every arm's value typed bool. Implemented in `pine-sema/src/front/` (phase 8; `jstype.rs` before). | `pine-booleans.ts:144-251`; `vi` in the bundle; fuzzer |
-| T72 | **`time[i]`/`time_close[i]` inside a `param` record's expression** (a call's argument below its root — `math.max(time[k % 6] + 1, 1)`, `nz(-time_close[k])`, `f(time[k] + 1)` — or a history record `(2 * time[math.abs(v1) % 6])[1]`), lazy or not: the computed offset keeps the Pine variables it names as bare JavaScript names, and the sandbox refuses the program with `Undeclared identifier "<the first one>"` when it is compiled (after the constant checks). `close[i]` and the other series, loop counters and IIFE locals (declared JavaScript names), function parameters, and `time[i]` as the argument itself (`math.max(time[k], 1)`) are fine. Probes; fuzzer (M2 phase 4 re-run of seed 22, script 1173). Not in a lazy operand of that expression (`f(c ? time[k % 6] : 1)` runs: phase-5 fuzzer `seed 183`). | probes; fuzzer |
+| T72 | **Gone (M7).** `time[i]` within an argument is read as anywhere else. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
 | T73 | **The plot budget's colour qualifiers** (`pinePlotCount` over `pine-booleans.ts` `typeOf`): a declaration takes its annotation's qualifier, else its value's, whatever the mode (`var color c = color.lime` stays const); `c := …` on a colour makes it series only for the plots that come after it in source order. | testdata plot-budget v6 |
 
 ### 4.8 User functions (found in M2 phase 4)
@@ -2509,18 +2685,18 @@ Probed with `pine-rs/tools/dump-transpiled.mjs` and the fuzzer
 
 | # | Trap | Source |
 |---|---|---|
-| T74 | **A returned `x[k]`.** As the function's own last statement, the history of a *variable* (global or local, not a parameter) is a record of its current value on this path: `const p1 = $.param($.get(x, 0)); return $.get(p1, k)` — no entry capture of a global (`f(p) => g[2]` has no `$argument_let.glb1_g`); a parameter, `bar_index` (captured) and `close` read as anywhere else. As the value of a branch of the function's last `if` statement, `x[k]` stays a JavaScript member: `return $.get(x, 0)[k]` for a variable, `return close[k]` / `p[k]` for a series object, i.e. `undefined` (NaN once returned; the variable is still read for dead-code removal); a computed offset makes a computed member the sandbox refuses (`dynamic computed member access is not allowed`); `(a + b)[k]` concatenates the raw series objects and indexes the string (`"o"`), refused. A switch *value*'s arm (IIFE) and an if-expression's branch return as usual (captured); a switch *statement*'s arm whose discarded value is `x[k]` returns the record form, so a global named there is not captured. | probes |
-| T75 | **`and`/`or` at the root of an argument** (of a user function, or `bool()`): a history reference that is a direct operand of these operators stays a member of the series object (`$.param($.let.glb1_b[1] && true)`), `undefined`; below any other operator (`b[1] == true`, `not b[1]`, `c ? b[1] : x`) it is read as usual. A computed offset there is refused by the sandbox. The Rust engine implements it for user calls and refuses it for the built-ins. | probes; fuzzer |
-| T76 | **A loop ending a function**: `$$.let.fnN___loopValue_k = $.init(…, NaN)` before the loop, set to NaN at the start of every iteration and to the body's last value at its end (after an assignment or a declaration, `$.get(x, 0)`; an `if` sets it in its branches); the function returns it. Zero iterations, or a `break` before the end of the last iteration, give NaN. A body ending in `continue` leaves the function empty (refused). | probes |
-| T77 | **`na` in a returned tuple literal** is written `$.get(na, 0)`: the `na` helper object itself, not NaN (`[a, b] = f()` stores an object in `a`). Everywhere else in a function's value it is `$.get(na.__value, 0)`, NaN. Refused. | probe; fuzzer |
-| T78 | **Built-in series in a branch's `return`** (the last `if` of a function) are left as series objects inside operators, as in a switch statement's discriminant (T65): `return close - 1`, `bar_index % 2`, `-close` give the value, `close + 1` concatenates `"[object Object]1"`, comparisons lose the tolerance, `*` is a raw product. A bare one is read (`return $.get(close, 0)`); tuple literals are transformed as usual. The Rust engine accepts the safe operators only. | probes; fuzzer |
+| T74 | **Gone (M7).** `x[k]` that a function or a branch gives is read as anywhere else. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
+| T75 | **Gone (M7).** A past as a side of an argument's `and`/`or` is read as anywhere else. (`plotshape(b and b[1])` never drew before.) | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
+| T76 | **Gone (M7).** A loop that ends a function gives its last turn's value; a turn that `break` or `continue` leaves keeps the one before; one whose last `if` runs no branch gives na (`trailing.rs`). | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
+| T77 | **Gone (M7).** `na` in a tuple a function gives is CE10097. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
+| T78 | **Gone (M7).** Prices in the operators of a function's branch are numbers. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
 | T79 | **Hoisted steps are dead-code units of their own**: a statement can be removed while the hoisted step that holds an effect stays. Each argument of a built-in is a record of its own, and the computed offset of an argument `x[i]` is hoisted apart (`const temp = $.stockHistoryOffset(…)`, then a pure `$.param(x, temp)`), so a dead `m += math.min(m[5], 10 - bar_index[bar_index % 4])` keeps only the offset check: `m` (and its `var`) disappear. Applies to the script body too. | fuzzer; `dead.rs` |
-| T80 | **Inside a kept IIFE every `$.set` target is read** (`referenceKeys`): a variable assigned in a loop value's body or a switch value's arm stays even when nothing reads it. | fuzzer |
+| T80 | **Gone (M7).** There are no functions in place any more: what a block does is statements, each kept or not as any other. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
 | T81 | Captures and `stockFunctionParameter` copy the source's `beforeStart === false` (a bool series), and a capture of a global that does not exist yet is `undefined`. | `pine-execution-build.ts:140-145` |
 | T82 | **The constant checks see function bodies**: `p / 0.0` inside a function is `Division by zero` at compile time, whether or not the function is called. | fuzzer |
-| T83 | **A switch statement's arm returning a history record** (`0 => (v0 - p)[1]`, the arm's last statement, its value discarded) keeps the names of the record's expression bare: the sandbox refuses the program with `Undeclared identifier "v0"` (the first variable; built-in series, loop counters and parameters are declared JavaScript names). Not for a switch statement directly in a function's body (probe) or directly in an arm of such a switch, recursively (`seed 127` of the phase-5 fuzzer; one in an `if` or a loop inside a function is refused like at the top level), nor for one inside an IIFE — a loop value, a tuple-valued `if` — while a declaration-form `if` value still is (large comparison `seed 5` script 373), nor below an operator (`(v0 + close)[1] * 2`). In the same arms `x[i]` of a name with a tagged offset (`close[bar_index % 2]`, `v[na]`) stays a computed member: `dynamic computed member access is not allowed`. So does the record of an expression whose offset is not a literal from 0 to 5000 (`(2 + v0)[bar_index % 3]`, `(high - low)[n]`), and that is said before any name inside it (`gen-phase6.mjs` seed 9745 script 156). Found by the phase-4 fuzzer, applies to the script body as well. | probes; fuzzer |
-| T84 | **A function's own `return` expression is transformed twice** (the last statement's value, not a branch's, and every returned tuple literal; a last-statement `switch` is `return (() => {…})()`, so all of it — selector, arms' blocks and values — is walked twice, while a `switch` inside an `if` branch is not; found by the phase-5 fuzzer, `seed 76` script 13; the arguments of a `T.new(...)` there, inline in `?.new?.(…)`, read `x[k]` of a parameter or a price series as `$.get($.get(x, 0), k)`, the current value, while a global's and a local's history stay, `seed 171`; a global passed as is is captured only outside a hoisted record's expression — `color.param(c ? g(1, a) : x)` keeps `a`, `seed 201`): the `param` calls left inline in lazy operands (`p > 1 ? nz(p[5]) : 0`, the right side of `and`, the arguments of a lazy user call) get their JavaScript names wrapped again, `nz($.param($.get(p, 0), 5, …))`: the history of a *parameter* or of a *built-in series* (`close[2]`, `bar_index[2]`) is then a record of its current value, taken only when that operand is evaluated, read `k` back (`na(p[1])` there is NaN: `na.param` of a value); `$.get(undefined, 0)` replaces the missing offset, so a global passed as is (`nz(v0)`) is captured, while `bar_index` is not. Variables (`$.let`/`$$.let` members) keep their own history. A computed offset there is refused. *M3*: below the root of a lazy argument a history `x[k]` is the current value too, and nothing inside a hoisted record is walked twice (`DESIGN-M3.md` R29; `Lowering::walked_twice`). | probes; fuzzer |
-| T85 | **Calls of `na`, `nz`, `int`, `float`, `bool` in a `for` header** are written `$.get(int, 0)(…)`: dead-code removal cannot see into them, so the loop is never removed (and keeps alive what it reads), and `na(x)` there throws `$.get(...) is not a function` (refused). `while` conditions are not affected. **Since `931fda97`** a bound with a call of a function or method of the script, or a request, is written like any other expression (`stockRangeBoundCalls`): `int(x)` is `int(x)` there, no unknown call, and a loop nothing reads goes with it (`ForLoop::ordinary`). | probes; fuzzer  |
+| T83 | **Gone (M7).** The past of an expression that ends an arm is one. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
+| T84 | **Gone (M7).** The last expression of a function is read once. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
+| T85 | **Gone (M7).** `na(x)` in the header of a `for` is the function. (`nz`, `int`, `float` and `bool` there still keep the loop alive.) | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
 
 ### 4.9 Types, objects, strings, colours (found in M2 phase 5)
 
@@ -2532,7 +2708,7 @@ in `pine-sema/tests/phase5.rs`.
 
 | # | Trap | Source |
 |---|---|---|
-| T86 | **A function returning a bare constant getter** (`f() => color.red`, `math.pi`, also a branch value of the function's last `if`) returns the getter *function* (`return color.red;`): stored as is, unbound when plotted (the plot's title then binds as its series: key `#N`), unequal to everything, read as its colour by `color.*` and by a plot's `color` option. IIFEs (switch and if values, loop values) and operators call it (`math.pi * 2`). Refused. | probes; fuzzer |
+| T86 | **Gone (M7).** A function that gives `color.red` or `math.pi`, or a parameter's default that is one, gives the value. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
 | T87 | **Source frames of runtime errors.** The errors of `stockBuiltinRuntimeError` (RE10007/RE10008 of `$.stockHistoryOffset`, RE10045 `array.set`, RE10052 na collections, RE10108 `array.first`, RE10124 `str.substring`, RE10126 `str.repeat`) end with `（第 L 行）` and keep their frame (`"f():4"`, `"#main():12"`); each tagged `$.call` they leave appends ` at <frame>`, the first one also the builtin's own (`… at f():4 at #main():6`). User calls are tagged only when the source text, comments and strings included, has one of the words of `stockBuiltinFrames` (`box`, `table`, `first`, `set`, `substring`, `repeat`, `array`, `matrix`, `map`, `change`, `mom`, `roc`, `range`, …) between JavaScript word boundaries (`lib.rs` `frames_on`). `array.set` and `ta.mom/roc/change` name their `#main()` frame at once. Every other error is its bare message: `vt` (`Index 5 is out of bounds, array size is 2.`, `The requested size exceeds the 100000 element limit.`, `Cannot call \`pop()\` if array is empty.`) and JavaScript's own (`Invalid array length` of `str.repeat(s, 2.5)`). | `pine-execution-build.ts:214-300, 728-743`; probes |
 | T88 | Strings are UTF-16 in JavaScript, UTF-8 in `JsStr`: a cut through a surrogate pair (`str.substring`, `str.replace` and `str.replace_all` with an empty target, `str.split(s, "")` of an emoji) leaves a lone surrogate in JavaScript, which a `JsStr` cannot hold. Until M4 it became U+FFFD (two of them compared equal, and the text of a log differed); now the run is refused: `not supported yet: str.split() of half a character`. | `testdata/pine-tv-taiwan-strings-20261126-v6.pine` |
 | T89 | **Tint folding** (`color.new(shade, t)` written `color._stockTint(shade, t, true)` when the type checker sees a `const` colour and a `const` number: `t` truncated, a na shade na; `constantTintAlpha`). The qualifier is the type checker's: `na` is `simple`, so a colour built with `na` (`color.rgb(17.9, na, 300)`) is not constant and `color.new(it, 99.9)` keeps 99.9 (fuzzer); `color.from_gradient` is always `series` (fuzzer), `str.format` at least `simple`, most other built-ins untyped; only `color.new/rgb/r/g/b/t`, `str.tostring`, `na`, `bool`, `nz`, `fixnan`, `int`, `float` and `math.*` take their arguments' qualifier (`is_const_js` in `lower.rs`); a variable has its initialiser's qualifier, a colour turns `series` once assigned (T73). A `const color` is never na, so folding only truncates: harmless for an integer literal. Inside a *straight* function (declarations, then the returned expression) called with constant arguments, the tints planned on its parameters fold per call (`traceColorCall`, `withPineColorPlan`): refused when the transparency or the shade names a parameter (a shade parameter given a constant colour folds per call: `f(color c) => color.new(c, math.log(12))` called with `color.white` gives `#FFFFFFFA`, fuzzer `seed 91`), or when the shade or transparency is a user function's result. *Phase 8*: the folding is the ported walk of `pine-booleans.ts` itself (`front/booleans.rs`: `Front::tints` and the per-call plans), so the plans on parameters and the results of user functions are followed instead of refused; a user function returning a constant colour gives a constant (`c41 = f()`, then `color.new(c41, 50.5)` folds to 50: phase-5 fuzzer `seed 511` script 30). | `pine-booleans.ts:259-354, 725, 853-866`; `pine-worker-build.ts:800-805`; fuzzer |
@@ -2543,9 +2719,9 @@ in `pine-sema/tests/phase5.rs`.
 | T94 | `for x in a` is `for (const x of $.iter(a))`: live (the array iterator reads the length at every step); `$.iter(na)` is not iterable (`$.iter is not a function or its return value is not iterable`), while `for [i, x] in a` (`$.entries`) iterates nothing over na. A write to the iterated array inside the loop may be pruned (T51, T163). The variables its body declares are the enclosing block's (T171). Over a variable's collection field (`for x in o.items`, `for [i, x] in this.items`) the iterable is the field read (guarded as any field read), never pruned. | `iter`, `entries` in the bundle; probes |
 | T95 | Dead code (T50) for collections: the array constructors and queries (`get size first last includes indexof lastindexof … join copy slice from`) are pure, every other array method (`push set pop shift unshift insert remove clear reverse sort concat fill abs`) is an effect, in either form; a `?.m?.()` call is an unknown call (an effect); `$.iter` is not a known pure call, so a `for x in` loop is never removed, while a `for [i, x] in` loop is; `T.new(...)` and `obj.copy()` (`?.new?.()`, `?.copy?.()`) are effects (an unused `x = T.new(...)` stays and keeps what it reads); a guarded field read is pure (an unused `w = z.x` of a na `z` goes with its error), an assignment to a field is an effect (probe). | `pine-unused.ts:15-31, 260-292` |
 | T96 | **User-defined types.** `T.new(args)` keeps the written arguments as values (named ones by field), the others take the defaults (`Type(...)` evaluates them at the type statement, every bar), then a string field's na becomes `""`, a number field's `undefined` NaN, a v6 bool field's na `false`; colour and other fields stay `undefined`. A field access is guarded (`$.stockObjectReceiver(obj, "T.f").f`: na is `Error on bar N: Cannot access the 'T.f' field of an undefined object. The object is 'na'.`, no code) where the type checker types the object (`T.new`, a `T` annotation, a `?:` of two, a field of type `T`, a history of one), and a plain JavaScript member otherwise: a `copy()` is untyped, so `r.x` of a na `r` is `undefined` and `r.x := v` does nothing. Compound assignments are guarded alike and `+=` is string-checked. `copy()` is `?.copy?.()`, shallow; objects compare by reference. `str.tostring(obj)` (with or without a format) and `str.format`'s `{n}` print the object's JSON (`ki.toString`: an object or array field by its own text, `undefined` fields left out, NaN `null`) over the keys of its *definition*: the fields that had a value when it was made, so a colour, object or array field assigned later is not printed (phase-5 fuzzer `seed 153`), while `copy()` (`_fieldValues`, the own properties) passes the assigned ones on (`UdtObject::defined`, `own`). | `Type.new` in the bundle; `pine-execution-build.ts:557-562`; probes |
-| T97 | Field history (T22): `p.f[k]` of a `var` object is a record of the field, taken every bar: of an object declared in no block, ahead of the body's statement that holds the read, whether or not its block runs; of a block's own, where it is read; of a per-bar object it is the field of the object stored k bars ago (`$.get(q, k)`, guarded: on the first bars a na object, an error); `q[k].f` likewise. As a call's argument the field read is passed as is (no `param`), but inside a `param` record (`nz(q[1].f)`) the history `q[1]` stays a bare name: `Undeclared identifier "q"`; not under an argument that is a `?:` as a whole (`nz(c ? q[1].f : 1)` reads the field; `nz(-(c ? q[1].f : 1))` does not), nor for the result of a call (`q.get(0).f`). See T143. | probes |
+| T97 | **Gone (M7).** `(q[1]).v` within an argument is read as anywhere else. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
 | T98 | **Enums**: `enum E` is `$.let.glb1_E = $.init(…, {m: title})`, an object stored every bar (a traced global variable); `E.m` reads it (`$.get($.let.glb1_E, 0).m`): the title. | probe |
-| T99 | T75 holds for the arguments of `str.*`, `color.*` and `array.*` calls too: `str.tostring(c and b[0])` prints `"undefined"` (fuzzer). Refused. | fuzzer |
+| T99 | **Gone (M7).** See T75. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
 | T100 | `str.format` is the bundle's own `MessageFormat`: quotes, nested braces, `{n}` past the arguments kept as `{n}`, `number`/`integer`/`percent`/`currency`/a pattern half even, a plain number `#,##0.###`, a bool or a string by `String`; `date`/`time` with a pattern format a finite number as a time in UTC (`R_`, T109), without one (or of another value) keep the placeholder; an unknown format type and a bad argument number are JavaScript errors. `str.tostring`: a pattern that is not a literal is refused. | `sd.format`, `_formatArgument` |
 | T101 | The JavaScript `prepare` does not report a syntax error: it fails `execute` only, and `prepare` answers with the defaults (found by the phase-5 generator writing a `switch` inside a call). Reproduced since phase 8 (T160). | fuzzer |
 | T102 | **Maps**: `map.new<K, V>()` is `map.new('V', 'K')` (value type first); a JavaScript `Map` (SameValueZero keys, insertion order), a key naming the same colour as a present key finds it (`#ff0000` and `#FF0000FF`, `yd`); `get` of a missing key is `""` in a string map, else NaN (a map of objects too: `map.new<string, T>` is `map.new('T', 'string')`, a value's field is a plain member, `m.get(k).f` included); `put` and `remove` return the previous value or NaN; `keys()`/`values()` are arrays of the declared type (`ZC`); `map.size(na)` and `na_map.size()` are 0, any other method on na is RE10037; `for [k, v] in m` is live (an entry removed inside the loop before it is reached is skipped, an added one is visited); a write inside the loop is not pruned (T51 is for arrays). `str.tostring(m)` would be `PineMapObject(n)`. | `So`, `J_` in the bundle; probes |
@@ -2577,14 +2753,14 @@ met.
 | T116 | **`c := color.new(c, t)` folds**: `pine-booleans.ts` scans an assignment's value before it marks the target written, so the tint folding of T89 still sees `c` constant there (only later uses see it `series`). The ported walk of phase 8 does the same (phase-6 fuzzer `seed 6` script 27). | fuzzer |
 | T117 | **`array.mode`** counts in a JavaScript `Map`, whose key `-0` is `+0`: the mode of `[-0, 0]` is `+0` (T105; phase-5 large comparison `seed 302` script 69). | `BV` in the bundle; fuzzer |
 | T118 | **The constant checks walk `for … in` bodies too** (`x / -0.0` in one is `Division by zero`; phase-6 fuzzer `seed 6` script 213). | fuzzer |
-| T119 | **T84's capture of a global passed as is** happens for a user call in the inline record of a lazy call (`c ? color.rgb(300, f(arr), 0, 0) : x` captures `arr`), not inside a hoisted record's expression (`color.param(c ? g(a) : x)`, T84): the Rust lowering counts the hoisted records apart (`in_hoisted_param`; phase-6 fuzzer `seed 6` script 61). | fuzzer |
+| T119 | **Gone (M7).** See T84. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
 | T120 | **The windows** (`wr`): only finite numbers are pushed (`Number.isFinite`, no coercion: a boolean is not); a length that is not `>= 1` gives NaN without pushing; `"bars"` mode (`highest`, `lowest`, `*bars`, `pivot*`, `stoch`, `wpr`) is ready from bar `length - 1` on with `min(length, size)` values, `"values"` mode when `size >= length`; the extremes are the newest among equal values (the monotonic deques pop equal values); a fractional length reads its window from `ceil(end - length)`, and an array made of it (`values()`: `stdev`, `variance`, `bb`, `bbw`, `correlation`) is `Invalid array length`; `median` of a fractional length is `undefined` (`hm.sync` reads fractional indices), `mode`'s and `percentrank`'s are refused at run time. | `wr`, `ux`, `dm`, `hm` |
 | T121 | **The carried histories** (`Os`): `push(idx, value, length, series)` fills the bars the site skipped with its last value (at most `max(5000, 2 (length + 1))`, NaN for a na length: none) and backfills from the source series on the first call (same bound) unless no series is passed — `ta.change`/`mom` in v6 pass none, `roc`, `dev`, `cci`, `alma`, `cog`, `wma` (with `uY`: non-finite values replaced by the last one), `linreg`, `percentrank`, the percentiles do; values are `Number(x)` (`null`/`undefined` NaN). `ta.dev`/`ta.cci` take the mean from the window of finite values but the deviations from the carried history (NaN kept); `cci` repeats its previous value (0 at first) on a zero deviation. | `Os`, `YW`, `DW` |
 | T122 | **Momentum lengths** (`G_`, v6): na is RE10003 `… in the ''change'' function. It must not be na` (no period), `<= 0` RE10001 `… (L) … It must be > 0.`, `> 5000` RE10004 `The 'change' / 'mom'->'change' / 'roc'->'offset' function references too many historical candles (L), the limit is 5000.` — `roc` of a price written as is (`directPrice`, `_stockRocPrice`) says `The roc function …`; the error names the `#main()` frame at once. `ta.mom` is `ta.change` of the same site (its wrapper runs twice, the inner one without frame). `ta.range`, `ta.percentrank` (and the percentiles, but na passes) have the same RE10003/RE10001 checks (`$0`). The type checker's CE10123 on a momentum call (source not float/int/na — bool for `change` —, length not int/na) and on `ta.rsi`'s and `ta.rci`'s length (not a simple int) are refused unless the types are known to pass. | `G_`, `$0`, `validateMomentum` |
 | T123 | **Repeated calls on one bar**: every state recomputes from the bar's committed part (`t.idx > lastIdx`), but the cross and trend sites switch for good to walking the sources' histories when called twice in one tick (`VS`), the percentiles accumulate (`xm` rolls back only on a new tick), and `ta.macd`'s signal EMA runs only on bars where the MACD line is a number. | `VS`, `xm`, `hG` |
 | T124 | **`ta.supertrend` / `ta.dmi`** keep `{index, previous, current}` per site (`pine-direction.ts`): the factor of the first call is kept; a non-positive factor or ATR length on the first call is the plain `Error on bar N: Invalid value of the 'factor' argument (X) in the ''supertrend'' function. It must be > 0.`; `x \|\| 0` for the previous bands. `ta.stoch` keeps its previous value through a NaN result (`S_`), `ta.obv` is NaN on bar 0, `ta.pvt` NaN on bar 0. | `Jf`, `Zf`, `ZG` |
 | T125 | **`ta.vwap`**'s sessions are the calendar days of the bar's open time in `syminfo.timezone` (`Ll`: UTC, `UTC±h[:mm]`, else `Intl`): the Rust engine models UTC, fixed offsets and `Asia/Taipei` from 1980 on, and stops with `not supported yet` otherwise. `ta.vwap(source, anchor, stdev_mult)` is a tuple. | `sY`, `Ll` |
-| T126 | **The arms of a switch statement with a discriminant directly in a function's body** (or directly in an arm of one, recursively — the switches T83 exempts, not one in an `if` block, a loop or an IIFE) return their values (`return <value>` of the IIFE, discarded) through the transform of a function's own `return`: walked twice, with T84's consequences (a global passed as is in a lazy operand is captured at entry, `nz($.param($stock_history_0, $.get(undefined, 0), …))`; a parameter's or a price series' history there is a record of its current value). The Rust lowering sets `return_expr` for those arms' last values (`discard_twice`; phase-6 fuzzer `seed 63` script 154, an L2 difference only). | probes; fuzzer |
+| T126 | **Gone (M7).** See T65 and T84. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
 | T127 | **`math.asin` / `math.atan` return their argument itself** below 2^-26 / 2^-27 (fdlibm's `if (1e300 + t > 1) return t`, `m6`/`y6` in the bundle): `math.atan(false)` is `false`, of `null` `null` (a variable declared float that holds a boolean; phase-6 fuzzer `seed 63` script 286, an L2 difference). | `m6`, `y6`; fuzzer |
 | T128 | **Earlier phases' gaps the phase-6 fuzzer met.** A tuple declaration's call (`[a, b, c] = ta.kc(x + (y + 7), …)`) has its arguments re-associated like any expression (T1; the Rust tuple path had lowered the raw tree: `seed 6` script 313, last bits). In the arguments of a function's returned `T.new(...)` (T84), `time[k]`/`time_close[k]` are `$.get(time.__value, k)`: their real history, not the current value (`seed 6` script 801). A function whose returned value is a built-in variable of `ta` (`f() => ta.vwap`) returns the getter function itself, like T86's constant getters: refused (`seed 6` script 639). The history of a literal as a `ta.*` argument is `ta.param(1.5, k)` (T114; the Rust lowering had read `(1.5)[0]` as T58's `undefined`, `seed 6` script 43). | probes; fuzzer |
 
@@ -2602,7 +2778,7 @@ not already shown.
 |---|---|---|
 | T129 | **The drawing and plot built-ins bind their arguments at run time** (`sr`, PineTS `parseArgsForPineParams`): positional arguments are matched against each signature in turn (`label.new` has two: `x, y, text, …` and `point, text, …`), each checked against its parameter's type (`rx`: a number, a string, a colour — a string, `null`, NaN or a series —, a size, a boolean, an object); a failed check ends that signature and the *later* positional arguments are ignored, while what was bound stays: `label.new(bar_index, close, na, xloc.bar_time, color = color.red)` has no text, the default `xloc` and a red colour. `undefined` is skipped (the next argument takes the next position; the other signature may then bind it). Named arguments (the options object) are taken unchecked. A series argument (`$.param` of a number, a boolean, `undefined`) is unwrapped for the number/string/boolean/size checks and passes the colour check whatever it holds; `$.param` returns strings, `null` and objects as they are. `label.new` then `_resolve`s each value (NaN is `null`) and applies the constructor's defaults to `undefined` ones (v6: colour `#2962ff`, text colour `#ffffff`; `text_formatting` falsy is `"none"`). | `sr`, `rx`, `z$`, `rn._createLabel` in the bundle; probes |
 | T130 | **Label ids and collection.** `id` is the module counter `dX`: a worker counts every label it ever made, so the model's `<instance>:label:<id>#0` depends on the runs before in the same worker (the server starts a worker per stock: 0; the comparison harness reuses one and aligns the ids by one shift per run). A label made and then dropped by the model (na `x`, or na `y` at `yloc.price`) still takes an id. Above `max_labels_count + 5` live labels (v5/v6, `max_labels_count > 0`) the oldest live ones are deleted down to `max_labels_count`, at the creation of the label that crosses it (`label.copy` too); the declaration's `max_labels_count` is also the settings' default. `label.all` lists the live labels; `label.copy(na)` is `undefined` (no label), a copy of a deleted label is a new live one. | `_enforceMaxCount`, `pine-worker-build.ts:709-719`; probes |
-| T131 | **`var lb = label.new(...)`** (or `label.copy`): every hoisted call of the `var` statement that is a `FACTORY_METHODS` call is wrapped in a thunk (`const temp = () => label.new(p1, p2)`), the arguments' `label.param` records still hoisted every bar; `$.initVar` calls the thunk on the first execution only. A factory call nested in another call there becomes a thunk passed as a value (`label.get_x(label.new(...))` reads `undefined`, no label): refused. One in a lazy operand stays in place and runs on every bar (`var x = c ? label.new(...) : na` makes orphan labels). An unused `var` label is removed by dead code (§1.11.4); a non-`var` unused `label.new` stays. | PineTS `StatementTransformer.ts:671-715`; probes |
+| T131 | **Gone (M7).** A `var`'s drawing is made once, whether the variable is read or not, wherever the call stands in what the variable starts with. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
 | T132 | **Methods of a label variable**: `lb.set_x(v)`/`lb.get_x()` are `$.drawingOrNa($.get(lb, 0))?.m?.(args)` with plain arguments in place; `drawingOrNa` turns na (`null`, `undefined`, NaN) into `NA_DRAWING`, whose getters give NaN (`get_text`: `""`) and whose setters do nothing; `lb.delete()` and `lb.copy()` are `$.get(lb, 0)?.delete?.()`/`?.copy?.()` (na: `undefined`). Namespace getters on na: NaN (`""` for the text); setters on a deleted label do nothing; the setters store the raw value (`set_text(lb, na)` makes the text NaN: no text in the model), only `set_xloc`, `set_text_font_family`, `set_text_formatting` resolve theirs. | `drawingOrNa`, `yZ`, `Hu` in the bundle; probes |
 | T133 | **Markers.** `location.absolute` is `"Absolute"`: `plotshape`'s per-point options are set only on truthy values; at that location a false point is drawn anyway (value 0, the plot's options). Shapes skip 0, `plotchar` draws it; `plotarrow` of a boolean has no `height` option and is drawn as circles at `true`; arrows are sized against the largest absolute value (`minheight`/`maxheight`), coloured `#089981`/`#f23645` by sign unless `colorup`/`colordown`; an undefined colour passes the visibility check, na or alpha 00 drops the point. The label's text is `char + "\n" + text` (`plotchar`: the first call's `text`), its id `<key>#<n>` with `n` counting the plot's labels. Every marker plot also gives a hidden `marker-value` series (pane and price scale off; `display` decides the legend and Data Window). An offset past the last bar places the label by `bar_index`, but the value series then has points past the chart whose times the worker takes from the trading calendar: positive offsets are refused. | `rle`, `Qoe`, `placeFuturePlots`; probes |
 | T134 | **`bgcolor`, `hline`, `fill`.** `bgcolor`'s value is `color && color !== "na" && String(color) !== "NaN"` (na: NaN, no background); runs of `true` points of one visible colour make one background ending one gap after the last. `hline` records through `plot.any` with every option present (`"color" in options`: a non-string colour is `undefined`) under its title or `#N`; its price line takes the first finite value, `lineStyle` defaults to dashed. `fill`'s key is its title or `"fill"`, else its call-site id when another site holds it; its entry's title is `title || "Fill"`; the plots it names are `_plotKey || title`; an hline among them gets a hidden `hline-fill` series (registered for the screener view); per-bar colours become `colors` (with `null`) unless all equal. `plot`, `hline`, `fill` share the `#N` counter. | `da`, `Sm`, `Tm`, `tle`, `ele`, `Joe`, `zoe`; probes |
@@ -2622,11 +2798,11 @@ snippets of each are in `pine-host/tests/phase8-cases.txt`.
 | # | Trap | Source |
 |---|---|---|
 | T142 | **Names nothing declares** are left bare by the transformer; the sandbox that validates the generated program refuses it with `Undeclared identifier "x"` — no position, no `Failed to transpile` — whether or not the code runs, before the plot budget. What the generated program declares itself (functions, parameters, loop counters, the locals of IIFEs) passes there and fails at run time where it is out of scope (`x is not defined`): refused as not modelled, as is a name in a history offset, a default, an assignment's target or an argument of `T.new` (`?.new?.($.let.foo)`: undefined, accepted). `true := x` fails in the JavaScript parser first (`Assigning to rvalue (4:0)`, a position of the generated code): refused before any name is looked up. | `f2` in the bundle; probes |
-| T143 | **A field of a history or of a call's result as a function's own value** (`f() => o[1].a`, also in a branch of the last `if`) is returned as bare JavaScript: `$.stockObjectReceiver(o[1], 'T.a').a`. A variable or type in it is undeclared for the sandbox, a computed offset is `dynamic computed member access is not allowed`, a parameter `p[1]` is `undefined` (the na object's error). The same for `o[1].a := v` and `q[1] := v` anywhere (`q[0] := v` assigns `q`). Functions nothing calls count too. Not in an IIFE's or a `switch`'s value, a loop's tail, an operator or a declaration. *M3*: `(x[1])[2]`, `(c ? x : y)[1]` and `T.new()` of no type in a function nothing calls: refused (`DESIGN-M3.md` R31). A `var` in a block beside a plain variable of its name around it does not compile (R34). | phase-6 fuzzer `seed 611` script 24; probes |
-| T144 | **The result of a loop used as a value.** `x := for …` registers the IIFE's `__result` as a variable of the scope (`$.let.glb1___result`, set to NaN before the loop); every later loop value of that scope (and of scopes in it) writes and returns that variable instead of its own, *without* setting it to NaN first: `z = while false …` after it gives the earlier loop's value, from the bar before too. A `var` declaration's loop stops at the first value: `_$0 = {value: v}; break`, in every branch of a last `if`, with a nested loop's value as its value; a plain loop ending in an `if` or a loop is NaN. A loop value whose body ends in `break` is a syntax error of the generated program (refused). | probes |
+| T143 | **Gone (M7).** A field of a past or of what a call gives is a function's value like any other. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
+| T144 | **Gone (M7).** Each loop with a value has a variable of its own. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
 | T145 | **Points past the last bar.** A plot whose offset is positive has points after the last bar; `placeFuturePlots` gives them the times of the exchange's next sessions, which the worker reads from the host (`calendar`), running the script again. Done in M4 (T194): the Rust host asks for the calendar when it makes the model. | `pine-worker.ts:79-108`; probe |
 | T146 | **Inputs.** A constant default is written into the call by the analysis (`inlineDefval`), the call's id is `in_N` (sites in source order, an input inside a specialised function once per copy); typed inputs evaluate their arguments once and keep them (`_inputOptionsCache`), `input()` and `input.source()` every bar; `input.color` sends the opacity through whole percents (`#AA` → `#AB`); `active` is evaluated last and recorded per id (`stockInputActivity` → `inputs[].pineActive` of the model). An input in the branch a constant `?:` never takes has no site. `input.*` calls are effects for dead code and keep what their arguments read. | `ax`, `$i`, `Fs`, `d0`, `pine-worker-build.ts:397-430`; probes |
-| T147 | **The history of a namespace's value**: in the script body `barstate.isfirst[1]` and `session.is*[1]` are typed records of the flag (`false` before the first bar); `syminfo.mintick[1]`, `timeframe.isdaily[1]` and, inside functions, `barstate.*[1]` too are members of a plain value: the value itself as a whole declaration (`$.init(x, syminfo.mintick, 1)`), a record as an argument, `undefined` elsewhere. Inside functions `session.is*[k]` is captured at entry like a global's history (`stockScopeFunctionHistory`, `Capture::Flag`), except that a whole declaration still gives the flag itself. | `pine-execution-build.ts:186-193, 822-860`; probes; `type-fuzz.mjs` seed 26 |
+| T147 | **Gone (M7).** `syminfo.*[k]`, `timeframe.*[k]` and `timenow[k]` are the value from bar `k` on. `barstate.*[k]` and `session.is*[k]` are recorded by the script's body on every bar; in a function they are the past of a variable at its start (`blocks.rs`, `Pasts`). | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
 | T148 | **Variables named like built-ins.** The code generator renames a variable named like a namespace or an output (`line`, `size`, `position`, `color`, `plot`, …: `Y0`) wherever the name stands *alone*. A member (`position.top_right`, `label.new(…)`) and a call (`plot(…)`) keep the built-in's meaning everywhere, also where the variable is in scope, whether it is declared before or after, in a function, a block or at the script's level: `position = x * 2` in a function beside `position.top_left`, `label = label.new(…)`, `color = color.red` are all fine. So a field or a method of an object in such a variable is not reached (`position.x` is `undefined`, `map.push(x)` "not a function"): refused. The name alone out of the variable's scope is `Undeclared identifier "dayofweek_$0"`: refused. The transformer resolves a price series' name to neither the variable nor the series before its declaration or outside its scope (`x = close[1]` before `close = 5` is `undefined`; `plot(close)` beside a function's own `close` is `Undeclared identifier "close"`): refused. Declaring a name twice in one scope is a syntax error of the generated program (refused). | `renameConflictingVariables`, `renameVariableRefsInAST`; `phase8-cases.txt` "names", `m3b-cases.txt` "names" |
 | T149 | **`dayofmonth`, `hour`, … are helper objects** like `time`: read as `x.__value`, a series over the open times in `syminfo.timezone` (an unknown zone is UTC there); `hour(time, zone)` is `hour.any(…)`, hoisted, na for a na time *before* the zone is looked at, an empty zone the symbol's. `time_tradingday` is a plain series: midnight UTC of the close's local date. Wherever the name stands alone it is `$.get(time.__value, 0)`, a number, also where another series stays an object (T61, T65, T74): an IIFE's `return`, the value of a function's branch and its operators, a switch's discriminant, a tuple's element. | `ha`, `Ll`; probes |
 | T150 | **`timeframe.change(tf)`** keeps the open time of the bar its call last *ran* on, per site and path (it shares `ta`'s site numbers), and compares the periods the two times fall in: periods of days and longer count from January 1 (`D`), the year's first Monday (`W`), January (`M`) in the symbol's time zone; shorter ones from midnight UTC. Without an argument the site's key becomes the timeframe (an error): refused. | `Ix.change`, `ix`, `Jp`; probes |
@@ -2648,9 +2824,9 @@ snippets of each are in `pine-host/tests/phase8-cases.txt`.
 | T166 | **What a function may end in**: a string, a colour, a map, a matrix or an array from any branch, loop or switch (the type checker's view of such calls is the ported one); a call as a branch's value has its arguments written as anywhere else (only operators outside a call leave series objects, T74); a label function or method without a value (`l.set_x(v)`, `label.delete(l)`, also ending a loop or a switch arm) gives `undefined`, na for the caller. A collection method on such a call (`f(x).sum()`) is a plain call without the na check: a TypeError on na, refused at run time. A method of the script whose name is no built-in member (`BUILTIN_METHOD_NAMES`) is called on any receiver: arrays, maps, matrices, labels (`own_method`). | `ExpressionTransformer.ts:2075-2260`; probes |
 | T167 | **The history of a call is the call's value on the bars before**, whatever it gives: `label.new(…)[1]`, `str.tostring(x)[1]`, `color.new(…)[1]`, `array.from(…)[1]`, `T.new(…)[1]`, `f(x)[1]` of any of them, in a branch, a loop or a function too. The records of such histories are flagged (`$.param(x, undefined, 'pN', true)`) and keep objects, strings and `null` as they keep numbers. Until engine `65b48543` (2026-12-22) an object went through unrecorded and `[1]` was the object just made; Rust followed and changed with it. Two forms still go through: the history of a field of a `var` object (`$.param(obj.f)`, no flag) and an argument `$.param(x, n)` of a JavaScript local, where an object is itself. | `Context.param`, `Context.get`, `pine-execution-build.ts`; `phase8-cases.txt` "T167"; `gen-history.mjs` |
 | T168 | **A window as long as a time** (`ta.linreg(close, time, 0)`: accepted) is `new Array(n)` in JavaScript, `Invalid array length` past 2^32 - 1, minutes and gigabytes below. The rings of `ta.linreg` and `ta.rci` and the weights of `ta.alma` are refused past 4,194,304 values (`LONGEST`, `pine-std/src/ta.rs`): an allocation that fails ends the host, for the release build aborts on a panic. | `type-fuzz.mjs` seed 23 |
-| T169 | **`else if` among the locals of an IIFE** (the body of a loop value, an arm of a switch value, the branches of an if-expression assigned with `:=`): no block of its own holds the calls of `c2`, so every call of every test of the chain runs ahead of the whole statement, on every pass (`ta.cum(1)` counts bars where an earlier test held); the same for a `switch` statement without discriminant there. The `if` that ends a switch's arm returns from its branches and keeps the nested blocks (`chained_test`, `arm_tail`, `control.rs`). An arm `x[1]` of a switch statement there is captured at entry like any other read. | phase-6 fuzzer `seed 88` scripts 113 and 143; 249 generated chains |
+| T169 | **Gone (M7).** See §1.10.1. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
 | T170 | **Objects under operators** go through their text (`plot(close) + 33` is `"[object Object]33"`, an array `"[1, 2]33"`), `plot(lb)` takes the label's own style: refused (`object_operand`). | `type-fuzz.mjs` seed 25; 330 probes |
-| T171 | **The body of a `for … in` statement has no scope of its own**: the transformer opens none for it, so its variables are the enclosing block's (`$.let.glb1_w`, `fn1_w`), where a `for … to` has `for2_w`. Two such loops that declare one name share its history (`w[1]` in the second loop reads what the first wrote last), a `var` in the second keeps the first's value, and so does a declaration of the name behind them. A loop used as a value is an IIFE with JavaScript locals. M2 gave each loop its own slots: wrong with two loops of one name. Refused: a body that declares again what the block around has already. | L3 of `gen-m3b.mjs` seed 9003 scripts 18, 52, 54; `phase8-cases.txt` "for in" |
+| T171 | **The body of a `for … in` statement has no scope of its own**: the transformer opens none for it, so its variables are the enclosing block's (`$.let.glb1_w`, `fn1_w`), where a `for … to` has `for2_w`. Two such loops that declare one name share its history (`w[1]` in the second loop reads what the first wrote last), a `var` in the second keeps the first's value, and so does a declaration of the name behind them. Since M7 Rust gives each loop its own (T261). | L3 of `gen-m3b.mjs` seed 9003 scripts 18, 52, 54; `phase8-cases.txt` "for in" |
 | T172 | **Gone (`931fda97`)**: the target of an assignment keeps the frame. **A function may lose its frame.** The dead-code pass drops `const $$ = $.peekCtx()` when it finds no use of `$$`, and the target of an assignment is none for it: `f() => ⏎ h = 0.0 ⏎ h := g() ⏎ bar_index` keeps `$.set($$.let.fn1_h, $.call(g, …))` for the call and loses both declarations. The whole script then ends with `Undeclared identifier "$$"` (the sandbox), or `$$ is not defined` where the line runs. It takes a function without parameters that reads no variable of its own and hoists no argument; also in the slice of a request (DESIGN-M3.md §M1.5), which has fewer statements. An error of the engine, not of Pine: refused, on the chart and in a slice. M2 gave values. | probes; `gen-m3b.mjs` seed 9302 script 467; `pine-host/tests/m3a.rs` |
 | T173 | **Gone (`931fda97`)**: such a call goes through `$.call` like any other, once for every time the bound is read. **A user function in the bounds of a `for` has no call path.** The header is written `$.get(f, 0)(x)`, not `$.call(f, "_fn0", …)` (as T85 for `int`), so `f` runs in the frame of its caller: `var`s, histories and `ta` states of every such call of `f` on a path are the same ones (`for i = 0 to count(1) % 3` twice counts on), while a call anywhere else has its own. Its parameters are kept by place (`$argument_0`): they write over the caller's own, `f(x) => ⏎ for i = 0 to int(half(6)) … ⏎ s + x` adds 6 and not `x`. And a function that makes a request gives a promise there. In a loop used as a value, or anywhere in an IIFE, the header is written as elsewhere. Shared in Rust; refused: arguments over a caller's arguments, or over another function's whose history is read; a request; one function for two types. M2 gave every call its own frame. | `grid-m3.mjs position`; `phase8-cases.txt` "bounds"; `gen-scopes.mjs` |
 | T174 | **A function with a typed parameter, and a method, need what they read though nothing calls them.** The text sets a property of each (`f.__pineParamTypes__ = {"v": "float"}` where any parameter has a type, `$M_f.__pineMethod__ = true`), an effect that names the function: the dead-code pass keeps it, and with it every global statement its live statements read, transitively. `x = a.get(bar_index) ⏎ f(float v) => v + x ⏎ plot(close)` ends with `Index 1 is out of bounds …`; with `f(v) => v + x`, or where `f` does not read `x`, or reads it into a variable nothing reads, it does not. In the slice of a request too, for the functions declared ahead of it. Rust compiles the functions nothing calls for the sandbox's errors (T143); a marked one now stays in the program (`Function::marked`) and counts as called for the dead-code pass only. One that cannot be compiled: the script is refused where a variable it names may depend on something that fails. | matrix of 26 scripts (`m3c-cases.txt` "a marked function"); `pine-sema/tests/m3c.rs` |
@@ -2664,19 +2840,19 @@ snippets are in `pine-host/tests/m4a-cases.txt`.
 |---|---|---|
 | T175 | **On requested bars nothing is drawn**: `new`, `copy`, `delete`, `set_…` of every drawing give `null` without looking at their arguments; getters, `get_price`, `.all` and `chart.point.*` run. | `Me`; probes |
 | T176 | **A method of a na drawing** goes through `$.drawingOrNa(x)`, a proxy whose every method gives NaN (`get_text`, `get_tooltip` `""`); `delete` and `copy` are `$.get(x, 0)?.delete?.()`; on `false` (what an `if` without `else` leaves) a method gives `undefined` and the function form NaN. A plain call (`a.get(0).delete()`, `x.copy()` of a loop's local) is a TypeError on na. | probes; grid "methods" |
-| T177 | **Named arguments of some box setters get lost**: `set_left`, `set_right`, `set_lefttop`, `set_rightbottom`, `set_top_left_point`, `set_bottom_right_point`, `box.set_xloc`, and `set_xloc` as a method of any drawing, get their source line as one more object behind the arguments, and the lookup of names (`ae`) takes the last argument alone. What they store is the object of names. Refused. | `Pre`, `md`; probes |
-| T178 | **A local of an IIFE as a named argument is lost.** Where the arguments stay an object (drawings and tables, `T.new(…)`, `array.*`, `matrix.*`, `map.*` and their methods, `timestamp`, `time`, `year` … `second`, `alert`), a bare name in it is a property the transformer writes as `$.let.q`, a slot there is none of: the function gets `undefined` (`label.new(bar_index, close, text = q)` in the arm of a `switch` has no text). `q + ""` is read before and works; the functions whose arguments the code generator moves (`nz`, `str.*`, `math.*`, `color.*`, `ta.*`) are not concerned. Refused; until M4 the Rust engine gave the value. | probes; grid "arm" |
-| T179 | **A loop assigned to a variable** (`x := for …`): its IIFE holds the loop directly, and such an IIFE is left to the ordinary walk (`n(t.right)` of the bundle: `_iifeTransformed` only without a loop in it). The names in it are slots and are unwrapped as in a statement: `close[i]` reads `i` where the loop of a declaration (T60) reads nothing. Until M4 the Rust engine treated both alike: wrong values. | `g1` of the bundle; probes |
+| T177 | **Gone (M7).** The setters of a box take named arguments. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
+| T178 | **Gone (M7).** A block's variable as a named argument is itself. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
+| T179 | **Gone (M7).** See §1.10.1. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
 | T180 | **Collected and deleted are not the same**: §1.12.2a. `na(x)` is true for either, of every kind of drawing, **tables too**: a table that was deleted, or whose place another took. (Until M4 `na(t)` of such a table was false in Rust.) | probes |
 | T181 | **The history of a hoisted call is the call**: `line.new(…)[1].delete()`, `label.new(…)[1].delete()`, `array.get(ls, 0)[1].delete()` delete the drawing just made, not the one of the bar before: `$.get(temp, 1)` of a value that is no series is the value. Of `f()[1]`, `l.copy()[1]`, `ls.get(0)[1]` there is a record. | probes |
-| T182 | **Drawings in the arguments of a `var` initialiser** are thunks. `linefill.new(line.new(…), …)` calls them when it is called; `$.initVar` calls those in the fields of an object, in the order of the fields, on the first bar only, while the other arguments run on every bar. Nobody calls the ones in `array.from(line.new(…))`, `array.new<line>(2, line.new(…))` or an object in an object: the elements are functions, and `a.get(0).get_y1()` is no function. Refused. | `initVar`; probes |
+| T182 | **Gone (M7).** See T21. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
 | T183 | **`x = polyline.all` twice in a scope** (of polylines alone): the plain declarations that are never assigned again share the first one's array, `y = polyline.all` after another polyline was made does not hold it. Written in place, or of another kind, each reads the list anew. | `pine-request-rules.ts`; probes |
 | T184 | **Places too far**: of a box alone, with `xloc.bar_index`: more than 500 bars ahead is RE10020, more than 10,000 back RE10026 (both with the source line, from the constructor and the setters); lines and labels go anywhere. `l.get_price(x)` needs `xloc.bar_index` (RE10119). | probes |
 | T185 | **`chart.point.*` runs where it stands** and is an effect for dead code; a field of a na point says `Cannot access the 'price' field of an undefined object. The object is 'na'.` (no type's name); a requested point is not copied. A `polyline` copies its points. | probes |
 | T186 | **`array.slice()` is a view** (a proxy, `_j`): reads and writes go to the array, `push`, `insert`, `pop`, `clear` … change its length too, in every array above. A slice keeps its place by index: an array that got shorter makes every function of the slice fail with `Slice is out of bounds of the parent array.` (`stockCheckArrayView`) — but not `for … in`, `str.tostring()` or `str.format()`, which read na there. The start must name an element (`slice(3, 3)` of three fails, `slice(2, 2)` is empty), na counts as left out. A requested slice is an array of its own. | `xj`, `_j`; probes |
 | T187 | **`str.match()` is JavaScript's `RegExp`** without flags: annex B (`{` and `]` alone, octal escapes, `\k` a letter), a group is undefined again on every turn, a turn that takes nothing ends the loop; units of UTF-16. An invalid pattern ends the script with V8's words (refused). | probes; 4,500 random patterns |
 | T188 | **Which of `ta`'s variables are hoisted.** `ta.vwap` in an argument's expression is `ta.vwap()` in place, with the one state all such places share; as an argument itself it is hoisted out of every block and function with a state of its own (T113); inside a *nested* operand of an argument (`(ta.vwap - 1) * 2`, `close - (ta.vwap - 1)`, `a - b + ta.nvi` for its first two) it is walked twice and becomes a call like any other: hoisted ahead of its statement, in its block and function, with a state of its own there. A shared state that is only read behind a condition misses the bars between, one of its own does not: the values differ. `ta.nvi[k]` is a record of a hoisted one (`$.param(ta.nvi("_ta0"), undefined, 'p1', true)`), where an argument itself goes, also out of the header of a loop. | `order.rs`; 1,800 random scripts |
-| T189 | **The `switch` a function returns has no bare series.** The transformer walks a `return` once more and unwraps every name, in the statements of its arms too: `=> close` returns a number there, a local of an arm is one, `close[i]` finds the counter. In the value of a declaration or an assignment (`x = switch …`) they stay objects (T61, T78). There, `z += close` makes a string of the object (refused), `z -= close`, `z *= close`, `z /= close` take its number. | probes |
+| T189 | **Gone (M7).** See T61. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
 | T190 | **Three ways to call a method of a collection in a field.** `$.stockCollectionReceiver(o.v, "array", …)` where `o` is typed by name (T91) *or an annotated parameter in its function* (`f(I x) => x.v.size()`; not `this`): na is RE10052, `size` of a na map 0. `x.v.size()` plain where `x` is a JavaScript name, the variable of `for … in` or a local of an IIFE, and on what a method or a function gives (`a.get(0).v.size()`, `f().v.size()`): a field left out is `Cannot read properties of undefined (reading 'size')`, one set to na `x.v.size is not a function`. `o.v?.size?.()` everywhere else, for a field of a field (`o.p.v.size()`), for a history (`o[1].v.size()`), and where the way there has a `?.` already (`a.get(0).v.size()` of an array the transformer has no type of, `T.new(…).v`, `o.copy().v`): nothing at all on na. The same holds for `copy()` of a drawing in a field; its `delete()` always is `?.`. Until M4 the Rust engine used the last way for the first two: it went on where JavaScript stops, and gave na for 0. A method on a history of a name (`a[1].size()`) is checked in an expression and `?.` as a statement. | `stockCollectionMethod`; grid "field" |
 | T191 | **`matrix.eigenvalues()` of a matrix that is not symmetric** may never end: `hqr2` has no limit (`[[c, -s, 0], [s, c, -s], [0, s, c]]`, and values whose squares overflow). The Rust engine gives up after 100,000 rounds. A symmetric one (within `5n²ε`) goes another way, which ends with `matrix eigenvalue decomposition did not converge.` | `pine-matrix.ts`; 4,100 random matrices |
 | T192 | **An overloaded method loses its frame**: `x.m()` of a name with overloads is `$.call($M_m$overload1, "_fn0", …)`, no `["_fn0", frame]`, so an error in it names the place of the next call around, or none. The function form keeps it. | probes |
@@ -2684,8 +2860,8 @@ snippets are in `pine-host/tests/m4a-cases.txt`.
 | T194 | **Points past the last bar** (T145) take the opens of the next sessions after the last bar, by the calendar of the years they fall in; a year that cannot be read is empty; where the calendar gives nothing the length of a candle is added on. | `placeFuturePlots`, `next_open`; probes |
 | T195 | **`str.format_time()` in a zone of `Intl`**: the short and long names (`z`) are the bundle's own list (`RQ`), with daylight time by a rule that asks `Intl` for the long name; `EST`, `HST`, `MST` and `ROC` are no zones there; names count by their case. | `O_`, `bT`; probes |
 | T196 | **`syminfo.prefix(t)`, `syminfo.ticker(t)`** are of the ticker without its settings and price chart, split at the first colon; without one both are `""`. `aggressor_side` is a series, `bid` and `ask` are numbers: na all. | `RE`; probes |
-| T197 | **`nz(x, undefined)`** is `undefined` where its arguments are series (`nz(p1, p2)`), and 0 in what a function returns outside a lazy operand, where they are read once more (`return nz($.get(p1, 0), $.get(p2, 0))`, T84): a replacement that is `undefined` is one left out there. `undefined` is what a `var` holds whose value is an `if` with statements (`needs_iife`). | `gen-m4a.mjs` seed 777007 script 123 |
-| T198 | **A field of a field of a call as an argument runs the call twice**: `plot(a.pop().p.v)` is `plot.param(a.pop().p)` and `plot.param(a.pop().p.v)`, two records, and takes two elements; `f().p.v` calls `f` twice with one key. In an operator (`a.pop().p.v + 1`), a declaration or a method's argument it runs once, and a field of the call itself does everywhere. Refused where the call may have an effect; until M4 the Rust engine ran `a.pop()` once. | probes |
+| T197 | **Gone (M7).** No variable holds `undefined` any more: a block that runs no branch gives na, `nz(x, y)` is the function everywhere. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
+| T198 | **A field of a field of a call as an argument runs the call twice**: `plot(a.pop().p.v)` is `plot.param(a.pop().p)` and `plot.param(a.pop().p.v)`, two records, and takes two elements; `f().p.v` calls `f` twice with one key. In an operator (`a.pop().p.v + 1`), a declaration or a method's argument it runs once, and a field of the call itself does everywhere. Since M7 Rust runs it once (T262). | probes |
 
 ### 4.14 Requests of data (found in M4, second part)
 
@@ -2729,11 +2905,11 @@ snippets are in `pine-host/tests/m5-cases.txt`.
 | T223 | **`pyramiding` is 1 without a value, but the properties of the model say 0.** | `hK`, the list of `strategy()`; every model |
 | T224 | **`strategy.close("L", true)` in version 6** passes the checks when the value's type is only known at run time (`na`, a number): 「Pine v6 的 strategy.close() 不接受位置 when 參數」 ends the script on the bar that gets there. | `dQ`; "close by its place" |
 | T225 | **A na text is no missing one**: with `comment = na` the trade's comment prints `NaN`, though its mark on the chart has the id; with `comment = ""` both have the id. `strategy.exit("X", na, …)` and `from_entry = ""` are for every entry. An order may have the id na. | `Al`, `??`; "na texts" |
-| T226 | **`request.security(s, "D", strategy.equity)` gives na on every bar**: the getter alone is hoisted without a name the request could find it by (R28). `strategy.equity + 0` works. Refused, as `ta.tr` is. | probe |
+| T226 | **Gone (M7).** A built-in value itself as a request's operand is read. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
 | T227 | **The money is rounded in places**: a fee of per cent to ten significant digits, twice (the contract's, then the order's); an average to ten, half away from zero on the decimal digits; parts of a fixed fee too. The balance is summed anew from the closed trades at every fill, not carried on. | `Gu`, `b0`, `tm`, `AS`; `price.rs` tests |
 | T228 | **An exit without an entry to belong to is cancelled where it meets the bar**, not where it is placed: `strategy.exit("X", "L", …)` on the bar of `strategy.entry("L", …, limit = …)` waits as long as that entry waits. | `Em`; "exit ahead of its entry" |
 | T229 | **`pyramiding` is no limit of what is open**: with 1, two entries of different ids placed on one bar (or two that wait with a limit) are both filled. Only the trades open when an entry is placed count, those that this bar's orders at the market will open do not, though they decide whether it adds or reverses. | `oQ`; "pyramiding counts what this bar has ordered" |
-| T230 | **A built-in value itself as a history offset** (`ta.obv[strategy.opentrades]`, `(close > open)[ta.tr]`, `f() => close[math.pi]`) is the function that reads it, not its number, where the history is a record's or a comparison's, or the last expression of a function: `undefined`, false or na on every bar. `close[strategy.opentrades]` in the script's body, `x[strategy.opentrades + 0]` and a variable with the value work. Refused wherever it stands. The live engines up to `bf257e20` gave the number's bar (with a value of `ta` or `math`, which no script uses so). | the review; `m5-review/offsets.txt` |
+| T230 | **Gone (M7).** A built-in value itself as an offset is its number. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
 
 ---
 
@@ -2742,24 +2918,24 @@ snippets are in `pine-host/tests/m5-cases.txt`.
 | # | Trap | How found |
 |---|---|---|
 | T231 | **A call through an alias has no place**: the linker makes the callee anew, so a runtime error inside `alias.f(…)` names the function's own line but not the call's, where one of the script's functions names both. `Front::placeless`. Nor has a method of what such a call gives, `alias.f(…).m(…)`, `alias.T.new(…).m(…)`. | probe |
-| T232 | **The settings are the script's alone**: `prepare` looks at the text without its libraries, so a `calc_bars_count`, a timeframe or an input that a library's name would decide is what the script says of itself; a library that does not compile leaves them as they are. The title is in the text. | `prepare` of every tool |
-| T233 | **A function that ends with a field of what a method gives** (`w(x) => make(x).grow(1).q`, `p.copy().q`, also at the end of a branch) keeps the chain as it is written: the methods of a script are no members of its objects, and the first bar that gets there stops with `make(...).grow is not a function`. In a variable, an argument or an operator it works. Refused. | gen-m6 seed 61001 script 240 |
-| T234 | **A request in the condition of a `while` has its operand in the call**, not in a temporary: the pass that clears a slice looks for `const pN = …` and does not find it, so everything ahead of the loop runs on the requested bars, a second `request.footprint()` too; nor is a closed operand taken out (`projectPineRequestCapture` meets it twice, by `arguments` and by `args`). `<`, `<=`, `>`, `>=` in it are JavaScript's own there, which makes a comparison an operand that keeps no state. So of a loop that is a statement, of `v := while …`, of the branches of an `if` and of the `switch` a function returns. In a value that the transformer leaves as a function in place (`v = while …`, a loop anywhere in `v = for …` or `v = switch …`) the request is made ahead of the loop, once, and its slice is cleared as any other. | gen-m6 seed 61001 script 289 |
+| T232 | **The settings are the script's alone**: `prepare` looks at the text without its libraries, so a `calc_bars_count`, a timeframe or an input that a library's name would decide is what the script says of itself; a library that does not compile leaves them as they are. The title is in the text. What a method belongs to is not asked then (M7): it may be a library's. | `prepare` of every tool |
+| T233 | **Gone (M7).** See T143. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
+| T234 | **A request in the condition of a `while` has its operand in the call**, not in a temporary: the pass that clears a slice looks for `const pN = …` and does not find it, so everything ahead of the loop runs on the requested bars, a second `request.footprint()` too; nor is a closed operand taken out (`projectPineRequestCapture` meets it twice, by `arguments` and by `args`). `<`, `<=`, `>`, `>=` in it are JavaScript's own there, which makes a comparison an operand that keeps no state. So of a loop that is a statement, of `v := while …`, of the branches of an `if` and of the `switch` a function returns. Since M7 `v = while …` and a loop within a value are such statements too (§1.10.1); before, the request of a value was made once ahead of its loop. That `var v = while …` sets the flag of the `if` around it does not make the request one its own slice needs. | gen-m6 seed 61001 script 289 |
 | T235 | **A request in a function of a library is marked** (`/\$\d+\$/` in the function's name): it counts in the limit of 40 by its call path, whatever its operand; and with `calc_bars_count`, made on the chart's own bars within a request, it reads the chart's whole history, where a function of the script gets its own window. A method of a library is not marked. | `pine-unused.ts`, probe |
 | T236 | **`t.r[1].up_price()`** of a field `r` that is a row (or a footprint) finds no method on the history of a field and gives `undefined`; with `x = t.r` first, `x[1].up_price()` works. Refused. | probe |
-| T237 | **A request at the end of a function's last `switch`** whose operand reads variables of the function: the `return` is a function in place, and what leads to the request inside it belongs to the slice. Rust gave na before. | corpus, `m6-cases.txt` |
+| T237 | **Gone (M7).** See T84; the slice of a request in a last `switch` is that of the statements it is written as. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
 | T238 | **`barstate.*[k]` and `session.is*[k]` in a block of the script's body** are recorded by the body on every bar (as T188, T215), not when the block runs. Wrong in Rust before. | corpus |
-| T239 | **`T.new(x[1])` as an argument within a function's `return`** is evaluated once, ahead of the `return`, with its history: the double walk of T84 is only of what stays in the `return` itself. Rust read `x[0]` before. | gen-m6 seed 61002 script 89 |
-| T240 | **`p.v := z` as the last statement of an arm** is the arm's value. Before, Rust ended a `switch` with one, and gave an `if` with one an undeclared name. | corpus |
+| T239 | **Gone (M7).** See T84. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
+| T240 | **Gone (M7).** See T62; an assignment to a field gives what it sets, in a block with a value as at a function's end. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
 | T241 | **A candle without a price is left out of the scene**, and with `show_last` it still counts as one. | corpus |
-| T242 | **`x = barstate.isnew[1]` in a function** is `$.init(x, barstate.isnew, 1)`, which ignores the offset of what is no array: the bar's own value. In a `:=`, a `var`, an argument, a `return` or the script's body it is the history. `session.is*` and `syminfo.*` do the same (their history is captured, but not read). Rust read the history before. | grid-m6 `values-barhistory-later` |
+| T242 | **Gone (M7).** See T147. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
 | T243 | **The outputs in a function count though nothing calls it**: `f() => plot(open)` takes the id `#0`, and the script's first plot is `#1`; `plotshape#N` and its like alike. | grid-m6 `limits-itself-plotin` |
 | T244 | **An enum named like a built-in namespace** (`enum order`, `enum position`, `enum display`) is read from that namespace: `k == order.a` is false, `ta.a` an error of its own. A type named `ta`, `math`, `plot` or `Type`, or like a price, stops the script. Refused; a type named `order` or `session` works. | grid-m6 `names`, all 103 names of the context |
 | T245 | **A name alone in a tuple** (`[foo, 1]`, `[h, 1]` with a function `h`) is `$.let.foo`: `undefined`, no error, where anywhere else the sandbox stops the script. Refused. | grid-m6 `values-function-tuple` |
-| T246 | **`(1).m()` of a method of the script** is written `1.m()`: a syntax error of the generated program at a place in *its* text. `(1.5).m()` and `f(1)` work. Refused. | grid-m6 `limits-method-one` |
+| T246 | **Gone (M7).** `(1).m()` calls the method. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
 | T247 | **A method of another type than its receiver is declared with is not called**: `method m(int x)` on a `float v` (a variable, a parameter or a field with a written type) stays `$.get(v, 0)?.m?.()`, `undefined`. Without a written type (`v = close * 2`) it is called, and an `int` goes to a method of `float`. Refused; Rust called it before. | type-fuzz of gen-m6 seed 63201 script 1070 |
 | T248 | **`close[i[0]]` of a loop's variable** (or any other JavaScript variable) as the whole offset is a record of its own (`$.param(i, 0, 'p1')`): `i`, where `i[0]` as a value is `undefined`; `close[i[1]]` is the one of the pass before. Refused; Rust read `close[0]` before. | type-fuzz of gen-m6 seed 63202 script 1183 |
-| T249 | **The arguments of a method in a function's `return` are walked twice** as those of `T.new(…)` (T84): in `f(a, k) => a.get(k[1])` the index is the current `k`, and `l.set_x1(k[1])` alike, where `z = a.get(k[1])` and `array.get(a, k[1])` read the history. Not in the receiver of another method (`a.slice(k[1], 4).get(0)`), nor at the end of a branch. Rust read the history before. | type-fuzz of gen-m6 seed 63202 script 1405 |
+| T249 | **Gone (M7).** See T84. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
 | T250 | **`str.tostring(x, format)` with an object for the format**, or of an array of the script's objects with one: JavaScript prints `undefined0` and the objects as JSON; refused. | type-fuzz of gen-phase5 seed 63301 script 1079 |
 | T251 | **An array of ints takes a text** (`array.set(a, 0, "x")`, a colour): the check is `Number.isInteger(v) || isNaN(v)`, and `isNaN("x")` holds; an array of floats refuses it. Refused when it happens; Rust gave the error of the others before. | type-fuzz of gen-phase5 seed 63503 script 52 |
 | T252 | **A positional argument behind a named one** in a `request.*`, an `input.*` or a rule of `strategy.risk` goes to the place it has without the named ones (`input.int(title = "x", 5)` is 5; `undefined` in Rust before). Refused; Pine does not allow it. | type-fuzz of gen-m5 seed 63502 script 1974 |
@@ -2770,7 +2946,39 @@ snippets are in `pine-host/tests/m5-cases.txt`.
 | T257 | **`ta.valuewhen()`, `nz()` and `fixnan()` have the type of their source, or none**: of a source nobody can type (`a.get(0)`, `f(x) => x`) the checks know nothing and let `x and ta.valuewhen(c, a.get(0), 0)` or `not …` pass, where a table would say `series float`. Rust asked the table and ended such a script with a type error. | type-fuzz of gen-m5 seed 63902 script 72 |
 | T258 | **`ta.median()` of a window with `0` and `-0`** gives the one its sorted list has kept: a value that leaves takes away the first equal one, so it depends on every window before. Refused when it happens; Rust sorted anew and could give the other sign. | gen-phase6 seed 63105 scripts 132 and 172 |
 | T259 | **Which function a rule of the requests names**: those that ask are checked first, in the order written, then those that lead there as each pass over the functions finds them (`withRequests` is a `Set`), then the script's body. Of a script with two such errors Rust gave the one of the function written first. | gen-rules seed 64103 scripts 1522, 2058, 2473 |
-| T260 | **An operand is not taken out of the value of a tuple declaration that is a block** (`[a, b] = for …`, `switch`, `if` with statements): the generated program holds the request twice there, and `projectPineRequestCapture` gives up on two (R50 is of `[a, b] = request.security(…)` itself). So what stands ahead runs on the requested bars, and an error there ends the script: `a.set(50, 1)` in `if timeframe.isweekly`. Rust took a closed operand out and gave values. A request in a function that is called there is not concerned. | grid-m6 `ahead`, `while` |
+| T260 | **Gone (M7).** See §1.10.1: no block is a tuple's value any more. | `testdata/pine-tv-taiwan-value-blocks-20261226.json`, `m7-cases.txt` |
+
+### 4.17 Where the engines differ (M7)
+
+Rare forms the JavaScript engine is left with. Rust follows Pine's rule unless it says so.
+
+| # | Form | JavaScript | Rust |
+|---|---|---|---|
+| T261 | Two `for … in` loops that declare one name, or a loop and what follows it (T171) | They share the variable and its past; a `var` in a block and a later declaration of its name around it is `already declared` | Each has its own |
+| T262 | A field of a field of a call as an argument, `plot(a.pop().p.v)` (T198) | The call is made twice | Once |
+| T263 | `strategy.closedtrades` or `opentrades` itself: a variable or a function that holds it as the argument of `ta.*`; `a.push(strategy.closedtrades)`; either with a format of decimals in `str.tostring` | na; an error; the format is not looked at | The number; the format is applied |
+| T264 | The past of an expression that holds `(o[1]).f`: `((o[1]).f + 1)[1]`; `o[1].f`, which is no Pine, there or set (`o[0].f += 2`); a field of what a call gives in the tuple of a request, `[f(x).v, close]` | `Undeclared identifier "o"` | The value, or refused |
+| T265 | A request of a colour itself, `request.security(id, "W", color.red)` | na | The colour |
+| T266 | Named arguments of `set_xloc` on what a call gives: `f().set_xloc(x = time, xloc = xloc.bar_time)`, of a label or a line | The drawing is lost | Moved |
+| T267 | `a = if …` whose branches give `array.from(k, 1)` of integers behind statements, `a.join("\|")` | `4.0\|1.0` | `4\|1` |
+| T268 | `chart.is_standard[1]` and its like in a function | false | The value from the second bar on |
+| T269 | `label.new(…)[1].delete()` (an error of syntax on TradingView), `earnings.future_eps[1]` and the pasts of the other coming events, code no check of ours reads that TradingView would refuse | Runs | Refused (`not supported yet`), so the JavaScript engine takes the script |
+| T270 | `var t = table.new(…)` that nothing reads (since `79a18c2e`) | No table | An empty one, as on TradingView: only `table.all` and the model tell, nothing is drawn |
+| T271 | A request in the condition of a loop with a value, `v = while k < request.security(…)`, with an operand that the loop changes (T234) | Made anew at every test | Refused; so are the requests of a computed past in the conditions of an `else if` or a `switch` |
+| T272 | A request asked for only on some bars, or once (`var x = request.security(…, f())`), of a function that ends in a call with a past, behind a statement that fails on the requested bars (`close[bar_index > 100 ? -1 : 0]`) | The function has a variable of its own at its end, the operand is no longer taken out of the script, what stands ahead runs, and the script stops | The operand alone runs |
+| T273 | `c ? a : switch …`, `c ? a : if …` (CE10150 on TradingView) | A function called in place: no `var`, no past in it | As anywhere else |
+| T274 | `request.splits(…) - (request.earnings(…) - 1)` as an argument: which data set is asked for first (since M4) | The one in parentheses | As written; the values are the same |
+| T275 | `if strategy.closedtrades` (an int as a condition; not v6, TradingView refuses it) | Always holds | Holds above zero |
+| T276 | An operation on `time[k]` with a computed `k`, as an argument: `nz(w[1], 5 - time[v % 6])`; `b -= (5 - time[math.abs(n) % 6])[1]` two `switch` deep, `b` from a tuple of a function that gives the global `n` | `Undeclared identifier "v"` (`time[v % 6]` alone and `5 - close[v % 6]` are right) | Right |
+| T277 | `ta.cog(x, n)` with a length between 0 and 1 | -1 | na |
+
+Rarities both engines take alike and not as Pine: of a parameter named `timenow`, `timenow[1]` is its value of now; what
+stands ahead of a loop with a request in its condition runs on the requested bars, with its `runtime.error()`s (T234);
+a `switch` finds a number equal within 1e-10, as `==` does.
+
+The generators and the grid leave these forms out where they compare values (`gen-phase5`, `gen-phase6`, `gen-m5`,
+`gen-scopes`; `getters` and `past` of `grid-m7`, `values` of `grid-m5`, `values` of `grid-m6`, `op_color`
+and `mm_color` of `grid-m3`, `methods` of `grid-m4a`); each says so where it does.
 
 ## 5. Open questions
 
@@ -2785,6 +2993,8 @@ snippets are in `pine-host/tests/m5-cases.txt`.
    endless loop appending to a string reaches the 40960 limit in JavaScript
    (ropes) long before 500 ms; the Rust `JsStr` copies on every `+` and keeps
    its UTF-16 length so that the same loop also reaches the limit first.
+   Since M8 the clock is read when a loop begins, at every sixty-fourth turn and
+   behind the loop (§2.12.2).
 2. **The wall clock.** `timenow` and `pine-clock.ts`'s forecast read
    `Date.now()`. (`barstate.isconfirmed` does not in a static run: it is
    `!forming`, and the server removes forming bars, §1.2.) The host should

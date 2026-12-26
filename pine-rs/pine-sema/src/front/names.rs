@@ -111,9 +111,8 @@ struct Names<'t> {
     in_value: bool,
 }
 
-/// The names nothing declares, and those the generated JavaScript declares
-/// itself.
-pub fn check(t: &Tree) -> (Undeclared, HashSet<Rc<str>>) {
+/// The names nothing declares.
+pub fn check(t: &Tree) -> Undeclared {
     let mut n = Names {
         t,
         scopes: vec![HashSet::new()],
@@ -149,8 +148,7 @@ pub fn check(t: &Tree) -> (Undeclared, HashSet<Rc<str>>) {
     for s in &t[t.root].list {
         n.statement(*s, false);
     }
-    let undeclared = n.undeclared();
-    (undeclared, n.javascript)
+    n.undeclared()
 }
 
 impl Names<'_> {

@@ -5,7 +5,7 @@
 //! compared with the JavaScript engine in `pine-host/tests/m3a.rs`
 //! (`m3c-cases.txt`).
 
-use pine_sema::compile;
+use pine_sema::readable as compile;
 use pine_vm::ir::{Expr, Plan, Program, Step};
 
 fn source(body: &str) -> String {

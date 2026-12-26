@@ -11,6 +11,7 @@ fn compiled(body: &str, drop_calls: bool) -> Program {
     let source = format!("//@version=6\nindicator(\"t\")\n{body}\n");
     let options = Options {
         drop_calls,
+        short: false,
         ..Options::default()
     };
     compile_with(&source, options, &pine_sema::NoLibraries)

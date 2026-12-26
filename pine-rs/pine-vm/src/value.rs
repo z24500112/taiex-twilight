@@ -26,7 +26,7 @@ pub enum Value {
     Null,
     /// A JavaScript array: a tuple (`[a, b]` of an if/switch value, the
     /// slot of a tuple declaration), compared by reference.
-    Tuple(Rc<[Value]>),
+    Tuple(Tuple),
     /// An object with reference semantics (`object.rs`).
     Obj(ObjRef),
 }
@@ -36,6 +36,10 @@ impl Value {
 
     pub fn str(text: &str) -> Value {
         Value::Str(JsStr::from(text))
+    }
+
+    pub fn tuple(items: Vec<Value>) -> Value {
+        Value::Tuple(Tuple::from(items))
     }
 
     /// `typeof value` of the cases the engine distinguishes.
@@ -134,7 +138,7 @@ impl Value {
             (Value::Bool(a), Value::Bool(b)) => a == b,
             (Value::Str(a), Value::Str(b)) => a == b,
             (Value::Undef, Value::Undef) | (Value::Null, Value::Null) => true,
-            (Value::Tuple(a), Value::Tuple(b)) => Rc::ptr_eq(a, b),
+            (Value::Tuple(a), Value::Tuple(b)) => a.same(b),
             (Value::Obj(a), Value::Obj(b)) => Rc::ptr_eq(a, b),
             _ => false,
         }
@@ -189,15 +193,62 @@ pub fn js_less_than(left: &Value, right: &Value) -> Option<bool> {
 /// surrogate). The UTF-16 length is kept beside the text: `+` checks it
 /// on every concatenation (the 40960 limit), which would otherwise rescan
 /// the whole string each time a loop appends to it.
+///
+/// One pointer, so that a [`Value`] is two words.
 #[derive(Clone)]
-pub struct JsStr {
-    text: Rc<str>,
+pub struct JsStr(Rc<Text>);
+
+struct Text {
+    text: String,
     utf16: usize,
+}
+
+/// The items of a JavaScript array that nothing changes, in one pointer.
+#[derive(Clone, Debug, Default)]
+pub struct Tuple(Rc<Vec<Value>>);
+
+impl Tuple {
+    /// The same array, as `===` has it.
+    pub fn same(&self, other: &Tuple) -> bool {
+        Rc::ptr_eq(&self.0, &other.0)
+    }
+
+    /// Adds an item to a tuple that is being made.
+    pub(crate) fn push(&mut self, item: Value) {
+        let items = Rc::get_mut(&mut self.0).expect("a tuple being made");
+        items.push(item);
+    }
+
+    /// Without its items, to make another of; `None` where something holds it yet.
+    pub(crate) fn emptied(mut self) -> Option<Tuple> {
+        Rc::get_mut(&mut self.0)?.clear();
+        Some(self)
+    }
+}
+
+impl std::ops::Deref for Tuple {
+    type Target = [Value];
+
+    fn deref(&self) -> &[Value] {
+        &self.0
+    }
+}
+
+impl From<Vec<Value>> for Tuple {
+    fn from(items: Vec<Value>) -> Tuple {
+        Tuple(Rc::new(items))
+    }
+}
+
+impl FromIterator<Value> for Tuple {
+    fn from_iter<I: IntoIterator<Item = Value>>(items: I) -> Tuple {
+        Tuple::from(items.into_iter().collect::<Vec<_>>())
+    }
 }
 
 impl PartialEq for JsStr {
     fn eq(&self, other: &Self) -> bool {
-        self.text == other.text
+        self.0.text == other.0.text
     }
 }
 
@@ -205,42 +256,42 @@ impl Eq for JsStr {}
 
 impl std::hash::Hash for JsStr {
     fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
-        self.text.hash(state)
+        self.0.text.hash(state)
     }
 }
 
 impl JsStr {
     pub fn as_str(&self) -> &str {
-        &self.text
+        &self.0.text
     }
 
     pub fn is_empty(&self) -> bool {
-        self.text.is_empty()
+        self.0.text.is_empty()
     }
 
     /// The same text in the same place (quicker than comparing it).
     pub fn same(&self, other: &JsStr) -> bool {
-        Rc::ptr_eq(&self.text, &other.text)
+        Rc::ptr_eq(&self.0, &other.0)
     }
 
     /// `length`: UTF-16 code units.
     pub fn utf16_len(&self) -> usize {
-        self.utf16
+        self.0.utf16
     }
 
     /// The order of JavaScript's `<` on strings: by UTF-16 code units.
     pub fn cmp_utf16(&self, other: &JsStr) -> Ordering {
-        self.text.encode_utf16().cmp(other.text.encode_utf16())
+        self.0.text.encode_utf16().cmp(other.0.text.encode_utf16())
     }
 
     pub fn concat(&self, other: &JsStr) -> JsStr {
-        let mut text = String::with_capacity(self.text.len() + other.text.len());
-        text.push_str(&self.text);
-        text.push_str(&other.text);
-        JsStr {
-            text: Rc::from(text),
-            utf16: self.utf16 + other.utf16,
-        }
+        let mut text = String::with_capacity(self.0.text.len() + other.0.text.len());
+        text.push_str(&self.0.text);
+        text.push_str(&other.0.text);
+        JsStr(Rc::new(Text {
+            text,
+            utf16: self.0.utf16 + other.0.utf16,
+        }))
     }
 }
 
@@ -254,31 +305,28 @@ fn utf16_len(text: &str) -> usize {
 
 impl From<&str> for JsStr {
     fn from(text: &str) -> Self {
-        JsStr {
-            utf16: utf16_len(text),
-            text: Rc::from(text),
-        }
+        JsStr::from(text.to_string())
     }
 }
 
 impl From<String> for JsStr {
     fn from(text: String) -> Self {
-        JsStr {
+        JsStr(Rc::new(Text {
             utf16: utf16_len(&text),
-            text: Rc::from(text),
-        }
+            text,
+        }))
     }
 }
 
 impl fmt::Debug for JsStr {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Debug::fmt(&*self.text, f)
+        fmt::Debug::fmt(self.as_str(), f)
     }
 }
 
 impl fmt::Display for JsStr {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(&self.text)
+        f.write_str(self.as_str())
     }
 }
 

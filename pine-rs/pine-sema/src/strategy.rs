@@ -20,7 +20,7 @@
 use pine_draw::strategy::{self, Kind, Member};
 use pine_std::Ty;
 use pine_syntax::ast::{self, ExprKind, Pos};
-use pine_vm::ir::{Body, Declaration, Expr, SlotKind, Step, StmtKind};
+use pine_vm::ir::{Body, Declaration, Expr, StmtKind};
 use pine_vm::Value;
 
 use crate::front::declaration::STRATEGY;
@@ -57,65 +57,6 @@ pub(crate) fn only_reads(name: &str) -> bool {
 /// it is, it is the function that reads it, or nothing (DESIGN.md §4 T86).
 pub(crate) fn is_member(name: &str) -> bool {
     is_getter(name) || strategy::member(name).is_some_and(|m| m.kind == Kind::Field)
-}
-
-/// Whether a built-in makes no difference between `strategy.closedtrades` (an
-/// object with a number in it) and that number (DESIGN.md §4 T216). `direct`: it
-/// stands there itself, else in a variable, whose series has the object.
-pub(crate) fn takes_trades(function: &str, args: &[ast::Arg], direct: bool) -> bool {
-    match function {
-        "na" | "nz" | "fixnan" => true,
-        "int" | "float" | "bool" => direct,
-        "math.sum" | "math.random" => false,
-        "str.tostring" => args.len() == 1,
-        name => name.starts_with("math."),
-    }
-}
-
-/// The type of a value of an argument: `$.param` makes a number of an object,
-/// but of a variable's or its history's, whose series it passes on, and of a
-/// getter there itself.
-pub(crate) fn passed(ty: Ty, argument: &ast::Expr) -> Ty {
-    let series = |e: &ast::Expr| match &e.pinets_node().kind {
-        ExprKind::Ident { .. } | ExprKind::Member { .. } => true,
-        ExprKind::Index { object, .. } => {
-            matches!(object.pinets_node().kind, ExprKind::Ident { .. })
-        }
-        _ => false,
-    };
-    match ty.is_trades() && !series(argument) {
-        true => ty.counted(),
-        false => ty,
-    }
-}
-
-/// Whether argument `i` of a built-in is printed: an object as its count,
-/// whatever the format says.
-pub(crate) fn prints(function: &str, i: usize) -> bool {
-    match function {
-        "str.tostring" => i == 0,
-        "str.format" => i > 0,
-        name => name.starts_with("log."),
-    }
-}
-
-/// The parameters of the drawings that take the number of the object.
-pub(crate) const PLACES: &[&str] = &[
-    "x", "y", "x1", "y1", "x2", "y2", "left", "top", "right", "bottom",
-];
-
-/// The same of a `ta` function that gets a variable's series.
-pub(crate) fn ta_takes_trades(function: &str) -> bool {
-    matches!(
-        function,
-        "ta.change"
-            | "ta.crossover"
-            | "ta.crossunder"
-            | "ta.cross"
-            | "ta.rising"
-            | "ta.falling"
-            | "ta.valuewhen"
-    )
 }
 
 const ACCOUNT_CURRENCY: &str = "strategy.account_currency";
@@ -254,15 +195,6 @@ impl Lowering {
         Some((Expr::Temp(id), m.ty))
     }
 
-    /// `String(strategy.closedtrades)`.
-    pub(crate) fn trades_text(&mut self, value: Expr, pos: Pos) -> Expr {
-        Expr::Call {
-            f: strategy::trades_text,
-            site: self.site("str.tostring", String::new(), vec!["value"], pos.line),
-            args: vec![value],
-        }
-    }
-
     /// `$.stockRequestAccountCurrency(strategy.account_currency())`: what
     /// `request.currency_rate()` gets for `strategy.account_currency`.
     pub(crate) fn declared_currency(&mut self, node: &ast::Expr) -> Option<Expr> {
@@ -300,42 +232,12 @@ impl Lowering {
         let Some(m) = m else {
             return Err(unsupported(format!("the history of {name}"), pos));
         };
-        let at = match self.funcs.current {
-            Some(_) => match self.function_positions.last() {
-                Some(at) => Some(*at),
-                None => {
-                    return Err(unsupported(
-                        format!("the history of {name} inside a function"),
-                        pos,
-                    ))
-                }
-            },
-            None => None,
-        };
         // Its record is the script body's.
         let current = self.funcs.current.take();
         let expr = self.strategy_read(m, &name, pos);
-        let made = if at.is_some() || self.scopes.len() > 1 || self.nesting > 0 {
-            let slot = self.new_slot(format!("p{}", self.slots.len()), SlotKind::Record);
-            let temp = self.new_temp();
-            let step = Step::Record {
-                slot,
-                temp,
-                expr,
-                any: true,
-            };
-            match at {
-                Some(at) => self.function_hoists.entry(at).or_default().push(step),
-                None => self.main_hoists.push(step),
-            }
-            (slot, temp)
-        } else {
-            self.record(expr, true)
-        };
         self.funcs.current = current;
-        // The record keeps the number of the object.
-        let ty = if m.ty == Ty::Trades { Ty::Int } else { m.ty };
-        Ok(Some((made.0, made.1, ty)))
+        let (slot, temp) = self.body_record(expr, &name, pos)?;
+        Ok(Some((slot, temp, m.ty)))
     }
 
     /// `strategy.entry(…)`, `strategy.closedtrades.profit(…)`. `None`: no
@@ -381,9 +283,8 @@ impl Lowering {
         };
         let mut values = Vec::new();
         if let Some(a) = arg {
-            self.no_bare_series(&a.value)?;
             let (v, ty) = self.expr(&reassociate(&a.value), cx)?;
-            if !ty.counted().is_numeric() {
+            if !ty.is_numeric() {
                 return Err(unsupported(
                     format!("{name}() of a {} value", ty.name()),
                     a.start,
@@ -411,10 +312,6 @@ impl Lowering {
         cx: Cx,
     ) -> Result<Lowered, CompileError> {
         let pos = e.pos;
-        if cx.header {
-            return Err(unsupported(format!("{name}() in a loop header"), pos));
-        }
-        self.no_lost_local(args)?;
         let bound = !name.starts_with("strategy.risk.") && m.ty != Ty::Float;
         // One behind a named one goes to another place in JavaScript (T252), but
         // for the orders.
@@ -461,15 +358,9 @@ impl Lowering {
             let before = self.loose;
             let (v, ty) = self.ordered_argument(&written, cx, ArgParam::Plain)?;
             let v = self.placed(v, &a.value, cx, before);
-            // An object is no number here: `strategy.entry("L", strategy.long,
-            // strategy.closedtrades)` has no size (DESIGN.md §4 T216).
-            let ty = if bound { passed(ty, &a.value) } else { ty };
             if matches!(
                 ty,
-                Ty::Trades
-                    | Ty::TradesOrInt
-                    | Ty::TradesOrFloat
-                    | Ty::Array(_)
+                Ty::Array(_)
                     | Ty::Udt(_)
                     | Ty::Map(..)
                     | Ty::Matrix(_)

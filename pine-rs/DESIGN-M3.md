@@ -896,6 +896,8 @@ The current engine runs each site separately. Three savings:
    captured site or its result is needed. (Derived from the rules of §M1.6; to be proved by
    phase A's generator, with the option on and off.) This is the
    biggest gain on scripts with many helper functions, and it is static.
+   Milestone M8 proves more `ta.*` (DESIGN.md §2.12.4) and adds a fourth saving within one
+   slice: a call that does on every bar what an earlier one did takes its value (§2.12.3).
 
 ### M8.6 Where the time goes, and what is expected
 

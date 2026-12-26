@@ -21,6 +21,7 @@ use pine_syntax::ast;
 use pine_vm::ir::{Declaration, Setting};
 use pine_vm::Program;
 
+mod blocks;
 mod collections;
 mod control;
 mod cut;
@@ -36,7 +37,9 @@ mod order;
 mod outputs;
 mod reassoc;
 mod request;
+mod same;
 mod settings;
+mod short;
 mod slices;
 mod strategy;
 mod ta;
@@ -138,6 +141,16 @@ pub fn compile(source: &str) -> Result<Program, CompileError> {
     compile_with(source, Options::default(), &NoLibraries)
 }
 
+/// [`compile`] without its last step ([`Options::short`]): the program as the analyses
+/// leave it, to look at.
+pub fn readable(source: &str) -> Result<Program, CompileError> {
+    let options = Options {
+        short: false,
+        ..Options::default()
+    };
+    compile_with(source, options, &NoLibraries)
+}
+
 /// [`compile`] with the requests compiled as `options` say and the libraries
 /// from `host`.
 pub fn compile_with(
@@ -162,7 +175,7 @@ pub fn compile_with(
     let own = own_settings(&tree.body)?;
     let front = match front::check(&tree.body, &sources.texts) {
         Ok((front, linked)) => {
-            tree.body = spelled(linked.unwrap_or(tree.body));
+            tree.body = blocks::lower(spelled(linked.unwrap_or(tree.body), &front), &front);
             Rc::new(front)
         }
         Err(fail) => return Err(refused(fail)),
@@ -208,7 +221,47 @@ pub fn compile_with(
         slices::settle_objects(&mut lowered);
         slices::build(&mut lowered, options, &slices::words(&tree.body))?;
     }
+    irwalk::note_calls(&mut lowered);
+    if options.short {
+        short::shorten(&mut lowered);
+    }
     Ok(lowered)
+}
+
+/// Whether a program can be run again and again: its constants are plain values,
+/// not objects a run could change.
+pub fn holds_no_object(program: &Program) -> bool {
+    use pine_vm::ir::{Expr, Plan};
+    fn plain(v: &pine_vm::Value) -> bool {
+        match v {
+            pine_vm::Value::Obj(_) => false,
+            pine_vm::Value::Tuple(items) => items.iter().all(plain),
+            _ => true,
+        }
+    }
+    let mut found = false;
+    let bodies = std::iter::once(&program.main).chain(program.functions.iter().map(|f| &f.body));
+    for b in bodies {
+        irwalk::body(b, &mut |e| {
+            if let Expr::Const(v) | Expr::Named { value: v, .. } = e {
+                found |= !plain(v);
+            }
+        });
+    }
+    let mut defaults = program.types.iter().flat_map(|t| &t.fields);
+    let programs = |plan: &Plan| match plan {
+        Plan::Run(p) => holds_no_object(p),
+        Plan::Paths(p) => p.iter().all(|(_, p)| holds_no_object(p)),
+        _ => true,
+    };
+    !found
+        && defaults.all(|f| f.default.as_ref().is_none_or(plain))
+        && program.forming.as_ref().is_none_or(|p| holds_no_object(p))
+        && program.requests.iter().all(|r| {
+            programs(&r.plan)
+                && r.limited.as_ref().is_none_or(programs)
+                && r.direct.as_ref().is_none_or(|p| holds_no_object(p))
+        })
 }
 
 /// The declaration as the worker's `prepare` reports it: a type error fails
@@ -237,7 +290,7 @@ pub fn prepare(source: &str, host: &dyn Library) -> Result<Declaration, CompileE
     let own = own_settings(&tree.body)?;
     match front::check(&tree.body, &sources.texts) {
         Ok((front, linked)) => {
-            tree.body = spelled(linked.unwrap_or(tree.body));
+            tree.body = blocks::lower(spelled(linked.unwrap_or(tree.body), &front), &front);
             let front = Rc::new(front);
             let lowered = match &front.undeclared {
                 Some(message) => Err(CompileError::Error(message.clone())),
@@ -262,12 +315,19 @@ pub fn prepare(source: &str, host: &dyn Library) -> Result<Declaration, CompileE
 
 /// The variables that share the name of a function or a type under the names
 /// PineTS gives them (`x_var`): two names from here on.
-fn spelled(mut body: Vec<ast::Stmt>) -> Vec<ast::Stmt> {
-    walk::names_mut(&mut body, &mut |name, shared| {
-        if std::mem::take(shared) {
-            name.push_str("_var");
+fn spelled(mut body: Vec<ast::Stmt>, front: &front::Front) -> Vec<ast::Stmt> {
+    struct Spelled<'f>(&'f front::Front);
+    impl walk::Edit for Spelled<'_> {
+        fn name(&mut self, name: &mut String, shared: &mut bool, at: ast::Pos) {
+            if std::mem::take(shared) {
+                name.push_str("_var");
+            }
+            if self.0.renamed.contains(&at) {
+                name.push_str("$own");
+            }
         }
-    });
+    }
+    walk::edit(&mut body, &mut Spelled(front));
     body
 }
 
@@ -485,9 +545,7 @@ fn syntax_error(e: &pine_syntax::SyntaxError) -> CompileError {
 }
 
 /// Lowers the script; variable types widen with their assignments, so it
-/// lowers again until they settle. An error of the sandbox the lowering met
-/// is the script's error even if the rest of it is not supported: the
-/// sandbox stops at its first.
+/// lowers again until they settle.
 fn lower_settled(
     body: &[ast::Stmt],
     frames: bool,
@@ -495,13 +553,10 @@ fn lower_settled(
 ) -> Result<Program, CompileError> {
     let mut known: HashMap<String, pine_std::Ty> = HashMap::new();
     for _ in 0..8 {
-        let (result, learnt, sandbox) =
+        let (result, learnt) =
             lower::Lowering::new(known.clone(), frames, Rc::clone(front)).run(body);
         if result.is_err() || learnt == known {
-            return match sandbox {
-                Some(message) => Err(CompileError::Error(message)),
-                None => result,
-            };
+            return result;
         }
         known = learnt;
     }

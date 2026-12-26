@@ -823,7 +823,8 @@ impl<'s> Linker<'s> {
 
     /// The call `alias.name(…)` as the linker writes it: `prefix$name(…)`,
     /// `x.name(…)` of a method with its receiver first, `name(…)` of one with
-    /// named arguments alone. The name of a callee without a position.
+    /// named arguments alone. The name of a callee without a position: a
+    /// function's has the alias's.
     fn link_call(
         &mut self,
         t: &mut Tree,
@@ -834,9 +835,17 @@ impl<'s> Linker<'s> {
     ) -> Option<String> {
         match called {
             Called::Function(renamed) => {
+                let c = &t[callee];
+                let (object, dot) = (c.a.expect("an object"), c.dot);
+                let written = format!("{}.{name}", t[object].name);
+                let pos = t[object].pos;
                 become_name(t, callee, &renamed);
-                t[id].imported_call = true;
-                Some(renamed)
+                t[callee].pos = pos;
+                let call = &mut t[id];
+                call.imported_call = true;
+                call.dot = dot;
+                call.written = Some(Rc::from(written));
+                None
             }
             Called::Method => {
                 let receiver = t[id].list.first().copied();
@@ -846,6 +855,7 @@ impl<'s> Linker<'s> {
                         let at = t[receiver].at;
                         t[callee].a = Some(receiver);
                         t[callee].at = at;
+                        t[callee].dot = None;
                         t[id].at = at;
                         None
                     }
@@ -1256,6 +1266,7 @@ impl Rewrite<'_, '_> {
             ExprKind::Member {
                 object: alias,
                 property,
+                ..
             } => alias
                 .pinets_ident()
                 .and_then(|alias| self.linker.alias_type(&alias, property, self.place, refs)),
@@ -1293,7 +1304,12 @@ impl Rewrite<'_, '_> {
                     rename(callee, &renamed);
                 }
             }
-            ExprKind::Member { object, property } => {
+            ExprKind::Member {
+                object,
+                property,
+                dot,
+            } => {
+                let dot = *dot;
                 let (alias, name) = (object.pinets_ident(), property.clone());
                 let called = alias.as_ref().and_then(|alias| {
                     let called = self.linker.alias_call(alias, &name, self.place, refs);
@@ -1311,6 +1327,7 @@ impl Rewrite<'_, '_> {
                                 kind: ExprKind::Member {
                                     object: Box::new(receiver),
                                     property: name,
+                                    dot,
                                 },
                                 group_start: None,
                             };
@@ -1321,8 +1338,9 @@ impl Rewrite<'_, '_> {
                     None => {
                         let object = alias.as_deref();
                         let renamed = self.linker.method_call(object, &name, self.place, refs);
-                        if let ExprKind::Member { object, property } =
-                            &mut callee.pinets_node_mut().kind
+                        if let ExprKind::Member {
+                            object, property, ..
+                        } = &mut callee.pinets_node_mut().kind
                         {
                             if let Some(renamed) = renamed {
                                 *property = renamed;

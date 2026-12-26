@@ -659,6 +659,11 @@ fn elementwise(
     let other = arg(args, 1);
     // A copy first: the operand may be the receiver itself (`a.sum(a)`).
     let second = matrix_of(&other);
+    // Read before the receiver is held: it may be the operand.
+    let scalar = match second {
+        Some(_) => f64::NAN,
+        None => other.to_number(),
+    };
     with_matrix(state, site, &arg(args, 0), |m| {
         if let Some(b) = &second {
             if m.rows.len() != b.rows.len()
@@ -673,7 +678,6 @@ fn elementwise(
         if n == 0 || i == 0 {
             return Ok(PineMatrix::default().into_value());
         }
-        let scalar = other.to_number();
         let rows = (0..n)
             .map(|a| {
                 (0..i)
