@@ -511,6 +511,8 @@ struct Before<'p> {
     /// Those of each frame there was.
     frames: Vec<Vec<Option<Kept>>>,
     contents: Contents<'p>,
+    /// Those of `ta.*`, where they go back.
+    states: Option<Vec<TaState>>,
 }
 
 /// The stores from `from` on that the end of a bar changes, by their places.
@@ -966,7 +968,10 @@ impl<'p> Vm<'p> {
             self.carry();
         }
         self.state.idx = last;
-        let before = self.keep()?;
+        let before = self.keep(true)?;
+        if let Some(requests) = self.requests {
+            requests.keep_given();
+        }
         let plots = self.state.plots.lengths();
         let drawings = self.state.drawings.keep();
         self.run_bar()?;
@@ -974,6 +979,9 @@ impl<'p> Vm<'p> {
         self.state.plots.cut(&plots);
         self.state.drawings.roll_back(&drawings);
         self.put_back(&before)?;
+        if let Some(requests) = self.requests {
+            requests.take_back();
+        }
         self.run_bar()?;
         self.state.drawings.sync();
         after_bar(self);
@@ -1103,7 +1111,7 @@ impl<'p> Vm<'p> {
                 continue;
             }
             if before.is_none() {
-                before = Some(self.keep()?);
+                before = Some(self.keep(false)?);
             }
             let plots = self.state.plots.lengths();
             let drawings = self.state.drawings.keep();
@@ -1125,7 +1133,9 @@ impl<'p> Vm<'p> {
     }
 
     /// `_snapshotVarState`.
-    fn keep(&self) -> Result<Before<'p>, RunError> {
+    /// `records`: the records of arguments and the states of `ta.*` too, which a
+    /// calculation on a fill leaves as they are.
+    fn keep(&self, records: bool) -> Result<Before<'p>, RunError> {
         let program = self.program;
         let mut contents = Contents::new(&program.types);
         let mut keep = |slot: SlotId, store: &Store| {
@@ -1135,7 +1145,7 @@ impl<'p> Vm<'p> {
                 // fields that are no `varip` go back.
                 contents.keep_fields(store.current())?;
             }
-            if info.kind == SlotKind::Record || info.varip {
+            if info.kind == SlotKind::Record && !records || info.varip {
                 return Ok(None);
             }
             if info.kind == SlotKind::Var && store.created() {
@@ -1156,10 +1166,12 @@ impl<'p> Vm<'p> {
                 .map(|(slot, s)| keep(*slot, s));
             frames.push(kept.collect::<Result<_, _>>()?);
         }
+        let copy = |s: &TaState| s.as_ref().map(|s| (**s).copy());
         Ok(Before {
             stores,
             frames,
             contents,
+            states: records.then(|| self.ta.iter().map(copy).collect()),
         })
     }
 
@@ -1169,7 +1181,7 @@ impl<'p> Vm<'p> {
         let program = self.program;
         let goes_back = |slot: SlotId| {
             let info = &program.slots[slot as usize];
-            info.kind != SlotKind::Record && !info.varip
+            (info.kind != SlotKind::Record || before.states.is_some()) && !info.varip
         };
         let own = &mut self.stores[..program.slots.len()];
         for (slot, store) in own.iter_mut().enumerate() {
@@ -1184,6 +1196,12 @@ impl<'p> Vm<'p> {
                 if goes_back(*slot) {
                     store.put_back(before.frames.get(i).and_then(|f| f[k].as_ref()));
                 }
+            }
+        }
+        if let Some(states) = &before.states {
+            for (i, state) in self.ta.iter_mut().enumerate() {
+                let kept = states.get(i).and_then(Option::as_ref);
+                *state = kept.map(|s| (**s).copy());
             }
         }
         Ok(())

@@ -210,6 +210,8 @@ pub struct Caller<'e> {
     /// What the requests of its own bars get instead.
     own: OnceCell<Rc<Source>>,
     sites: RefCell<Vec<Site>>,
+    /// `keep_given`: by site and what it opened.
+    given: RefCell<Vec<Vec<Option<usize>>>>,
     /// The last bars of this run, by how many (`calc_bars_count` on its own
     /// dataset).
     tails: RefCell<HashMap<usize, Rc<BarData>>>,
@@ -458,6 +460,7 @@ impl<'a> RequestEnv<'a> {
             source: None,
             own: OnceCell::new(),
             sites: RefCell::default(),
+            given: RefCell::default(),
             tails: RefCell::default(),
             elapsed: Cell::default(),
         })
@@ -1539,6 +1542,7 @@ impl Caller<'_> {
             source: run.source.clone(),
             own: OnceCell::new(),
             sites: RefCell::default(),
+            given: RefCell::default(),
             tails: RefCell::default(),
             elapsed: Cell::default(),
         };
@@ -1688,6 +1692,22 @@ impl Requests for Caller<'_> {
             }
         }
         Ok(entry.values.get(index))
+    }
+
+    fn keep_given(&self) {
+        let sites = self.sites.borrow();
+        let given = |site: &Site| site.opened.iter().map(|o| o.given.get()).collect();
+        *self.given.borrow_mut() = sites.iter().map(given).collect();
+    }
+
+    fn take_back(&self) {
+        let given = self.given.borrow();
+        for (i, site) in self.sites.borrow().iter().enumerate() {
+            for (k, opened) in site.opened.iter().enumerate() {
+                let before = given.get(i).and_then(|s| s.get(k)).copied().flatten();
+                opened.given.set(before);
+            }
+        }
     }
 
     fn data(&self, call: &DataCall<'_>) -> Result<f64, RunError> {

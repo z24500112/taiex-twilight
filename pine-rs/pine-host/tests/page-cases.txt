@@ -659,3 +659,117 @@ strategy("t", process_orders_on_close = true)
 if bar_index == 3
     strategy.entry("L", strategy.long)
 plot(strategy.position_size)
+=====
+// goes on: history behind a condition
+// @ live forming
+x = barstate.isrealtime ? 0.0 : ta.ema(close, 3)
+plot(x)
+plot(ta.ema(close, 3))
+=====
+// goes on: built-ins that only ran before
+// @ live forming
+y = 0.0
+if not barstate.isrealtime
+    y := ta.sma(close, 3) + ta.rsi(close, 5) + ta.highest(high, 4)
+plot(y)
+=====
+// goes on: another built-in on the update
+// @ live forming
+z = barstate.isrealtime ? ta.sma(close, 4) : ta.ema(close, 9)
+plot(z)
+plot(z[1])
+=====
+// goes on: functions and tuples
+// @ live forming
+f(a) =>
+    b = ta.sma(a, 3)
+    c = (a + open)[1]
+    [b[1], c, ta.change(a), nz(b[2])]
+[p, q, r, s] = f(close)
+plot(p)
+plot(q)
+plot(r)
+plot(s)
+[p2, q2, r2, s2] = barstate.isrealtime ? [0.0, 0.0, 0.0, 0.0] : f(high)
+plot(q2)
+=====
+// goes on: loops
+// @ live forming
+t = 0.0
+for i = 1 to 3
+    t += (close * i)[1] + ta.sma(close, i + 1)
+plot(t)
+u = 0.0
+for i = 1 to 3
+    if not barstate.isrealtime
+        u += (close - open)[i]
+plot(u)
+=====
+// goes on: values given with gaps
+// @ live forming
+w = request.security(syminfo.tickerid, "W", close, gaps = barmerge.gaps_on)
+wl = request.security(syminfo.tickerid, "W", close, gaps = barmerge.gaps_on, lookahead = barmerge.lookahead_on)
+o = request.security("TWSE:2317", "D", close, gaps = barmerge.gaps_on)
+wx = request.security(syminfo.tickerid, "W", ta.sma(close, 3)[1], gaps = barmerge.gaps_on)
+plot(w)
+plot(wl)
+plot(o)
+plot(wx)
+=====
+// goes on: fields and arrays
+// @ live forming
+type P
+    float v = 0
+    float[] h
+var p = P.new(0, array.new<float>())
+p.v := nz(p.v) + (close - open)[1]
+p.h.push((close + 1)[1])
+plot(p.v)
+plot(p.h.last())
+plot(p.h.size())
+=====
+// goes on: cross, change and their like
+// @ live forming
+plot(ta.crossover(close, ta.sma(close, 3)) ? 1 : 0)
+plot(ta.crossunder(ta.ema(close, 2), ta.sma(close, 4)) ? 1 : 0)
+plot(ta.change(ta.sma(close, 3)))
+plot(ta.valuewhen(ta.cross(close, open[1]), close, 0))
+plot(ta.barssince(ta.rising(close, 2)))
+plot(nz(ta.sma(close, 3)[1]) - ta.sma(close, 3)[2])
+plot(ta.stoch(close, high, low, 5)[1])
+plot((close > open ? close : open)[1])
+plot(math.max(close, open)[1])
+plot(str.length(str.tostring(close))[1])
+=====
+// goes on: a variable of itself, fixnan
+// @ live forming
+var float a = na
+a := na(a[1]) ? close : (a[1] * 2 + close) / 3
+plot(a)
+plot(a[1])
+plot((a + 1)[1])
+plot(fixnan(barstate.isrealtime ? na : close > open ? close : na))
+plot(ta.cum(barstate.isrealtime ? 0 : 1))
+=====
+// goes on: methods, offsets and a switch
+// @ live forming
+method m(float s) => ta.sma(s, 2)[1]
+plot(close.m())
+g(int n) => close[n] + (high - low)[n]
+plot(g(2))
+plot(g(bar_index % 3 + 1))
+switch
+    not barstate.isrealtime => log.info(str.tostring(ta.ema(close, 4)))
+    => log.info(str.tostring(ta.wma(close, 4)))
+=====
+// goes on: the history of an expression
+// @ live forming
+plot(ta.sma(close, 5)[1])
+plot(close[1])
+x = ta.sma(close, 5)
+plot(x[1])
+=====
+// goes on: that of a longer bar
+// @ live forming
+a = request.security(syminfo.tickerid, "W", ta.sma(close, 5)[1], lookahead = barmerge.lookahead_on)
+plot(a)

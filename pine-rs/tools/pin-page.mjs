@@ -14,6 +14,7 @@
 //
 //   node pine-rs/tools/pin-page.mjs pine-rs/pine-host/tests/page-cases.txt
 //     → pine-rs/pine-host/tests/page-cases.json
+// PINE_RUNTIME: another build of the JavaScript engine than web/dist's.
 import {readFileSync, writeFileSync} from 'node:fs'
 import path from 'node:path'
 import {createRequire} from 'node:module'
@@ -24,7 +25,7 @@ const now = Date.parse('2026-02-11T18:00:00+08:00')
 const clock = `const NativeDate = Date; globalThis.Date = class Date extends NativeDate { constructor(...a) { if (a.length) super(...a); else super(${now}) } static now() { return ${now} } };\n`
 const span = {from: '2026-01-26', to: '2026-02-11', since: '2026-01-01'}, own = market({...span, noise: 5}), other = market({...span, noise: 7})
 const answer = answers(own, {'TWSE:2317': other}, events())
-const runtime = path.resolve(import.meta.dirname, '../../web/dist/pine-runtime.js')
+const runtime = path.resolve(process.env.PINE_RUNTIME ?? path.join(import.meta.dirname, '../../web/dist/pine-runtime.js'))
 const contexts = [['variables', 'strategy', 'warnings'], ['trades'], ['plots'], ['meta'], null]
 const file = process.argv[2], reads = {}, cases = []
 
@@ -72,7 +73,7 @@ for (const block of readFileSync(file, 'utf8').split(/^=====\n/m)) {
     const given = more => ({kind: 'execute', source, instanceId: 'x', request: {...request, ...more, now, bars: toColumns(bars)}}), last = options.live && 'model'
     const heard = await step({kind: 'execute', source, instanceId: 'x', request: {...request, bars}}, given(), last)
     if (heard.at(-1).kind === 'done') for (const select of contexts) await step({kind: 'context', id: 2, ...select && {select}})
-    if (options.live && options.forming) {
+    if (options.live && options.forming && heard.at(-1).kind === 'done') {
       await step({kind: 'bars', bars}, given({again: true}), last, heard.find(m => m.kind === 'logs').value)
       await step({kind: 'context', id: 2})
     }

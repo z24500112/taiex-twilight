@@ -266,6 +266,7 @@ fn frame_of(info: &SymInfo, v: &Value) -> std::result::Result<Timeframe, String>
     }
 }
 
+#[derive(Clone)]
 struct Change {
     bar: Option<usize>,
     previous: f64,
