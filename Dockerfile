@@ -5,6 +5,17 @@ WORKDIR /pine-rs
 COPY pine-rs/tools/zones.mjs tools/
 RUN mkdir -p pine-vm/src && node tools/zones.mjs
 
+# The Rust Pine engine: a program for the Pine script notifications, and a
+# module for the browsers that can wait inside one (web/src/pine-wasm.ts). The
+# module is built as pine-rs/tools/build-wasm.mjs does.
+FROM rust:1.90-slim-bookworm AS pine-rust
+WORKDIR /src
+RUN rustup target add wasm32-unknown-unknown
+COPY pine-rs/ ./
+COPY --from=pine-zones /pine-rs/pine-vm/src/zones.txt pine-vm/src/zones.txt
+RUN cargo build --release --locked -p pine-host && strip target/release/pine-host
+RUN RUSTFLAGS='-C link-arg=-zstack-size=16777216' cargo build --profile wasm --locked --target wasm32-unknown-unknown -p pine-wasm
+
 FROM node:22-bookworm-slim AS frontend
 WORKDIR /src
 COPY web/package*.json ./
@@ -584,15 +595,9 @@ COPY --from=pine-zones /pine-rs/pine-vm/src/zones.txt /pine-rs/pine-vm/src/zones
 # whatever the pages offer: the engine's server files are built apart from the
 # web build, and a web build without the Pine workspace still carries the
 # engine's source and licences.
-RUN PINE_SERVER_OFFER=1 npm run build -- --mode "${WEB_BUILD_MODE}"
+COPY --from=pine-rust /src/target/wasm32-unknown-unknown/wasm/pine_wasm.wasm /pine-engine.wasm
+RUN PINE_SERVER_OFFER=1 PINE_ENGINE_WASM=/pine-engine.wasm npm run build -- --mode "${WEB_BUILD_MODE}" && node scripts/precompress.mjs dist
 RUN node --experimental-strip-types scripts/pine-server-build.mjs /src/pine-server
-
-# The Rust Pine engine of the Pine script notifications.
-FROM rust:1.90-slim-bookworm AS pine-rust
-WORKDIR /src
-COPY pine-rs/ ./
-COPY --from=pine-zones /pine-rs/pine-vm/src/zones.txt pine-vm/src/zones.txt
-RUN cargo build --release --locked -p pine-host && strip target/release/pine-host
 
 FROM golang:1.27.3-bookworm AS backend
 WORKDIR /src

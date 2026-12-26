@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/redis/go-redis/v9"
 	"log"
+	"mime"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -429,7 +430,7 @@ func (s *Server) static(w http.ResponseWriter, r *http.Request) {
 	info, e := os.Stat(path)
 	if e == nil && !info.IsDir() {
 		staticCache(w, r.URL.Path)
-		http.ServeFile(w, r, path)
+		servePacked(w, r, path)
 		return
 	}
 	if filepath.Ext(r.URL.Path) != "" {
@@ -438,6 +439,60 @@ func (s *Server) static(w http.ResponseWriter, r *http.Request) {
 	}
 	staticCache(w, "/index.html")
 	http.ServeFile(w, r, filepath.Join(s.WebDir, "index.html"))
+}
+
+// servePacked sends the smaller copy the image build keeps beside a large file
+// (web/scripts/precompress.mjs): the Pine engine for browsers is 5.5 MB and
+// 1.2 MB packed. A copy older than its file is left alone.
+func servePacked(w http.ResponseWriter, r *http.Request, path string) {
+	file, err := os.Stat(path)
+	if err != nil {
+		http.ServeFile(w, r, path)
+		return
+	}
+	offered := false
+	for _, packed := range []struct{ encoding, suffix string }{{"br", ".br"}, {"gzip", ".gz"}} {
+		info, err := os.Stat(path + packed.suffix)
+		if err != nil || info.IsDir() || info.ModTime().Before(file.ModTime()) {
+			continue
+		}
+		if !offered {
+			w.Header().Add("Vary", "Accept-Encoding")
+			offered = true
+		}
+		// A range counts the bytes of the file itself.
+		if r.Header.Get("Range") != "" || !acceptsEncoding(r.Header.Get("Accept-Encoding"), packed.encoding) {
+			continue
+		}
+		kind := mime.TypeByExtension(filepath.Ext(path))
+		if kind == "" {
+			continue
+		}
+		f, err := os.Open(path + packed.suffix)
+		if err != nil {
+			continue
+		}
+		defer f.Close()
+		w.Header().Set("Content-Type", kind)
+		w.Header().Set("Content-Encoding", packed.encoding)
+		w.Header().Set("Content-Length", strconv.FormatInt(info.Size(), 10))
+		http.ServeContent(w, r, path, file.ModTime(), f)
+		return
+	}
+	http.ServeFile(w, r, path)
+}
+
+// acceptsEncoding reads one coding of an Accept-Encoding header.
+func acceptsEncoding(header, coding string) bool {
+	for _, part := range strings.Split(header, ",") {
+		name, weight, _ := strings.Cut(part, ";")
+		if strings.EqualFold(strings.TrimSpace(name), coding) {
+			_, q, _ := strings.Cut(weight, "=")
+			value, err := strconv.ParseFloat(strings.TrimSpace(q), 64)
+			return err != nil || value > 0
+		}
+	}
+	return false
 }
 
 // staticCache: the page and every file without a content hash in its name

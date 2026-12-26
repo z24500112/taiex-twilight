@@ -10,13 +10,14 @@ import { assertPineRelease, coverageCSV, parityDirectory, parityKinds, taiwanPin
 const webRoot = fileURLToPath(new URL('.', import.meta.url))
 const reportNames = [...parityKinds.map(kind=>['pine-'+kind+'-parity.json',kind]),['pine-drawing-limits.json','drawing-limits'],
   ['pine-dataset-syntax.json','dataset-syntax']]
-/** The Rust engine of the notifications (pine-rs/), as paths from the
- *  repository: what `cargo build` needs. */
+/** The Rust engine (pine-rs/) of the notifications and of the browsers, as
+ *  paths from the repository: what `cargo build` needs, and how the module
+ *  for the browsers is built. */
 function rustSources(root: string) {
   const top = resolve(root,'pine-rs')
   if (!existsSync(top)) return []
   const crates = readdirSync(top).filter(name=>existsSync(resolve(top,name,'Cargo.toml'))).sort()
-  return ['pine-rs/Cargo.toml','pine-rs/Cargo.lock',...crates.flatMap(name=>['pine-rs/'+name+'/Cargo.toml','pine-rs/'+name+'/src'])]
+  return ['pine-rs/Cargo.toml','pine-rs/Cargo.lock',...['pine-rs/tools/build-wasm.mjs'].filter(name=>existsSync(resolve(root,name))),...crates.flatMap(name=>['pine-rs/'+name+'/Cargo.toml','pine-rs/'+name+'/src'])]
 }
 // Explicit client build inputs only. Account data and deployment secrets never belong here.
 function clientSources() {
