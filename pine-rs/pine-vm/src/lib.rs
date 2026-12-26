@@ -16,6 +16,7 @@ mod again;
 pub mod bars;
 pub mod broker;
 pub mod calendar;
+pub mod instant;
 pub mod interp;
 pub mod ir;
 pub mod object;

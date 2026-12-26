@@ -8,10 +8,9 @@ publish.workspace = true
 
 [dependencies]
 pine-sema = { path = "../pine-sema" }
-pine-vm = { path = "../pine-vm" }
 pine-draw = { path = "../pine-draw" }
-pine-std = { path = "../pine-std" }
 pine-request = { path = "../pine-request" }
+pine-session = { path = "../pine-session" }
 serde_json = { version = "1", features = ["float_roundtrip"] }
 
 [dev-dependencies]

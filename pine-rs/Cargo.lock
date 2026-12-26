@@ -72,8 +72,7 @@ dependencies = [
  "pine-num",
  "pine-request",
  "pine-sema",
- "pine-std",
- "pine-vm",
+ "pine-session",
  "serde_json",
 ]
 
@@ -107,6 +106,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "pine-session"
+version = "0.1.0"
+dependencies = [
+ "pine-draw",
+ "pine-request",
+ "pine-sema",
+ "pine-std",
+ "pine-vm",
+ "serde_json",
+]
+
+[[package]]
 name = "pine-std"
 version = "0.1.0"
 dependencies = [
@@ -126,6 +137,18 @@ name = "pine-vm"
 version = "0.1.0"
 dependencies = [
  "pine-num",
+]
+
+[[package]]
+name = "pine-wasm"
+version = "0.1.0"
+dependencies = [
+ "pine-draw",
+ "pine-request",
+ "pine-sema",
+ "pine-session",
+ "pine-vm",
+ "serde_json",
 ]
 
 [[package]]

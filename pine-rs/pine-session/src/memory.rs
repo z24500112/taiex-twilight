@@ -7,7 +7,9 @@
 //! answered with an error and the process ends; its host starts another.
 
 use std::alloc::{GlobalAlloc, Layout, System};
+#[cfg(not(target_arch = "wasm32"))]
 use std::io::Write;
+#[cfg(not(target_arch = "wasm32"))]
 use std::mem::ManuallyDrop;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
@@ -59,7 +61,22 @@ fn shrink(size: usize) {
     );
 }
 
+#[cfg(target_arch = "wasm32")]
+#[link(wasm_import_module = "pine")]
+extern "C" {
+    /// The page throws: the instance is done with.
+    fn out_of_memory() -> !;
+}
+
+#[cfg(target_arch = "wasm32")]
+#[cold]
+fn stop() -> ! {
+    // SAFETY: it does not come back.
+    unsafe { out_of_memory() }
+}
+
 /// Nothing may be allocated here, nor the buffered standard output used.
+#[cfg(not(target_arch = "wasm32"))]
 #[cold]
 fn stop() -> ! {
     // On a line of its own, whatever was written so far.

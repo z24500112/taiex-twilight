@@ -144,8 +144,40 @@ function requireRustHost(exe) {
 const MAX_LINE = 400 * 1024 * 1024
 const LINE_TOO_LONG = 'Rust pine-host 輸出的一行超過 Node 能處理的長度'
 
+// The same engine as a module for the browser (pine-wasm, a .wasm file): it runs in
+// this very thread, and a read has to be answered within its delivery (`post` of
+// the `data` message), as engine-oracle.cjs does.
+const modules = new Map()
+function startWasmEngine(file, args, deliver, fail) {
+  const {PineEngine} = require('../pine-wasm/engine.mjs')
+  if (!modules.has(file)) modules.set(file, new WebAssembly.Module(readFileSync(file)))
+  const flags = {rawPlots: '--raw-plots', timing: '--timing', trace: '--trace', strategy: '--strategy', keepCalls: '--keep-calls'}
+  for (const a of args) if (!Object.values(flags).includes(a)) throw Error(`pine-wasm 沒有選項 ${a}`)
+  let closed = false, answer
+  const engine = new PineEngine(modules.get(file), {
+    ...Object.fromEntries(Object.entries(flags).map(([name, a]) => [name, args.includes(a)])),
+    send: text => { if (!closed) deliver(decodeLine(text)) },
+    read: text => {
+      answer = undefined
+      deliver(decodeLine(text))
+      if (answer === undefined) throw Error('pine-wasm 的讀取沒有當場得到回答')
+      return answer
+    },
+  })
+  return {
+    engine,
+    post: m => {
+      if (closed) return
+      if (m.kind === 'data') { answer = encodeLine(m); return }
+      try { engine.message(encodeLine(m)) } catch (error) { if (!closed) fail(error.message) }
+    },
+    close: () => { closed = true },
+  }
+}
+
 function startRustEngine(settings, prelude, deliver, fail) {
   const exe = requireRustHost(settings.rustHost)
+  if (/\.wasm$/i.test(exe)) return startWasmEngine(exe, settings.rustArgs ?? [], deliver, fail)
   if (prelude) throw Error('Rust pine-host 尚不支援重播時鐘（replayStartAt）')
   const [command, args] = /\.[cm]?js$/i.test(exe) ? [process.execPath, [exe, ...settings.rustArgs ?? []]] : [exe, settings.rustArgs ?? []]
   const child = spawn(command, args, {stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true})

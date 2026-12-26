@@ -12,7 +12,9 @@ members = [
     "pine-std",
     "pine-draw",
     "pine-request",
+    "pine-session",
     "pine-host",
+    "pine-wasm",
 ]
 
 [workspace.package]
@@ -26,3 +28,8 @@ publish = false
 lto = "fat"
 codegen-units = 1
 panic = "abort"
+
+# The module for the browser (`tools/build-wasm.mjs`).
+[profile.wasm]
+inherits = "release"
+strip = true

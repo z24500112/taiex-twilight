@@ -5,12 +5,13 @@
 use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use crate::again::{lasting, Contents};
 use crate::bars::{BarData, BuiltinSeries};
 use crate::broker::finer::{self, FinerBars};
 use crate::broker::{Broker, Candle, Now};
+use crate::instant::Instant;
 use crate::ir::{
     Body, CallSite, Capture, DataKind, Expr, ForInLoop, ForLoop, FuncId, Leaf, Offset, Place,
     Program, RequestOption, SlotId, Step, StmtKind, TaArg, TaSource, TempId,

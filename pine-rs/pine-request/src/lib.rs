@@ -28,11 +28,12 @@ mod windows;
 use std::cell::{Cell, OnceCell, RefCell};
 use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use pine_std::ticker;
 use pine_std::timeframe::{self, Timeframe};
 use pine_vm::calendar;
+use pine_vm::instant::Instant;
 use pine_vm::interp::MAIN;
 use pine_vm::ir::{Intrabars, Plan, PriceColumn, Program, RequestSite};
 use pine_vm::{

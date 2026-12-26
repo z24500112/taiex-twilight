@@ -1489,7 +1489,9 @@ pine-std     → pine-vm, pine-num           built-ins + their catalogue
 pine-draw    → pine-vm, pine-std           outputs, drawings, model
 pine-request → pine-vm, pine-std           M3 (syminfo.*, timeframes)
 pine-sema    → pine-syntax, pine-vm, pine-std, pine-draw   (IR types, catalogues)
-pine-host    → all of the above
+pine-session → all of the above            the messages of a run, whatever is around it
+pine-host    → pine-session                its messages on two pipes
+pine-wasm    → pine-session                its messages in a browser (§2.13)
 ```
 
 | Crate | Responsibility |
@@ -1896,6 +1898,21 @@ everything of a run is made anew.
 are still in use. After an error, a time-out or the end of the process its host starts another, as
 before. The memory limit counts from what was in use when the run began, but for the program
 (`memory::begin`), as in a process of its own. `tools/reuse.mjs` compares the two ways.
+
+### 2.13 In the browser (B0)
+
+`pine-session` is the engine as a session of messages; what is around it is a `Port` (`send`, `read`,
+the time). `pine-host` is the session behind two pipes, `pine-wasm` the same behind functions of the
+page, with texts in the module's memory and no library in between (`pine-wasm/src/lib.rs`,
+`pine-wasm/engine.mjs`). Both answer alike to the last byte.
+
+- `std::time::Instant` does not work there: `pine_vm::instant` is the standard one, and in the module
+  `performance.now()`.
+- `read` waits for its answer within the call. The page has it at once, or suspends the engine until it
+  has (JSPI, `WebAssembly.Suspending`): nothing is run twice.
+- A trap (`out_of_memory`, a panic, the browser's stack: some 200 to 500 calls of functions in one
+  another) ends the instance; the page makes another of the same module.
+- A module has no limit of time: the page ends its worker.
 
 ---
 
