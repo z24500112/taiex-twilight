@@ -14,6 +14,7 @@ import { adaptTickRequests } from './pine-tick-build.ts'
 import { adaptLegacyLoopExecution, adaptPineExecution } from './pine-execution-build.ts'
 import { adaptPineCollections } from './pine-collections-build.ts'
 import { adaptPineRealtime, adaptVelaRealtime } from './pine-realtime-build.ts'
+import { adaptPineRollback } from './pine-rollback-build.ts'
 import { adaptPineDirection } from './pine-direction-build.ts'
 import { adaptPineMath } from './pine-math-build.ts'
 import { adaptPineWindows } from './pine-window-build.ts'
@@ -1113,7 +1114,7 @@ function pineCtxToModel(ctx, instanceId, prepared, inputs, props, anchorTime, al
           const planned='t.stockRequestDepth('+symbol+','+timeframe+','+read+'(n.calc_bars_count),mu,"'+name+'",'+expression+')'
           contents=contents.replace(site,()=>'(t.isSecondaryContext&&!t.canNestRequest('+expression+')?'+site+':'+planned+')')
         }
-        contents=adaptPineDirection(adaptPineRealtime(adaptPineCollections(adaptPineExecution(adaptTickRequests(adaptPineBroker(contents))))))
+        contents=adaptPineDirection(adaptPineRollback(adaptPineRealtime(adaptPineCollections(adaptPineExecution(adaptTickRequests(adaptPineBroker(contents)))))))
         // The quote currency is part of the requested ticker and cache key.
         // Each secondary path receives its converted candles before evaluation.
         for(const [site,replacement] of [
