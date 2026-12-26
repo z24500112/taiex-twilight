@@ -46,9 +46,11 @@ const at = (date, hhmm) => Date.parse(date + 'T' + hhmm + ':00+08:00')
  * price at the limit up or down, an opening gap, a wild day, a day without a
  * trade; its prices are multiples of `tick`; info: what the symbol says of
  * itself otherwise.
+ * until: the market as it is at a time, `{time, share}`: the last minute has come as
+ * far as `share` of its way, and the bars that are not over are `forming`.
  */
 function market({from = '2026-01-05', to = '2026-02-27', holidays = [], suspended = [], step = 1, cutoff, future = 40, price = 100,
-  symbol = 'TWSE:2330', noise = 0, missing = 0, since = from, days = false, tick = 0.01, info = {}} = {}) {
+  symbol = 'TWSE:2330', noise = 0, missing = 0, since = from, days = false, tick = 0.01, info = {}, until} = {}) {
   const closed = new Set(holidays), halted = new Set(suspended)
   const calendar = [], open = []
   for (let t = Date.parse(since); t <= Date.parse(to) + future * DAY; t += DAY) {
@@ -96,6 +98,15 @@ function market({from = '2026-01-05', to = '2026-02-27', holidays = [], suspende
       }
       const o = price + Math.round(Math.sin(k / 37) * 500) / 100, c = price + Math.round(Math.sin((k + 1) / 37) * 500) / 100
       minutes.push({...times, open: o, close: c, high: Math.max(o, c) + 0.05, low: Math.min(o, c) - 0.05, volume: 100 + k % 7})
+    }
+  }
+  if (until) {
+    while (minutes.at(-1)?.time >= until.time) minutes.pop()
+    const b = minutes.at(-1), part = until.share
+    if (b?.closeTime > until.time) {
+      const close = round(b.open + (b.close - b.open) * part + (part - 0.5) * 0.4)
+      Object.assign(b, {close, high: Math.max(b.open, close, round(b.open + (b.high - b.open) * part)),
+        low: Math.min(b.open, close, round(b.open - (b.open - b.low) * part)), volume: b.volume === null ? null : Math.round(b.volume * part)})
     }
   }
   const base = {forming: false, missing: false, gapBefore: false}
@@ -165,7 +176,11 @@ function market({from = '2026-01-05', to = '2026-02-27', holidays = [], suspende
   /** Every bar of a timeframe, of the regular session as traded unless `ticker` (pineTickerContext) says otherwise. */
   const bars = (tf, {session, adjustment} = {}) => {
     const key = [tf, session === 'extended', adjustment === 'splits' || adjustment === 'dividends' ? adjustment : ''].join(' ')
-    if (!cache.has(key)) cache.set(key, compute(tf, {session, adjustment}))
+    if (!cache.has(key)) {
+      const rows = compute(tf, {session, adjustment}), last = rows?.at(-1)
+      if (until && last) last.forming = last.closeTime > until.time
+      cache.set(key, rows)
+    }
     return cache.get(key)
   }
   const window = (rows, {from, to, limit} = {}) => {
@@ -221,7 +236,7 @@ function answers(chart, others = {}, data) {
       const known = data?.special(String(a)) ? data.bars(a, b).value : who?.bars(b, context)
       if (!known) return {error: '找不到商品', status: 404}
       const {from, to, limit, ticksPerRow} = c, info = data?.special(String(a))?.info ?? who.symbolInfo
-      if (!windows.has(key)) windows.set(key, footprints(chart.window(known, {from, to: to - 1, limit}), ticksPerRow * info.mintick))
+      if (!windows.has(key)) windows.set(key, footprints(chart.window(known, {from, to: to == null ? undefined : to - 1, limit}), ticksPerRow * info.mintick))
       return {value: windows.get(key)}
     }
     if (resource === 'calendar') return {value: chart.calendar.filter(d => d.date.startsWith(String(a)))}

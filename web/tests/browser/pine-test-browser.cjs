@@ -10,7 +10,8 @@ const path = require('node:path')
 // PINE_ENGINE=rust: the build's Rust engine (pine-rust-worker.js, pine-engine.wasm)
 // runs the scripts, in the place of the JavaScript one and against the same
 // recordings; what it says it cannot run goes to the JavaScript engine, as on the
-// stock page, and is counted; PINE_ENGINE_LOG names a file for the counts of many
+// stock page, and is counted, a live chart of what it does not go on with too;
+// PINE_ENGINE_LOG names a file for the counts of many
 // replays (scripts/pine-replay-all.mjs).
 const rust = process.env.PINE_ENGINE === 'rust'
 
@@ -199,13 +200,35 @@ function executeChart(page, source, bars, market, trades = false, plotTitles = [
       else send({kind:'context',id:2,select:['strategy','trades']})
     }
     const timeout = setTimeout(() => finish('timeout'), timeoutMs)
+    // The other engine takes the script over (src/pine-engine.ts).
+    const refuse = why => {
+      rustEngine.refused[why] = (rustEngine.refused[why] ?? 0) + 1
+      settled = true; clearTimeout(timeout); send({kind:'dispose'}); channel.port1.close(); iframe.remove()
+      resolve('refused')
+    }
+    // The Rust engine hears of the bars from the last one it has.
+    let known = bars.at(-1)?.time
+    const update = ({bars:next,reason='update',replayAt}) => {
+      send({kind:'bars',...(rustEngine ? {tail:true,bars:next.filter(bar=>bar.time>=known)} : {bars:next}),reason,replayAt})
+      known = next.at(-1)?.time
+    }
+    // The next of a live chart's updates, once what came before is shown.
+    const advance = () => {
+      if(queuedUpdates){
+        liveModels++
+        if(liveModels===1)updates.forEach(update)
+        if(liveModels===expectedLiveModels)finishModel()
+        return
+      }
+      const next=updates.shift()
+      if(next){feeds=next.feeds??feeds;update(next)}
+      else finishModel()
+    }
     channel.port1.onmessage = ({data:m}) => {
       const said = m.kind === 'error' ? m.message : m.kind === 'reply' ? m.error : undefined
       if (rustEngine && !settled && typeof said === 'string' && said.startsWith('not supported yet: ')) {
-        const why = said.slice(19).replace(/ at \d+:\d+$/, '')
-        rustEngine.refused[why] = (rustEngine.refused[why] ?? 0) + 1
-        settled = true; clearTimeout(timeout); send({kind:'dispose'}); channel.port1.close(); iframe.remove()
-        resolve('refused'); return
+        refuse(said.slice(19).replace(/ at \d+:\d+$/, ''))
+        return
       }
       if (m.kind === 'connected' && rustEngine) send({kind:'module',bytes:rustEngine.module})
       if (m.kind === 'connected') send({kind:'prepare',source,id:1,instanceId:'corpus'})
@@ -331,19 +354,7 @@ function executeChart(page, source, bars, market, trades = false, plotTitles = [
           const points=candles.bars.flatMap(b=>b?[{time:b.time,value:Number.isFinite(b[field[2]])?b[field[2]]:null}]:[])
           plots[title]=plotRange?points.filter(p=>p.time>=plotRange[0]&&p.time<=plotRange[1]):points
         }
-        if(mode==='live') {
-          if(queuedUpdates){
-            liveModels++
-            if(liveModels===1)for(const update of updates)send({kind:'bars',bars:update.bars,reason:update.reason??'update'})
-            if(liveModels===expectedLiveModels)finishModel()
-            return
-          }
-          const update=updates.shift()
-          if(update){
-            feeds=update.feeds??feeds
-            send({kind:'bars',bars:update.bars,reason:update.reason??'update',replayAt:update.replayAt})
-          }else finishModel()
-        }
+        if(mode==='live'&&!rustEngine)advance()
       }
       else if (m.kind === 'warning') warnings++
       // What the chart's alerts log lists: alert() and alertcondition() on live bars.
@@ -351,7 +362,12 @@ function executeChart(page, source, bars, market, trades = false, plotTitles = [
       else if (m.kind === 'done') {
         // The legacy worker acknowledges each delivered snapshot with "done".
         // For a live replay the final model, after all updates, owns completion.
-        if(mode==='live' && rendered)return
+        if(mode==='live' && rendered){
+          if(!rustEngine || settled)return
+          if(updates.length && !m.goesOn)refuse('what does not go on')
+          else advance()
+          return
+        }
         if(captureInputFrames && model){
           inputFrames.push({values:model.inputValues,
             ...(captureInputs && {enabled:model.inputs.map(input=>input.pineActive !== false)}),

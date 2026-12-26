@@ -100,7 +100,7 @@ test('a process that ended well takes the next stock, any other is replaced', as
   const third = await stock(true)
   assert.notEqual(third,second)
   // One that ends while nobody uses it is not handed out.
-  const fourth = await stock(true,engine => { engine.postMessage({kind:'end'}); return new Promise(resolve => setTimeout(resolve,300)) })
+  const fourth = await stock(true,engine => { engine.postMessage({kind:'end'}); return new Promise(resolve => engine.on('error',resolve)) })
   assert.equal(fourth,third)
   assert.notEqual(await stock(true),third)
 })

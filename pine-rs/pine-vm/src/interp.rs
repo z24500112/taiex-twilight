@@ -165,8 +165,8 @@ pub type SessionYear = HashMap<i64, SessionDay>;
 /// the chart's run and of every run on requested bars.
 #[derive(Debug, Default)]
 pub struct Clock {
-    /// `Date.now()`, the same for the whole run.
-    pub now: f64,
+    /// `Date.now()`, the same for a whole run: one that goes on has another each time.
+    pub now: Cell<f64>,
     pub years: RefCell<HashMap<i64, Rc<SessionYear>>>,
     /// The sessions of a year ahead of each of its days, by how they are
     /// counted (`pine-std/src/projection.rs`).
@@ -176,7 +176,7 @@ pub struct Clock {
 impl Clock {
     pub fn at(now: f64) -> Clock {
         Clock {
-            now,
+            now: Cell::new(now),
             ..Clock::default()
         }
     }
@@ -226,30 +226,26 @@ pub struct State {
     pub clock: Rc<Clock>,
     /// `context.strategy`, once `strategy()` ran.
     pub strategy: Option<Box<Broker>>,
-    pub stage: Stage,
-    /// It was asked whether a bar that is still forming is new, which another run on it
-    /// says otherwise.
-    pub asked_new: Cell<bool>,
-}
-
-/// What the running bar is to the script (`installBarState` of
-/// `web/src/pine-requests.ts`).
-#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
-pub enum Stage {
-    /// Every bar is run once: one that is still forming is a realtime one.
-    #[default]
-    Once,
-    /// The bars a chart that goes on begins with: history, one that is still forming
-    /// too.
-    History,
-    /// An update of the last of them, which is still forming (`stockChartTick`).
-    Update,
+    /// The chart is live: the bars it begins with are history, one that is still forming
+    /// too, and those that come are realtime ones. Not a request's run.
+    pub live: bool,
+    /// The chart's bar has come, or has come again (`stockChartTick`): whether it is new.
+    pub update: Option<bool>,
+    /// How often its bars have changed (`dataVersion`).
+    pub version: u32,
+    /// The opening of the last bar the script asked for its state while it was forming
+    /// (`liveBars`): it is a realtime one for good.
+    open_seen: Cell<f64>,
+    /// The last run that asked whether its bar is new, that bar, and the answer.
+    new_seen: Cell<(i64, f64, bool)>,
 }
 
 /// A value of the market or the chart.
 #[derive(Debug, Clone)]
 pub enum EnvValue {
     Const(Value),
+    /// `timenow`.
+    Now,
     /// `session.isfirstbar`, `session.islastbar`.
     FirstOfDay,
     LastOfDay,
@@ -310,31 +306,63 @@ impl State {
             given: Rc::default(),
             clock: Rc::default(),
             strategy: None,
-            stage: Stage::default(),
-            asked_new: Cell::default(),
+            live: false,
+            update: None,
+            version: 0,
+            open_seen: Cell::new(f64::NAN),
+            new_seen: Cell::new((-1, f64::NAN, true)),
         }
     }
 
-    /// `barstate.isrealtime`.
+    /// `barstate.isrealtime` (`installBarState` of `web/src/pine-requests.ts`).
     pub fn realtime(&self) -> bool {
-        match self.stage {
-            Stage::Once => self.bars.forming(self.idx),
-            Stage::History => false,
-            Stage::Update => true,
+        if self.live {
+            return self.update.is_some();
         }
+        let time = self.bars.bars[self.idx].time;
+        if self.bars.forming(self.idx) {
+            self.open_seen.set(time);
+        }
+        self.open_seen.get() == time
+    }
+
+    /// The bar is run with new prices of a dataset that goes on: a longer bar that is still
+    /// forming is the last one now (`Ee`).
+    pub fn developing(&self) -> bool {
+        self.version > 0 && self.realtime()
     }
 
     pub fn bar_state(&self, state: BarState) -> bool {
-        if state == BarState::IsNew && self.bars.forming(self.idx) {
-            self.asked_new.set(true);
+        let last = self.bars.len() - 1;
+        match state {
+            BarState::IsFirst => self.idx == 0,
+            BarState::IsLast => self.update.is_some() || self.idx == last,
+            BarState::IsConfirmed => !self.bars.forming(self.idx),
+            BarState::IsRealtime => self.realtime(),
+            BarState::IsHistory => !self.realtime(),
+            BarState::IsLastConfirmedHistory => {
+                let open =
+                    self.bars.is_forming() || self.open_seen.get() == self.bars.bars[last].time;
+                self.update.is_none() && self.idx + usize::from(open) == last
+            }
+            BarState::IsNew => self.is_new(),
         }
-        match (self.stage, state) {
-            (_, BarState::IsRealtime) => self.realtime(),
-            (_, BarState::IsHistory) => !self.realtime(),
-            // Not its first: the bar was there.
-            (Stage::Update, BarState::IsNew | BarState::IsLastConfirmedHistory) => false,
-            _ => self.bars.bar_state(state, self.idx),
+    }
+
+    fn is_new(&self) -> bool {
+        if !self.realtime() {
+            return true;
         }
+        if self.live {
+            return self.update == Some(true);
+        }
+        let (run, bar, known) = self.new_seen.get();
+        if run == self.tick {
+            return known;
+        }
+        let time = self.bars.bars[self.idx].time;
+        self.new_seen.set((self.tick, time, bar != time));
+        bar != time
     }
 
     /// An alert on this bar.
@@ -490,12 +518,18 @@ pub struct Vm<'p> {
     /// every frame.
     ta: Vec<TaState>,
     /// What answers the script's requests (`None`: nothing does).
-    requests: Option<&'p dyn Requests>,
+    requests: Option<Rc<dyn Requests<'p> + 'p>>,
+    /// What the last bar began with, once the run goes on ([`Vm::begin`]).
+    before: Option<Before<'p>>,
+    /// The end of the last bar is still to come.
+    due: bool,
     /// What a slice captures ([`Step::Capture`]).
     captured: Captured,
     /// The requests met so far, where the last bar is still forming
     /// ([`Expr::Skipped`]).
     met: HashSet<(u32, u32, String, String)>,
+    /// The run goes on: a bar to come asks for no request that is new.
+    goes_on: bool,
     /// The finer bars of the chart's, once a bar needed them
     /// (`use_bar_magnifier`).
     finer: Option<FinerBars>,
@@ -511,8 +545,16 @@ struct Before<'p> {
     /// Those of each frame there was.
     frames: Vec<Vec<Option<Kept>>>,
     contents: Contents<'p>,
-    /// Those of `ta.*`, where they go back.
-    states: Option<Vec<TaState>>,
+    /// Of a bar that is updated, besides.
+    rest: Option<Rest>,
+}
+
+struct Rest {
+    /// Those of `ta.*`.
+    states: Vec<TaState>,
+    /// The points of each plot.
+    plots: Vec<usize>,
+    drawings: crate::outputs::Before,
 }
 
 /// The stores from `from` on that the end of a bar changes, by their places.
@@ -609,8 +651,11 @@ impl<'p> Vm<'p> {
             own_calls: program.main_calls.first,
             ta: (0..program.ta_states).map(|_| None).collect(),
             requests: None,
+            before: None,
+            due: false,
             captured: Captured::default(),
             met: HashSet::new(),
+            goes_on: false,
             finer: None,
             clock: Instant::now(),
             turns: 0,
@@ -618,7 +663,7 @@ impl<'p> Vm<'p> {
     }
 
     /// Answers the script's `request.*` calls.
-    pub fn with_requests(mut self, requests: &'p dyn Requests) -> Vm<'p> {
+    pub fn with_requests(mut self, requests: Rc<dyn Requests<'p> + 'p>) -> Vm<'p> {
         self.requests = Some(requests);
         self
     }
@@ -630,6 +675,26 @@ impl<'p> Vm<'p> {
         self.run()?;
         let none = Captured::new(None, 0);
         Ok(std::mem::replace(&mut self.captured, none))
+    }
+
+    /// [`Vm::capture`] of a run that goes on, which keeps the values.
+    pub fn begin_capture(&mut self, width: Option<usize>) -> Result<(), RunError> {
+        self.captured = Captured::new(width, self.state.bars.len());
+        self.begin()
+    }
+
+    /// Whether its script makes requests on its bars.
+    pub fn makes_requests(&self) -> bool {
+        !self.program.requests.is_empty()
+    }
+
+    /// Whether its script reads the calendar of its bars.
+    pub fn reads_calendar(&self) -> bool {
+        self.program.calendar
+    }
+
+    pub fn captured(&self) -> &Captured {
+        &self.captured
     }
 
     /// Where a slot's store is: the script's, or the running frame's.
@@ -904,6 +969,7 @@ impl<'p> Vm<'p> {
     fn environment(&self, i: u32) -> Value {
         match self.state.env.get(i as usize) {
             Some(EnvValue::Const(v)) => v.clone(),
+            Some(EnvValue::Now) => Value::Num(self.state.clock.now.get()),
             Some(EnvValue::FirstOfDay) => Value::Bool(self.state.bars.opens_day(self.state.idx)),
             Some(EnvValue::LastOfDay) => {
                 let next = self.state.idx + 1;
@@ -940,8 +1006,7 @@ impl<'p> Vm<'p> {
     /// Runs every bar, calling `after_bar` at the end of each (before the
     /// carry): the L2 trace of the comparison harness (DESIGN.md §3).
     pub fn run_with(&mut self, mut after_bar: impl FnMut(&Self)) -> Result<(), RunError> {
-        let given = Rc::clone(&self.state.given);
-        self.state.drawings.limit(&self.program.decl, &given);
+        self.limits();
         for idx in 0..self.state.bars.len() {
             self.state.idx = idx;
             if self.run_bar()? {
@@ -953,39 +1018,74 @@ impl<'p> Vm<'p> {
         Ok(())
     }
 
-    /// The bars a chart begins with, then an update of the last one, which is still
-    /// forming, by the same prices (`stockApplyChartUpdate`): the script runs on it once
-    /// more, from what the bar before left.
-    pub fn run_updated(&mut self, mut after_bar: impl FnMut(&Self)) -> Result<(), RunError> {
+    fn limits(&mut self) {
         let given = Rc::clone(&self.state.given);
         self.state.drawings.limit(&self.program.decl, &given);
-        let last = self.state.bars.len() - 1;
+    }
+
+    /// Runs every bar of a run that goes on ([`Vm::go_on`]).
+    pub fn begin(&mut self) -> Result<(), RunError> {
+        self.limits();
+        self.goes_on = true;
+        let Some(last) = self.state.bars.len().checked_sub(1) else {
+            return Ok(());
+        };
         for idx in 0..last {
             self.state.idx = idx;
-            self.run_bar()?;
+            if self.run_bar()? {
+                self.state.drawings.sync();
+                self.carry();
+            }
+        }
+        self.run_last(last)
+    }
+
+    /// The last bar for now: what it begins with is kept, and its end waits for the next.
+    fn run_last(&mut self, idx: usize) -> Result<(), RunError> {
+        self.state.idx = idx;
+        self.before = Some(self.keep(true)?);
+        self.due = self.run_bar()?;
+        if self.due {
             self.state.drawings.sync();
-            after_bar(self);
-            self.carry();
         }
-        self.state.idx = last;
-        let before = self.keep(true)?;
-        if let Some(requests) = self.requests {
-            requests.keep_given();
+        Ok(())
+    }
+
+    /// The bars as they are now, from the last one on: that one again where it was
+    /// `replaced`, from what the bar before left, and those that came
+    /// (`stockApplyChartUpdate`, `updateTail`). `chart`: they are the chart's.
+    pub fn go_on(
+        &mut self,
+        bars: Rc<BarData>,
+        replaced: bool,
+        chart: bool,
+    ) -> Result<(), RunError> {
+        let last = self.state.bars.len() - 1;
+        self.state.bars = bars;
+        self.state.version += 1;
+        if let Some(requests) = &self.requests {
+            requests.updated(&self.state.bars);
         }
-        let plots = self.state.plots.lengths();
-        let drawings = self.state.drawings.keep();
-        self.run_bar()?;
-        self.state.stage = Stage::Update;
-        self.state.plots.cut(&plots);
-        self.state.drawings.roll_back(&drawings);
-        self.put_back(&before)?;
-        if let Some(requests) = self.requests {
-            requests.take_back();
+        if replaced {
+            let before = self.before.take().expect("a run that goes on");
+            self.put_back(&before)?;
+            self.captured.cut(last);
+            self.state.idx = last;
+            self.state.update = chart.then_some(false);
+            self.due = self.run_bar()?;
+            if self.due {
+                self.state.drawings.sync();
+            }
+            self.before = Some(before);
         }
-        self.run_bar()?;
-        self.state.drawings.sync();
-        after_bar(self);
-        self.carry();
+        for idx in last + 1..self.state.bars.len() {
+            if std::mem::take(&mut self.due) {
+                self.carry();
+            }
+            self.state.update = chart.then_some(true);
+            self.run_last(idx)?;
+        }
+        self.state.update = None;
         Ok(())
     }
 
@@ -993,7 +1093,8 @@ impl<'p> Vm<'p> {
     /// is still forming, unless it is calculated on every tick.
     fn run_bar(&mut self) -> Result<bool, RunError> {
         self.state.tick += 1;
-        let open = self.state.stage != Stage::Once && self.state.bars.forming(self.state.idx);
+        self.state.drawings.begin(self.state.idx);
+        let open = self.state.live && self.state.bars.forming(self.state.idx);
         if let Some(b) = &mut self.state.strategy {
             b.open_bar = open;
             self.fill_orders()?;
@@ -1045,7 +1146,7 @@ impl<'p> Vm<'p> {
 
     /// `stockStrategyRate()` of this bar, for an account in another currency.
     fn read_rate(&mut self) -> Result<(), RunError> {
-        let Some(requests) = self.requests else {
+        let Some(requests) = &self.requests else {
             return Err(RunError::new(NO_DATA));
         };
         let b = self.state.strategy.as_ref().expect("a strategy");
@@ -1089,7 +1190,7 @@ impl<'p> Vm<'p> {
         let state = &self.state;
         if self.finer.is_none() {
             let frame = finer::timeframe_of(&state.syminfo.timeframe);
-            let read = frame.and_then(|f| self.requests?.finer(f, state));
+            let read = frame.and_then(|f| self.requests.as_ref()?.finer(f, state));
             self.finer = Some(match read {
                 Some(finer) => FinerBars::new(&state.bars.bars, &finer.bars),
                 None => FinerBars::default(),
@@ -1115,6 +1216,7 @@ impl<'p> Vm<'p> {
             }
             let plots = self.state.plots.lengths();
             let drawings = self.state.drawings.keep();
+            self.state.drawings.begin(self.state.idx);
             self.state.tick += 1;
             let queue = self.broker().begin_calculation(way[f]);
             self.state.alerts.counter = 0;
@@ -1167,11 +1269,18 @@ impl<'p> Vm<'p> {
             frames.push(kept.collect::<Result<_, _>>()?);
         }
         let copy = |s: &TaState| s.as_ref().map(|s| (**s).copy());
+        if let Some(requests) = self.requests.as_ref().filter(|_| records) {
+            requests.keep_given();
+        }
         Ok(Before {
             stores,
             frames,
             contents,
-            states: records.then(|| self.ta.iter().map(copy).collect()),
+            rest: records.then(|| Rest {
+                states: self.ta.iter().map(copy).collect(),
+                plots: self.state.plots.lengths(),
+                drawings: self.state.drawings.keep(),
+            }),
         })
     }
 
@@ -1181,7 +1290,7 @@ impl<'p> Vm<'p> {
         let program = self.program;
         let goes_back = |slot: SlotId| {
             let info = &program.slots[slot as usize];
-            (info.kind != SlotKind::Record || before.states.is_some()) && !info.varip
+            (info.kind != SlotKind::Record || before.rest.is_some()) && !info.varip
         };
         let own = &mut self.stores[..program.slots.len()];
         for (slot, store) in own.iter_mut().enumerate() {
@@ -1198,10 +1307,19 @@ impl<'p> Vm<'p> {
                 }
             }
         }
-        if let Some(states) = &before.states {
+        if let Some(rest) = &before.rest {
             for (i, state) in self.ta.iter_mut().enumerate() {
-                let kept = states.get(i).and_then(Option::as_ref);
-                *state = kept.map(|s| (**s).copy());
+                let kept = rest.states.get(i).and_then(Option::as_ref);
+                let mut kept = kept.map(|s| (**s).copy());
+                if let (Some(kept), Some(gone)) = (&mut kept, state.as_mut()) {
+                    (**kept).take_over(&mut **gone);
+                }
+                *state = kept;
+            }
+            self.state.plots.cut(&rest.plots);
+            self.state.drawings.roll_back(&rest.drawings);
+            if let Some(requests) = &self.requests {
+                requests.take_back();
             }
         }
         Ok(())
@@ -2008,7 +2126,7 @@ impl<'p> Vm<'p> {
     fn eval_rare(&mut self, expr: &'p Expr) -> Result<Value, RunError> {
         Ok(match expr {
             Expr::Env(i) => match self.state.env.get(*i as usize) {
-                Some(EnvValue::Forecast(space, field)) => match self.requests {
+                Some(EnvValue::Forecast(space, field)) => match &self.requests {
                     Some(requests) => Value::Num(requests.forecast(space, field)?),
                     None => return Err(RunError::new(NO_DATA)),
                 },
@@ -2050,7 +2168,7 @@ impl<'p> Vm<'p> {
                 for arg in args {
                     values.push(self.eval(arg)?);
                 }
-                let Some(requests) = self.requests else {
+                let Some(requests) = &self.requests else {
                     return Err(RunError::new(NO_DATA));
                 };
                 let call = DataCall {
@@ -2074,7 +2192,7 @@ impl<'p> Vm<'p> {
             } => {
                 let symbol = self.eval(symbol)?;
                 let timeframe = self.eval(timeframe)?;
-                if self.state.bars.is_forming() {
+                if self.goes_on || self.state.bars.is_forming() {
                     self.meet(*site, &symbol, &timeframe)?;
                 }
                 self.eval(value)?
@@ -2102,10 +2220,10 @@ impl<'p> Vm<'p> {
                         option => flags.set(*option, &value),
                     }
                 }
-                if self.state.bars.is_forming() {
+                if self.goes_on || self.state.bars.is_forming() {
                     self.meet(*site, &symbol, &timeframe)?;
                 }
-                let Some(requests) = self.requests else {
+                let Some(requests) = &self.requests else {
                     return Err(RunError::new("not supported yet: request.security() here"));
                 };
                 requests.security(&SecurityCall {
@@ -2130,7 +2248,7 @@ impl<'p> Vm<'p> {
     /// pass, and what needs it is na until then.
     #[cold]
     fn read_year(&self, year: i64) -> Result<bool, RunError> {
-        let Some(requests) = self.requests else {
+        let Some(requests) = &self.requests else {
             return Err(RunError::new(
                 "not supported yet: the exchange's calendar here",
             ));
@@ -2266,7 +2384,10 @@ impl<'p> Vm<'p> {
         self.clock = Instant::now();
         Deadline {
             at: self.clock + LOOP_LIMIT,
-            requests: self.requests.map_or(Duration::ZERO, |r| r.elapsed()),
+            requests: self
+                .requests
+                .as_ref()
+                .map_or(Duration::ZERO, |r| r.elapsed()),
         }
     }
 
@@ -2291,7 +2412,10 @@ impl<'p> Vm<'p> {
         if self.clock <= deadline.at {
             return Ok(());
         }
-        let requests = self.requests.map_or(Duration::ZERO, |r| r.elapsed());
+        let requests = self
+            .requests
+            .as_ref()
+            .map_or(Duration::ZERO, |r| r.elapsed());
         if self.clock > deadline.at + (requests - deadline.requests) {
             return Err(too_long());
         }
@@ -2435,18 +2559,18 @@ mod tests {
     #[test]
     fn logical_operators_return_operands() {
         let program = Program::default();
-        let mut vm = Vm::new(&program, one_bar());
         let and = Expr::Logical {
             and: true,
             left: Box::new(Expr::Const(Value::NA)),
             right: Box::new(Expr::Const(Value::Bool(true))),
         };
-        assert!(matches!(vm.eval(&and).unwrap(), Value::Num(n) if n.is_nan()));
         let or = Expr::Logical {
             and: false,
             left: Box::new(Expr::Const(Value::str(""))),
             right: Box::new(Expr::Const(Value::Num(2.0))),
         };
+        let mut vm = Vm::new(&program, one_bar());
+        assert!(matches!(vm.eval(&and).unwrap(), Value::Num(n) if n.is_nan()));
         assert!(matches!(vm.eval(&or).unwrap(), Value::Num(n) if n == 2.0));
     }
 }

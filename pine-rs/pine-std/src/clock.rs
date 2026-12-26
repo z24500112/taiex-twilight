@@ -273,6 +273,8 @@ struct Change {
     current: f64,
 }
 
+impl pine_vm::ta::Lasting for Change {}
+
 /// `timeframe.change(timeframe)`: the period of this bar's open differs
 /// from that of the finished bar the call last ran on.
 pub fn change(call: &mut TaCall<'_>) -> Result {
@@ -522,8 +524,8 @@ pub fn log_error(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
     log(state, site, args, "error")
 }
 
-/// `alert(message, freq)`: on a realtime bar, which is still forming, once for each call
-/// written unless `freq` says always (`Nu.any` of the bundle).
+/// `alert(message, freq)`: on a realtime bar, once for each call written unless `freq` says
+/// always, or once the bar is over (`Nu.any` of the bundle).
 pub fn alert(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
     if !state.realtime() {
         return Ok(Value::Undef);
@@ -533,13 +535,16 @@ pub fn alert(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
         Some(Value::Str(freq)) => freq.as_str(),
         _ => "",
     };
+    let once = |freq: &str| matches!(freq, "once_per_bar" | "once_per_bar_close");
+    let told =
+        || {
+            state.alerts.fired.iter().any(|a| {
+                a.freq.as_deref().is_some_and(once) && *a.id == *site.id && a.bar == state.idx
+            })
+        };
     let sent = match freq {
-        // The bar is not finished.
-        "once_per_bar_close" => true,
-        "once_per_bar" => state.alerts.fired.iter().any(|a| {
-            let own = a.freq.as_deref() == Some("once_per_bar") && *a.id == *site.id;
-            own && a.bar == state.idx
-        }),
+        "once_per_bar_close" => state.bars.forming(state.idx) || told(),
+        "once_per_bar" => told(),
         _ => false,
     };
     if !sent {

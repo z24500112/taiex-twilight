@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
-//! What the stock page hears of a script (`--whole-context`), against what the
+//! What the stock page hears of a script (`--whole-context --goes-on`), against what the
 //! JavaScript engine tells it (`pine-rs/tools/pin-page.mjs`, `page-cases.txt`).
 
 use std::io::{BufRead, BufReader, Write};
@@ -75,6 +75,7 @@ fn told(message: &Value) -> Value {
     let mut message = message.clone();
     let fields = message.as_object_mut().expect("an object");
     fields.remove("reusable");
+    fields.remove("goesOn");
     if let Some(Value::Object(value)) = fields.get_mut("value") {
         renumber(value);
         if let Some(Value::Object(variables)) = value.get("variables") {
@@ -100,7 +101,7 @@ fn numbers(value: &mut Value) {
 fn the_page_hears_the_same() {
     let pinned: Value = serde_json::from_str(include_str!("page-cases.json")).expect("the cases");
     let mut child = Command::new(env!("CARGO_BIN_EXE_pine-host"))
-        .arg("--whole-context")
+        .args(["--whole-context", "--goes-on"])
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .spawn()
@@ -117,7 +118,9 @@ fn the_page_hears_the_same() {
                 let message: Value = serde_json::from_str(&line).expect("a message");
                 if message["kind"] == "read" {
                     let question = json!([message["resource"], message["args"]]).to_string();
-                    let known = pinned["reads"].as_object().expect("reads").iter();
+                    let world = step["world"].as_u64().expect("a world") as usize;
+                    let reads = pinned["reads"][world].as_object();
+                    let known = reads.expect("reads").iter();
                     let same = |k: &str| {
                         let mut a: Value = serde_json::from_str(k).expect("a question");
                         let mut b: Value = serde_json::from_str(&question).expect("a question");
@@ -126,10 +129,10 @@ fn the_page_hears_the_same() {
                         a == b
                     };
                     let mut found = known.clone().filter(|(k, _)| same(k)).map(|(_, v)| v);
-                    let mut answer = found
-                        .next()
-                        .cloned()
-                        .unwrap_or(json!({"error": format!("not pinned: {question}")}));
+                    let mut answer = found.next().cloned().unwrap_or_else(|| {
+                        failures.push(format!("{} asks for {question}", case["name"]));
+                        json!({"error": "not pinned"})
+                    });
                     answer["kind"] = json!("data");
                     answer["id"] = message["id"].clone();
                     writeln!(input, "{answer}").expect("it listens");
@@ -181,22 +184,24 @@ fn an_updated_bar_has_the_history_of_expressions() {
         .collect();
     let source = "//@version=6\nindicator(\"t\")\nplot(ta.sma(close, 2)[1])\nplot((close + 1)[1])\nplot(ta.sma(close, 2))\n";
     let market = json!({"symbol": "X", "timeframe": "1D", "symbolInfo": {"tickerid": "X"}});
-    let request = json!({"mode": "live", "again": true, "bars": bars, "market": market,
+    let request = json!({"mode": "live", "bars": bars, "market": market,
         "historyState": "complete"});
     let message =
         json!({"kind": "execute", "source": source, "instanceId": "x", "request": request});
     let mut child = Command::new(env!("CARGO_BIN_EXE_pine-host"))
-        .arg("--whole-context")
+        .args(["--whole-context", "--goes-on"])
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .spawn()
         .expect("pine-host");
     let mut input = child.stdin.take().expect("its input");
     writeln!(input, "{message}").expect("it listens");
+    writeln!(input, "{}", json!({"kind": "bars", "bars": [bars[5]]})).expect("it listens");
     let lines = BufReader::new(child.stdout.take().expect("its output")).lines();
     let model = lines
         .map(|line| serde_json::from_str::<Value>(&line.expect("a line")).expect("a message"))
-        .find(|m| m["kind"] == "model" || m["kind"] == "error")
+        .filter(|m| m["kind"] == "model" || m["kind"] == "error")
+        .nth(1)
         .expect("an answer");
     let last = |i: usize| model["value"]["series"][i]["points"][5]["value"].as_f64();
     assert_eq!(
@@ -206,4 +211,89 @@ fn an_updated_bar_has_the_history_of_expressions() {
     );
     drop(input);
     child.wait().expect("an end");
+}
+
+/// A calculation that may go on keeps the state of every request, of its windows the bars
+/// they can still read. A chart of the past goes on in replay alone, and keeps nothing
+/// until then.
+#[test]
+fn what_it_goes_on_from_stays_small() {
+    const DAYS: usize = 100;
+    const MINUTES: usize = 240;
+    let day = |i: usize| 1_700_006_400_000.0 + i as f64 * 86_400_000.0;
+    let bar = |open: f64, length: f64, close: f64| {
+        json!({"time": open, "closeTime": open + length, "open": close, "high": close + 1.0,
+            "low": close - 1.0, "close": close, "volume": 1.0})
+    };
+    let price = |i: usize| 100.0 + ((i * 7919) % 1000) as f64 / 10.0;
+    let mut chart: Vec<Value> = (0..DAYS)
+        .map(|i| {
+            bar(
+                day(i),
+                MINUTES as f64 * 60_000.0,
+                price((i + 1) * MINUTES - 1),
+            )
+        })
+        .collect();
+    chart[DAYS - 1]["forming"] = json!(true);
+    let minutes: Vec<Value> = (0..DAYS * MINUTES)
+        .map(|i| {
+            let open = day(i / MINUTES) + (i % MINUTES) as f64 * 60_000.0;
+            bar(open, 60_000.0, price(i))
+        })
+        .collect();
+    let windows: Vec<String> = (5..13)
+        .map(|n| format!("ta.sma(close, {n}) + ta.highest(high, {n})"))
+        .collect();
+    let mut source = format!(
+        "//@version=6\nindicator(\"t\")\nf(k) =>\n    {} + k\n",
+        windows.join(" + ")
+    );
+    for i in 0..8 {
+        source += &format!("plot(request.security(syminfo.tickerid, \"1\", f({i})))\n");
+    }
+    let market = json!({"symbol": "X", "timeframe": "1D", "symbolInfo": {"tickerid": "X"}});
+    for (settings, goes_on) in [
+        (json!({"mode": "live"}), true),
+        (json!({"mode": "static", "replay": true}), true),
+        (json!({"mode": "static"}), false),
+    ] {
+        let mut request = settings.clone();
+        request["bars"] = json!(chart);
+        request["market"] = market.clone();
+        request["historyState"] = json!("complete");
+        let mut child = Command::new(env!("CARGO_BIN_EXE_pine-host"))
+            .args(["--whole-context", "--goes-on", "--memory-limit", "80"])
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .spawn()
+            .expect("pine-host");
+        let mut input = child.stdin.take().expect("its input");
+        let mut lines = BufReader::new(child.stdout.take().expect("its output")).lines();
+        let execute =
+            json!({"kind": "execute", "source": source, "instanceId": "x", "request": request});
+        writeln!(input, "{execute}").expect("it listens");
+        let end = loop {
+            let line = lines.next().expect("an answer").expect("a line");
+            let message: Value = serde_json::from_str(&line).expect("a message");
+            match message["kind"].as_str() {
+                Some("read") => {
+                    let answer = match message["resource"].as_str() {
+                        Some("bars") => json!({"value": minutes}),
+                        _ => json!({"value": {"tickerid": "X"}}),
+                    };
+                    let mut answer = answer;
+                    answer["kind"] = json!("data");
+                    answer["id"] = message["id"].clone();
+                    writeln!(input, "{answer}").expect("it listens");
+                }
+                Some("done" | "error") => break message,
+                _ => {}
+            }
+        };
+        assert_eq!(end["kind"], "done", "{settings}: {end}");
+        assert_eq!(end["goesOn"] == true, goes_on, "{settings}: {end}");
+        drop(input);
+        child.wait().expect("an end");
+    }
 }

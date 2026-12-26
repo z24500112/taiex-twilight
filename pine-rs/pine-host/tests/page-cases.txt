@@ -773,3 +773,80 @@ plot(x[1])
 // @ live forming
 a = request.security(syminfo.tickerid, "W", ta.sma(close, 5)[1], lookahead = barmerge.lookahead_on)
 plot(a)
+=====
+// goes on: slices kept in variables
+// @ live forming
+type T
+    array<float> part
+var a = array.from(1.0, 2.0, 3.0, 4.0)
+var s = array.slice(a, 0, 2)
+var t = T.new(array.slice(a, 1, 3))
+var u = array.slice(s, 0, 1)
+varip v = array.slice(a, 2, 4)
+a.set(0, close)
+s.push(bar_index)
+if s.size() > 4
+    s.shift()
+t.part.set(0, a.get(0) + 1)
+v.set(0, v.get(0) + 1)
+u.unshift(high)
+if u.size() > 3
+    u.pop()
+plot(array.sum(s))
+plot(a.size())
+plot(t.part.sum())
+plot(u.sum())
+plot(v.sum())
+=====
+// goes on: slices kept in variables, replayed
+// @ replay
+var a = array.from(1.0, 2.0, 3.0)
+var s = array.slice(a, 0, 2)
+s.push(close)
+plot(array.sum(s))
+plot(a.size())
+=====
+// a slice in a variable and calculations on fills
+strategy("t", calc_on_order_fills = true)
+strategy.entry("R", bar_index % 2 == 0 ? strategy.long : strategy.short)
+var a = array.new<float>(4, 1)
+var b = a.slice(0, 2)
+b.push(close)
+plot(b.sum())
+plot(a.size())
+=====
+// goes on: data asked for again at another place
+// @ live forming
+a = request.financial(syminfo.tickerid, "EARNINGS_PER_SHARE_BASIC", "FQ")
+f() => request.financial(syminfo.tickerid, "EARNINGS_PER_SHARE_BASIC", "FQ")
+e = request.earnings(syminfo.tickerid, earnings.actual)
+g() => request.earnings(syminfo.tickerid, earnings.actual)
+float b = na
+float c = na
+if barstate.isrealtime
+    b := f()
+    c := g()
+plot(a)
+plot(b)
+plot(e)
+plot(c)
+=====
+// goes on: data asked for first on an update
+// @ live forming
+float b = na
+if barstate.isrealtime
+    b := request.financial(syminfo.tickerid, "EARNINGS_PER_SHARE_BASIC", "FQ")
+plot(b)
+=====
+// goes on: replayed
+// @ replay
+varip int n = 0
+n += 1
+plot(n)
+plot(barstate.isrealtime ? 1 : 0)
+plot(ta.sma(close, 3)[1])
+plot(request.security(syminfo.tickerid, "W", close))
+plot(request.security("TWSE:2317", "D", ta.ema(close, 3)))
+if barstate.islast
+    label.new(bar_index, high, str.tostring(close))
+log.info(str.tostring(close))

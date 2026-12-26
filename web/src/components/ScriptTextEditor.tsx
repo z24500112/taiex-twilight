@@ -75,6 +75,6 @@ export default function ScriptTextEditor({value=none,onChange}:{value?:TextRule;
           onChange={phrases=>onChange({...value,phrases})} max={maxPhrases} label="要找的腳本文字" verb="要找的文字"/>
       </>}
     </>}
-    <p className="small-note">看分析日那一根日 K 上的文字，每檔計算最近 500 根。會先判斷其他條件，只有還沒決定的股票才計算腳本；大型腳本跑全市場可能要一小時，先加上成交量等條件會快很多。</p>
+    <p className="small-note">看分析日那一根日 K 上的文字，每檔計算最近 500 根。會先判斷其他條件，只有還沒決定的股票才計算腳本；大型腳本跑全市場約 15～25 分鐘，先加上成交量等條件會快很多。</p>
   </div>
 }

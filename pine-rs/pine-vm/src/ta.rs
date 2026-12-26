@@ -27,17 +27,29 @@ use crate::value::Value;
 pub type TaState = Option<Box<dyn Kept>>;
 
 /// What a built-in keeps from bar to bar. A copy is what a bar that is updated begins
-/// with again.
+/// with again; it takes over what grows with the bars from the state it is put in the
+/// place of ([`Trail`]).
 pub trait Kept: Any {
     fn copy(&self) -> Box<dyn Kept>;
+    fn take_over(&mut self, gone: &mut dyn Kept);
     fn as_any(&self) -> &dyn Any;
     fn as_any_mut(&mut self) -> &mut dyn Any;
     fn into_any(self: Box<Self>) -> Box<dyn Any>;
 }
 
-impl<T: Any + Clone> Kept for T {
+/// [`Kept::take_over`] of a state: nothing where it has no [`Trail`].
+pub trait Lasting {
+    fn take_over(&mut self, _gone: &mut Self) {}
+}
+
+impl<T: Any + Clone + Lasting> Kept for T {
     fn copy(&self) -> Box<dyn Kept> {
         Box::new(self.clone())
+    }
+
+    fn take_over(&mut self, gone: &mut dyn Kept) {
+        let gone = gone.as_any_mut().downcast_mut::<T>();
+        Lasting::take_over(self, gone.expect("the state of the same call"));
     }
 
     fn as_any(&self) -> &dyn Any {
@@ -50,6 +62,96 @@ impl<T: Any + Clone> Kept for T {
 
     fn into_any(self: Box<Self>) -> Box<dyn Any> {
         self
+    }
+}
+
+/// It is the same for all the copies (`math.random()`).
+impl<T> Lasting for std::rc::Rc<T> {}
+
+impl<A: Lasting, B: Lasting> Lasting for (A, B) {
+    fn take_over(&mut self, gone: &mut (A, B)) {
+        self.0.take_over(&mut gone.0);
+        self.1.take_over(&mut gone.1);
+    }
+}
+
+/// A list with a value of every bar: it only grows, but for those of the bar that is
+/// updated, and may leave out its oldest ones. A copy has only where it ended, and no
+/// items until it takes them over from the list it was made of.
+#[derive(Debug)]
+pub struct Trail<T> {
+    items: Vec<T>,
+    /// How many are left out ahead of the items.
+    base: usize,
+    /// Of a copy: how many there were, those left out too.
+    cut: Option<usize>,
+}
+
+impl<T> Trail<T> {
+    /// How many are left out.
+    pub fn base(&self) -> usize {
+        self.base
+    }
+
+    /// The next one. The room for more grows by a quarter: many such lists stay as long as
+    /// the chart does.
+    pub fn push(&mut self, item: T) {
+        if self.items.len() == self.items.capacity() {
+            self.items.reserve_exact((self.items.len() / 4).max(64));
+        }
+        self.items.push(item);
+    }
+
+    /// Leaves out the oldest `count` that there are.
+    pub fn leave_out(&mut self, count: usize) {
+        self.items.drain(..count);
+        self.base += count;
+    }
+}
+
+impl<T> From<Vec<T>> for Trail<T> {
+    fn from(items: Vec<T>) -> Trail<T> {
+        Trail {
+            items,
+            base: 0,
+            cut: None,
+        }
+    }
+}
+
+impl<T> Clone for Trail<T> {
+    fn clone(&self) -> Trail<T> {
+        Trail {
+            items: Vec::new(),
+            base: 0,
+            cut: Some(self.cut.unwrap_or(self.base + self.items.len())),
+        }
+    }
+}
+
+impl<T> std::ops::Deref for Trail<T> {
+    type Target = Vec<T>;
+
+    #[inline(always)]
+    fn deref(&self) -> &Vec<T> {
+        &self.items
+    }
+}
+
+impl<T> std::ops::DerefMut for Trail<T> {
+    #[inline(always)]
+    fn deref_mut(&mut self) -> &mut Vec<T> {
+        &mut self.items
+    }
+}
+
+impl<T> Lasting for Trail<T> {
+    fn take_over(&mut self, gone: &mut Trail<T>) {
+        if let Some(cut) = self.cut.take() {
+            self.items = std::mem::take(&mut gone.items);
+            self.base = gone.base;
+            self.items.truncate(cut.saturating_sub(self.base));
+        }
     }
 }
 
@@ -164,7 +266,7 @@ impl TaCall<'_> {
     }
 
     /// The site's state, made by `make` on the first call.
-    pub fn state<T: Clone + 'static>(&mut self, make: impl FnOnce() -> T) -> &mut T {
+    pub fn state<T: Clone + Lasting + 'static>(&mut self, make: impl FnOnce() -> T) -> &mut T {
         if self
             .state
             .as_ref()
@@ -176,5 +278,33 @@ impl TaCall<'_> {
             .as_mut()
             .and_then(|s| (**s).as_any_mut().downcast_mut::<T>())
             .expect("the state was just made")
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_copy_takes_over_what_there_was() {
+        let mut now = Trail::from(vec![1, 2]);
+        let kept = now.clone();
+        for value in [3, 4] {
+            // Each run of the bar begins with what the bar before left.
+            let mut again = kept.clone();
+            assert!(again.is_empty());
+            Lasting::take_over(&mut again, &mut now);
+            assert_eq!(*again, vec![1, 2]);
+            again.push(value);
+            now = again;
+        }
+        assert_eq!(*now, vec![1, 2, 4]);
+        // What was left out since stays so.
+        let kept = now.clone();
+        now.push(5);
+        now.leave_out(1);
+        let mut again = kept.clone();
+        Lasting::take_over(&mut again, &mut now);
+        assert_eq!((again.base(), &**again), (1, &[2, 4][..]));
     }
 }

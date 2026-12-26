@@ -195,6 +195,11 @@ impl Windows {
         })
     }
 
+    /// Whether a request asked for more bars than an earlier one got.
+    pub fn wanting(&self) -> bool {
+        self.wider.get()
+    }
+
     /// Whether the pass that ended runs again. A window only grows, so passes
     /// come to an end; one that grows by a bar in each would take too many.
     pub fn again(&self) -> Result<bool, RunError> {

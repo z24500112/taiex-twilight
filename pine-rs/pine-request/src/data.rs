@@ -441,6 +441,18 @@ fn text_or(value: &Value, other: &str) -> String {
     }
 }
 
+impl Store {
+    /// Another pass, or another calculation, asks for its data anew; what was read stays.
+    pub(crate) fn start_over(&self) {
+        self.seen.borrow_mut().clear();
+    }
+
+    /// Whether a pass asked for data nobody has read.
+    pub(crate) fn wanting(&self) -> bool {
+        !self.pending.borrow().is_empty()
+    }
+}
+
 impl RequestEnv<'_> {
     /// `requestDataset`: one that was never asked for waits for the end of the
     /// pass.
@@ -488,7 +500,6 @@ impl RequestEnv<'_> {
             self.load(dataset);
             read = true;
         }
-        self.data.seen.borrow_mut().clear();
         read
     }
 
@@ -538,7 +549,7 @@ impl Caller<'_> {
             period: matches!(unit, "W" | "M"),
             month: one_month && self.ticker.taiwan.is_some(),
             declared: self.env.chart.declared > 0.0,
-            now: self.env.chart.now,
+            now: self.env.clock.now.get(),
         }
     }
 

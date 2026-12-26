@@ -3,19 +3,22 @@
 //! Which requested bar a bar of the caller gets (`DESIGN-M3.md` §M3.1), and
 //! the value there.
 
+use std::cell::RefCell;
 use std::rc::Rc;
 
 use pine_std::timeframe::Timeframe;
 use pine_vm::calendar::{self, Zone};
-use pine_vm::{BarData, Captured, RunError, SecurityCall, Stage, State, Value};
+use pine_vm::{BarData, Captured, RunError, SecurityCall, State, Value, Vm};
 
 use crate::align::{price_span, At, Cursor, Span};
 use crate::{periods, unsupported, Caller, Dataset, Range};
 
 /// Where a site's values come from.
-pub enum Values {
+pub enum Values<'e> {
     /// The slice's capture, one value a bar.
     Captured(Captured),
+    /// The slice's run, which goes on with the caller's.
+    Going(Rc<RefCell<Going<'e>>>),
     /// Candle columns (§M1.4).
     Columns {
         bars: Rc<BarData>,
@@ -26,7 +29,17 @@ pub enum Values {
     Missing(Option<Rc<str>>),
 }
 
+/// A request's run that goes on.
+pub struct Going<'e> {
+    pub vm: Vm<'e>,
+    /// The caller's when it last did ([`Caller::version`]).
+    pub version: u32,
+    /// Up to when there was data then ([`Caller::now`]).
+    pub now: f64,
+}
+
 /// A value read without a script.
+#[derive(Clone)]
 pub enum Column {
     Price(pine_vm::BuiltinSeries, u32),
     /// A field of the symbol, on every bar.
@@ -111,12 +124,12 @@ fn once(tf: Timeframe, unit: &str) -> bool {
     tf.unit == unit && tf.multiplier == 1
 }
 
-impl Caller<'_> {
+impl<'e> Caller<'e> {
     /// Which rule finds the bars of a dataset. `lower`: they are shorter than
     /// the caller's.
     pub(crate) fn place(
         &self,
-        call: &SecurityCall<'_>,
+        call: &SecurityCall<'_, 'e>,
         dataset: &Rc<Dataset>,
         own: Timeframe,
         lower: bool,
@@ -243,7 +256,7 @@ pub fn at(chart: &State) -> At {
         bar: span(chart.idx),
         previous: chart.idx.checked_sub(1).map(span),
         live: chart.realtime(),
-        updated: chart.stage == Stage::Update,
+        updated: chart.developing(),
     }
 }
 
@@ -487,11 +500,12 @@ impl Calendar {
     }
 }
 
-impl Values {
+impl Values<'_> {
     /// There is no requested bar.
     pub fn is_empty(&self) -> bool {
         match self {
             Values::Captured(c) => c.is_empty(),
+            Values::Going(g) => g.borrow().vm.captured().is_empty(),
             Values::Columns { bars, .. } => bars.is_empty(),
             Values::Missing(_) => true,
         }
@@ -500,6 +514,7 @@ impl Values {
     pub fn get(&self, index: usize) -> Value {
         match self {
             Values::Captured(c) => c.get(index),
+            Values::Going(g) => g.borrow().vm.captured().get(index),
             Values::Missing(_) => Value::NA,
             Values::Columns {
                 bars,

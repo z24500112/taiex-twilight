@@ -59,40 +59,64 @@ impl Snapshot {
 
     /// The parts asked for; all of them without a list.
     pub fn json(&self, select: Option<&[&str]>) -> Json {
-        let want = |part: &str| select.is_none_or(|s| s.contains(&part));
-        let either = |part: &str, value: &Json, none: Json| match want(part) {
-            true => value.clone(),
-            false => none,
-        };
-        let no_meta = Json::obj().with("title", "").with("overlay", false);
-        let mut out = Json::obj()
-            .with("language", "pine")
-            .with("phase", self.phase)
-            .with("barIndex", self.bar_index)
-            .with("meta", either("meta", &self.meta, no_meta))
-            .with(
-                "plots",
-                match want("plots") {
-                    true => context_plots(&self.plots),
-                    false => Json::obj(),
-                },
-            )
-            .with(
-                "variables",
-                either("variables", &self.variables, Json::obj()),
-            );
-        if let Some(strategy) = self.strategy.as_ref().filter(|_| want("strategy")) {
-            out.push("strategy", strategy.clone());
-        }
-        if want("trades") && !self.trades.is_empty() {
-            out.push("trades", Json::Arr(self.trades.clone()));
-        }
-        out.push(
-            "warnings",
-            either("warnings", &self.warnings, Json::Arr(Vec::new())),
-        );
-        out
+        told(select, self.bar_index, self.phase, |part| match part {
+            "meta" => Some(self.meta.clone()),
+            "plots" => Some(context_plots(&self.plots)),
+            "variables" => Some(self.variables.clone()),
+            "strategy" => self.strategy.clone(),
+            "trades" => Some(Json::Arr(self.trades.clone())).filter(|_| !self.trades.is_empty()),
+            _ => Some(self.warnings.clone()),
+        })
     }
+}
+
+/// [`Snapshot::json`] of a run that goes on, as it is now. `variables`: what they are.
+pub fn answer(
+    run: &Run<'_>,
+    plots: &PlotStore,
+    variables: impl Fn() -> Json,
+    select: Option<&[&str]>,
+) -> Json {
+    let phase = if run.live { "streaming" } else { "idle" };
+    told(select, run.bars.len() as f64 - 1.0, phase, |part| {
+        match part {
+            "meta" => Some(meta(run)),
+            "plots" => Some(context_plots(plots)),
+            "variables" => Some(variables()),
+            // A strategy does not go on.
+            "strategy" | "trades" => None,
+            _ => Some(Json::Arr(run.warnings.clone())),
+        }
+    })
+}
+
+fn told(
+    select: Option<&[&str]>,
+    bar_index: f64,
+    phase: &str,
+    part: impl Fn(&str) -> Option<Json>,
+) -> Json {
+    let want = |name: &str| select.is_none_or(|s| s.contains(&name));
+    let get = |name: &str| if want(name) { part(name) } else { None };
+    let none = Json::obj;
+    let mut out = Json::obj()
+        .with("language", "pine")
+        .with("phase", phase)
+        .with("barIndex", bar_index)
+        .with(
+            "meta",
+            get("meta").unwrap_or_else(|| none().with("title", "").with("overlay", false)),
+        )
+        .with("plots", get("plots").unwrap_or_else(none))
+        .with("variables", get("variables").unwrap_or_else(none));
+    for name in ["strategy", "trades"] {
+        if let Some(value) = get(name) {
+            out.push(name, value);
+        }
+    }
+    let warnings = get("warnings").unwrap_or(Json::Arr(Vec::new()));
+    out.push("warnings", warnings);
+    out
 }
 
 /// `normalizeContext(...).meta`: the declaration as the run has it.

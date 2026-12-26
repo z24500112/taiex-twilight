@@ -73,6 +73,10 @@ pub struct Options {
     /// The host may give the inputs any value: nothing is proved from what they are
     /// in the script.
     pub any_input: bool,
+    /// The run goes on with bars to come. A slice then keeps every request in its reach
+    /// ([`Expr::Skipped`]), as for bars whose last is still forming, but of the rest
+    /// only what is needed.
+    pub goes_on: bool,
 }
 
 impl Default for Options {
@@ -82,6 +86,7 @@ impl Default for Options {
             keep_slices: false,
             short: true,
             any_input: false,
+            goes_on: false,
         }
     }
 }
@@ -101,7 +106,7 @@ pub fn unseen(program: &Program, any_input: bool) -> Result<(), CompileError> {
         offset: Offset::Const(0.0),
     };
     let reads: Vec<Expr> = program.unseen.iter().map(read).collect();
-    let facts = Facts::of(program, any_input);
+    let facts = Facts::of(program, any_input, false);
     let reach = Reach::of(program, None);
     match reach.any(&reads.iter().collect::<Vec<_>>(), Scope::Controls, &|e| {
         facts.fails(e)
@@ -1090,7 +1095,9 @@ impl Compiler<'_> {
                 ..*r
             })
         };
-        let unread = match self.options.drop_calls {
+        let mut skips = false;
+        expressions(p, &mut |e| skips |= matches!(e, Expr::Skipped { .. }));
+        let unread = match self.options.drop_calls && !(skips && self.options.goes_on) {
             true => unread(p),
             false => HashSet::new(),
         };
@@ -1238,31 +1245,36 @@ impl Compiler<'_> {
         out.sites = sites;
         let mut skips = false;
         expressions(out, &mut |e| skips |= matches!(e, Expr::Skipped { .. }));
-        if skips && self.options.drop_calls {
+        let goes_on = skips && self.options.goes_on;
+        if skips && self.options.drop_calls && !goes_on {
             let mut whole = out.clone();
             compact(&mut whole);
             out.forming = Some(Box::new(whole));
         }
-        if self.options.drop_calls {
-            // Most of a script's functions are none of this request's: they go ahead
-            // of the proofs, which look at every one there is.
-            compact(out);
-            // Dropping a call can leave a value without a reader that only it
-            // had, and with it another call; so can a result nobody reads.
-            loop {
-                let before = out.clone();
-                let facts = Facts::of(&before, self.options.any_input);
-                dead::drop_infallible(out, &|e| facts.fails(e));
-                if !discard_results(out) {
-                    break;
-                }
+        self.leave_out(out, goes_on);
+    }
+
+    /// `forming`: for bars that may come to have one that is forming.
+    fn leave_out(&self, out: &mut Program, forming: bool) {
+        // Most of a script's functions are none of this request's: they go ahead
+        // of the proofs, which look at every one there is.
+        compact(out);
+        if !self.options.drop_calls {
+            return;
+        }
+        // Dropping a call can leave a value without a reader that only it
+        // had, and with it another call; so can a result nobody reads.
+        loop {
+            let before = out.clone();
+            let facts = Facts::of(&before, self.options.any_input, forming);
+            dead::drop_infallible(out, &|e| facts.fails(e));
+            let skipped = forming && discard_skipped(out, &|e| facts.fails(e));
+            if !discard_results(out) && !skipped {
+                break;
             }
         }
         compact(out);
-        out.same = match self.options.drop_calls {
-            true => same::calls(out, &self.program.requests),
-            false => Vec::new(),
-        };
+        out.same = same::calls(out, &self.program.requests);
     }
 
     /// A program that captures a value, with the functions it calls.
@@ -2569,6 +2581,30 @@ fn discard_results(p: &mut Program) -> bool {
         changed |= body(&mut p.functions[f as usize].body);
     }
     changed
+}
+
+/// Of a request that is not made ([`Expr::Skipped`]), the value where nothing reads
+/// it: that it is met is all that is left.
+fn discard_skipped(p: &mut Program, fails: &dyn Fn(&Expr) -> bool) -> bool {
+    struct Discard<'a>(HashSet<u32>, &'a dyn Fn(&Expr) -> bool, bool);
+    impl Renumber for Discard<'_> {
+        fn expression(&mut self, e: &mut Expr) {
+            if let Expr::Skipped { site, value, .. } = e {
+                let gone = matches!(**value, Expr::Const(_));
+                if !gone && self.0.contains(site) && !(self.1)(value) {
+                    **value = Expr::Const(Value::Undef);
+                    self.2 = true;
+                }
+            }
+        }
+    }
+    let unread = unread_ones(p, &|e| match e {
+        Expr::Skipped { site, .. } => Some(*site),
+        _ => None,
+    });
+    let mut discard = Discard(unread, fails, false);
+    bodies(p, &mut |b| irwalk::renumber_body(b, &mut discard));
+    discard.2
 }
 
 /// The value a program captures is evaluated for its errors alone.

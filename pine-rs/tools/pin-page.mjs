@@ -9,8 +9,13 @@
 //   frame=60   the chart's timeframe            style=heikinashi   its candles
 //   forming    the last bar is not finished     view=3,-2          the bars it shows
 //   change     other values of the inputs, and some settings of the dialog
-//   live       a chart that goes on; with `forming` its last bar comes once more as it
-//              was (`again`), which the JavaScript engine takes for an update of it
+//   live       a chart that goes on: its last bar comes once more as it was, and with
+//              another close, one behind it, and two at once; without `forming` that bar
+//              is over from the start
+//   replay     bar replay: one bar more, and two
+//
+// What a request of such a chart reads is what there is by then (`reads`, one for each
+// time of the market).
 //
 //   node pine-rs/tools/pin-page.mjs pine-rs/pine-host/tests/page-cases.txt
 //     → pine-rs/pine-host/tests/page-cases.json
@@ -23,11 +28,18 @@ const {startJsEngine, encodeLine} = require('./node-engine.cjs'), {market, answe
 
 const now = Date.parse('2026-02-11T18:00:00+08:00')
 const clock = `const NativeDate = Date; globalThis.Date = class Date extends NativeDate { constructor(...a) { if (a.length) super(...a); else super(${now}) } static now() { return ${now} } };\n`
-const span = {from: '2026-01-26', to: '2026-02-11', since: '2026-01-01'}, own = market({...span, noise: 5}), other = market({...span, noise: 7})
-const answer = answers(own, {'TWSE:2317': other}, events())
+const span = {from: '2026-01-26', to: '2026-02-11', since: '2026-01-01'}
+/** The market, what is read in it, and what was. */
+const world = until => {
+  const more = until && {to: until[0], until: {time: Date.parse(until[0] + 'T' + until[1] + '+08:00'), share: until[2]}}
+  const own = market({...span, noise: 5, ...more}), other = market({...span, noise: 7, ...more})
+  return {own, answer: answers(own, {'TWSE:2317': other}, events()), reads: {}}
+}
+const worlds = [world(), ...[['2026-02-09', '10:07:30', 0.4], ['2026-02-09', '10:07:40', 0.8], ['2026-02-09', '13:25:00', 1], ['2026-02-10', '09:31:10', 0.5], ['2026-02-12', '13:25:00', 1]].map(world)]
+const [{own}] = worlds
 const runtime = path.resolve(process.env.PINE_RUNTIME ?? path.join(import.meta.dirname, '../../web/dist/pine-runtime.js'))
 const contexts = [['variables', 'strategy', 'warnings'], ['trades'], ['plots'], ['meta'], null]
-const file = process.argv[2], reads = {}, cases = []
+const file = process.argv[2], cases = []
 
 /** Another value the dialog would take for each input. */
 const others = inputs => Object.fromEntries(inputs.map(i => [i.key, i.type === 'int' ? Math.min(i.max ?? 1e9, i.defval + 1) : i.type === 'float' ? i.defval + 0.5 : i.type === 'bool' ? !i.defval
@@ -36,7 +48,14 @@ const others = inputs => Object.fromEntries(inputs.map(i => [i.key, i.type === '
 for (const block of readFileSync(file, 'utf8').split(/^=====\n/m)) {
   const name = /^\/\/ (?!@)(.*)\n/.exec(block)?.[1] ?? '', options = Object.fromEntries((/^\/\/ @ (.*)$/m.exec(block)?.[1] ?? '').split(' ').filter(Boolean).map(o => [...o.split('='), true].slice(0, 2)))
   const body = block.replace(/^\/\/ .*\n(\/\/ @ .*\n)?/, ''), source = '//@version=6\n' + (/^(indicator|strategy)\(/m.test(body) ? '' : 'indicator("t")\n') + body
-  const frame = options.frame ?? '1D', all = own.chart(frame, 12), bars = options.forming ? all.map((b, i) => i === 11 ? {...b, forming: true} : b) : all
+  const frame = options.frame ?? '1D', all = own.chart(frame, 12)
+  // The worlds a chart that goes on comes through, and its bars in them.
+  const way = options.live ? options.forming ? [1, 1, 2, 3, 3, 4, 5] : [3, 3, 4, 5] : options.replay ? [0, 0, 0] : [0]
+  const from = options.live && worlds[way[0]].own.bars(frame).at(-11).time
+  const shown = i => worlds[i].own.bars(frame).filter(b => b.time >= from).map(({date, missing, gapBefore, auctionCloseTime, forming, ...b}) => ({...b, volume: b.volume ?? NaN, ...forming && {forming}}))
+  const charts = options.live ? way.map(shown) : options.replay ? [9, 10, 12].map(n => all.slice(0, n)) : [options.forming ? all.map((b, i) => i === 11 ? {...b, forming: true} : b) : all]
+  const [bars] = charts
+  let at = way[0]
   // Each case has a worker of its own: the drawings are numbered from 0.
   let hear
   const engine = startJsEngine({runtime}, clock, m => hear(m), message => hear({kind: 'fatal', message}))
@@ -44,7 +63,7 @@ for (const block of readFileSync(file, 'utf8').split(/^=====\n/m)) {
     const heard = []
     hear = m => {
       if (m.kind === 'read') {
-        const r = answer(m.resource, m.args)
+        const {answer, reads} = worlds[at], r = answer(m.resource, m.args)
         // The JavaScript engine leaves an unused last argument undefined.
         const args = m.args.slice(0, m.args.findLastIndex(a => a !== undefined) + 1)
         reads[encodeLine([m.resource, args]).trim()] = JSON.parse(encodeLine(r.error === undefined ? {value: m.resource === 'bars' ? toColumns(r.value) : r.value} : r))
@@ -57,11 +76,9 @@ for (const block of readFileSync(file, 'utf8').split(/^=====\n/m)) {
     }
     engine.post(message)
   })
-  const talk = [], step = async (message, rust = message, last, before) => {
-    let heard = await say(message, last)
-    // The Rust engine runs the whole again: its logs are all of them.
-    if (before) heard = [{kind: 'logs', value: [...before, ...heard.flatMap(m => m.kind === 'logs' ? m.value : [])], replace: true}, ...heard.filter(m => m.kind !== 'logs')]
-    talk.push({say: JSON.parse(encodeLine(rust)), heard})
+  const talk = [], step = async (message, rust = message, last) => {
+    const heard = await say(message, last)
+    talk.push({say: JSON.parse(encodeLine(rust)), world: at, heard})
     return heard
   }
   const [{value: prepared}] = await step({kind: 'prepare', id: 1, source, instanceId: 'x'})
@@ -70,11 +87,16 @@ for (const block of readFileSync(file, 'utf8').split(/^=====\n/m)) {
     const props = {...defaults(prepared.props), ...options.change && {overlay: true, precision: 4, max_labels_count: 3, ...prepared.props.some(p => p.key === 'pyramiding') && {pyramiding: 2, initial_capital: 50000, commission_value: 0.1, risk_free_rate: 5}}}
     const [left, right] = (options.view ?? '').split(',').map(Number), visibleRange = options.view && {left: bars[left].time, right: bars.at(right).time}
     const mode = options.live ? 'live' : 'static', request = {mode, market: {...own.at(frame), chartStyle: options.style ?? 'candles'}, inputs, props, visibleRange, requestLimit: 40, chartTheme: 'dark', historyState: 'complete'}
-    const given = more => ({kind: 'execute', source, instanceId: 'x', request: {...request, ...more, now, bars: toColumns(bars)}}), last = options.live && 'model'
-    const heard = await step({kind: 'execute', source, instanceId: 'x', request: {...request, bars}}, given(), last)
+    const last = options.live && 'model'
+    const heard = await step({kind: 'execute', source, instanceId: 'x', request: {...request, bars}}, {kind: 'execute', source, instanceId: 'x', request: {...request, ...options.replay && {replay: true}, now, bars: toColumns(bars)}}, last)
     if (heard.at(-1).kind === 'done') for (const select of contexts) await step({kind: 'context', id: 2, ...select && {select}})
-    if (options.live && options.forming && heard.at(-1).kind === 'done') {
-      await step({kind: 'bars', bars}, given({again: true}), last, heard.find(m => m.kind === 'logs').value)
+    // The Rust engine hears of the bars from the last one it has. It does not go on
+    // with a strategy.
+    if (heard.at(-1).kind === 'done' && !/^strategy\(/m.test(source)) for (let i = 1; i < charts.length; i++) {
+      at = way[i]
+      const known = charts[i - 1].at(-1).time
+      const heard = await step({kind: 'bars', bars: charts[i]}, {kind: 'bars', now, bars: toColumns(charts[i].filter(b => b.time >= known))}, last)
+      if (heard.at(-1).kind !== 'done') break
       await step({kind: 'context', id: 2})
     }
   }
@@ -82,6 +104,6 @@ for (const block of readFileSync(file, 'utf8').split(/^=====\n/m)) {
   cases.push({name, talk})
 }
 // The Rust engine asks for the chart's own symbol where the other has it at hand.
-reads[encodeLine(['symbol', [own.symbol]]).trim()] = answer('symbol', [own.symbol])
-writeFileSync(file.replace(/\.txt$/, '.json'), JSON.stringify({reads, cases}) + '\n')
+for (const {reads, answer} of worlds) reads[encodeLine(['symbol', [own.symbol]]).trim()] = answer('symbol', [own.symbol])
+writeFileSync(file.replace(/\.txt$/, '.json'), JSON.stringify({reads: worlds.map(w => w.reads), cases}) + '\n')
 console.log(cases.length + ' 個案例')

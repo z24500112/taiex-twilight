@@ -1,0 +1,322 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+//! A run that goes on with its chart (DESIGN.md §2.14): a live one, whose last bar comes
+//! again and again (`openLiveStream` of `web/pine-realtime-build.ts`), or bar replay, which
+//! shows one more (`continuePineStatic`). The run waits here for the next message; one that
+//! is not its own ends it. `done` says whether it can go on (`goesOn`).
+
+use std::rc::Rc;
+
+use pine_draw::context::{self, Run};
+use pine_draw::Json;
+use pine_request::{Caller, RequestEnv, SymbolInfo};
+use pine_vm::interp::EnvValue;
+use pine_vm::{BarData, Given, RunError, Vm};
+use serde_json::Value as JsonValue;
+
+use crate::{done, error, logs, told, variables, warning, wire, End, View};
+
+pub(crate) struct Going<'a> {
+    pub view: View<'a>,
+    pub requests: &'a RequestEnv<'a>,
+    pub info: &'a SymbolInfo,
+    /// The chart's session.
+    pub hours: Option<&'a str>,
+    pub env: &'a [EnvValue],
+    pub given: &'a Rc<Given>,
+    pub live: bool,
+    /// Tells ahead of an update what its requests will read ([`crate::Options::prefetch`]).
+    pub prefetch: bool,
+}
+
+/// The bars of the chart that the script runs on (`calculationWindow`): the last
+/// `calc_bars_count` of those it begins with, and all that come.
+struct Window {
+    first: f64,
+    last: f64,
+    applied: f64,
+}
+
+impl Window {
+    fn of(&mut self, bars: &BarData, count: f64) -> BarData {
+        if count == 0.0 {
+            return bars.part(0, bars.len());
+        }
+        let all = &bars.bars;
+        if count > self.applied {
+            let end = match self.last.is_nan() {
+                true => all.len(),
+                false => all.partition_point(|b| b.time <= self.last),
+            };
+            self.last = all[end - 1].time;
+            self.first = all[end.saturating_sub(count as usize)].time;
+            self.applied = count;
+        }
+        bars.part(all.partition_point(|b| b.time < self.first), all.len())
+    }
+}
+
+/// How much of what a run tells of the page has heard.
+#[derive(Default)]
+struct Heard {
+    alerts: usize,
+    warnings: usize,
+}
+
+/// Why a run starts over.
+enum Again {
+    /// It asks for what has not been read: nothing of it counts.
+    Wanting,
+    /// A bar that was over is another now. A live chart's logs stay.
+    Revised,
+}
+
+fn refused(e: &RunError) -> bool {
+    e.message.starts_with(pine_sema::UNSUPPORTED)
+}
+
+impl<'a> Going<'a> {
+    pub fn run(&self, mut bars: BarData) -> End {
+        let requests = self.requests;
+        requests.going.set(true);
+        requests.live.set(self.live);
+        let mut window = Window {
+            first: f64::NAN,
+            last: f64::NAN,
+            applied: 0.0,
+        };
+        // Whether the logs of this calculation take the place of those there are.
+        let mut fresh = true;
+        loop {
+            let own = Rc::new(window.of(&bars, requests.chart_bars()));
+            let (mut vm, caller) = match self.set_up(&own) {
+                Ok(set) => set,
+                Err(e) => return error(&e.message).into(),
+            };
+            let outcome = vm.begin();
+            let outcome = match (outcome, requests.again(&caller)) {
+                (Err(e), _) if refused(&e) => Err(e),
+                (_, Err(e)) => Err(e),
+                // What a pass gave counts for nothing.
+                (_, Ok(true)) => continue,
+                (outcome, Ok(false)) => outcome,
+            };
+            match self.follow(&mut vm, outcome, &mut bars, fresh) {
+                Ok(end) => return end,
+                Err(Again::Wanting) => fresh = true,
+                Err(Again::Revised) => fresh = !self.live,
+            }
+            drop(vm);
+            requests.start_over();
+        }
+    }
+
+    fn set_up(&self, bars: &Rc<BarData>) -> Result<(Vm<'a>, Rc<Caller<'a>>), RunError> {
+        let requests = self.requests;
+        let program = self.view.program;
+        let syminfo = self.info.quotation(self.view.frame, self.hours);
+        if program.calendar && !bars.set_zone(pine_request::zone_of(&syminfo)) {
+            let what = "not supported yet: the calendar of this time zone";
+            return Err(RunError::new(what));
+        }
+        let caller = Rc::new(requests.chart(Rc::clone(bars))?);
+        let mut vm = Vm::new(program, Rc::clone(bars)).with_requests(Rc::clone(&caller) as _);
+        vm.state.syminfo = caller.quoted_as(syminfo);
+        vm.state.env = self.env.to_vec();
+        vm.state.given = Rc::clone(self.given);
+        vm.state.clock = requests.clock();
+        vm.state.live = self.live;
+        Ok((vm, caller))
+    }
+
+    /// Tells what the run came to, and goes on with what comes. `bars`: all of the chart's.
+    fn follow(
+        &self,
+        vm: &mut Vm<'a>,
+        outcome: Result<(), RunError>,
+        bars: &mut BarData,
+        fresh: bool,
+    ) -> Result<End, Again> {
+        let host = self.view.host;
+        let mut heard = Heard::default();
+        // A script that ended with an error is run no more on a live chart, and from the
+        // start on one that is replayed.
+        let mut over = !self.publish(vm, outcome, fresh, &mut heard);
+        let known = !over;
+        loop {
+            let Some(message) = host.port.next() else {
+                return Ok(End::Next(None));
+            };
+            match message.get("kind").and_then(JsonValue::as_str) {
+                Some("context") => self.answer(known.then_some(&*vm), &message),
+                Some("bars") if over && self.live => host.send(&done()),
+                // The page knows (`goesOn`), and does not ask.
+                Some("bars") if !over && !self.requests.follows() => {
+                    let what = "a request of this kind on a chart that goes on";
+                    return Ok(error(&format!("{}{what}", pine_sema::UNSUPPORTED)).into());
+                }
+                Some("bars") => {
+                    let now = wire::number(message.get("now"));
+                    let clock = self.requests.clock();
+                    clock.now.set(now.unwrap_or_else(|| host.port.now()));
+                    let next = match wire::bars(message.get("bars")) {
+                        Ok(next) => next,
+                        Err(what) => {
+                            let what = format!("{}{what}", pine_sema::UNSUPPORTED);
+                            return Ok(error(&what).into());
+                        }
+                    };
+                    let own = Rc::clone(&vm.state.bars);
+                    let Some(replaced) = own.change(&next).filter(|_| !over) else {
+                        if over {
+                            *bars = bars.followed_by(&next, true);
+                            return Err(Again::Revised);
+                        }
+                        // The same once more: the page hears it again.
+                        over = !self.publish(vm, Ok(()), !self.live, &mut heard);
+                        continue;
+                    };
+                    let revised = replaced && !own.is_forming();
+                    *bars = bars.followed_by(&next, true);
+                    if revised {
+                        return Err(Again::Revised);
+                    }
+                    let own = own.followed_by(&next, replaced);
+                    if self.view.program.calendar {
+                        own.set_zone(pine_request::zone_of(&vm.state.syminfo));
+                    }
+                    if self.prefetch {
+                        self.tell_reads(&own);
+                    }
+                    let outcome = vm.go_on(Rc::new(own), replaced, true);
+                    if self.requests.wanting() {
+                        return Err(Again::Wanting);
+                    }
+                    over = !self.publish(vm, outcome, !self.live, &mut heard);
+                }
+                _ => return Ok(End::Next(Some(message))),
+            }
+        }
+    }
+
+    /// What the requests of the run read of the bars that come.
+    fn tell_reads(&self, chart: &BarData) {
+        let mut reads: Vec<Json> = Vec::new();
+        for (ticker, timeframe, range) in self.requests.tails(chart) {
+            let args = vec![
+                (&*ticker).into(),
+                (&*timeframe).into(),
+                crate::wanted(&range),
+            ];
+            let read = Json::obj()
+                .with("resource", "bars")
+                .with("args", Json::Arr(args));
+            if !reads.contains(&read) {
+                reads.push(read);
+            }
+        }
+        if !reads.is_empty() {
+            self.view.host.send(
+                &Json::obj()
+                    .with("kind", "prefetch")
+                    .with("reads", Json::Arr(reads)),
+            );
+        }
+    }
+
+    /// Tells the page what there is: `fresh`, the logs are all there are. Whether the
+    /// script came to its end.
+    fn publish(
+        &self,
+        vm: &mut Vm<'a>,
+        outcome: Result<(), RunError>,
+        fresh: bool,
+        heard: &mut Heard,
+    ) -> bool {
+        let host = self.view.host;
+        let of = |kind: &str, value: Json| Json::obj().with("kind", kind).with("value", value);
+        let said = std::mem::take(&mut vm.state.logs);
+        let said = match fresh {
+            true => Some(logs(&said)),
+            false => (!said.is_empty()).then(|| {
+                let all = logs(&said);
+                of("logs", all.get("value").cloned().unwrap_or(Json::Null))
+            }),
+        };
+        if let Err(e) = outcome {
+            // Of a script the page leaves to the other engine nothing is told.
+            if !refused(&e) {
+                said.iter().for_each(|s| host.send(s));
+            }
+            host.send(&error(&e.message));
+            return false;
+        }
+        let state = &mut vm.state;
+        let alerts: Vec<Json> = state.alerts.fired[heard.alerts..]
+            .iter()
+            .map(|a| of("alert", told(a)))
+            .collect();
+        // Which of them this bar has had is all that is asked of them later.
+        let idx = state.idx;
+        state.alerts.fired.retain(|a| a.bar == idx);
+        heard.alerts = state.alerts.fired.len();
+        let all = self.requests.warnings();
+        let warnings = all[heard.warnings..].iter();
+        let warnings: Vec<Json> = warnings.map(|w| of("warning", warning(w))).collect();
+        heard.warnings = all.len();
+        let declared = self.view.program.declared;
+        let model = declared.then(|| {
+            let bars = &vm.state.bars.bars;
+            let (first, last) = (bars.first().map(|b| b.time), bars[bars.len() - 1].time);
+            let view = &self.view;
+            let (built, _) = view.model(&vm.state, &vm.state.plots, first, last, |_| None);
+            of("model", built.model)
+        });
+        let (ahead, behind) = match self.live {
+            true => (Vec::new(), [warnings, alerts].concat()),
+            false => ([alerts, warnings].concat(), Vec::new()),
+        };
+        let told = ahead.iter().chain(&said).chain(&model).chain(&behind);
+        told.for_each(|m| host.send(m));
+        host.send(&done().with("goesOn", self.requests.follows()));
+        true
+    }
+
+    /// The page's question about the run (`context`); there is none that failed at once.
+    fn answer(&self, vm: Option<&Vm<'a>>, message: &JsonValue) {
+        let select = message.get("select").and_then(JsonValue::as_array);
+        let select: Option<Vec<&str>> =
+            select.map(|a| a.iter().filter_map(JsonValue::as_str).collect());
+        let value = vm.map_or(Json::Null, |vm| self.context(vm, select.as_deref()));
+        let id = message.get("id").cloned();
+        self.view.host.send(
+            &Json::obj()
+                .with("kind", "reply")
+                .with("id", wire::id(&id))
+                .with("value", value),
+        );
+    }
+
+    fn context(&self, vm: &Vm<'a>, select: Option<&[&str]>) -> Json {
+        let program = self.view.program;
+        // A live chart's warnings are told and gone.
+        let warnings = match self.live {
+            true => Vec::new(),
+            false => self.requests.warnings().iter().map(warning).collect(),
+        };
+        let run = Run {
+            declared: program.declared,
+            decl: &program.decl,
+            dialog: self.view.dialog,
+            // One that ended with an error came as far as this.
+            bars: &vm.state.bars.bars[..=vm.state.idx],
+            plots: Rc::default(),
+            variables: Json::Null,
+            strategy: None,
+            warnings,
+            live: self.live,
+        };
+        let variables = || variables(vm, &program.slots);
+        context::answer(&run, &vm.state.plots, variables, select)
+    }
+}

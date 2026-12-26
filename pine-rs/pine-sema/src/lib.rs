@@ -232,7 +232,7 @@ pub fn compile_with(
 /// Whether a program can be run again and again: its constants are plain values,
 /// not objects a run could change.
 pub fn holds_no_object(program: &Program) -> bool {
-    use pine_vm::ir::{Expr, Plan};
+    use pine_vm::ir::Expr;
     fn plain(v: &pine_vm::Value) -> bool {
         match v {
             pine_vm::Value::Obj(_) => false,
@@ -250,19 +250,31 @@ pub fn holds_no_object(program: &Program) -> bool {
         });
     }
     let mut defaults = program.types.iter().flat_map(|t| &t.fields);
-    let programs = |plan: &Plan| match plan {
-        Plan::Run(p) => holds_no_object(p),
-        Plan::Paths(p) => p.iter().all(|(_, p)| holds_no_object(p)),
-        _ => true,
-    };
     !found
         && defaults.all(|f| f.default.as_ref().is_none_or(plain))
         && program.forming.as_ref().is_none_or(|p| holds_no_object(p))
-        && program.requests.iter().all(|r| {
-            programs(&r.plan)
-                && r.limited.as_ref().is_none_or(programs)
-                && r.direct.as_ref().is_none_or(|p| holds_no_object(p))
-        })
+        && requested(program, &holds_no_object)
+}
+
+/// Whether a run that goes on ([`Options::goes_on`]) has the same program: no request of
+/// it leaves a request out.
+pub fn goes_on_alike(program: &Program) -> bool {
+    program.forming.is_none() && requested(program, &goes_on_alike)
+}
+
+/// Whether all that the requests of a program run is so.
+fn requested(program: &Program, so: &dyn Fn(&Program) -> bool) -> bool {
+    use pine_vm::ir::Plan;
+    let programs = |plan: &Plan| match plan {
+        Plan::Run(p) => so(p),
+        Plan::Paths(p) => p.iter().all(|(_, p)| so(p)),
+        _ => true,
+    };
+    program.requests.iter().all(|r| {
+        programs(&r.plan)
+            && r.limited.as_ref().is_none_or(programs)
+            && r.direct.as_ref().is_none_or(|p| so(p))
+    })
 }
 
 /// The declaration as the worker's `prepare` reports it: a type error fails

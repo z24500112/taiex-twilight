@@ -30,6 +30,8 @@ export class PineEngine {
         new DataView(this.exports.memory.buffer).setUint32(answerLength, bytes, true)
         return answer
       },
+      // A run that goes on suspends its call, which only a browser's host can do.
+      next: () => { throw Error('pine-wasm: no next message here') },
       panicked: (at, length) => { this.panic = text(at, length) },
       out_of_memory: () => { throw Error(OUT_OF_MEMORY) },
     }

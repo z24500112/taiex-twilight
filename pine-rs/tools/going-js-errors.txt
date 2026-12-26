@@ -1,0 +1,39 @@
+// 1. A request in a request does not go on with the chart's own bars: the second plot
+// stays at an old value. On a live chart the bars of an update are given to the first
+// alone that asks for them, and to the next as nothing new: the line `if (!dirty && sig
+// === lastKey) return [];` of `makeLiveProvider` (vela-pinets). Without it the engine says
+// what the Rust engine says.
+//   node pine-rs/tools/going.mjs live --show 9 cases:pine-rs/tools/going-js-errors.txt   (LAST=1: the values)
+plot(close)
+plot(request.security("TPEX:6488", "1D", request.security("TWSE:2330", "1D", close)))
+=====
+// 2. In replay, after a script was run twice for its data (`request.splits()`), a request of
+// the chart's own symbol with a setting of its ticker stays as it was at the start: with
+// gaps na, without them its old value.
+//   node pine-rs/tools/going.mjs replay --show 9 cases:pine-rs/tools/going-js-errors.txt
+s = ticker.new(syminfo.prefix, syminfo.ticker, session.regular, adjustment.splits)
+plot(close)
+plot(request.security(s, timeframe.period, close + 1, gaps = barmerge.gaps_on))
+plot(request.security(s, timeframe.period, close + 1))
+plot(request.splits(syminfo.tickerid, splits.numerator))
+=====
+// 3. A price as it is, of lower bars with a small `calc_bars_count`, has its window read
+// again on every update: the bar has the last five and no more. An expression goes on.
+plot(request.security_lower_tf(syminfo.tickerid, "1", close, calc_bars_count = 5).size())
+plot(request.security_lower_tf(syminfo.tickerid, "1", close + 0, calc_bars_count = 5).size())
+=====
+// 4. In replay, a request in a request is read up to the chart's end, though the bar of the
+// request around it goes on behind that (its first minute is there by then): of a bar
+// that the next step shows, the first minute alone is ever counted.
+//   node pine-rs/tools/going.mjs replay --plan hours --tf 60 --show 9 cases:pine-rs/tools/going-js-errors.txt
+minutes() => request.security_lower_tf(syminfo.tickerid, "1", close + 0).size()
+plot(request.security("TWSE:2317", timeframe.period, minutes()))
+=====
+// 5. On the stock page, not here: new settings while an update is calculated. The run that is
+// cut short goes on to its end, and its logs are told with those of the new calculation:
+// beside "length 9" there is a line of "length 5" (`pineLogs` of web/src/pine-worker.ts,
+// one list for both). TradingView shows the new calculation alone, as the Rust engine does.
+n = input.int(5, "length")
+if barstate.islast
+    log.info("length " + str.tostring(n))
+plot(ta.sma(close, n))

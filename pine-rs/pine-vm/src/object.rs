@@ -595,6 +595,18 @@ impl PineArray {
         self.view.is_some()
     }
 
+    /// The array a slice is of.
+    pub fn parent(&self) -> Option<ObjRef> {
+        self.view.as_ref().map(|v| Rc::clone(&v.parent))
+    }
+
+    /// A slice has as many elements again as it had.
+    pub fn set_view_len(&mut self, len: usize) {
+        if let Some(view) = &mut self.view {
+            view.len = len;
+        }
+    }
+
     pub fn len(&self) -> usize {
         self.view.as_ref().map_or(self.items.len(), |v| v.len)
     }
