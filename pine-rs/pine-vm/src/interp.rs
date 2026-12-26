@@ -2,13 +2,13 @@
 
 //! The interpreter and the bar loop (DESIGN.md §1.2, §2.4).
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 use std::time::Duration;
 
-use crate::again::{lasting, Contents};
-use crate::bars::{BarData, BuiltinSeries};
+use crate::again::Contents;
+use crate::bars::{BarData, BarState, BuiltinSeries};
 use crate::broker::finer::{self, FinerBars};
 use crate::broker::{Broker, Candle, Now};
 use crate::instant::Instant;
@@ -226,6 +226,24 @@ pub struct State {
     pub clock: Rc<Clock>,
     /// `context.strategy`, once `strategy()` ran.
     pub strategy: Option<Box<Broker>>,
+    pub stage: Stage,
+    /// It was asked whether a bar that is still forming is new, which another run on it
+    /// says otherwise.
+    pub asked_new: Cell<bool>,
+}
+
+/// What the running bar is to the script (`installBarState` of
+/// `web/src/pine-requests.ts`).
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
+pub enum Stage {
+    /// Every bar is run once: one that is still forming is a realtime one.
+    #[default]
+    Once,
+    /// The bars a chart that goes on begins with: history, one that is still forming
+    /// too.
+    History,
+    /// An update of the last of them, which is still forming (`stockChartTick`).
+    Update,
 }
 
 /// A value of the market or the chart.
@@ -292,6 +310,30 @@ impl State {
             given: Rc::default(),
             clock: Rc::default(),
             strategy: None,
+            stage: Stage::default(),
+            asked_new: Cell::default(),
+        }
+    }
+
+    /// `barstate.isrealtime`.
+    pub fn realtime(&self) -> bool {
+        match self.stage {
+            Stage::Once => self.bars.forming(self.idx),
+            Stage::History => false,
+            Stage::Update => true,
+        }
+    }
+
+    pub fn bar_state(&self, state: BarState) -> bool {
+        if state == BarState::IsNew && self.bars.forming(self.idx) {
+            self.asked_new.set(true);
+        }
+        match (self.stage, state) {
+            (_, BarState::IsRealtime) => self.realtime(),
+            (_, BarState::IsHistory) => !self.realtime(),
+            // Not its first: the bar was there.
+            (Stage::Update, BarState::IsNew | BarState::IsLastConfirmedHistory) => false,
+            _ => self.bars.bar_state(state, self.idx),
         }
     }
 
@@ -581,10 +623,11 @@ impl<'p> Vm<'p> {
 
     /// Runs a request's slice over the bars and returns what it captured,
     /// one value a bar.
-    pub fn capture(mut self, width: Option<usize>) -> Result<Captured, RunError> {
+    pub fn capture(&mut self, width: Option<usize>) -> Result<Captured, RunError> {
         self.captured = Captured::new(width, self.state.bars.len());
         self.run()?;
-        Ok(self.captured)
+        let none = Captured::new(None, 0);
+        Ok(std::mem::replace(&mut self.captured, none))
     }
 
     /// Where a slot's store is: the script's, or the running frame's.
@@ -899,33 +942,92 @@ impl<'p> Vm<'p> {
         self.state.drawings.limit(&self.program.decl, &given);
         for idx in 0..self.state.bars.len() {
             self.state.idx = idx;
-            self.state.tick += 1;
-            if self.state.strategy.is_some() {
-                self.fill_orders()?;
-            }
-            // `_acCounter` restarts on every exec tick.
-            self.state.alerts.counter = 0;
-            self.exec(&self.program.main)?;
-            if self.state.strategy.is_some() {
-                self.close_bar()?;
-            }
-            // `syncToPlot` of the drawing helpers.
-            self.state.drawings.sync();
-            after_bar(self);
-            // The carry (`PTS/PineTS.class.ts:1387-1410`, §4 T16), every
-            // frame included.
-            for at in &self.carried {
-                self.stores[*at as usize].carry();
+            if self.run_bar()? {
+                self.state.drawings.sync();
+                after_bar(self);
+                self.carry();
             }
         }
         Ok(())
     }
 
-    /// The first bar alone, whatever it comes to: what it asks for.
-    pub fn try_first(&mut self) {
-        if !self.state.bars.is_empty() {
+    /// The bars a chart begins with, then an update of the last one, which is still
+    /// forming, by the same prices (`stockApplyChartUpdate`): the script runs on it once
+    /// more, from what the bar before left.
+    pub fn run_updated(&mut self, mut after_bar: impl FnMut(&Self)) -> Result<(), RunError> {
+        let given = Rc::clone(&self.state.given);
+        self.state.drawings.limit(&self.program.decl, &given);
+        let last = self.state.bars.len() - 1;
+        for idx in 0..last {
+            self.state.idx = idx;
+            self.run_bar()?;
+            self.state.drawings.sync();
+            after_bar(self);
+            self.carry();
+        }
+        self.state.idx = last;
+        let before = self.keep()?;
+        let plots = self.state.plots.lengths();
+        let drawings = self.state.drawings.keep();
+        self.run_bar()?;
+        self.state.stage = Stage::Update;
+        self.state.plots.cut(&plots);
+        self.state.drawings.roll_back(&drawings);
+        self.put_back(&before)?;
+        self.run_bar()?;
+        self.state.drawings.sync();
+        after_bar(self);
+        self.carry();
+        Ok(())
+    }
+
+    /// The script on the bar; whether it ran: a strategy waits for the end of one that
+    /// is still forming, unless it is calculated on every tick.
+    fn run_bar(&mut self) -> Result<bool, RunError> {
+        self.state.tick += 1;
+        let open = self.state.stage != Stage::Once && self.state.bars.forming(self.state.idx);
+        if let Some(b) = &mut self.state.strategy {
+            b.open_bar = open;
+            self.fill_orders()?;
+        }
+        if open && self.program.decl.strategy && !self.every_tick() {
+            return Ok(false);
+        }
+        // `_acCounter` restarts on every exec tick.
+        self.state.alerts.counter = 0;
+        self.exec(&self.program.main)?;
+        if self.state.strategy.is_some() {
+            self.close_bar()?;
+        }
+        Ok(true)
+    }
+
+    /// The carry (`PTS/PineTS.class.ts:1387-1410`, §4 T16), every frame included.
+    fn carry(&mut self) {
+        for at in &self.carried {
+            self.stores[*at as usize].carry();
+        }
+    }
+
+    /// `calc_on_every_tick`, as the dialog has it or as written.
+    fn every_tick(&self) -> bool {
+        let name = "calc_on_every_tick";
+        match self.state.given.setting(name) {
+            Some(v) => matches!(v, Value::Bool(true)),
+            None => self.program.decl.setting(name) == Some(&crate::ir::Setting::Bool(true)),
+        }
+    }
+
+    /// The first bar and the last one alone, whatever they come to: what they ask for.
+    pub fn try_ends(&mut self) {
+        let Some(last) = self.state.bars.len().checked_sub(1) else {
+            return;
+        };
+        for idx in [0, last] {
+            self.state.idx = idx;
             self.state.tick += 1;
             let _ = self.exec(&self.program.main);
+            self.carry();
         }
     }
 
@@ -1004,18 +1106,14 @@ impl<'p> Vm<'p> {
                 before = Some(self.keep()?);
             }
             let plots = self.state.plots.lengths();
-            let drawings = self.state.drawings.counts();
+            let drawings = self.state.drawings.keep();
             self.state.tick += 1;
             let queue = self.broker().begin_calculation(way[f]);
             self.state.alerts.counter = 0;
             self.exec(&self.program.main)?;
             again = self.broker().end_calculation(way, f, queue);
             self.state.plots.cut(&plots);
-            if !self.state.drawings.roll_back(drawings) {
-                return Err(RunError::new(
-                    "not supported yet: a polyline with calc_on_order_fills = true",
-                ));
-            }
+            self.state.drawings.roll_back(&drawings);
             if let Some(before) = &before {
                 self.put_back(before)?;
             }
@@ -1033,7 +1131,9 @@ impl<'p> Vm<'p> {
         let mut keep = |slot: SlotId, store: &Store| {
             let info = &program.slots[slot as usize];
             if info.varip {
-                lasting(store.current())?;
+                // It stays, and so does what is in a collection; of an object the
+                // fields that are no `varip` go back.
+                contents.keep_fields(store.current())?;
             }
             if info.kind == SlotKind::Record || info.varip {
                 return Ok(None);
@@ -1067,16 +1167,13 @@ impl<'p> Vm<'p> {
     fn put_back(&mut self, before: &Before<'p>) -> Result<(), RunError> {
         before.contents.put_back()?;
         let program = self.program;
-        let goes_back = |slot: SlotId, store: &Store| {
+        let goes_back = |slot: SlotId| {
             let info = &program.slots[slot as usize];
-            if info.varip {
-                lasting(store.current())?;
-            }
-            Ok::<bool, RunError>(info.kind != SlotKind::Record && !info.varip)
+            info.kind != SlotKind::Record && !info.varip
         };
         let own = &mut self.stores[..program.slots.len()];
         for (slot, store) in own.iter_mut().enumerate() {
-            if goes_back(slot as SlotId, store)? {
+            if goes_back(slot as SlotId) {
                 store.put_back(before.stores[slot].as_ref());
             }
         }
@@ -1084,7 +1181,7 @@ impl<'p> Vm<'p> {
             let slots = &program.functions[frame.func as usize].slots;
             let own = &mut self.stores[frame.stores..];
             for (k, (slot, store)) in slots.iter().zip(own).enumerate() {
-                if goes_back(*slot, store)? {
+                if goes_back(*slot) {
                     store.put_back(before.frames.get(i).and_then(|f| f[k].as_ref()));
                 }
             }
@@ -1900,7 +1997,7 @@ impl<'p> Vm<'p> {
                 _ => self.environment(*i),
             },
             Expr::Leftover => Value::Undef,
-            Expr::BarState(state) => Value::Bool(self.state.bars.bar_state(*state, self.state.idx)),
+            Expr::BarState(state) => Value::Bool(self.state.bar_state(*state)),
             Expr::New { udt, args } => self.new_object(*udt, args)?,
             Expr::First { iterable, entries } => {
                 let first = match self.eval(iterable)? {
@@ -1987,7 +2084,6 @@ impl<'p> Vm<'p> {
                         option => flags.set(*option, &value),
                     }
                 }
-                // On requested bars only: no chart's bar is still forming.
                 if self.state.bars.is_forming() {
                     self.meet(*site, &symbol, &timeframe)?;
                 }
@@ -2042,7 +2138,7 @@ impl<'p> Vm<'p> {
             symbol.as_str().to_string(),
             timeframe.as_str().to_string(),
         );
-        if self.met.insert(key) && self.state.bars.forming(self.state.idx) {
+        if self.met.insert(key) && self.state.realtime() {
             return Err(RunError::new(
                 "Pine 即時資料請求只能使用歷史 K 棒已存取的資料集與運算式",
             ));

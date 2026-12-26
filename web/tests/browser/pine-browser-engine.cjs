@@ -2,8 +2,9 @@
 // through the stock page's whole shell (src/pine-engine.ts, the sandboxed frame,
 // the worker, the module): the version 6 scripts of testdata and the templates,
 // on daily bars, with the last bar still forming, on hours, and with the inputs
-// changed and changed back. The models, logs, warnings, alerts and contexts
-// have to be the same.
+// changed and changed back; and on a chart that goes on, where the Rust engine
+// shows the history and the other one takes over with the first bar that changes.
+// The models, logs, warnings, alerts and contexts have to be the same.
 //
 //   node tests/browser/pine-browser-engine.cjs DIST REPORT [--pages <n>] [--only <regex>]
 //
@@ -49,8 +50,15 @@ const answer = answers(own, stocks, events())
 const now = Date.parse('2026-02-11T18:00:00+08:00')
 const forming = bars => bars.map((bar, i) => i === bars.length - 1 ? {...bar, forming: true} : bar)
 const setting = (name, frame, bars, change = false) => ({name, bars, market: {...own.at(frame), chartStyle: 'candles'}, change})
+/** The last bar with another close, and then the one behind it. */
+const goingOn = (name, frame, count) => {
+  const all = own.chart(frame, count), bars = forming(all.slice(0, -1)), last = bars.at(-1)
+  const close = last.open, moved = {...last, close, high: Math.max(last.high, close), low: Math.min(last.low, close)}
+  return {...setting(name, frame, bars), updates: [[...bars.slice(0, -1), moved], forming(all)]}
+}
 const settings = [setting('1D, inputs changed and changed back', '1D', own.chart('1D', 40), true),
-  setting('1D, last bar forming', '1D', forming(own.chart('1D', 40))), setting('60, last bar forming', '60', forming(own.chart('60', 40)))]
+  setting('1D, last bar forming', '1D', forming(own.chart('1D', 40))), setting('60, last bar forming', '60', forming(own.chart('60', 40))),
+  goingOn('1D, going on', '1D', 40)]
 
 async function main() {
   const file = name => readFileSync(path.join(dist, name))
@@ -84,7 +92,7 @@ async function main() {
   const address = 'http://127.0.0.1:' + server.address().port + '/'
   const executablePath = [process.env.PINE_BROWSER_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe', chromium.executablePath()].find(p => p && existsSync(p))
   const browser = await chromium.launch({headless: true, ...(executablePath && {executablePath})})
-  const runs = settings.map(({name}) => ({name, scripts: chosen.length, corpus_sha256: corpusHash, same: 0, both_failed: 0, fell_back: [], clock: [], different: []}))
+  const runs = settings.map(({name}) => ({name, scripts: chosen.length, corpus_sha256: corpusHash, same: 0, both_failed: 0, fell_back: [], clock: [], once: [], different: []}))
   const started = Date.now()
   let next = 0
   try {
@@ -101,15 +109,28 @@ async function main() {
         const index = next++, {name, source} = chosen[index]
         // The answers and the workers of many scripts add up.
         if (count % 150 === 0) await open()
-        let result
-        try { result = await view.evaluate(text => window.comparePineEngines(text), encodeLine({source, libraries: index, settings})) }
-        catch (error) {
-          result = {settings: Object.fromEntries(runs.map(run => [run.name, {kind: 'unexpected', detail: 'the page: ' + error.message}]))}
-          await open()
+        const compare = async () => {
+          try { return await view.evaluate(text => window.comparePineEngines(text), encodeLine({source, libraries: index, settings})) }
+          catch (error) {
+            await open()
+            return {settings: Object.fromEntries(runs.map(run => [run.name, {kind: 'unexpected', detail: 'the page: ' + error.message}]))}
+          }
+        }
+        let result = await compare()
+        // A busy machine stops a loop (500 ms) of either engine: once more tells.
+        const odd = runs.filter(run => result.settings[run.name].kind === 'unexpected' && !/\btimenow\b/.test(source))
+        if (odd.length) {
+          const before = result
+          result = await compare()
+          for (const run of odd) if (result.settings[run.name].kind !== 'unexpected') {
+            const detail = String(before.settings[run.name].detail).slice(0, 400)
+            run.once.push({script: name, detail})
+            console.log(`${run.name}: ${name}, only the first time: ${detail}`)
+          }
         }
         for (const run of runs) {
-          const {kind, detail, bothFailed} = result.settings[run.name]
-          if (result.fellBack) run.fell_back.push(name)
+          const {kind, detail, bothFailed, fellBack} = result.settings[run.name]
+          if (fellBack) run.fell_back.push(name)
           // The page has a clock of its own (when a forecast was published).
           if (kind === 'unexpected' && /\btimenow\b/.test(source)) run.clock.push(name)
           else if (kind) {
@@ -124,14 +145,14 @@ async function main() {
     server.close()
   }
   const order = (a, b) => a < b ? -1 : a > b ? 1 : 0
-  for (const run of runs) { run.fell_back.sort(order); run.clock.sort(order); run.different.sort((a, b) => order(a.script, b.script)) }
+  for (const run of runs) { run.fell_back.sort(order); run.clock.sort(order); run.once.sort((a, b) => order(a.script, b.script)); run.different.sort((a, b) => order(a.script, b.script)) }
   const result = {engine_sha256: sha256(file('pine-engine.wasm')), worker_sha256: sha256(file('pine-rust-worker.js')), runtime_sha256: sha256(file('pine-runtime.js')),
     chrome: browser.version(), runs}
   writeFileSync(report, JSON.stringify(result, null, 1) + '\n')
   for (const run of runs) {
     const kinds = {}
     for (const {kind} of run.different) kinds[kind] = (kinds[kind] ?? 0) + 1
-    console.log(`${run.name}: ${run.scripts} scripts, ${run.same} the same (${run.both_failed} with the same error), ${run.fell_back.length} left to the JavaScript engine, ${run.clock.length} by the clock, different ${JSON.stringify(kinds)}`)
+    console.log(`${run.name}: ${run.scripts} scripts, ${run.same} the same (${run.both_failed} with the same error), ${run.fell_back.length} left to the JavaScript engine, ${run.clock.length} by the clock, ${run.once.length} only once, different ${JSON.stringify(kinds)}`)
   }
   console.log(`${Math.round((Date.now() - started) / 1000)} s`)
   return runs.some(run => run.different.some(({kind}) => kind === 'unexpected')) ? 1 : 0

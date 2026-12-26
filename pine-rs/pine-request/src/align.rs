@@ -70,8 +70,11 @@ pub struct At {
     pub bar: Span,
     /// The one before it.
     pub previous: Option<Span>,
-    /// It is still forming (a caller on requested bars).
+    /// `barstate.isrealtime` of it.
     pub live: bool,
+    /// It is run again with new prices: a longer bar that is still forming is the last
+    /// one now.
+    pub updated: bool,
 }
 
 /// `mergePriceSpan`: the last bar whose edge the caller's bar has seen, its
@@ -109,12 +112,15 @@ impl Cursor {
         &self,
         bars: &BarData,
         sorted: bool,
-        at: Span,
+        at: At,
         lookahead: bool,
         gaps: bool,
     ) -> Option<usize> {
         let n = bars.len();
-        let count = if lookahead {
+        let At {
+            bar: at, updated, ..
+        } = at;
+        let count = if lookahead || updated {
             self.first
                 .count(n, sorted, |i| bars.bars[i].time < at.close)
         } else {
@@ -150,6 +156,7 @@ impl Cursor {
             bar,
             previous,
             live,
+            ..
         } = at;
         if live && !lookahead && !gaps {
             // The latest bar, though its own end is still to come.
@@ -238,6 +245,7 @@ mod tests {
             bar: Span { open, close },
             previous: None,
             live: false,
+            updated: false,
         };
         let (off, on) = (Cursor::default(), Cursor::default());
         let picks = |c: &Cursor, lookahead| {
@@ -248,14 +256,29 @@ mod tests {
         // The chart of 5, bars of 10.
         let h = bars(&[(0.0, 10.0), (10.0, 20.0)]);
         let c = Cursor::default();
-        let at = |i: usize| Span {
-            open: 5.0 * i as f64,
-            close: 5.0 * (i + 1) as f64,
+        let at = |i: usize| At {
+            bar: Span {
+                open: 5.0 * i as f64,
+                close: 5.0 * (i + 1) as f64,
+            },
+            previous: None,
+            live: false,
+            updated: false,
         };
         let got: Vec<_> = (0..4)
             .map(|i| c.higher(&h, true, at(i), false, false))
             .collect();
         assert_eq!(got, [None, Some(0), Some(0), Some(1)]);
+        // Run again, the bar of 10 that is still forming.
+        let again = At {
+            live: true,
+            updated: true,
+            ..at(2)
+        };
+        assert_eq!(
+            Cursor::default().higher(&h, true, again, false, false),
+            Some(1)
+        );
         // Back to an earlier bar.
         assert_eq!(c.higher(&h, true, at(0), false, false), None);
         let c = Cursor::default();
@@ -289,6 +312,7 @@ mod tests {
                 close: 5.5,
             }),
             live: false,
+            updated: false,
         };
         let pick = |at: At, gaps, child| Cursor::default().lower(&b, true, at, true, gaps, child);
         assert_eq!(pick(week, false, true), Some(1));
@@ -302,6 +326,7 @@ mod tests {
             },
             previous: Some(week.bar),
             live: false,
+            updated: false,
         };
         assert_eq!(pick(halted, true, true), Some(3));
         assert_eq!(pick(halted, true, false), None);

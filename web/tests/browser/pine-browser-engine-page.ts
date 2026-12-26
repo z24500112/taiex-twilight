@@ -6,10 +6,12 @@ import {createPineEngine, type PineLog} from '../../src/pine-engine'
 import {decodeText, encodeText} from '../../src/pine-wire'
 
 type Values = Record<string,any>
-type Setting = {name:string; bars:ExecutionRequest['bars']; market:ExecutionRequest['market']; change:boolean}
+// `updates`: the bars of a chart that goes on, one after the other.
+type Setting = {name:string; bars:ExecutionRequest['bars']; market:ExecutionRequest['market']; change:boolean; updates?:ExecutionRequest['bars'][]}
 type Job = {source:string; libraries:number; settings:Setting[]}
 type Step = {model?:Values; warnings:unknown[]; alerts:unknown[]; logs?:PineLog[]; error?:string; [context:string]:unknown}
-type Outcome = {prepare?:Values; runs:Record<string,Record<string,Step>>; failed?:string}
+// `left`: the settings whose bars so far the Rust engine left to the other one.
+type Outcome = {prepare?:Values; runs:Record<string,Record<string,Step>>; left:string[]; failed?:string}
 
 const answers = new Map<string,Promise<Values>>()
 async function answer(resource:string,args:unknown[]): Promise<any> {
@@ -43,22 +45,27 @@ const others = (inputs:readonly Values[]) => Object.fromEntries(inputs.map(i => 
 
 async function calculate(engine:'js'|'rust',job:Job): Promise<Outcome> {
   localStorage.setItem('pine-engine',engine)
-  const logs:PineLog[] = [], out:Outcome = {runs:{}}
+  const logs:PineLog[] = [], out:Outcome = {runs:{},left:[]}
   const pine = createPineEngine((...named) => fetch('/library',{method:'POST',body:JSON.stringify([job.libraries,named])}).then(r => r.json()),
     (...a) => answer('events',a),symbol => answer('symbol',[symbol]),(...a:unknown[]) => answer('footprints',a),(...a) => answer('seed',a),
     (...a) => answer('bars',a),year => answer('calendar',[year]),() => 40,undefined,
     (batch,replace) => {if (replace) logs.length = 0; logs.push(...batch)},() => 'dark')
   try {
+    let before = withoutModule
     const prepared = await pine.prepare(job.source,'x')
     out.prepare = {...prepared,token:null}
     const defaults = (list:readonly Values[] = []) => Object.fromEntries(list.map(i => [i.key,i.defval]))
     const inputs = defaults(prepared.inputs), props = defaults(prepared.props)
-    for (const {name,bars,market,change} of job.settings) {
+    for (const {name,bars,market,change,updates} of job.settings) {
+      // Without a model nothing tells that a chart that goes on has its result.
+      if (updates && !out.runs[job.settings[0].name].run.model) continue
+      let chart = bars
       const steps:Record<string,Step> = out.runs[name] = {}
       let step!:Step, finish!:()=>void, session!:ExecutionSession
       const handlers:ExecutionHandlers = {
-        onModel:model => {step.model = model}, onWarning:warning => {step.warnings.push(warning)}, onAlert:alert => {step.alerts.push(alert)},
-        onError:error => {step.error = error.message; finish()}, onDone:() => finish(),
+        // On a chart that goes on nothing comes behind what a model comes with.
+        onModel:model => {step.model = model; if (updates) setTimeout(() => finish(),20)}, onWarning:warning => {step.warnings.push(warning)}, onAlert:alert => {step.alerts.push(alert)},
+        onError:error => {step.error = error.message; finish()}, onDone:() => {if (!updates) finish()},
       }
       const record = async (label:string,act:()=>void) => {
         step = steps[label] = {warnings:[],alerts:[]}
@@ -74,11 +81,14 @@ async function calculate(engine:'js'|'rust',job:Job): Promise<Outcome> {
         }
         return step.error === undefined
       }
-      const ran = await record('run',() => {session = pine.execute({prepared,market,bars,getBars:() => bars,inputs,props,mode:'static',historyState:'complete'} as ExecutionRequest,handlers)})
+      const ran = await record('run',() => {session = pine.execute({prepared,market,bars,getBars:() => chart,inputs,props,mode:updates ? 'live' : 'static',historyState:'complete'} as ExecutionRequest,handlers)})
+      if (withoutModule > before) out.left.push(name)
+      for (const [i,next] of (ran && updates || []).entries()) if (!await record('update '+(i+1),() => {chart = next; session.notifyBars()})) break
       const other = others(prepared.inputs)
       if (ran && change && JSON.stringify(other) !== JSON.stringify(inputs) && await record('changed',() => session.update(other,props)))
         await record('back',() => session.update(inputs,props))
       session.stop()
+      before = withoutModule
     }
   } catch (error) {
     if (out.prepare) out.failed = (error as Error).message
@@ -164,19 +174,20 @@ function compare(js:Record<string,Step>,rust:Record<string,Step>) {
   // The JavaScript engine's loop ran into the time a loop may take.
   if (Object.values(js).some(step => loopLimit.test(step.error ?? '')) && Object.values(rust).every(step => step.error === undefined))
     return {kind:'loop-limit',detail:first}
-  return {kind:'unexpected',detail:first}
+  const errors = Object.entries(rust).flatMap(([label,step]) => step.error === undefined || step.error === js[label]?.error ? [] : [`${label}: ${step.error}`])
+  return {kind:'unexpected',detail:[...errors,first].join(' | ')}
 }
 
 Object.assign(window,{async comparePineEngines(text:string) {
   const job = decodeText(text) as Job
-  const js = await calculate('js',job), before = withoutModule, rust = await calculate('rust',job), left = withoutModule-before
+  const js = await calculate('js',job), rust = await calculate('rust',job)
   tidy(js); tidy(rust)
   const settings = Object.fromEntries(job.settings.map(({name}) => {
     const [a,b] = [js.runs[name],rust.runs[name]]
     const refused = js.prepare?.error !== undefined && js.prepare.error === rust.prepare?.error
     const found = js.failed || rust.failed ? {kind:'unexpected',detail:`JavaScript: ${js.failed}, Rust: ${rust.failed}`}
       : difference(js.prepare,rust.prepare) ? {kind:'unexpected',detail:'/prepare'+difference(js.prepare,rust.prepare)} : a && b ? compare(a,b) : undefined
-    return [name,{...found,bothFailed:!found && (refused || a?.run.error !== undefined)}]
+    return [name,{...found,fellBack:rust.left.includes(name) || rust.failed !== undefined,bothFailed:!found && (refused || a?.run.error !== undefined)}]
   }))
-  return {settings,fellBack:left > 0}
+  return {settings}
 }})

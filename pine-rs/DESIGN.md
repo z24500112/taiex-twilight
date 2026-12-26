@@ -1941,9 +1941,39 @@ pinned in `pine-host/tests/page-cases.txt`):
 - **`chart.left_visible_bar_time`** and its like, `session.islastbar` on minutes (the close of the
   exchange's hours decides), a Heikin Ashi chart (`syminfo.tickerid` carries its candles; `chart.is_*`
   is the main chart's in every context).
-- **`prefetch`** (`Options::prefetch`): ahead of a run the first bar is tried with a host that has one
-  made-up bar for every request, those on its bars included, and notes what is asked for; the worker
-  asks the page for all of it at once. What only later bars ask for is read as it is met.
+- **`prefetch`** (`Options::prefetch`): ahead of a run the first and the last bar are tried with a host
+  that has one made-up bar for every request, those on its bars included, and notes what is asked for;
+  the worker asks the page for all of it at once. What only other bars ask for is read as it is met.
+  The run knows from the try what the JavaScript engine finds out in a pass of its own, for which it
+  runs the whole script again: the data a script asks for (`request.financial()` and its like) is read
+  where it is asked for, and the requests of a dataset have the widest window from the start
+  (`RequestEnv::expect`). A window the script does not come to makes it run again without them.
+
+### 2.14 A chart that goes on (B2, the first step)
+
+`mode: 'live'`: the bars so far, whose last one may still be forming. What the page is told is what the
+JavaScript engine tells with these bars (`openLiveStream` of `web/pine-realtime-build.ts`,
+`installBarState` of `web/src/pine-requests.ts`), and then `done`, which that one does not say; the page
+goes on with the JavaScript engine when a bar changes (`relay` of `web/src/pine-engine.ts`).
+
+- **`Stage`** (`State::stage`): `Once`, a run over history, where a bar still forming is realtime;
+  `History`, the bars a chart that goes on begins with, none of them realtime, `barstate.isconfirmed` as
+  ever; `Update`, one of these once more. Only the chart's own run has the last two.
+- **A strategy** does not run on a bar that is still forming (its orders are filled there), unless
+  `calc_on_every_tick`; `process_orders_on_close` waits for the end of the bar.
+- **`again`** (`request.again`, `Vm::run_updated`): the chart gives its last bar once more when it opens.
+  A finished one changes nothing. One still forming is an update to the JavaScript engine, by the same
+  prices, and the script runs on it again as realtime: the variables go back to what the bar before
+  left, but a `varip` (of an object the fields that are none go back), the plots and the drawings too,
+  the polylines to those at the close of the bar before; a request of longer bars has the one that is
+  still forming. The answer's logs are those of both runs; its alerts and warnings only the new ones.
+  Left to the JavaScript engine: a strategy; a request whose run makes requests, has a `varip` or asks
+  for `barstate.isnew`, which its own last bar would answer otherwise.
+- **The order**: the model, then the warnings, then the alerts. The warnings of the context are none.
+- **Known to differ**: on an updated bar the JavaScript engine has for the history of an expression
+  (`ta.sma(close, 3)[1]`, `(close + open)[1]`, also in a request) what the run before gave on the same
+  bar: it does not take the records of arguments back (`_restoreVarState`). Here it is the bar before,
+  as on TradingView's history; pinned in `pine-host/tests/page.rs`.
 
 ---
 

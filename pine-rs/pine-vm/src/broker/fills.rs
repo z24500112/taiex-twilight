@@ -812,7 +812,7 @@ impl Broker {
         if self.pending.is_empty() {
             return;
         }
-        let on_close = at.is_none() && self.config.on_close;
+        let on_close = at.is_none() && self.config.on_close && !self.open_bar;
         let i = at.unwrap_or(self.now.candle.close);
         let time = self.now.open_time;
         let idx = self.now.idx;

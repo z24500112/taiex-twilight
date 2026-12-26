@@ -621,6 +621,9 @@ pub struct Broker {
     pub config: Config,
     pub market: Market,
     pub now: Now,
+    /// The chart's last bar is still forming, and goes on: what is to be filled at its
+    /// close waits.
+    pub open_bar: bool,
     /// `_rawBar`: the bar as traded while the broker has it on ticks.
     raw: Option<Candle>,
     /// `stockStrategyRate()` on this bar, for an account in another currency.
@@ -717,6 +720,7 @@ impl Broker {
             config,
             market,
             now,
+            open_bar: false,
             raw: None,
             rate: None,
             path_at: None,

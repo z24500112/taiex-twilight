@@ -69,6 +69,14 @@ impl Json {
         }
     }
 
+    /// `object[key]`.
+    pub fn get(&self, key: &str) -> Option<&Json> {
+        match self {
+            Json::Obj(fields) => fields.iter().find(|(k, _)| k == key).map(|(_, v)| v),
+            _ => None,
+        }
+    }
+
     /// `object[key] = value`.
     pub fn set(&mut self, key: &str, value: Json) {
         if let Json::Obj(fields) = self {

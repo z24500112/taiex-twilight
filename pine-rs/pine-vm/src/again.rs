@@ -29,16 +29,6 @@ enum Inside {
     Fields { values: Vec<Value>, own: Vec<bool> },
 }
 
-/// A `varip` keeps what a calculation on a fill gave it: a number or a text.
-pub fn lasting(value: &Value) -> Result<(), RunError> {
-    match value {
-        Value::Obj(_) => Err(RunError::new(
-            "not supported yet: a varip object with calc_on_order_fills = true",
-        )),
-        _ => Ok(()),
-    }
-}
-
 impl<'p> Contents<'p> {
     pub fn new(types: &'p [UdtInfo]) -> Contents<'p> {
         Contents {
@@ -51,6 +41,14 @@ impl<'p> Contents<'p> {
     fn going(&self, udt: u32) -> impl Fn(usize) -> bool + 'p {
         let fields = &self.types[udt as usize].fields;
         move |i| !fields[i].varip
+    }
+
+    /// Keeps what an object of the script's types holds, a `varip`'s.
+    pub fn keep_fields(&mut self, value: &Value) -> Result<(), RunError> {
+        match value {
+            Value::Obj(o) if matches!(&*o.borrow(), Object::Udt(_)) => self.keep(value),
+            _ => Ok(()),
+        }
     }
 
     /// Keeps what a value holds, and what that holds.
@@ -71,11 +69,8 @@ impl<'p> Contents<'p> {
             Object::Array(a) => Inside::Items(a.items.clone()),
             Object::Map(m) => Inside::Entries(m.entries.clone()),
             Object::Matrix(m) => Inside::Rows(m.rows.clone()),
-            // A point is no object of the script's types.
-            Object::Udt(o) if o.udt != POINT => {
-                let goes = self.going(o.udt);
-                let stay = o.values.iter().enumerate().filter(|(i, _)| !goes(*i));
-                stay.map(|(_, v)| v).try_for_each(lasting)?;
+            // A point is no object of the script's types, nor is a footprint.
+            Object::Udt(o) if o.udt != POINT && !self.types[o.udt as usize].fields.is_empty() => {
                 Inside::Fields {
                     values: o.values.clone(),
                     own: o.own.clone(),
@@ -88,6 +83,15 @@ impl<'p> Contents<'p> {
             Inside::Entries(entries) => entries.iter().flatten().map(|e| e.1.clone()).collect(),
             Inside::Rows(rows) => rows.concat(),
             Inside::Fields { values, .. } => values.clone(),
+        };
+        // A `varip` field keeps what it has, and what is in that.
+        let parts: Vec<Value> = match &*object.borrow() {
+            Object::Udt(o) => {
+                let goes = self.going(o.udt);
+                let parts = parts.into_iter().enumerate();
+                parts.filter(|(i, _)| goes(*i)).map(|(_, v)| v).collect()
+            }
+            _ => parts,
         };
         self.seen.push((Rc::clone(object), inside));
         parts.iter().try_for_each(|v| self.keep(v))
@@ -105,8 +109,6 @@ impl<'p> Contents<'p> {
                         if goes(i) {
                             o.values[i] = values[i].clone();
                             o.own[i] = own[i];
-                        } else {
-                            lasting(&o.values[i])?;
                         }
                     }
                 }

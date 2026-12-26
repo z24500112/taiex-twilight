@@ -469,27 +469,13 @@ fn too_much_memory_ends_the_process() {
 fn refused_on_the_way() {
     let pinned: Value = serde_json::from_str(STRATEGIES).expect("cases");
     let mut host = Host::start(&[]);
-    for (body, message) in [
-        (
-            "var a = array.new<float>(4, 1)\nvar b = a.slice(0, 2)\nplot(b.sum())",
-            "a slice in a var with calc_on_order_fills = true",
-        ),
-        (
-            "type T\n    int a = 0\nvarip t = T.new()\nplot(t.a)",
-            "a varip object with calc_on_order_fills = true",
-        ),
-        (
-            "polyline.new(array.from(chart.point.from_index(0, 1), chart.point.from_index(1, 2)))",
-            "a polyline with calc_on_order_fills = true",
-        ),
-    ] {
-        let source = format!(
-            "//@version=6\nstrategy(\"t\", calc_on_order_fills = true)\nstrategy.entry(\"R\", bar_index % 2 == 0 ? strategy.long : strategy.short)\n{body}\n"
-        );
-        let run = host.run(&pinned, &json!({"source": source}));
-        let message = format!("not supported yet: {message}");
-        assert_eq!(run.error, Some(message), "{body}");
-    }
+    let body = "var a = array.new<float>(4, 1)\nvar b = a.slice(0, 2)\nplot(b.sum())";
+    let source = format!(
+        "//@version=6\nstrategy(\"t\", calc_on_order_fills = true)\nstrategy.entry(\"R\", bar_index % 2 == 0 ? strategy.long : strategy.short)\n{body}\n"
+    );
+    let run = host.run(&pinned, &json!({"source": source}));
+    let message = "not supported yet: a slice in a var with calc_on_order_fills = true";
+    assert_eq!(run.error.as_deref(), Some(message));
     drop(host.input);
     host.child.wait().expect("an end");
 }

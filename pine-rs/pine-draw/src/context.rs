@@ -25,6 +25,7 @@ pub struct Snapshot {
     strategy: Option<Json>,
     trades: Vec<Json>,
     warnings: Json,
+    phase: &'static str,
 }
 
 /// What a snapshot is made of.
@@ -37,6 +38,8 @@ pub struct Run<'a> {
     pub variables: Json,
     pub strategy: Option<&'a Broker>,
     pub warnings: Vec<Json>,
+    /// The chart goes on.
+    pub live: bool,
 }
 
 impl Snapshot {
@@ -50,6 +53,7 @@ impl Snapshot {
             strategy: run.strategy.map(|b| account(&b.summary(run.bars))),
             trades: run.strategy.map_or_else(Vec::new, |b| trades(b, close)),
             warnings: Json::Arr(run.warnings),
+            phase: if run.live { "streaming" } else { "idle" },
         }
     }
 
@@ -63,7 +67,7 @@ impl Snapshot {
         let no_meta = Json::obj().with("title", "").with("overlay", false);
         let mut out = Json::obj()
             .with("language", "pine")
-            .with("phase", "idle")
+            .with("phase", self.phase)
             .with("barIndex", self.bar_index)
             .with("meta", either("meta", &self.meta, no_meta))
             .with(

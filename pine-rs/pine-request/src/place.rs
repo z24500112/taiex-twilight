@@ -7,7 +7,7 @@ use std::rc::Rc;
 
 use pine_std::timeframe::Timeframe;
 use pine_vm::calendar::{self, Zone};
-use pine_vm::{BarData, Captured, RunError, SecurityCall, State, Value};
+use pine_vm::{BarData, Captured, RunError, SecurityCall, Stage, State, Value};
 
 use crate::align::{price_span, At, Cursor, Span};
 use crate::{periods, unsupported, Caller, Dataset, Range};
@@ -242,7 +242,8 @@ pub fn at(chart: &State) -> At {
     At {
         bar: span(chart.idx),
         previous: chart.idx.checked_sub(1).map(span),
-        live: chart.bars.forming(chart.idx),
+        live: chart.realtime(),
+        updated: chart.stage == Stage::Update,
     }
 }
 
@@ -413,12 +414,12 @@ impl Lined {
                 _ => {}
             }
         }
-        if let Some(calendar) = calendar {
+        if let Some(calendar) = calendar.as_ref().filter(|_| !at.updated) {
             if let Some(found) = calendar.index(d, at, gaps)? {
                 return Ok(found);
             }
         }
-        Ok(cursor.higher(&d.bars, d.sorted, at.bar, lookahead, gaps))
+        Ok(cursor.higher(&d.bars, d.sorted, at, lookahead, gaps))
     }
 }
 

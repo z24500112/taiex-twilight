@@ -50,6 +50,16 @@ pub struct Windows {
     /// `replay`.
     wider: Cell<bool>,
     passes: Cell<u32>,
+    /// The windows a try of the script left: the first pass has them from the start.
+    expected: RefCell<HashMap<Key, Option<f64>>>,
+    expected_chart: Cell<f64>,
+    /// These saved a pass.
+    spared: Cell<bool>,
+}
+
+/// The wider one of two windows (`None`: all bars).
+fn wider_of(a: Option<f64>, b: Option<f64>) -> Option<f64> {
+    a.zip(b).map(|(a, b)| a.max(b))
 }
 
 /// `depthSeconds`: months of 31 days.
@@ -74,12 +84,28 @@ impl Windows {
             chart_depth: Cell::new(0.0),
             wider: Cell::new(false),
             passes: Cell::new(0),
+            expected: RefCell::default(),
+            expected_chart: Cell::new(0.0),
+            spared: Cell::new(false),
         }
+    }
+
+    /// Takes the windows that a try of the script came to (`RequestEnv::tried`).
+    pub fn expect(&self, tried: &Windows) {
+        *self.expected.borrow_mut() = tried.widest.take();
+        self.expected_chart.set(tried.chart_depth.get());
+    }
+
+    /// Whether the pass would have come to an end that makes it run again without the
+    /// windows it was given.
+    pub fn spared(&self) -> bool {
+        self.spared.take()
     }
 
     pub fn chart_bars(&self) -> f64 {
         if self.declared > 0.0 {
-            f64::max(self.declared, self.chart_depth.get())
+            let chart = f64::max(self.chart_depth.get(), self.expected_chart.get());
+            f64::max(self.declared, chart)
         } else {
             0.0
         }
@@ -135,9 +161,13 @@ impl Windows {
             match whose {
                 Whose::Chart => {
                     // `includeChartBars`.
-                    if let Some(n) = wanted.filter(|n| *n > self.chart_bars()) {
+                    let known = f64::max(self.declared, self.chart_depth.get());
+                    if let Some(n) = wanted.filter(|n| *n > known) {
+                        match n > self.chart_bars() {
+                            true => self.wider.set(true),
+                            false => self.spared.set(true),
+                        }
                         self.chart_depth.set(n);
-                        self.wider.set(true);
                     }
                     return Ok(None);
                 }
@@ -146,16 +176,21 @@ impl Windows {
             }
         }
         let key = (ticker.to_string(), frame.name());
+        let expected = self.expected.borrow().get(&key).copied();
+        let given = |window| expected.map_or(window, |e| wider_of(window, e));
         let mut widest = self.widest.borrow_mut();
         Ok(match widest.get(&key).copied() {
             Some(None) => None,
-            Some(Some(known)) if wanted.is_some_and(|n| n <= known) => Some(known),
+            Some(Some(known)) if wanted.is_some_and(|n| n <= known) => given(Some(known)),
             known => {
-                if known.is_some() {
-                    self.wider.set(true);
+                if let Some(known) = known {
+                    match given(known) == given(wanted) {
+                        true => self.spared.set(true),
+                        false => self.wider.set(true),
+                    }
                 }
                 widest.insert(key, wanted);
-                wanted
+                given(wanted)
             }
         })
     }
@@ -163,6 +198,16 @@ impl Windows {
     /// Whether the pass that ended runs again. A window only grows, so passes
     /// come to an end; one that grows by a bar in each would take too many.
     pub fn again(&self) -> Result<bool, RunError> {
+        // Not as wide as the try had them: they are to be as the script has them.
+        let expected = self.expected.take();
+        let widest = self.widest.borrow();
+        let unasked = expected
+            .iter()
+            .any(|(k, e)| widest.get(k).is_some_and(|w| w != e));
+        if unasked || self.expected_chart.take() > self.chart_depth.get() {
+            self.wider.set(true);
+        }
+        drop(widest);
         if !self.wider.take() {
             return Ok(false);
         }
@@ -222,6 +267,31 @@ mod tests {
         assert_eq!(shared(&w, "1D", Some(3.0)), Some(3.0));
         assert_eq!(shared(&w, "D", Some(2.0)), Some(3.0));
         assert_eq!(shared(&w, "15", Some(2.0)), Some(2.0));
+    }
+
+    /// What a try came to saves the pass that finds the widest window out; one that
+    /// is wider than the script's own does not stay.
+    #[test]
+    fn windows_a_try_found() {
+        let tried = windows(0.0, "1D");
+        shared(&tried, "60", Some(20.0));
+        shared(&tried, "60", Some(30.0));
+        assert_eq!(tried.again(), Ok(true));
+        let w = windows(0.0, "1D");
+        w.expect(&tried);
+        assert_eq!(shared(&w, "60", Some(20.0)), Some(30.0));
+        assert_eq!(shared(&w, "60", Some(30.0)), Some(30.0));
+        assert!(w.spared());
+        assert_eq!(w.again(), Ok(false));
+        let tried = windows(0.0, "1D");
+        shared(&tried, "60", None);
+        let w = windows(0.0, "1D");
+        w.expect(&tried);
+        assert_eq!(shared(&w, "60", Some(20.0)), None);
+        assert!(!w.spared());
+        assert_eq!(w.again(), Ok(true));
+        assert_eq!(shared(&w, "60", Some(20.0)), Some(20.0));
+        assert_eq!(w.again(), Ok(false));
     }
 
     /// `indicator(calc_bars_count = 10)`: as many bars as those come to, a
