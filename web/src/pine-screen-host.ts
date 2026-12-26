@@ -35,7 +35,7 @@ import {footprintSource} from './pine-footprints.ts'
 import type {SessionDate} from './pine-periods.ts'
 import {lastBarLabels,type LastLabel} from './pine-last-labels.ts'
 import {serverRuntime} from './pine-server-runtime.ts'
-import {rustEngines,type EngineWorker,type RustProcess} from './pine-rust-engine.ts'
+import {barColumns,rustEngines,type EngineWorker,type RustProcess} from './pine-rust-engine.ts'
 import type {MarkerAnalysis} from './pine-markers.ts'
 
 type Analyze = {kind:'analyze';id:number;source:string}
@@ -155,7 +155,10 @@ async function screen(job:Run): Promise<ScreenResult> {
               switch (message.resource) {
                 case 'calendar': return (await once<{items:SessionDate[]}>('/pine-calendar?from='+a+'-01-01&to='+a+'-12-31',{signal:scope.signal})).items
                 case 'library': return (await read<{source:string}>('/pine-libraries/'+[a,b,String(c)].map(encodeURIComponent).join('/'),{signal:scope.signal})).source
-                case 'bars': return requested(a,b,await feed.loadRange!({symbol:a,timeframe:b},c))
+                case 'bars': {
+                  const rows = requested(a,b,await feed.loadRange!({symbol:a,timeframe:b},c))
+                  return engines ? barColumns(rows as never) : rows
+                }
                 case 'events': return loadPineEventDataset(a,b,c,d,job.date,once,scope.signal,a==='forecast'?job.now??Date.now():undefined)
                 case 'symbol': return indexSymbolInfo(a) ?? feed.lookupSymbolInfo(a)
                 case 'footprints': return footprints(a,b,c)
@@ -171,7 +174,7 @@ async function screen(job:Run): Promise<ScreenResult> {
       })
     })
     live.postMessage({kind:'execute',source:job.source,instanceId:'screener',request:{
-      mode:'static',bars,market:{symbol:ticker,timeframe:job.timeframe,symbolInfo},props:{},
+      mode:'static',bars:engines ? barColumns(bars as never) : bars,market:{symbol:ticker,timeframe:job.timeframe,symbolInfo},props:{},
       inputs:job.inputs??{},requestLimit:job.requestLimit??40,...(rust&&job.now!==undefined?{now:job.now}:{})}})
     let timer: ReturnType<typeof setTimeout> | undefined
     const {model} = await Promise.race([calculated,new Promise<never>((_,reject)=>{

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {mkdtempSync, rmSync, writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
-import {decodeLine, encodeLine, rustEngine, rustEngines} from '../src/pine-rust-engine.ts'
+import {barColumns, decodeLine, encodeLine, rustEngine, rustEngines} from '../src/pine-rust-engine.ts'
 
 // A program in the engine's place: it answers each line by what it says.
 const program = `
@@ -103,4 +103,20 @@ test('a process that ended well takes the next stock, any other is replaced', as
   const fourth = await stock(true,engine => { engine.postMessage({kind:'end'}); return new Promise(resolve => setTimeout(resolve,300)) })
   assert.equal(fourth,third)
   assert.notEqual(await stock(true),third)
+})
+
+test('bars go to the engine as columns, but for those of a price chart', () => {
+  const bars = [{time:1,closeTime:2,open:3.1,high:-0,low:null,close:Infinity,volume:0},{time:1.5e12,closeTime:1.6e12,open:NaN,high:1/3,low:5,close:6,volume:undefined,forming:true}]
+  const {count,columns,forming} = barColumns(bars)
+  assert.equal(count,2)
+  const numbers = text => { const b = Buffer.from(text,'base64'); return [...new Float64Array(b.buffer.slice(b.byteOffset,b.byteOffset+16))] }
+  assert.deepEqual(Object.fromEntries(Object.entries(columns).map(([k,v]) => [k,numbers(v)])),
+    {time:[1,1.5e12],closeTime:[2,1.6e12],open:[3.1,NaN],high:[-0,1/3],low:[NaN,5],close:[Infinity,6],volume:[0,NaN]})
+  assert.deepEqual([...Buffer.from(forming,'base64')],[0,1])
+  assert.equal('forming' in barColumns(bars.slice(0,1)),false)
+  assert.deepEqual(barColumns([]).count,0)
+  for (const odd of [{syntheticIndex:0},{closeTime:undefined},{time:null}]) {
+    const rows = [{...bars[0],...odd}]
+    assert.equal(barColumns(rows),rows)
+  }
 })

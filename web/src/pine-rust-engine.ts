@@ -24,6 +24,24 @@ function fromWire(_key: string, value: any) {
 export const encodeLine = (message: object) => JSON.stringify(message,toWire)+'\n'
 export const decodeLine = (line: string) => JSON.parse(line,fromWire)
 
+const barFields = ['time','closeTime','open','high','low','close','volume'] as const
+type EngineBar = {[K in typeof barFields[number]]?: number|null} & {forming?: boolean; syntheticIndex?: number|null}
+/** Bars as the engine reads them fastest (pine-rs/pine-host/src/wire.rs): a
+ *  column of 64-bit floats for each field, in base64, a missing number as NaN.
+ *  A price chart's bars have more to say, and go as they are. */
+export function barColumns(bars: readonly EngineBar[]): object {
+  const count = bars.length, columns = barFields.map(() => new Float64Array(count))
+  let forming: Uint8Array | undefined
+  for (let i = 0; i < count; i++) {
+    const bar = bars[i]
+    if (bar.syntheticIndex != null || bar.time == null || bar.closeTime == null) return bars
+    for (let k = 0; k < barFields.length; k++) columns[k][i] = bar[barFields[k]] ?? NaN
+    if (bar.forming) (forming ??= new Uint8Array(count))[i] = 1
+  }
+  const text = (array: Float64Array | Uint8Array) => Buffer.from(array.buffer,array.byteOffset,array.byteLength).toString('base64')
+  return {count,columns:Object.fromEntries(barFields.map((field,k) => [field,text(columns[k])])),...(forming ? {forming:text(forming)} : {})}
+}
+
 /** The longest line of the engine's output read (below V8's string limit). */
 const maxLine = 400*1024*1024
 
