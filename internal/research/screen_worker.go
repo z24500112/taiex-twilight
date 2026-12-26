@@ -178,20 +178,20 @@ func (w ScreenWorker) Step(ctx context.Context, jid, rid int64) error {
 		if running, err := w.stepPine(ctx, jid, rid, d, owner, dates); err != nil || !running {
 			return err
 		}
+	} else if len(d.TextScripts()) > 0 {
+		if finished, err := w.stepTexts(ctx, jid, rid, d, version, dates); err != nil || !finished {
+			return err
+		}
 	} else {
 		intraday, err := w.intradayContext(ctx, rid, d, dates, live)
 		if err != nil {
 			return err
 		}
-		if running, err := w.screenStocks(ctx, jid, rid, d, version, intraday); err != nil || !running {
+		if running, err := w.screenStocks(ctx, jid, rid, d, version, intraday, everyStock); err != nil || !running {
 			return err
 		}
-		for _, date := range dates {
-			tag, err := w.S.DB.Exec(ctx, `UPDATE screening_run_days SET completed_at=now() WHERE run_id=$1 AND date=$2
-				AND EXISTS(SELECT 1 FROM jobs WHERE id=$3 AND state='running' FOR UPDATE)`, rid, date, jid)
-			if err != nil || tag.RowsAffected() == 0 {
-				return err
-			}
+		if running, err := w.completeDays(ctx, jid, rid, dates); err != nil || !running {
+			return err
 		}
 	}
 	tx, e := w.S.DB.Begin(ctx)
@@ -209,7 +209,23 @@ func (w ScreenWorker) Step(ctx context.Context, jid, rid int64) error {
 	if _, e = tx.Exec(ctx, `UPDATE screening_runs SET completed_at=now() WHERE id=$1`, rid); e != nil {
 		return e
 	}
+	// What its scripts wrote is in the results now.
+	if _, e = tx.Exec(ctx, `DELETE FROM screening_texts WHERE run_id=$1`, rid); e != nil {
+		return e
+	}
 	return tx.Commit(ctx)
+}
+
+// completeDays marks the days done; running is false where the job stopped.
+func (w ScreenWorker) completeDays(ctx context.Context, jid, rid int64, dates []string) (running bool, err error) {
+	for _, date := range dates {
+		tag, err := w.S.DB.Exec(ctx, `UPDATE screening_run_days SET completed_at=now() WHERE run_id=$1 AND date=$2
+			AND EXISTS(SELECT 1 FROM jobs WHERE id=$3 AND state='running' FOR UPDATE)`, rid, date, jid)
+		if err != nil || tag.RowsAffected() == 0 {
+			return false, err
+		}
+	}
+	return true, nil
 }
 
 // stepPine runs a Pine Screener a date and a stock at a time: its engine runs
@@ -256,6 +272,9 @@ type screenItem struct {
 type screenResult struct {
 	date, symbol string
 	payload      map[string]any
+	// waits are the scripts the stock's result waits for instead: it has no
+	// payload yet.
+	waits []string
 }
 
 // screenStocks computes every result the run still lacks, a stock at a time
@@ -302,11 +321,11 @@ func (w ScreenWorker) intradayContext(ctx context.Context, rid int64, d ScreenDe
 	return c, nil
 }
 
-func (w ScreenWorker) screenStocks(ctx context.Context, jid, rid int64, d ScreenDefinition, version string, intraday *screenIntraday) (running bool, err error) {
+func (w ScreenWorker) screenStocks(ctx context.Context, jid, rid int64, d ScreenDefinition, version string, intraday *screenIntraday, which stockChoice) (running bool, err error) {
 	rows, err := w.S.DB.Query(ctx, `SELECT d.date::text, u.stock FROM screening_run_days d, jsonb_array_elements(d.universe) WITH ORDINALITY AS u(stock,ord)
 		WHERE d.run_id=$1 AND d.completed_at IS NULL AND NOT EXISTS (
 			SELECT 1 FROM screening_results r WHERE (r.run_id,r.date)=(d.run_id,d.date) AND r.symbol=stock->>'symbol'
-		) ORDER BY u.stock->>'symbol', d.date, ord`, rid)
+		)`+string(which)+` ORDER BY u.stock->>'symbol', d.date, ord`, rid)
 	if err != nil {
 		return false, err
 	}
@@ -326,6 +345,15 @@ func (w ScreenWorker) screenStocks(ctx context.Context, jid, rid int64, d Screen
 	rows.Close()
 	if err = rows.Err(); err != nil {
 		return false, err
+	}
+	if len(stocks) == 0 {
+		return true, nil
+	}
+	texts := map[[2]string]map[string]*ScriptText{}
+	if which == calculatedStocks {
+		if texts, err = w.calculatedTexts(ctx, rid); err != nil {
+			return false, err
+		}
 	}
 	definition := d.Research()
 	work, stop := context.WithCancel(ctx)
@@ -392,8 +420,13 @@ func (w ScreenWorker) screenStocks(ctx context.Context, jid, rid int64, d Screen
 						}
 					}
 					input.Intraday, input.IntradayInfo = values, info
+					input.Texts = texts[[2]string{it.date, it.inst.Symbol}]
+					result := screenResult{date: it.date, symbol: it.inst.Symbol, payload: ScreenEvaluate(d, input, it.date)}
+					if waits, _ := result.payload["waits"].([]string); len(waits) > 0 {
+						result.payload, result.waits = nil, waits
+					}
 					select {
-					case results <- screenResult{date: it.date, symbol: it.inst.Symbol, payload: ScreenEvaluate(d, input, it.date)}:
+					case results <- result:
 					case <-work.Done():
 						return
 					}
@@ -462,18 +495,25 @@ func (w ScreenWorker) save(ctx context.Context, jid, rid int64, results []screen
 	}
 	batch := &pgx.Batch{}
 	for _, r := range results {
+		if r.waits != nil {
+			batch.Queue(`INSERT INTO screening_texts(run_id,date,symbol,script) SELECT $1,$2::date,$3,s FROM unnest($4::text[]) s ON CONFLICT DO NOTHING`,
+				rid, r.date, r.symbol, r.waits)
+			continue
+		}
 		batch.Queue(`INSERT INTO screening_results(run_id,date,symbol,status,sort_value,payload) VALUES($1,$2::date,$3,$4,$5,$6) ON CONFLICT DO NOTHING`,
 			rid, r.date, r.symbol, r.payload["status"], r.payload["sort_value"], r.payload)
 	}
 	sent := tx.SendBatch(ctx, batch)
 	saved := int64(0)
-	for range results {
+	for _, r := range results {
 		tag, err := sent.Exec()
 		if err != nil {
 			sent.Close()
 			return false, err
 		}
-		saved += tag.RowsAffected()
+		if r.waits == nil {
+			saved += tag.RowsAffected()
+		}
 	}
 	if err = sent.Close(); err != nil {
 		return false, err

@@ -1,0 +1,12 @@
+//@version=6
+indicator("指數均線", overlay = true)
+n1 = input.int(12, "短期", minval = 1)
+n2 = input.int(26, "中期", minval = 1)
+n3 = input.int(200, "長期", minval = 1)
+e1 = ta.ema(close, n1)
+e2 = ta.ema(close, n2)
+p1 = plot(e1, "短期", color.orange)
+p2 = plot(e2, "中期", color.blue)
+plot(ta.ema(close, n3), "長期", color.gray, 2)
+// 短期在中期上面填紅色，下面填綠色。
+fill(p1, p2, e1 > e2 ? color.new(color.red, 80) : color.new(color.green, 80), "多空區域")

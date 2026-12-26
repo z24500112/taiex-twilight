@@ -67,8 +67,8 @@ func (t TaskChoice) Normalize() (TaskChoice, error) {
 // ReachableKinds are where a member has something enabled, in the page's
 // order; the browsers when there is nothing yet.
 func ReachableKinds(ctx context.Context, s *store.Store, userID int64) ([]string, error) {
-	rows, err := s.DB.Query(ctx, `SELECT 'browser' WHERE EXISTS(SELECT 1 FROM notify_subscriptions WHERE user_id=$1 AND disabled_at IS NULL)
- UNION SELECT kind FROM notify_channels WHERE user_id=$1 AND disabled_at IS NULL`, userID)
+	rows, err := s.DB.Query(ctx, `SELECT 'browser' WHERE EXISTS(SELECT 1 FROM notify_subscriptions WHERE user_id=$1 AND disabled_at IS NULL AND stopped_at IS NULL)
+ UNION SELECT kind FROM notify_channels WHERE user_id=$1 AND disabled_at IS NULL AND stopped_at IS NULL`, userID)
 	if err != nil {
 		return nil, err
 	}

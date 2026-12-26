@@ -1,0 +1,40 @@
+/* 通知管理: shares 通知設定's cards, lists and tables; these are its own. */
+.notify-admin{min-width:0}
+.notify-admin-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px 14px;margin-bottom:16px}
+.notify-admin-filters label{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:12px;color:var(--n-80b)}
+.notify-admin-filters input,.notify-admin-filters select{width:100%;min-width:0;height:40px;margin:0;font:inherit;font-size:14px}
+.notify-admin-badges{display:flex;flex-wrap:wrap;gap:4px}
+.notify-admin-none{color:var(--muted);font-size:12px}
+.notify-admin-members td,.notify-admin-records td{vertical-align:top}
+.notify-admin-members td:first-child{min-width:110px}
+.notify-admin-open>td{padding:14px 16px;white-space:normal;background:var(--n-20b)}
+.notify-admin-open:hover>td{background:var(--n-20b)}
+.notify-admin-kind{display:inline-flex;margin-right:6px;vertical-align:-4px;color:var(--muted)}
+.notify-admin-kind svg{width:17px;height:17px}
+.notify-admin-note{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.notify-admin-records td:first-child,.notify-admin-records td:nth-child(2){white-space:nowrap}
+.notify-admin-records td:nth-child(4){min-width:220px;max-width:520px;white-space:normal}
+.notify-admin-body{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.notify-admin .pagination{margin-top:14px}
+.notify-bot .save-problem{margin:0}
+
+/* A narrow screen: a member or a notification is a card, so what opens under
+   it is as wide as the screen and nothing is behind a sideways scroll. */
+@media(max-width:900px){
+  .notify-admin .table-scroll:has(>.notify-admin-members),.notify-admin .table-scroll:has(>.notify-admin-records){overflow:visible}
+  .notify-admin-members,.notify-admin-members>tbody,.notify-admin-records,.notify-admin-records>tbody{display:block;min-width:0;width:100%}
+  .notify-admin-members>thead,.notify-admin-records>thead{display:none}
+  .notify-admin-members>tbody>tr,.notify-admin-records>tbody>tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:start;
+    margin-bottom:10px;padding:12px 14px;border:1px solid var(--line);border-radius:9px}
+  .notify-admin .notify-admin-members>tbody>tr>td,.notify-admin .notify-admin-records>tbody>tr>td{display:block;min-width:0;max-width:none;padding:0;border:0;white-space:normal}
+  .notify-admin .notify-admin-members>tbody>tr>td[data-label]{display:flex;gap:10px;align-items:center;grid-column:1/-1}
+  .notify-admin-members td[data-label]::before{content:attr(data-label);flex:none;width:76px;font-size:12px;color:var(--muted)}
+  .notify-admin-members>tbody>tr>td:last-child:not(:first-child){grid-column:2;grid-row:1}
+  .notify-admin-records>tbody>tr>td:nth-child(n+3):nth-child(-n+5){grid-column:1/-1}
+  .notify-admin-records>tbody>tr>td:nth-child(2){text-align:right}
+  .notify-admin-records>tbody>tr>td:nth-child(3){order:-1;font-size:12px;color:var(--muted)}
+  .notify-admin-records>tbody>tr>td:nth-child(4){order:-2}
+  .notify-admin .notify-admin-members>tbody>.notify-admin-open,.notify-admin .notify-admin-records>tbody>.notify-admin-open{display:block;margin-top:-4px;padding:0;border:0}
+  .notify-admin .notify-admin-open>td:only-child{order:0;text-align:left;font-size:inherit;color:inherit}
+}
+@media(max-width:600px){.notify-admin-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}

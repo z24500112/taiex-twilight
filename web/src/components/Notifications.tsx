@@ -1,8 +1,8 @@
-import {useCallback,useEffect,useMemo,useRef,useState,type ReactNode} from 'react'
+import {useCallback,useEffect,useMemo,useRef,useState} from 'react'
 import {api,fmt,post,timeText,type Row} from '../api'
-import {clean,conditionError,groupRoot,operandText,formatConditionValue,type Condition} from '../conditions'
+import {clean,conditionError,groupRoot,operandText,type Condition} from '../conditions'
 import {botTokenError,browserLabel,deliverySource,deviceState,draftError,draftOf,draftProblem,fromTemplate,hasUnknownBraces,intervals,keyBytes,kindLabels,kinds,missingKinds,newDraft,placeholders,pushSupport,
-  receiveSeconds,render,resultLabel,sameDraft,sampleMessage,scanTimes,sortChoices,taskAction,taskExcel,taskKinds,taskOn,taskWaits,templateError,testSteps,universeOf,webhookError,wire,withUniverse,withoutUnknownBraces,
+  receiveSeconds,render,sameDraft,sampleMessage,scanTimes,sortChoices,taskAction,taskExcel,taskKinds,taskOn,taskWaits,templateError,testSteps,universeOf,webhookError,wire,withUniverse,withoutUnknownBraces,
   type ChannelList,type DraftProblem,type NotifyChannel,type NotifyDelivery,type NotifyDevice,type NotifyDraft,type NotifyRule,type NotifyTask,type TaskChoice,type TaskChoices,type TaskKind,type TestFacts} from '../notifications'
 import {ruleTemplates,templateDraft} from '../notify-templates'
 import {NotifyTemplates} from './NotifyTemplates'
@@ -14,6 +14,8 @@ import {ConditionEditor} from './ConditionEditor'
 import {useConfirm} from './ConfirmDialog'
 import {useResource} from './DataHooks'
 import {markNotifyRead} from './NotifyDrawer'
+import {NotifyDeliveryDetail} from './NotifyDeliveryDetail'
+import {methodIcons} from './NotifyIcons'
 import {UniversePicker} from './UniversePicker'
 import './PineNotify.css'
 import {useModules} from '../modules'
@@ -28,7 +30,7 @@ type Counted = {total:number;date:string}
 /** 通知設定: rules scanned on the live quotes during the session, the
  *  browsers that take their pushes and what was pushed. The notify worker
  *  scans and pushes; this page keeps the member's choices. */
-export default function Notifications({notify,openStock,openTask,delivery,start='rules'}:{notify:(text:string)=>void;openStock:(symbol:string,date:string)=>void;openTask:(task:NotifyTask)=>void;delivery:number;start?:Tab}) {
+export default function Notifications({notify,openStock,openTask,delivery,start='rules',onSiteBot}:{onSiteBot:()=>void;notify:(text:string)=>void;openStock:(symbol:string,date:string)=>void;openTask:(task:NotifyTask)=>void;delivery:number;start?:Tab}) {
   const [tab,setTab]=useState<Tab>(delivery?'history':start)
   const [opened,setOpened]=useState(delivery)
   const [method,setMethod]=useState<Method>('browser')
@@ -44,7 +46,7 @@ export default function Notifications({notify,openStock,openTask,delivery,start=
     </div>
     {tab==='rules'&&<Rules notify={notify} onMethods={()=>setTab('methods')}/>}
     {tab==='tasks'&&<Tasks onMethods={()=>setTab('methods')} openTask={openTask}/>}
-    {tab==='methods'&&<Methods method={method} onMethod={setMethod} notify={notify}/>}
+    {tab==='methods'&&<Methods method={method} onMethod={setMethod} notify={notify} onSiteBot={onSiteBot}/>}
     {tab==='history'&&<History opened={opened} linked={delivery} onOpen={setOpened} openStock={openStock} openTask={openTask}/>}
   </>
 }
@@ -271,10 +273,10 @@ function Devices({notify,onChange}:{notify:(text:string)=>void;onChange:()=>void
     }
     subscription??=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:keyBytes(public_key) as BufferSource})
     const json=subscription.toJSON()
-    await post('/notify/subscriptions',{endpoint:subscription.endpoint,p256dh:json.keys?.p256dh,auth:json.keys?.auth,label:browserLabel(navigator.userAgent)})
+    const kept=await post('/notify/subscriptions',{endpoint:subscription.endpoint,p256dh:json.keys?.p256dh,auth:json.keys?.auth,label:browserLabel(navigator.userAgent)})
     setEndpoint(subscription.endpoint)
     await devices.reload();onChange()
-    notify('這個瀏覽器已啟用通知，可以按下方「開始測試」確認收不收得到')
+    notify(kept.stopped?'這個瀏覽器已登記，但管理員停用了它的通知':'這個瀏覽器已啟用通知，可以按下方「開始測試」確認收不收得到')
   })
   const remove=async (device:NotifyDevice) => {
     if (!await ask({title:`移除「${device.label||'這個裝置'}」？`,message:'移除後這個瀏覽器不會再收到通知；之後可以在那個瀏覽器重新啟用。',confirm:'移除',danger:true})) return
@@ -290,6 +292,7 @@ function Devices({notify,onChange}:{notify:(text:string)=>void;onChange:()=>void
   }
   const state=unsupported?unsupported
     : permission==='denied'?'這個瀏覽器封鎖了本站的通知：請在網址列左側的網站設定把「通知」改為允許。'
+    : mine?.stopped?'管理員停用了這個瀏覽器的通知，要恢復請聯絡管理員。'
     : mine&&!mine.disabled_at?'這個瀏覽器已啟用通知。'
     : mine?'這個瀏覽器的推播已停用：'+deviceState(mine)+'。按下方按鈕重新啟用。'
     : '這個瀏覽器還沒有啟用通知。'
@@ -301,7 +304,7 @@ function Devices({notify,onChange}:{notify:(text:string)=>void;onChange:()=>void
       <span className="notify-method-icon" aria-hidden>{methodIcons.browser}</span>
       <div><b role="status">{state}</b><p>Windows 上的 Chrome、Edge 會把通知顯示成 Windows 通知；每台電腦、每個瀏覽器各啟用一次，最多 20 個。</p></div>
       <div className="screener-actions">
-        <button className="primary" disabled={busy||!!unsupported||permission==='denied'} onClick={()=>void enable()}>{mine&&!mine.disabled_at?'重新登記這個瀏覽器':'在這個瀏覽器啟用通知'}</button>
+        <button className="primary" disabled={busy||!!unsupported||permission==='denied'||mine?.stopped} onClick={()=>void enable()}>{mine&&!mine.disabled_at?'重新登記這個瀏覽器':'在這個瀏覽器啟用通知'}</button>
       </div>
     </div>
     <details className="notify-more">
@@ -316,7 +319,7 @@ function Devices({notify,onChange}:{notify:(text:string)=>void;onChange:()=>void
     <h3>已登記的裝置</h3>
     {items.length?<ul className="notify-method-list">
       {items.map(d=>{
-        const [text,badge]=d.disabled_at?['已停用','failed']:d.failures?[`最近 ${d.failures} 次失敗`,'waiting']:d.last_success_at?['正常','completed']:['尚未送過','']
+        const [text,badge]=d.stopped?['管理員已停用','failed']:d.disabled_at?['已停用','failed']:d.failures?[`最近 ${d.failures} 次失敗`,'waiting']:d.last_success_at?['正常','completed']:['尚未送過','']
         return <li key={d.id} data-device={d.id} className={d.endpoint===endpoint?'this':''}>
           <div className="notify-method-main"><b>{d.label||'瀏覽器'}{d.endpoint===endpoint&&<small className="notify-this">（這個瀏覽器）</small>}</b>
             <small>登記於 {timeText(d.created_at)} · 最近送達 {d.last_success_at?timeText(d.last_success_at):'—'}{(d.disabled_at||d.failures)&&d.last_error?` · ${d.last_error}`:''}</small></div>
@@ -328,11 +331,6 @@ function Devices({notify,onChange}:{notify:(text:string)=>void;onChange:()=>void
 
 /** 通知方式 (user, 2026-12-19): the browsers, Telegram and Discord in one
  *  place. A card for each says at a glance whether it is set up. */
-const methodIcons:Record<Method,ReactNode>={
-  browser:<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="15" rx="2"/><path d="M3 9h18M8 13h8"/></svg>,
-  telegram:<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M21 4 3 11.5l6.5 2.2L12 20l3.4-4.3L20 19z"/><path d="m9.5 13.7 8-6.2"/></svg>,
-  discord:<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>,
-}
 type Reach = {count:number;off:number}
 /** 任務通知 (user, 2026-12-23): of each kind of task, whether the member is told
  *  when it starts and when it ends, and where; each evening's 處置股推論; and the
@@ -407,7 +405,7 @@ function reachText({count,off}:Reach,unit:string):[string,string] {
   if (!count) return [`${off} 個已停用`,'failed']
   return [off?`${count} 個${unit}，${off} 個停用`:`已啟用 ${count} 個${unit}`,off?'waiting':'completed']
 }
-function Methods({method,onMethod,notify}:{method:Method;onMethod:(m:Method)=>void;notify:(text:string)=>void}) {
+function Methods({method,onMethod,notify,onSiteBot}:{method:Method;onMethod:(m:Method)=>void;notify:(text:string)=>void;onSiteBot:()=>void}) {
   const devices=useResource<{items:NotifyDevice[]}>('/notify/subscriptions',30000)
   const channels=useResource<ChannelList>('/notify/channels',30000)
   const reloadDevices=devices.reload, reloadChannels=channels.reload
@@ -431,7 +429,7 @@ function Methods({method,onMethod,notify}:{method:Method;onMethod:(m:Method)=>vo
         </button>})}
     </div>
     <div id="notify-method-panel" role="tabpanel" aria-labelledby={'notify-method-'+method}>
-      {method==='browser'?<Devices notify={notify} onChange={refresh}/>:<Channels key={method} kind={method} notify={notify} onChange={refresh}/>}
+      {method==='browser'?<Devices notify={notify} onChange={refresh}/>:<Channels key={method} kind={method} notify={notify} onChange={refresh} onSiteBot={onSiteBot}/>}
     </div>
   </div>
 }
@@ -440,7 +438,7 @@ function Methods({method,onMethod,notify}:{method:Method;onMethod:(m:Method)=>vo
  *  linked through the site's bot (open it, press 開始) or added with the
  *  member's own bot; a Discord webhook is pasted. Tokens and webhook
  *  addresses go to the server once and never come back. */
-function Channels({notify,kind,onChange}:{notify:(text:string)=>void;kind:'telegram'|'discord';onChange:()=>void}) {
+function Channels({notify,kind,onChange,onSiteBot}:{notify:(text:string)=>void;kind:'telegram'|'discord';onChange:()=>void;onSiteBot:()=>void}) {
   const auth=useAuth()
   const admin=auth?.role==='admin'
   const list=useResource<ChannelList>('/notify/channels',30000)
@@ -448,13 +446,11 @@ function Channels({notify,kind,onChange}:{notify:(text:string)=>void;kind:'teleg
   const [ask,confirmDialog]=useConfirm()
   const [link,setLink]=useState<{code:string;url:string;bot:string}|null>(null)
   const [waiting,setWaiting]=useState('')
-  const [botToken,setBotToken]=useState('')
   const [own,setOwn]=useState({token:'',chat:'',label:''})
   const [chats,setChats]=useState<{id:string;title:string;type:string}[]|null>(null)
   const [hook,setHook]=useState({url:'',label:''})
   // Each chat's or webhook's test: what arrives can only be seen there.
   const [tested,setTested]=useState<Record<number,{ok:boolean;text:string}|'sending'>>({})
-  const [adminOpen,setAdminOpen]=useState<boolean|null>(null)
   const listReload=list.reload
   const reload=useCallback(async()=>{await listReload();onChange()},[listReload,onChange])
   async function act(work:()=>Promise<void>) {
@@ -485,16 +481,6 @@ function Channels({notify,kind,onChange}:{notify:(text:string)=>void;kind:'teleg
     setLink(made);setWaiting('等待你在 Telegram 按「開始」…')
     window.open(made.url,'_blank','noopener')
   })
-  const setBot=() => act(async () => {
-    const problem=botTokenError(botToken)
-    if (problem) throw Error(problem)
-    const bot=await post('/notify/telegram-bot',{token:botToken.trim()},'PUT')
-    setBotToken('');await reload();notify(`網站機器人已設定為 @${bot.username}`)
-  })
-  const removeBot=async () => {
-    if (!await ask({title:'移除網站的 Telegram 機器人？',message:'透過網站機器人連結的聊天室會收不到通知，直到重新設定機器人。',confirm:'移除',danger:true})) return
-    void act(async()=>{await api('/notify/telegram-bot',{method:'DELETE'});await reload()})
-  }
   const readChats=() => act(async () => {
     const problem=botTokenError(own.token)
     if (problem) throw Error(problem)
@@ -529,9 +515,7 @@ function Channels({notify,kind,onChange}:{notify:(text:string)=>void;kind:'teleg
     if (!await ask({title:`移除「${c.label||kindLabels[c.kind]}」？`,message:'移除後這裡不會再收到通知；之後可以重新加入。',confirm:'移除',danger:true})) return
     void act(async()=>{await api('/notify/channels/'+c.id,{method:'DELETE'});await reload()})
   }
-  const state=(c:NotifyChannel):[string,string]=>c.disabled_at?['已停用','failed']:c.failures?[`最近 ${c.failures} 次失敗`,'waiting']:c.last_success_at?['正常','completed']:['尚未送過','']
-  // The administrator's box starts open until the site has a bot.
-  const showAdmin=adminOpen??(!!list.data&&!site?.available)
+  const state=(c:NotifyChannel):[string,string]=>c.stopped?['管理員已停用','failed']:c.disabled_at?['已停用','failed']:c.failures?[`最近 ${c.failures} 次失敗`,'waiting']:c.last_success_at?['正常','completed']:['尚未送過','']
   const listMax=list.data?.list_max??30
   return <section className="panel notify-devices notify-channels" aria-label={kindLabels[kind]}>
     {confirmDialog}
@@ -549,9 +533,10 @@ function Channels({notify,kind,onChange}:{notify:(text:string)=>void;kind:'teleg
         <div className="notify-method-main"><b>{c.label||kindLabels[c.kind]}</b>
           <small>{c.hint} · 最近送達 {c.last_success_at?timeText(c.last_success_at):'—'}{(c.disabled_at||c.failures)&&c.last_error?` · ${c.last_error}`:''}</small>
           {t&&t!=='sending'?<small className={'notify-tested '+(t.ok?'ok':'fail')} role="status">{t.text}</small>
-            :c.disabled_at&&!t&&<small className="notify-tested">按「送測試訊息」會重新啟用並送一則測試。</small>}</div>
+            :c.stopped?<small className="notify-tested">管理員停用了這裡的通知，要恢復請聯絡管理員。</small>
+            :c.disabled_at&&<small className="notify-tested">按「送測試訊息」會重新啟用並送一則測試。</small>}</div>
         <span className={'badge '+badge}>{text}</span>
-        <div className="notify-row-actions"><button disabled={busy||t==='sending'} onClick={()=>void test(c)}>送測試訊息</button><button disabled={busy||t==='sending'} onClick={()=>void remove(c)}>移除</button></div>
+        <div className="notify-row-actions"><button disabled={busy||c.stopped||t==='sending'} onClick={()=>void test(c)}>送測試訊息</button><button disabled={busy||t==='sending'} onClick={()=>void remove(c)}>移除</button></div>
       </li>})}</ul>}
 
     {kind==='telegram'&&<>
@@ -568,7 +553,8 @@ function Channels({notify,kind,onChange}:{notify:(text:string)=>void;kind:'teleg
             {link&&<button onClick={()=>{setLink(null);setWaiting('')}}>取消</button>}
           </div>
           {waiting&&<p className="small-note notify-waiting" role="status">{link&&<span className="spinner tiny" aria-hidden/>}{waiting}</p>}
-        </>:<p>網站的 Telegram 機器人尚未設定{admin?'，請在下方設定':'：請管理員設定，或改用右邊「自己的機器人」'}。</p>}
+        </>:<><p>網站的 Telegram 機器人尚未設定{admin?'。':'：請管理員設定，或改用右邊「自己的機器人」。'}</p>
+          {admin&&<div className="screener-actions"><button onClick={onSiteBot}>前往通知管理設定</button></div>}</>}
       </div>
       <div className="notify-option">
         <b>用自己的機器人</b>
@@ -592,16 +578,6 @@ function Channels({notify,kind,onChange}:{notify:(text:string)=>void;kind:'teleg
         </details>
       </div>
     </div>
-    {admin&&<details className="notify-admin-bot" aria-label="網站機器人設定" open={showAdmin} onToggle={e=>setAdminOpen(e.currentTarget.open)}>
-      <summary>網站機器人設定（只有管理員看得到）{site?.available&&<span className="badge completed">@{site.username}</span>}</summary>
-      {site?.available?<p className="small-note">目前是 @{site.username}。要更換時貼上新的權杖。</p>
-        :<p className="small-note">在 Telegram 搜尋 @BotFather，傳「/newbot」並依指示命名，把它給的權杖貼在這裡。這個機器人請只給本站使用（不要設定 Webhook，也不要讓其他程式讀取它的訊息）。</p>}
-      <div className="notify-channel-form">
-        <label className="notify-field">機器人權杖<input type="password" autoComplete="off" spellCheck={false} value={botToken} placeholder="123456789:AA…" onChange={e=>setBotToken(e.target.value)}/></label>
-        <div className="screener-actions"><button className="primary" disabled={busy||!botToken.trim()} onClick={()=>void setBot()}>{site?.available?'更換機器人':'設定機器人'}</button>
-          {site?.available&&<button className="notify-danger" disabled={busy} onClick={()=>void removeBot()}>移除機器人</button>}</div>
-      </div>
-    </details>}
     </>}
 
     {kind==='discord'&&<>
@@ -706,9 +682,7 @@ function BrowserTest({browser}:{browser:ReturnType<typeof useThisBrowser>}) {
 
 function History({opened,linked,onOpen,openStock,openTask}:{opened:number;linked:number;onOpen:(id:number)=>void;openStock:(symbol:string,date:string)=>void;openTask:(task:NotifyTask)=>void}) {
   const list=useResource<{items:NotifyDelivery[];today:number}>('/notify/deliveries',30000)
-  const catalog=useResource<Row>('/rule-fields')
   const [detail,setDetail]=useState<NotifyDelivery|null>(null),[error,setError]=useState('')
-  const fields=(catalog.data?.items||[]) as never
   const toTask=useRef(openTask)
   toTask.current=openTask
   useEffect(()=>{
@@ -730,19 +704,6 @@ function History({opened,linked,onOpen,openStock,openTask}:{opened:number;linked
         <td>{d.task?<button onClick={()=>{if(!d.read_at)void markNotifyRead({ids:[d.id]}).catch(()=>{});openTask(d.task!)}}>{taskAction(d.task)}</button>:<button onClick={()=>onOpen(d.id)}>查看</button>}{d.task&&taskExcel(d.task)&&<a className="notify-excel" href={taskExcel(d.task)} download>下載 Excel</a>}</td>
       </tr>)}</tbody></table></div>:<p className="small-note">還沒有通知紀錄。</p>}
     {error&&<p className="notice error" role="alert">{error}</p>}
-    {detail&&<div className="notify-detail" aria-label="通知內容">
-      <h3>{detail.title}</h3>
-      <p>{detail.body}</p>
-      <p className="small-note">{deliverySource(detail)} · 送出 {timeText(detail.created_at)}{detail.data_at&&` · 報價時間 ${timeText(detail.data_at)}`}</p>
-      {!!detail.symbols?.length&&<div className="table-scroll"><table className="notify-listed"><thead><tr><th>代號</th><th>名稱</th><th>價格</th><th>漲跌幅</th><th>觸發時的數值</th></tr></thead><tbody>
-        {detail.symbols.map(hit=><tr key={hit.symbol}>
-          <td><button className="link" onClick={()=>openStock(hit.symbol,detail.date)}>{hit.symbol}</button></td><td>{hit.name}</td>
-          <td className="num">{fmt(hit.close,2)}</td>
-          <td className={'num '+((hit.change_rate??0)>0?'up':(hit.change_rate??0)<0?'down':'')}>{hit.change_rate==null?'—':fmt(hit.change_rate*100,2)+'%'}</td>
-          <td className="notify-values">{(hit.operands||[]).map((o,i)=><span key={i}>{operandText(o.operand,fields)}：{formatConditionValue(o.value,o.unit)}</span>)}</td>
-        </tr>)}</tbody></table></div>}
-      {!!detail.results?.length&&<details><summary>各裝置送出結果（{detail.results.length}）</summary><ul className="notify-tips">
-        {detail.results.map(r=><li key={(r.kind??'browser')+':'+(r.subscription??r.channel)}>{resultLabel(r)}：{r.ok?(r.kind&&r.kind!=='browser'?'已送出':'已送達推播服務')+(r.file?'，附上 Excel':r.file_error?`，Excel 沒有附上（${r.file_error}）`:''):r.error||'失敗'}</li>)}</ul></details>}
-    </div>}
+    {detail&&<NotifyDeliveryDetail detail={detail} openStock={openStock}/>}
   </section>
 }

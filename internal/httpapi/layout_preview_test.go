@@ -17,6 +17,7 @@ import (
 	"twstock/internal/industryflow"
 	"twstock/internal/jobs"
 	"twstock/internal/notify"
+	"twstock/internal/pinenotify"
 	"twstock/internal/research"
 	"twstock/internal/store"
 )
@@ -41,6 +42,20 @@ func TestSitePreview(t *testing.T) {
 	workerDone := make(chan error, 1)
 	go func() { workerDone <- (research.ScreenWorker{S: f.app.S}).Run(workerContext) }()
 	defer func() { cancelWorker(); <-workerDone }()
+	// The scripts of 腳本文字 conditions, by a stand-in for the Pine host
+	// (web/tests/browser/screening-scripts.cjs).
+	scripts := &pinenotify.Worker{S: f.app.S, Read: f.app.PineScreenReader(), Engines: func(context.Context) string { return "preview" }}
+	texts := &textRunner{slow: 700 * time.Millisecond, stale: map[string]bool{"1102": true}, fails: map[string]bool{"2603": true}, texts: map[string]string{
+		"2330": "【綜合】進多｜▲首次級距\n帶量主攻", "2317": "帶量主攻", "1101": "過熱", "3008": "底部翻多 25.0\n帶量主攻", "6488": "爆量停利"}}
+	scripts.Batch, scripts.Quick = []pinenotify.Runner{texts}, texts
+	go func() {
+		for workerContext.Err() == nil {
+			_ = scripts.Beat(workerContext)
+			_, _ = scripts.ScreeningScriptStep(workerContext)
+			_, _ = scripts.ScreeningsStep(workerContext)
+			time.Sleep(500 * time.Millisecond)
+		}
+	}()
 	f.app.WebDir = dir
 	f.app.AdditionalOrigins = append(f.app.AdditionalOrigins, "http://127.0.0.1:8081", "http://localhost:8081")
 	// Telegram and Discord stand in on a local server (web/tests/browser/
@@ -395,6 +410,26 @@ func TestSitePreview(t *testing.T) {
 		jsonb_build_object('run_id',(SELECT id FROM b),'fill_missing',true,'dependencies',(SELECT jsonb_agg(id) FROM f)),$1,
 		'等待 1 個資料補抓工作；缺漏明細見回測報告',now()+interval '1 day'`, f.uid, backtestRaw, research.EngineVersion)
 	f.sql(t, `UPDATE backtests b SET job_id=j.id FROM jobs j WHERE j.kind='backtest' AND (j.params->>'run_id')::bigint=b.id AND b.job_id IS NULL`)
+	// 通知管理 (user, 2026-12-26): other members' browsers, chats and webhooks
+	// in every state, what was sent to them, and two mails.
+	f.sql(t, `INSERT INTO notify_channels(user_id,kind,via,label,target,hint,fingerprint,created_at,last_success_at,failures,last_error,disabled_at,stopped_at,stopped_by) VALUES
+		($1,'telegram','site','Telegram・同好','90001','網站機器人','qa-1',now()-interval '6 days',now()-interval '3 hours',0,'',NULL,NULL,NULL),
+		($1,'telegram','own','投資討論群','-90002','自己的機器人 @my_stock_bot','qa-2',now()-interval '5 days',now()-interval '2 days',1,'這個聊天室封鎖了機器人',now()-interval '1 day',NULL,NULL),
+		($1,'discord','','Discord・股票頻道','','Webhook 123456…','qa-3',now()-interval '4 days',now()-interval '1 day',0,'',NULL,now()-interval '2 hours',$2)`, peer, f.uid)
+	f.sql(t, `INSERT INTO notify_subscriptions(user_id,endpoint,p256dh,auth,label,created_at,last_success_at,failures,last_error) VALUES
+		($1,'https://push.invalid/qa-1','x','x','Chrome（Windows）',now()-interval '6 days',now()-interval '1 hour',0,''),
+		($1,'https://push.invalid/qa-2','x','x','Edge（Windows）',now()-interval '6 days',now()-interval '1 day',2,'推播服務回應 500')`, peer)
+	f.sql(t, `INSERT INTO notify_deliveries(user_id,rule_name,date,title,body,symbols,task,results,sent,failed,created_at)
+		SELECT $1,CASE WHEN n%3=0 THEN '急漲提醒' ELSE '' END,current_date,CASE n%3 WHEN 0 THEN '急漲提醒' WHEN 1 THEN '快速選股完成' ELSE '處置股推論' END,
+			CASE n%3 WHEN 0 THEN '10:05 新符合 2 檔：台積電、鴻海' WHEN 1 THEN '驗收範本：符合 34 檔，執行 1 分 20 秒' ELSE '明天可能進入處置 3 檔' END,
+			CASE WHEN n%3=0 THEN '[{"symbol":"2330","name":"台積電","close":1080,"change_rate":0.052},{"symbol":"2317","name":"鴻海","close":210.5,"change_rate":0.061}]' ELSE '[]' END::jsonb,
+			CASE n%3 WHEN 1 THEN '{"kind":"screening","run":1}' WHEN 2 THEN '{"kind":"disposition"}' END::jsonb,
+			CASE n%4 WHEN 0 THEN '[]' WHEN 1 THEN '[{"subscription":1,"kind":"browser","label":"Chrome（Windows）","status":201,"ok":true},{"channel":2,"kind":"telegram","label":"投資討論群","ok":false,"error":"這個聊天室封鎖了機器人"}]'
+				ELSE '[{"channel":1,"kind":"telegram","label":"Telegram・同好","ok":true}]' END::jsonb,
+			(n%4<>0)::int,(n%4=1)::int,now()-n*interval '37 minutes' FROM generate_series(1,58) n`, peer)
+	f.sql(t, `INSERT INTO disposition_mail_log(user_id,date,symbols,sent_at,error,created_at) VALUES
+		($1,current_date-1,'{2330,2317}',now()-interval '20 hours',NULL,now()-interval '20 hours'),
+		($1,current_date-2,'{2317}',NULL,'連不上寄信主機：逾時',now()-interval '44 hours')`, peer)
 	mux := http.NewServeMux()
 	mux.Handle("/", f.app.Handler())
 	base, _ := url.Parse(f.srv.URL)

@@ -1,0 +1,16 @@
+//@version=6
+indicator("均線組合", overlay = true)
+// 台股常用的六條均線：週、雙週、月、季、半年、年。
+src = input.source(close, "計算價格")
+n1 = input.int(5, "第一條（週線）", minval = 1)
+n2 = input.int(10, "第二條（雙週線）", minval = 1)
+n3 = input.int(20, "第三條（月線）", minval = 1)
+n4 = input.int(60, "第四條（季線）", minval = 1)
+n5 = input.int(120, "第五條（半年線）", minval = 1)
+n6 = input.int(240, "第六條（年線）", minval = 1)
+plot(ta.sma(src, n1), "週線", color.new(color.yellow, 0))
+plot(ta.sma(src, n2), "雙週線", color.new(color.aqua, 0))
+plot(ta.sma(src, n3), "月線", color.new(color.fuchsia, 0), 2)
+plot(ta.sma(src, n4), "季線", color.new(color.orange, 0), 2)
+plot(ta.sma(src, n5), "半年線", color.new(color.blue, 0))
+plot(ta.sma(src, n6), "年線", color.new(color.gray, 0))

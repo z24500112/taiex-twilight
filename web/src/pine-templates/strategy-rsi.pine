@@ -1,0 +1,15 @@
+//@version=6
+strategy("RSI 超賣反彈策略", overlay = true, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, initial_capital = 1000000, commission_type = strategy.commission.percent, commission_value = 0.2925)
+// 手續費與證交稅合計約 0.585%，買賣各算一半。只做多，不放空。
+length = input.int(14, "RSI 期數", minval = 1)
+oversold = input.int(30, "超賣（離開時買進）", minval = 1, maxval = 50)
+exitLevel = input.int(60, "RSI 到多少賣出", minval = 50, maxval = 100)
+stopPercent = input.float(8.0, "停損（%）", minval = 0.5, step = 0.5)
+rsi = ta.rsi(close, length)
+if ta.crossover(rsi, oversold)
+    strategy.entry("買進", strategy.long)
+if strategy.position_size > 0
+    strategy.exit("停損", "買進", stop = strategy.position_avg_price * (1 - stopPercent / 100), comment = "停損")
+if rsi >= exitLevel
+    strategy.close("買進", comment = "到達目標")
+plot(strategy.position_size > 0 ? strategy.position_avg_price * (1 - stopPercent / 100) : na, "停損價", color.green, 2, plot.style_linebr)

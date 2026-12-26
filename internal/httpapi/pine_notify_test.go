@@ -15,6 +15,7 @@ import (
 	"github.com/xuri/excelize/v2"
 	"twstock/internal/pinenotify"
 	"twstock/internal/pinescreen"
+	"twstock/internal/research"
 )
 
 const pineNotifyScript = `//@version=6
@@ -358,7 +359,7 @@ func TestPineNotifyRunWithThePineEngine(t *testing.T) {
 	defer first.Close()
 	defer second.Close()
 	defer quick.Close()
-	worker := &pinenotify.Worker{S: f.app.S, Batch: []pinenotify.Runner{first, second}, Quick: quick, Read: f.app.PineScreenReader(), Mail: f.app.PineNotifyMailer()}
+	worker := &pinenotify.Worker{S: f.app.S, Batch: []pinenotify.Runner{first, second}, Quick: quick, Read: f.app.PineScreenReader(), Mail: f.app.PineNotifyMailer(), Engines: pinenotify.EnginesIn(f.app.S, dist)}
 	status, created := otpHTTP(t, f.client, f.srv.URL, "POST", "/pine-notify/rules", map[string]any{"name": "收紅收黑", "source": pineNotifyScript, "bars": 500,
 		"universe": map[string]any{"markets": []string{"twse"}, "symbols": []string{"2330", "2317", "9999"}}, "markers": []string{"收紅", "收黑"},
 		"notify_all": false, "trigger_mode": "prices", "send_empty": true, "enabled": false})
@@ -418,5 +419,43 @@ func TestPineNotifyRunWithThePineEngine(t *testing.T) {
 	sheet, _ := book.GetRows("通知清單")
 	if len(sheet) != 3 || sheet[1][0] != "2317" || sheet[1][10] != "✓" || sheet[2][0] != "2330" || sheet[2][9] != "✓" || !strings.HasPrefix(sheet[2][11], "收紅") {
 		t.Fatal(sheet)
+	}
+
+	// A 快速選股 with the script takes what the notification calculated.
+	kept := f.count(t, `SELECT count(*) FROM pine_text_results WHERE status='ok'`)
+	_, script := otpHTTP(t, f.client, f.srv.URL, "POST", "/screening-scripts", map[string]any{"source": pineNotifyScript})
+	if kept != 2 || len(script["seen"].([]any)) != 3 {
+		t.Fatal(kept, script)
+	}
+	if worked, err := worker.QuickStep(ctx); !worked || err != nil {
+		t.Fatal(worked, err)
+	}
+	status, begun := otpHTTP(t, f.client, f.srv.URL, "POST", "/screening-runs", map[string]any{"definition": map[string]any{"markets": []string{"twse"}, "symbols": []string{"2330", "2317"},
+		"include_etf": false, "watch_only": false, "sort": map[string]any{"field": "close"}, "descending": true,
+		"condition": map[string]any{"op": "pine_text", "text": map[string]any{"script": script["script"], "name": "收紅通知", "match": "any", "phrases": []string{"收紅"}}}}})
+	if status != 202 {
+		t.Fatal(status, begun)
+	}
+	screen := func() {
+		t.Helper()
+		f.sql(t, `UPDATE jobs SET state='running' WHERE id=$1`, int64(begun["job_id"].(float64)))
+		if err := (research.ScreenWorker{S: f.app.S}).Step(ctx, int64(begun["job_id"].(float64)), int64(begun["id"].(float64))); err != nil {
+			t.Fatal(err)
+		}
+	}
+	screen()
+	for range 300 {
+		if _, err := worker.ScreeningsStep(ctx); err != nil {
+			t.Fatal(err)
+		}
+		if f.count(t, `SELECT count(*) FROM screening_texts WHERE state<>'done'`) == 0 {
+			break
+		}
+		time.Sleep(100 * time.Millisecond)
+	}
+	screen()
+	if n := f.count(t, `SELECT count(*) FROM screening_results r JOIN pine_text_results k ON k.symbol=r.symbol AND k.date=r.date WHERE r.run_id=$1
+		AND (r.payload#>>'{texts,0,at}')::timestamptz=k.at AND r.status=CASE r.symbol WHEN '2330' THEN 'matched' ELSE 'unmatched' END`, int64(begun["id"].(float64))); n != 2 {
+		t.Fatal("not what the notification calculated: ", n)
 	}
 }

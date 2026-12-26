@@ -44,6 +44,9 @@ type Input struct {
 	// operands read them, and why each unknown one is (intraday-fields-v1).
 	Intraday     map[string]map[string]any           `json:"intraday,omitempty"`
 	IntradayInfo map[string]map[string]ChipFieldInfo `json:"intraday_info,omitempty"`
+	// Texts are what the scripts of a 快速選股 wrote on the day's candle, by
+	// their hash; one not calculated is not there.
+	Texts map[string]*ScriptText `json:"-"`
 }
 
 func Universe(ctx context.Context, s *store.Store, d Definition, start, end string) ([]Instrument, error) {

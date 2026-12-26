@@ -1,0 +1,19 @@
+//@version=6
+indicator("轉折高低點與支撐壓力", overlay = true, max_lines_count = 100, max_labels_count = 100)
+side = input.int(10, "左右各看幾根", minval = 1)
+keep = input.int(4, "保留幾條支撐與壓力", minval = 1, maxval = 20)
+top = ta.pivothigh(high, side, side)
+bottom = ta.pivotlow(low, side, side)
+var highs = array.new<line>()
+var lows = array.new<line>()
+draw(array<line> lines, float price, color shade) =>
+    lines.push(line.new(bar_index - side, price, bar_index, price, extend = extend.right, color = shade, style = line.style_dashed))
+    if lines.size() > keep
+        line.delete(lines.shift())
+// 轉折要等右邊幾根走完才能確定，所以會晚幾根出現。
+if not na(top)
+    draw(highs, top, color.new(color.green, 30))
+    label.new(bar_index - side, top, str.tostring(top, format.mintick), style = label.style_label_down, color = color.new(color.green, 20), textcolor = color.white, size = size.small)
+if not na(bottom)
+    draw(lows, bottom, color.new(color.red, 30))
+    label.new(bar_index - side, bottom, str.tostring(bottom, format.mintick), style = label.style_label_up, color = color.new(color.red, 20), textcolor = color.white, size = size.small)

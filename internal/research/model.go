@@ -111,6 +111,8 @@ type Condition struct {
 	Upper    *float64    `json:"upper,omitempty"`
 	Window   int         `json:"window,omitempty"`
 	Count    int         `json:"count,omitempty"`
+	// Text is what an op of PineText looks for (快速選股 only).
+	Text *TextRule `json:"text,omitempty"`
 }
 type Definition struct {
 	// WatchOnly limits a draft's stock pool to the owner's watchlist, or to
@@ -418,6 +420,9 @@ func (d Definition) Validate() error {
 			if s.HasIntraday() {
 				return fmt.Errorf("含盤中價欄位的快速選股範本不能連動為策略的選股池")
 			}
+			if len(s.TextScripts()) > 0 {
+				return fmt.Errorf("含腳本文字條件的快速選股範本不能連動為策略的選股池")
+			}
 		}
 	}
 	if e := validateOperand(d.Sort); e != nil {
@@ -505,6 +510,12 @@ func validateOperand(o Operand) error {
 	return nil
 }
 func validateCondition(c Condition, depth int, count *int) error {
+	return validateConditionOf(c, depth, count, false)
+}
+
+// validateConditionOf is validateCondition; texts allows what a script writes
+// on the day's candle as a condition, which only a 快速選股 can judge.
+func validateConditionOf(c Condition, depth int, count *int, texts bool) error {
 	*count++
 	if depth > 8 || *count > 100 {
 		return fmt.Errorf("條件最多8層、100節點")
@@ -521,10 +532,16 @@ func validateCondition(c Condition, depth int, count *int) error {
 			return fmt.Errorf("連續／次數期間不正確")
 		}
 		for _, ch := range c.Children {
-			if e := validateCondition(ch, depth+1, count); e != nil {
+			// Earlier bars' texts are not calculated: only the day's.
+			if e := validateConditionOf(ch, depth+1, count, texts && c.Op != "count" && c.Op != "consecutive"); e != nil {
 				return e
 			}
 		}
+	case PineText:
+		if !texts {
+			return fmt.Errorf("腳本文字條件只能用在快速選股，且不能放進連續成立或期間次數")
+		}
+		return c.Text.Validate()
 	case "gt", "gte", "lt", "lte", "eq", "neq", "cross_up", "cross_down", "between":
 		if e := validateOperand(c.Left); e != nil {
 			return e
@@ -570,6 +587,9 @@ type Bar struct {
 	// Pool: the strategy's 快速選股 template selected the stock this day
 	// (research-v15).
 	Pool bool `json:"pool,omitempty"`
+	// Texts are what each script of a 快速選股's 腳本文字 conditions wrote on
+	// this bar, by the script's hash.
+	Texts map[string]*ScriptText `json:"-"`
 	// Timed are the sets' 盤中價 entries and exits judged at their times,
 	// and Fills where an order decided at a time fills (research-v19).
 	Timed         []TimedResult           `json:"timed,omitempty"`
@@ -598,7 +618,11 @@ type Explanation struct {
 	Left      any            `json:"left,omitempty"`
 	Right     any            `json:"right,omitempty"`
 	Reason    string         `json:"reason,omitempty"`
-	Children  []Explanation  `json:"children,omitempty"`
+	// Lines are what a script wrote on the candle, Found the phrases in them
+	// (PineText).
+	Lines    []string      `json:"lines,omitempty"`
+	Found    []string      `json:"found,omitempty"`
+	Children []Explanation `json:"children,omitempty"`
 }
 
 func truth(v bool) *bool { return &v }

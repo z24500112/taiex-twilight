@@ -65,6 +65,23 @@ var readinessSources = []readinessSource{
 	{ID: "index", Name: "大盤指數日線", count: `SELECT count(DISTINCT p.product) FROM market_bars p WHERE p.trading_date=d.date AND p.contract='' AND p.resolution='day' AND p.session='day' AND p.source_kind='official' AND p.product IN ('TAIEX','TPEX')`,
 		release: "market/index_daily", share: 1},
 	{ID: "holder", Name: "大戶持股（週）", release: "stock/TaiwanStockHoldingSharesPer"},
+	// The day's minute bars a Pine script may ask for: settled some time
+	// after the day's prices (minutesSettled).
+	{ID: sessionSource, Name: "盤中分鐘資料", release: "stock/TaiwanStockPrice"},
+}
+
+const sessionSource = "session"
+
+// minutesSettled is whether a day's sampled minute bars are as they will
+// stay, as the Pine script notifications wait for them (pinenotify.PlanAt):
+// every stock has been checked with the day's prices and no gap found still
+// waits for its download. After 22:00 nothing is waited for.
+func minutesSettled(ctx context.Context, s *store.Store, day string, now time.Time) (settled bool, err error) {
+	err = s.DB.QueryRow(ctx, `SELECT $2::timestamptz>=($1::date+time '22:00') AT TIME ZONE 'Asia/Taipei'
+		OR EXISTS(SELECT 1 FROM settings WHERE key='stock-session-audit:'||$1::date::text AND COALESCE((value->>'priced')::boolean,false))
+		AND NOT EXISTS(SELECT 1 FROM intraday_recovery g WHERE g.kind='stock' AND g.trading_date=$1::date
+			AND g.state IN ('waiting_publication','queued','recovering'))`, day, now).Scan(&settled)
+	return settled, err
 }
 
 // readinessSourceOf is the source a condition field is read from; "" for one no
@@ -174,11 +191,13 @@ type ReadinessNeed struct {
 	Newest  bool
 	Live    bool
 	Earlier bool
+	// Scripts: it runs Pine scripts, which may ask for the day's minute bars.
+	Scripts bool
 }
 
 // ScreenNeed is what a screening of d reads.
 func ScreenNeed(d ScreenDefinition, start, end string, newest, live bool) ReadinessNeed {
-	return ReadinessNeed{Fields: NeededFields(d.Research()), Start: start, End: end, Newest: newest, Live: live, Earlier: d.HasIntraday()}
+	return ReadinessNeed{Fields: NeededFields(d.Research()), Start: start, End: end, Newest: newest, Live: live, Earlier: d.HasIntraday(), Scripts: len(d.TextScripts()) > 0}
 }
 
 // StrategyNeed is what a backtest of d reads, with the screening its pool
@@ -309,6 +328,16 @@ func CheckReadiness(ctx context.Context, s *store.Store, need ReadinessNeed, now
 		}
 		if len(item.Days) > 0 {
 			out.Items = append(out.Items, item)
+		}
+	}
+	if need.Scripts {
+		settled, err := minutesSettled(ctx, s, last, now)
+		if err != nil {
+			return out, err
+		}
+		if !settled {
+			out.Items = append(out.Items, BehindSource{ID: sessionSource, Name: "盤中分鐘資料", Fields: []string{"Pine 腳本"}, Days: []BehindDay{},
+				Note: "當天的分鐘資料還在確認與補齊，用到分鐘 K 的腳本現在算出來的文字可能不完整"})
 		}
 	}
 	if len(short) == 0 {

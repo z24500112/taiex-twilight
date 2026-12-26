@@ -3,6 +3,7 @@ package pinescreen
 import (
 	"context"
 
+	"twstock/internal/realtime"
 	"twstock/internal/research"
 )
 
@@ -20,7 +21,7 @@ func (s Screener) Screen(ctx context.Context, owner int64, pine research.PineScr
 	if err != nil {
 		return "", nil, err
 	}
-	result, err := s.Host.Run(ctx, Job{Source: pine.Source, Symbol: inst.Symbol, Timeframe: pine.Timeframe, Date: date,
+	result, err := s.Host.Run(realtime.WithPages(ctx), Job{Source: pine.Source, Symbol: inst.Symbol, Timeframe: pine.Timeframe, Date: date,
 		Bars: pine.Bars, Inputs: pine.Inputs}, read)
 	if err != nil {
 		return "", nil, err

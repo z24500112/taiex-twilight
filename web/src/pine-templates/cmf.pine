@@ -1,0 +1,8 @@
+//@version=6
+indicator("蔡金資金流量（CMF）", precision = 3)
+length = input.int(20, "期數", minval = 1)
+// 收在當天高點附近算買進力道，收在低點附近算賣出力道，再用成交量加權。
+position = high == low ? 0.0 : ((close - low) - (high - close)) / (high - low)
+cmf = math.sum(position * volume, length) / math.sum(volume, length)
+plot(cmf, "資金流量", cmf >= 0 ? color.red : color.green, style = plot.style_columns)
+hline(0, "零軸", color.gray)

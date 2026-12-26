@@ -1,0 +1,23 @@
+//@version=6
+indicator("KD 指標", precision = 2)
+// 台股看盤軟體的算法：K、D 都取前一日的 2/3 加上當日的 1/3。
+length = input.int(9, "期數", minval = 1)
+smoothK = input.int(3, "K 平滑", minval = 1)
+smoothD = input.int(3, "D 平滑", minval = 1)
+rsv = ta.stoch(close, high, low, length)
+var float k = 50
+var float d = 50
+if not na(rsv)
+    k := (k * (smoothK - 1) + rsv) / smoothK
+    d := (d * (smoothD - 1) + k) / smoothD
+goldenCross = ta.crossover(k, d)
+deathCross = ta.crossunder(k, d)
+plot(k, "K 值", color.orange, 2)
+plot(d, "D 值", color.blue, 2)
+top = hline(80, "超買", color.red)
+bottom = hline(20, "超賣", color.green)
+fill(top, bottom, color.new(color.gray, 92))
+plotshape(goldenCross and d < 30 ? k : na, "低檔黃金交叉", shape.circle, location.absolute, color.red, size = size.tiny)
+plotshape(deathCross and d > 70 ? k : na, "高檔死亡交叉", shape.circle, location.absolute, color.green, size = size.tiny)
+alertcondition(goldenCross, "KD 黃金交叉", "K 值由下往上穿過 D 值")
+alertcondition(deathCross, "KD 死亡交叉", "K 值由上往下穿過 D 值")

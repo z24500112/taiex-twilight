@@ -1,8 +1,11 @@
 package httpapi
 
 import (
+	"context"
 	"encoding/json"
+	"fmt"
 	"net/http"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -231,6 +234,20 @@ func (s *Server) realtimeQuotes(w http.ResponseWriter, r *http.Request) {
 	write(w, 200, map[string]any{"items": items, "date": date, "excluded_count": excluded, "server_time": now, "volume_unit": "shares", "change_rate_unit": "percentage_points"})
 }
 
+// candleDateSQL finds the last day with minutes up to a date, and the first of
+// all, from the ends of the index: a stock has years of them, and a script
+// asks for every ninety days it reads. The samples only count on days without
+// an official file, and only those outside the official days can move an end.
+const candleDateSQL = `WITH official AS MATERIALIZED (SELECT
+ (SELECT m.date FROM official_minutes m WHERE m.symbol=$1 AND m.date<=$2::date AND ($3 OR m.session='regular') AND m.close>0 ORDER BY m.date DESC LIMIT 1) AS last,
+ (SELECT m.date FROM official_minutes m WHERE m.symbol=$1 AND ($3 OR m.session='regular') AND m.close>0 ORDER BY m.date LIMIT 1) AS first)
+ SELECT GREATEST(o.last,(SELECT m.date FROM sampled_minutes m WHERE m.symbol=$1 AND m.date<=$2::date AND m.date>COALESCE(o.last,'-infinity')
+  AND ($3 OR m.session='regular') AND m.close>0 AND NOT m.missing
+  AND NOT EXISTS(SELECT 1 FROM official_minute_days d WHERE d.symbol=m.symbol AND d.date=m.date) ORDER BY m.date DESC LIMIT 1))::text,
+ LEAST(o.first,(SELECT m.date FROM sampled_minutes m WHERE m.symbol=$1 AND m.date<COALESCE(o.first,'infinity')
+  AND ($3 OR m.session='regular') AND m.close>0 AND NOT m.missing
+  AND NOT EXISTS(SELECT 1 FROM official_minute_days d WHERE d.symbol=m.symbol AND d.date=m.date) ORDER BY m.date LIMIT 1))::text FROM official o`
+
 // Resolve the requested trading date using the same official-day precedence as the chart.
 func (s *Server) candleDate(w http.ResponseWriter, r *http.Request) {
 	date := r.URL.Query().Get("date")
@@ -239,11 +256,7 @@ func (s *Server) candleDate(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var resolved, first *string
-	err := s.S.DB.QueryRow(r.Context(), `WITH days AS (
-      SELECT date FROM official_minutes WHERE symbol=$1 AND ($3 OR session='regular') AND close>0
-      UNION ALL SELECT m.date FROM sampled_minutes m WHERE symbol=$1 AND ($3 OR session='regular') AND close>0 AND NOT missing
-        AND NOT EXISTS (SELECT 1 FROM official_minute_days d WHERE d.symbol=m.symbol AND d.date=m.date)
-    ) SELECT (max(date) FILTER(WHERE date<=$2::date))::text,min(date)::text FROM days`,
+	err := s.S.DB.QueryRow(r.Context(), candleDateSQL,
 		r.PathValue("symbol"), date, r.URL.Query().Get("afterhours") == "true").Scan(&resolved, &first)
 	if err != nil {
 		s.dbError(w, err)
@@ -269,68 +282,31 @@ func (s *Server) realtimeCandles(w http.ResponseWriter, r *http.Request) {
 	}
 	day, _ := time.Parse("2006-01-02", date)
 	start := day.AddDate(0, 0, -90).Format("2006-01-02")
-	// Independent volume evidence and the chosen day file must share a snapshot.
-	// Sampled prices and volume deltas are never spliced into official candles.
-	sql := `WITH evidence AS MATERIALIZED (
- SELECT date,stock_continuous_verified_until(symbol,date) AS verified_until
- FROM official_minute_days WHERE symbol=$1 AND date BETWEEN $2 AND $3
- )
- SELECT m.minute,m.session,m.open,m.high,m.low,m.close,m.volume,NULL::numeric,false,m.revision,0,'official',m.date::text,e.verified_until
- FROM official_minutes m LEFT JOIN evidence e ON e.date=m.date WHERE m.symbol=$1 AND m.date BETWEEN $2 AND $3
- UNION ALL SELECT minute,session,open,high,low,close,volume,average,missing,revision,observations,'sampled',date::text,NULL::timestamptz FROM sampled_minutes m WHERE symbol=$1 AND date BETWEEN $2 AND $3 AND NOT EXISTS(SELECT 1 FROM official_minute_days d WHERE d.symbol=m.symbol AND d.date=m.date) ORDER BY 1`
-	rows, e := s.S.DB.Query(r.Context(), sql, symbol, start, date)
+	continuous := q.Get("include_closing_auction") == "false"
+	page, e := realtime.KeptPage(r.Context(), fmt.Sprintf("%s %s %s %t", symbol, start, date, continuous), func() (*realtime.Page, error) {
+		return s.minutePage(r.Context(), symbol, start, date, continuous)
+	})
 	if e != nil {
 		s.dbError(w, e)
 		return
-	}
-	bars := []realtime.Bar{}
-	for rows.Next() {
-		var b realtime.Bar
-		if e = rows.Scan(&b.Start, &b.Session, &b.Open, &b.High, &b.Low, &b.Close, &b.Volume, &b.Average, &b.Missing, &b.Revision, &b.Observations, &b.Source, &b.Date, &b.VerifiedUntil); e != nil {
-			break
-		}
-		bars = append(bars, b)
-	}
-	rows.Close()
-	if e == nil {
-		e = rows.Err()
-	}
-	if e != nil {
-		s.dbError(w, e)
-		return
-	}
-	var market string
-	s.S.DB.QueryRow(r.Context(), `SELECT COALESCE((SELECT market FROM market_periods WHERE symbol=$1 AND from_date<=$2 AND (to_date IS NULL OR to_date>=$2) ORDER BY from_date DESC LIMIT 1),(SELECT market FROM instruments WHERE symbol=$1),'twse')`, symbol, date).Scan(&market)
-	calendar, e := s.S.JSON(r.Context(), `SELECT jsonb_build_object('date',date) FROM (SELECT date FROM calendar WHERE is_open AND date BETWEEN $1 AND $2 UNION SELECT date FROM prices WHERE symbol=$3 AND date BETWEEN $1 AND $2)d ORDER BY date`, start, date, symbol)
-	if e != nil {
-		s.dbError(w, e)
-		return
-	}
-	tradingDates := []string{}
-	for _, d := range calendar {
-		tradingDates = append(tradingDates, d["date"].(string))
 	}
 	now := time.Now()
+	// The page may be read again for another interval: the rows are sorted in place.
+	bars := slices.Clone(page.Rows)
 	var aggregated []realtime.Bar
-	if q.Get("include_closing_auction") == "false" {
-		periods, e := s.S.JSON(r.Context(), `SELECT jsonb_build_object('market',market,'from',from_date,'to',COALESCE(to_date,$3::date)) FROM market_periods
- WHERE symbol=$1 AND from_date<=$3 AND (to_date IS NULL OR to_date>=$2) ORDER BY from_date DESC`, symbol, start, date)
-		if e != nil {
-			s.dbError(w, e)
-			return
-		}
+	if continuous {
 		marketAt := func(day string) string {
-			for _, period := range periods {
+			for _, period := range page.Periods {
 				if provider.S(period, "from") <= day && day <= provider.S(period, "to") {
 					return provider.S(period, "market")
 				}
 			}
-			return market
+			return page.Market
 		}
-		aggregated = realtime.AggregateContinuousMarket(bars, interval, now, marketAt, tradingDates)
+		aggregated = realtime.AggregateContinuousMarket(bars, interval, now, marketAt, page.TradingDates)
 	} else {
-		aggregated = realtime.AggregateMarket(bars, interval, now, market)
-		realtime.MarkHistoryGaps(aggregated, tradingDates, market)
+		aggregated = realtime.AggregateMarket(bars, interval, now, page.Market)
+		realtime.MarkHistoryGaps(aggregated, page.TradingDates, page.Market)
 	}
 	source := "none"
 	for _, b := range aggregated {
@@ -350,6 +326,51 @@ func (s *Server) realtimeCandles(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	write(w, 200, map[string]any{"items": aggregated, "recovery": recovery, "date": date, "interval": interval, "source": source, "day_count": count, "volume_unit": "shares", "sample_note": "盤中 OHLC 為十秒快照採樣；成交量為累積差額估算，非完整逐筆。", "server_time": now})
+}
+
+// minutePage reads what the candles of a stock from start to date are made of.
+func (s *Server) minutePage(ctx context.Context, symbol, start, date string, continuous bool) (*realtime.Page, error) {
+	// Independent volume evidence and the chosen day file must share a snapshot.
+	// Sampled prices and volume deltas are never spliced into official candles.
+	sql := `WITH evidence AS MATERIALIZED (
+ SELECT date,stock_continuous_verified_until(symbol,date) AS verified_until
+ FROM official_minute_days WHERE symbol=$1 AND date BETWEEN $2 AND $3
+ )
+ SELECT m.minute,m.session,m.open,m.high,m.low,m.close,m.volume,NULL::numeric,false,m.revision,0,'official',m.date::text,e.verified_until
+ FROM official_minutes m LEFT JOIN evidence e ON e.date=m.date WHERE m.symbol=$1 AND m.date BETWEEN $2 AND $3
+ UNION ALL SELECT minute,session,open,high,low,close,volume,average,missing,revision,observations,'sampled',date::text,NULL::timestamptz FROM sampled_minutes m WHERE symbol=$1 AND date BETWEEN $2 AND $3 AND NOT EXISTS(SELECT 1 FROM official_minute_days d WHERE d.symbol=m.symbol AND d.date=m.date) ORDER BY 1`
+	rows, e := s.S.DB.Query(ctx, sql, symbol, start, date)
+	if e != nil {
+		return nil, e
+	}
+	page := &realtime.Page{Rows: []realtime.Bar{}, TradingDates: []string{}}
+	for rows.Next() {
+		var b realtime.Bar
+		if e = rows.Scan(&b.Start, &b.Session, &b.Open, &b.High, &b.Low, &b.Close, &b.Volume, &b.Average, &b.Missing, &b.Revision, &b.Observations, &b.Source, &b.Date, &b.VerifiedUntil); e != nil {
+			break
+		}
+		page.Rows = append(page.Rows, b)
+	}
+	rows.Close()
+	if e == nil {
+		e = rows.Err()
+	}
+	if e != nil {
+		return nil, e
+	}
+	s.S.DB.QueryRow(ctx, `SELECT COALESCE((SELECT market FROM market_periods WHERE symbol=$1 AND from_date<=$2 AND (to_date IS NULL OR to_date>=$2) ORDER BY from_date DESC LIMIT 1),(SELECT market FROM instruments WHERE symbol=$1),'twse')`, symbol, date).Scan(&page.Market)
+	calendar, e := s.S.JSON(ctx, `SELECT jsonb_build_object('date',date) FROM (SELECT date FROM calendar WHERE is_open AND date BETWEEN $1 AND $2 UNION SELECT date FROM prices WHERE symbol=$3 AND date BETWEEN $1 AND $2)d ORDER BY date`, start, date, symbol)
+	if e != nil {
+		return nil, e
+	}
+	for _, d := range calendar {
+		page.TradingDates = append(page.TradingDates, d["date"].(string))
+	}
+	if continuous {
+		page.Periods, e = s.S.JSON(ctx, `SELECT jsonb_build_object('market',market,'from',from_date,'to',COALESCE(to_date,$3::date)) FROM market_periods
+ WHERE symbol=$1 AND from_date<=$3 AND (to_date IS NULL OR to_date>=$2) ORDER BY from_date DESC`, symbol, start, date)
+	}
+	return page, e
 }
 func (s *Server) realtimeInterest(w http.ResponseWriter, r *http.Request) {
 	symbol := r.PathValue("symbol")

@@ -1,0 +1,13 @@
+//@version=6
+indicator("近一年新高與新低", overlay = true)
+length = input.int(240, "幾根 K 棒算一年", minval = 2)
+highest = ta.highest(high, length)
+lowest = ta.lowest(low, length)
+newHigh = high > highest[1]
+newLow = low < lowest[1]
+plot(highest, "一年最高", color.red, 1, plot.style_stepline)
+plot(lowest, "一年最低", color.green, 1, plot.style_stepline)
+plotshape(newHigh and not newHigh[1], "創新高", shape.labelup, location.belowbar, color.red, text = "創新高", textcolor = color.white, size = size.tiny)
+plotshape(newLow and not newLow[1], "創新低", shape.labeldown, location.abovebar, color.green, text = "創新低", textcolor = color.white, size = size.tiny)
+alertcondition(newHigh, "創一年新高", "最高價創近一年新高")
+alertcondition(newLow, "創一年新低", "最低價創近一年新低")

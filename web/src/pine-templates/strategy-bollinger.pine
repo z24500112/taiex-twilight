@@ -1,0 +1,13 @@
+//@version=6
+strategy("布林突破策略", overlay = true, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, initial_capital = 1000000, commission_type = strategy.commission.percent, commission_value = 0.2925)
+// 手續費與證交稅合計約 0.585%，買賣各算一半。只做多，不放空。
+length = input.int(20, "期數", minval = 1)
+multiplier = input.float(2.0, "標準差倍數", minval = 0.1, step = 0.1)
+[middle, upper, lower] = ta.bb(close, length, multiplier)
+if ta.crossover(close, upper)
+    strategy.entry("買進", strategy.long)
+if ta.crossunder(close, middle)
+    strategy.close("買進", comment = "跌破中軌")
+plot(middle, "中軌", color.orange)
+plot(upper, "上軌", color.red)
+plot(lower, "下軌", color.green)

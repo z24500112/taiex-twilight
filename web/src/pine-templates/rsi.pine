@@ -1,0 +1,13 @@
+//@version=6
+indicator("RSI 相對強弱指標", precision = 2)
+length = input.int(14, "期數", minval = 1)
+overbought = input.int(70, "超買", minval = 50, maxval = 100)
+oversold = input.int(30, "超賣", minval = 0, maxval = 50)
+rsi = ta.rsi(close, length)
+plot(rsi, "RSI", rsi >= overbought ? color.red : rsi <= oversold ? color.green : color.purple, 2)
+top = hline(overbought, "超買", color.red)
+hline(50, "中線", color.gray, hline.style_dotted)
+bottom = hline(oversold, "超賣", color.green)
+fill(top, bottom, color.new(color.purple, 92))
+alertcondition(ta.crossover(rsi, oversold), "離開超賣區", "RSI 由下往上離開超賣區")
+alertcondition(ta.crossunder(rsi, overbought), "離開超買區", "RSI 由上往下離開超買區")

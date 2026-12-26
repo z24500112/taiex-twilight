@@ -1,0 +1,13 @@
+//@version=6
+strategy("均線交叉策略", overlay = true, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, initial_capital = 1000000, commission_type = strategy.commission.percent, commission_value = 0.2925)
+// 手續費與證交稅合計約 0.585%，買賣各算一半。只做多，不放空。
+fastLength = input.int(20, "短均線", minval = 1)
+slowLength = input.int(60, "長均線", minval = 1)
+fast = ta.sma(close, fastLength)
+slow = ta.sma(close, slowLength)
+if ta.crossover(fast, slow)
+    strategy.entry("買進", strategy.long)
+if ta.crossunder(fast, slow)
+    strategy.close("買進", comment = "賣出")
+plot(fast, "短均線", color.orange, 2)
+plot(slow, "長均線", color.blue, 2)

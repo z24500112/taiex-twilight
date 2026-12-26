@@ -11,8 +11,8 @@ import (
 	"fmt"
 	"regexp"
 	"strings"
-	"unicode/utf8"
 
+	"twstock/internal/pinetext"
 	"twstock/internal/research"
 )
 
@@ -24,7 +24,7 @@ const (
 	MaxRules   = 20
 	MaxEnabled = 3
 	// MaxMarkers is how many phrases one notification may watch.
-	MaxMarkers = 200
+	MaxMarkers = pinetext.MaxPhrases
 	// TrialStocks is a trial's default number of stocks, MaxTrial its most.
 	TrialStocks = 20
 	MaxTrial    = 50
@@ -88,21 +88,4 @@ func CheckSource(source string) error {
 }
 
 // CleanMarkers trims the phrases a member chose and drops repeats.
-func CleanMarkers(markers []string) ([]string, error) {
-	out, seen := []string{}, map[string]bool{}
-	for _, marker := range markers {
-		marker = strings.TrimSpace(marker)
-		if marker == "" || seen[marker] {
-			continue
-		}
-		if utf8.RuneCountInString(marker) > 100 || strings.ContainsAny(marker, "\r\n") {
-			return nil, fmt.Errorf("標記文字須為單行，最多 100 個字")
-		}
-		seen[marker] = true
-		out = append(out, marker)
-	}
-	if len(out) > MaxMarkers {
-		return nil, fmt.Errorf("最多勾選 %d 個標記文字", MaxMarkers)
-	}
-	return out, nil
-}
+func CleanMarkers(markers []string) ([]string, error) { return pinetext.Clean(markers) }

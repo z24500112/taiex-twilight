@@ -69,6 +69,17 @@ const scenes = [
   ...['即時看盤', '熱力圖', '指數／期貨', '隔日當沖名單', '盤後總覽', '市場篩選', '處置股', '個股研究', '自選股', '快速選股', 'Pine 腳本通知', '通知設定', '策略研究', 'Excel 分析規則', '回測結果', '資料中心', '會員管理', '融資比例設定', '設定']
     .map(label => ({name: label, open: page => openPage(page, label)})),
   {name: '快速選股-Pine 選股器', open: async page => { await openPage(page, '快速選股'); await tab(page, 'Pine 選股器') }},
+  {name: '快速選股-Pine 腳本文字', open: async page => {
+    await openPage(page, '快速選股')
+    const editor = page.locator('.screener-editor')
+    await editor.getByRole('button', exact('＋Pine 腳本文字')).click()
+    await editor.getByRole('button', exact('貼上腳本原始碼')).click()
+    await editor.getByLabel('Pine Script 原始碼').fill('//@version=6\nindicator("版面檢查", overlay=true)\nplot(close)')
+    await settle(page)
+    await editor.getByRole('button', exact('使用這份腳本')).click()
+    await editor.getByRole('group', {name: '要找的腳本文字'}).getByLabel(/帶量主攻/).check()
+    await settle(page)
+  }},
   {name: '市場篩選-欄位設定', open: async page => {
     await openPage(page, '市場篩選'); await tab(page, '欄位設定')
     await page.getByRole('dialog', {name: '表格欄位'}).waitFor()
@@ -97,6 +108,9 @@ const scenes = [
     .map(name => ({name: '個股頁-' + name, open: async page => { await openStock(page); await tab(page, name) }})),
   ...['任務完成', '通知方式', '通知紀錄'].map(name => ({name: '通知設定-' + name, open: async page => { await openPage(page, '通知設定'); await tab(page, name) }})),
   ...['Telegram', 'Discord'].map(name => ({name: '通知設定-通知方式-' + name, open: async page => { await openPage(page, '通知設定'); await tab(page, '通知方式'); await tab(page, name) }})),
+  {name: '通知管理', open: async page => { await openPage(page, '通知管理'); await page.locator('tr[data-member="peer_trader"]').getByRole('button', exact('查看')).click(); await settle(page) }},
+  {name: '通知管理-通知紀錄', open: async page => { await openPage(page, '通知管理'); await tab(page, '通知紀錄'); await page.locator('tr[data-record]', {hasText: '急漲提醒'}).first().getByRole('button', exact('查看')).click(); await page.locator('.notify-detail').waitFor(); await settle(page) }},
+  {name: '通知管理-網站機器人', open: async page => { await openPage(page, '通知管理'); await tab(page, '網站機器人') }},
   {name: '通知歷史', open: async page => { await openPage(page, '盤後總覽'); await page.locator('.topbar').getByRole('button', {name: /^通知歷史/}).click(); await page.getByRole('dialog', {name: '通知歷史'}).waitFor(); await settle(page) }},
   {name: '資料中心-使用者任務', open: async page => { await openPage(page, '資料中心'); await tab(page, '排程任務'); await page.getByRole('group', {name: '工作範圍'}).getByRole('button', {name: '使用者任務', exact: true}).click(); await page.locator('.job-line[data-kind="pine_notify"]').first().waitFor(); await settle(page) }},
   {name: '隔日當沖名單-做空', open: async page => { await openPage(page, '隔日當沖名單'); await tab(page, '做空') }},

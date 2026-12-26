@@ -455,3 +455,8 @@ testdata/pine-site-taiwan-week-replay-20261208-*.json text eol=lf
 testdata/pine-tv-taiwan-v6-realtime-20261208* text eol=lf
 testdata/pine-tv-taiwan-v6-future-dividends-20261208* text eol=lf
 testdata/pine-site-taiwan-v6-future-dividends-20261208-api.json text eol=lf
+# Compressed and image files are bytes, whatever a pattern above says of their names.
+*.gz -text
+*.png -text
+*.xlsx -text
+*.zip -text

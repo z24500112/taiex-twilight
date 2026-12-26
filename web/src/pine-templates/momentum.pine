@@ -1,0 +1,8 @@
+//@version=6
+indicator("價格變動率", format = format.percent, precision = 2)
+length = input.int(10, "和幾根前比較", minval = 1)
+average = input.int(5, "平滑期數", minval = 1)
+rate = ta.roc(close, length)
+plot(rate, "變動率", rate >= 0 ? color.red : color.green, style = plot.style_columns)
+plot(ta.sma(rate, average), "平滑線", color.orange, 2)
+hline(0, "零軸", color.gray)

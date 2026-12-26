@@ -1,0 +1,35 @@
+//@version=6
+indicator("自動趨勢線", overlay = true)
+side = input.int(10, "轉折左右各看幾根", minval = 1)
+top = ta.pivothigh(high, side, side)
+bottom = ta.pivotlow(low, side, side)
+var float high1 = na
+var int highPlace1 = na
+var float high2 = na
+var int highPlace2 = na
+var float low1 = na
+var int lowPlace1 = na
+var float low2 = na
+var int lowPlace2 = na
+if not na(top)
+    high1 := high2
+    highPlace1 := highPlace2
+    high2 := top
+    highPlace2 := bar_index - side
+if not na(bottom)
+    low1 := low2
+    lowPlace1 := lowPlace2
+    low2 := bottom
+    lowPlace2 := bar_index - side
+var line falling = na
+var line climbing = na
+if barstate.islast
+    line.delete(falling)
+    line.delete(climbing)
+    // 高點越來越低才畫下降壓力線，低點越來越高才畫上升支撐線。
+    if high2 < high1
+        falling := line.new(highPlace1, high1, highPlace2, high2, extend = extend.right, color = color.green, width = 2)
+    if low2 > low1
+        climbing := line.new(lowPlace1, low1, lowPlace2, low2, extend = extend.right, color = color.red, width = 2)
+plotshape(top, "轉折高點", shape.triangledown, location.abovebar, color.new(color.green, 30), offset = -side, size = size.tiny)
+plotshape(bottom, "轉折低點", shape.triangleup, location.belowbar, color.new(color.red, 30), offset = -side, size = size.tiny)

@@ -1,0 +1,36 @@
+//@version=6
+indicator("趨勢結構（突破前高前低）", overlay = true, max_lines_count = 200, max_labels_count = 200)
+side = input.int(5, "轉折左右各看幾根", minval = 1)
+top = ta.pivothigh(high, side, side)
+bottom = ta.pivotlow(low, side, side)
+var float lastHigh = na
+var int highPlace = na
+var bool highBroken = true
+var float lastLow = na
+var int lowPlace = na
+var bool lowBroken = true
+var int trend = 0
+if not na(top)
+    lastHigh := top
+    highPlace := bar_index - side
+    highBroken := false
+if not na(bottom)
+    lastLow := bottom
+    lowPlace := bar_index - side
+    lowBroken := false
+breakUp = not highBroken and close > lastHigh
+breakDown = not lowBroken and close < lastLow
+if breakUp
+    turned = trend == -1
+    line.new(highPlace, lastHigh, bar_index, lastHigh, color = color.red, width = turned ? 2 : 1, style = turned ? line.style_solid : line.style_dashed)
+    label.new(bar_index, lastHigh, turned ? "轉多" : "過前高", style = label.style_label_up, color = color.new(color.red, turned ? 0 : 50), textcolor = color.white, size = size.tiny)
+    highBroken := true
+    trend := 1
+if breakDown
+    turned = trend == 1
+    line.new(lowPlace, lastLow, bar_index, lastLow, color = color.green, width = turned ? 2 : 1, style = turned ? line.style_solid : line.style_dashed)
+    label.new(bar_index, lastLow, turned ? "轉空" : "破前低", style = label.style_label_down, color = color.new(color.green, turned ? 0 : 50), textcolor = color.white, size = size.tiny)
+    lowBroken := true
+    trend := -1
+alertcondition(breakUp, "突破前高", "收盤價突破前一個轉折高點")
+alertcondition(breakDown, "跌破前低", "收盤價跌破前一個轉折低點")

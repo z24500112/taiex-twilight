@@ -1,0 +1,18 @@
+//@version=6
+indicator("壓縮動能")
+length = input.int(20, "期數", minval = 2)
+bandMultiplier = input.float(2.0, "布林倍數", minval = 0.1, step = 0.1)
+rangeMultiplier = input.float(1.5, "波幅倍數", minval = 0.1, step = 0.1)
+average = ta.sma(close, length)
+// 布林通道縮進平均波幅的通道裡，代表股價正在壓縮。
+squeezed = ta.stdev(close, length) * bandMultiplier < ta.sma(ta.tr(true), length) * rangeMultiplier
+released = squeezed[1] and not squeezed
+// 收盤價離近期中間價位多遠，再用迴歸線平滑。
+middle = math.avg(math.avg(ta.highest(high, length), ta.lowest(low, length)), average)
+momentum = ta.linreg(close - middle, length, 0)
+rising = momentum >= momentum[1]
+shade = momentum >= 0 ? (rising ? color.red : color.new(color.red, 55)) : (rising ? color.new(color.green, 55) : color.green)
+plot(momentum, "動能", shade, style = plot.style_columns)
+plot(0, "壓縮狀態", squeezed ? color.orange : color.gray, 3, plot.style_circles)
+alertcondition(released and momentum > 0, "往上釋放", "壓縮結束，動能往上")
+alertcondition(released and momentum < 0, "往下釋放", "壓縮結束，動能往下")

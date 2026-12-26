@@ -456,6 +456,7 @@ func main() {
 			quick := host()
 			defer quick.Close()
 			w.Quick = quick
+			w.Engines = pinenotify.EnginesIn(s, dir)
 		} else {
 			// The worker stays up: runs fail saying so, and the page can tell the member.
 			log.Printf("pine notify: no Pine engine in %s", dir)

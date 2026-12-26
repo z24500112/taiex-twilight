@@ -24,6 +24,24 @@ function fromWire(_key: string, value: any) {
 export const encodeLine = (message: object) => JSON.stringify(message,toWire)+'\n'
 export const decodeLine = (line: string) => JSON.parse(line,fromWire)
 
+const barFields = ['time','closeTime','open','high','low','close','volume'] as const
+type EngineBar = {[K in typeof barFields[number]]?: number|null} & {forming?: boolean; syntheticIndex?: number|null}
+/** Bars as the engine reads them fastest (pine-rs/pine-host/src/wire.rs): a
+ *  column of 64-bit floats for each field, in base64, a missing number as NaN.
+ *  A price chart's bars have more to say, and go as they are. */
+export function barColumns(bars: readonly EngineBar[]): object {
+  const count = bars.length, columns = barFields.map(() => new Float64Array(count))
+  let forming: Uint8Array | undefined
+  for (let i = 0; i < count; i++) {
+    const bar = bars[i]
+    if (bar.syntheticIndex != null || bar.time == null || bar.closeTime == null) return bars
+    for (let k = 0; k < barFields.length; k++) columns[k][i] = bar[barFields[k]] ?? NaN
+    if (bar.forming) (forming ??= new Uint8Array(count))[i] = 1
+  }
+  const text = (array: Float64Array | Uint8Array) => Buffer.from(array.buffer,array.byteOffset,array.byteLength).toString('base64')
+  return {count,columns:Object.fromEntries(barFields.map((field,k) => [field,text(columns[k])])),...(forming ? {forming:text(forming)} : {})}
+}
+
 /** The longest line of the engine's output read (below V8's string limit). */
 const maxLine = 400*1024*1024
 
@@ -35,9 +53,15 @@ export type EngineWorker = {
   terminate(): unknown
 }
 
-/** Starts the engine for one stock. It gets no environment: a member's
- *  script is what it runs. */
-export function rustEngine(exe: string, args: string[] = []): EngineWorker {
+/** The engine's process. One whose `done` said `reusable` may take another
+ *  stock: it keeps the script it has compiled, and nothing else. */
+export type RustProcess = EngineWorker & {
+  /** Forgets the listeners of the stock before; false once it has ended. */
+  again(): boolean
+}
+
+/** Starts the engine. It gets no environment: a member's script is what it runs. */
+export function rustEngine(exe: string, args: string[] = []): RustProcess {
   const events = new EventEmitter()
   const child = spawn(exe,args,{stdio:['pipe','pipe','inherit'],windowsHide:true,env:{}})
   let closed = false
@@ -68,5 +92,29 @@ export function rustEngine(exe: string, args: string[] = []): EngineWorker {
     on: (event: string, listener: (value: any) => void) => events.on(event,listener),
     postMessage: message => { if (!closed && child.stdin.writable) child.stdin.write(encodeLine(message)) },
     terminate: () => { closed = true; child.kill() },
+    again: () => { events.removeAllListeners(); events.on('error',() => {}); return !closed },
+  }
+}
+
+/** The engine's process between one stock and the next: kept while it may be
+ *  used again, for `most` stocks. */
+export function rustEngines(exe: string, args: string[] = [], most = 100) {
+  let idle: {engine: RustProcess; used: number} | undefined
+  const uses = new WeakMap<RustProcess,number>()
+  return {
+    take(): RustProcess {
+      const kept = idle
+      idle = undefined
+      if (kept?.engine.again()) { uses.set(kept.engine,kept.used); return kept.engine }
+      const engine = rustEngine(exe,args)
+      uses.set(engine,0)
+      return engine
+    },
+    /** `clean`: the stock before is done, its questions are answered and the engine said it is reusable. */
+    give(engine: RustProcess, clean: boolean) {
+      const used = (uses.get(engine) ?? most)+1
+      if (!clean || used >= most || idle || !engine.again()) { engine.terminate(); return }
+      idle = {engine,used}
+    },
   }
 }

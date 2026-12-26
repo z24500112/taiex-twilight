@@ -1,0 +1,6 @@
+//@version=6
+indicator("能量潮（OBV）", format = format.volume)
+length = input.int(20, "均線期數", minval = 1)
+obv = ta.cum(math.sign(ta.change(close)) * nz(volume))
+plot(obv, "能量潮", color.blue, 2)
+plot(ta.sma(obv, length), "均線", color.orange)

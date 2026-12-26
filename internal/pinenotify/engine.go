@@ -56,14 +56,41 @@ func NewHost(ctx context.Context, s *store.Store, node, dir string) *pinescreen.
 // FindRust is the Rust engine in dir and its sha256, or nothing.
 func FindRust(dir string) (path, hash string) {
 	path = filepath.Join(dir, RustEngine)
+	if hash = fileSum(path); hash == "" {
+		return "", ""
+	}
+	return path, hash
+}
+
+func fileSum(path string) string {
 	f, err := os.Open(path)
 	if err != nil {
-		return "", ""
+		return ""
 	}
 	defer f.Close()
 	sum := sha256.New()
 	if _, err = io.Copy(sum, f); err != nil {
-		return "", ""
+		return ""
 	}
-	return path, hex.EncodeToString(sum.Sum(nil))
+	return hex.EncodeToString(sum.Sum(nil))
+}
+
+// EnginesIn names the engines in dir that a stock is calculated in at the
+// time: the JavaScript engine and the program around it, and the Rust engine
+// while it is the one chosen.
+func EnginesIn(s *store.Store, dir string) func(ctx context.Context) string {
+	host := fileSum(filepath.Join(dir, "pine-screen-host.cjs"))
+	script := fileSum(filepath.Join(dir, "pine-runtime.js"))
+	_, rust := FindRust(dir)
+	chosen := UsesRust(s)
+	return func(ctx context.Context) string {
+		if host == "" || script == "" {
+			return ""
+		}
+		name := host[:16] + "-" + script[:16]
+		if rust != "" && chosen(ctx) {
+			name += "-" + rust[:16]
+		}
+		return name
+	}
 }

@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {fresh,groupRoot,clean,changeGroup,describe,conditionError,formatConditionValue,fieldEvidenceText,applyHornShortcut,hornShortcut,foreignTrustShortcuts,toggleForeignTrustShortcut,quickShortcuts,appliedShortcuts,applyShortcuts,dropProblem,moveCondition,neighbourPlace,usesIntraday,validIntradayTime,intradayTimes,strategyIntradayError} from '../src/conditions.ts'
+import {fresh,groupRoot,clean,changeGroup,describe,conditionError,formatConditionValue,fieldEvidenceText,applyHornShortcut,hornShortcut,foreignTrustShortcuts,toggleForeignTrustShortcut,quickShortcuts,appliedShortcuts,applyShortcuts,dropProblem,moveCondition,neighbourPlace,usesIntraday,validIntradayTime,intradayTimes,strategyIntradayError,textRules,freshText} from '../src/conditions.ts'
 const fields=[{id:'close',name:'收盤',unit:'元'},{id:'sma',name:'SMA',unit:'元'},{id:'m10',name:'主10',unit:'小數比例'},{id:'k',name:'K',unit:'0～100'}]
 test('horn shortcuts distinguish prefilled, saved and manually authored conditions',()=>{
  const first=groupRoot(fresh()), bull='boll_bull_horn',bear='boll_bear_horn'
@@ -204,4 +204,20 @@ test('a strategy takes 盤中價 at a time it can trade after',()=>{
  assert.equal(strategyIntradayError(at('10:00'),intraday),'')
  assert.equal(strategyIntradayError(at('13:25'),intraday),'')
  for(const t of ['latest','13:26','13:30'])assert.match(strategyIntradayError(at(t),intraday),/09:01～13:25/,t)
+})
+test('腳本文字 conditions describe themselves and say what is missing',()=>{
+ const text=(more={})=>({op:'pine_text',text:{script:'a'.repeat(64),name:'暮盤',match:'any',phrases:['進多','帶量主攻'],...more}})
+ assert.equal(describe(text(),fields),'腳本「暮盤」的文字出現任一個：進多、帶量主攻')
+ assert.equal(describe(text({match:'drawn'}),fields),'腳本「暮盤」的文字有任何文字')
+ assert.equal(conditionError(text(),fields),'')
+ assert.equal(conditionError(text({match:'drawn',phrases:[]}),fields),'')
+ assert.match(conditionError(text({phrases:[]}),fields),/至少勾選/)
+ assert.match(conditionError(text({script:''}),fields),/請選擇 Pine 腳本/)
+ assert.match(conditionError({op:'count',window:5,count:1,children:[text()]},fields),/不能放進/)
+ const four=['a','b','c','d'].map(c=>text({script:c.repeat(64)}))
+ assert.match(conditionError({op:'and',children:four},fields),/最多使用 3 份/)
+ assert.equal(conditionError({op:'and',children:[...four.slice(0,3),four[0]]},fields),'')
+ assert.deepEqual(textRules({op:'and',children:[fresh(),{op:'not',children:[text()]}]}).map(t=>t.name),['暮盤'])
+ // The wire form keeps the script and drops the editor's key.
+ assert.deepEqual(clean(groupRoot(freshText())),{op:'and',children:[{op:'pine_text',text:{script:'',name:'',match:'any',phrases:[]}}]})
 })

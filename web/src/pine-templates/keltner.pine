@@ -1,0 +1,11 @@
+//@version=6
+indicator("肯特納通道", overlay = true)
+length = input.int(20, "均線期數", minval = 1)
+atrLength = input.int(10, "波幅期數", minval = 1)
+multiplier = input.float(2.0, "波幅倍數", minval = 0.1, step = 0.1)
+middle = ta.ema(close, length)
+range1 = ta.atr(atrLength) * multiplier
+plot(middle, "中線", color.orange)
+p1 = plot(middle + range1, "上線", color.red)
+p2 = plot(middle - range1, "下線", color.green)
+fill(p1, p2, color.new(color.blue, 93), "通道")

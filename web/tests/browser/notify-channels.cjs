@@ -29,20 +29,43 @@ const siteToken = '7000001:' + 'Q'.repeat(35), ownToken = '7000002:' + 'Q'.repea
   try {
     await page.goto(base + '/__qa/enter')
     await page.locator('.topbar').waitFor()
+    // The menu's groups are closed at first; each click may open another.
+    const menu = async label => {
+      for (let i = 0; i < 6; i++) {
+        const group = page.locator('aside.sidebar [aria-expanded="false"]').first()
+        if (!await group.count()) break
+        await group.click().catch(() => {})
+      }
+      await page.locator('aside.sidebar').getByRole('button', exact(label)).first().click()
+    }
     const discord = await (await page.request.get(base + '/__qa/discord')).text()
-    await page.getByRole('button', exact('通知設定')).first().click()
+    await menu('通知設定')
     await page.getByRole('tab', exact('通知方式')).click()
     // 通知方式: a card for each way, saying whether it is set up.
     const cards = page.getByRole('tablist', {name: '通知方式'})
     await cards.getByRole('tab', exact('Telegram')).click()
     const panel = page.getByRole('region', {name: 'Telegram'})
-    const admin = panel.getByRole('group', {name: '網站機器人設定'})
+    // The site's bot is set in 通知管理 (user, 2026-12-26).
+    const bot = page.getByRole('region', {name: '網站機器人'})
+    const openBot = async () => {
+      await menu('通知管理')
+      await page.getByRole('tablist', {name: '通知管理'}).getByRole('tab', exact('網站機器人')).click()
+      await bot.waitFor()
+    }
+    const openTelegram = async () => {
+      await menu('通知設定')
+      await page.getByRole('tab', exact('通知方式')).click()
+      await cards.getByRole('tab', exact('Telegram')).click()
+      await panel.waitFor()
+    }
     const rows = panel.locator('li[data-channel]')
     const ownCard = panel.locator('.notify-option').filter({hasText: '用自己的機器人'})
-    await admin.waitFor()
+    await panel.waitFor()
+    assert.equal(await panel.getByLabel('機器人權杖').count(), 1)
     await page.waitForFunction(() => !document.querySelector('[role="tablist"][aria-label="通知方式"] .badge')?.textContent.includes('讀取中'))
     // A second run on the same fixture starts from nothing.
     const clear = async () => {
+      await page.locator('.notify-channels li[data-channel]').or(page.locator('.notify-channels').getByText(/還沒有加入/)).first().waitFor()
       for (let n = await page.locator('li[data-channel]').count(); n > 0; n--) {
         await page.locator('li[data-channel]').first().getByRole('button', exact('移除')).click()
         await page.getByRole('dialog').getByRole('button', exact('移除')).click()
@@ -54,24 +77,28 @@ const siteToken = '7000001:' + 'Q'.repeat(35), ownToken = '7000002:' + 'Q'.repea
     await page.getByRole('region', {name: 'Discord'}).waitFor()
     await clear()
     await cards.getByRole('tab', exact('Telegram')).click()
-    if (await admin.locator('button', {hasText: '移除機器人'}).count()) {
-      if (!await admin.evaluate(d => d.open)) await admin.locator('summary').click()
-      await admin.getByRole('button', exact('移除機器人')).click()
+    await openBot()
+    if (await bot.getByRole('button', exact('移除機器人')).count()) {
+      await bot.getByRole('button', exact('移除機器人')).click()
       await page.getByRole('dialog').getByRole('button', exact('移除')).click()
+      await bot.getByText('還沒有設定網站的機器人').waitFor()
     }
-    await panel.getByText(/網站的 Telegram 機器人尚未設定，請在下方設定/).waitFor()
+    await openTelegram()
+    await panel.getByText('網站的 Telegram 機器人尚未設定。').waitFor()
     assert.equal(await cards.getByRole('tab', exact('Telegram')).locator('.badge').innerText(), '尚未設定')
 
-    // The administrator sets the site's bot (its box open while there is none);
-    // a token of the wrong shape is caught first.
-    assert.equal(await admin.evaluate(d => d.open), true)
-    await admin.getByLabel('機器人權杖').fill('123:abc')
-    await admin.getByRole('button', exact('設定機器人')).click()
-    await panel.getByRole('alert').filter({hasText: /機器人權杖格式不對/}).waitFor()
-    await admin.getByLabel('機器人權杖').fill(siteToken)
-    await admin.getByRole('button', exact('設定機器人')).click()
+    // The way there from 通知方式; a token of the wrong shape is caught first.
+    await panel.getByRole('button', exact('前往通知管理設定')).click()
+    await bot.waitFor()
+    await bot.getByLabel('機器人權杖').fill('123:abc')
+    await bot.getByRole('button', exact('設定機器人')).click()
+    await bot.getByRole('alert').filter({hasText: /機器人權杖格式不對/}).waitFor()
+    await bot.getByLabel('機器人權杖').fill(siteToken)
+    await bot.getByRole('button', exact('設定機器人')).click()
     await toast(/網站機器人已設定為 @twstock_test_bot/)
-    assert.equal(await admin.getByLabel('機器人權杖').inputValue(), '')
+    await bot.getByText('目前使用 @twstock_test_bot').waitFor()
+    assert.equal(await bot.getByLabel('機器人權杖').inputValue(), '')
+    await openTelegram()
 
     // A member links a chat: the bot opens, 開始 is pressed, the chat is listed
     // and the card counts it.
@@ -151,10 +178,11 @@ const siteToken = '7000001:' + 'Q'.repeat(35), ownToken = '7000002:' + 'Q'.repea
     await discordRow.getByRole('button', exact('移除')).click()
     await page.getByRole('dialog').getByRole('button', exact('移除')).click()
     await discordPanel.getByText(/還沒有加入/).waitFor()
-    await cards.getByRole('tab', exact('Telegram')).click()
-    if (!await admin.evaluate(d => d.open)) await admin.locator('summary').click()
-    await admin.getByRole('button', exact('移除機器人')).click()
-    await page.getByRole('dialog').getByRole('button', exact('移除')).click()
+    await openBot()
+    await bot.getByRole('button', exact('移除機器人')).click()
+    await page.getByRole('dialog').filter({hasText: /有 \d+ 位會員透過它綁定/}).getByRole('button', exact('移除')).click()
+    await bot.getByText('還沒有設定網站的機器人').waitFor()
+    await openTelegram()
     await panel.getByText(/網站的 Telegram 機器人尚未設定/).waitFor()
     assert.deepEqual(errors, [])
     console.log(JSON.stringify({ok: true}))

@@ -7,7 +7,7 @@ export const navigationGroups: NavigationGroup[] = [
  {id:'afterhours',label:'盤後研究',items:[{id:'overview',icon:'grid',label:'盤後總覽'},{id:'market',icon:'chart',label:'市場篩選'},{id:'disposition',icon:'alert',label:'處置股'},{id:'research',icon:'chart',label:'個股研究'},{id:'watch',icon:'star',label:'自選股'},{id:'screeners',icon:'filter',label:'快速選股'},{id:'pine-notify',icon:'bell',label:'Pine 腳本通知'},{id:'notify',icon:'bell',label:'通知設定'},{id:'strategies',icon:'sliders',label:'策略研究'},{id:'backtests',icon:'chart',label:'回測結果'}]},
  // 參數設定：分析規則與指標門檻。Excel 分析規則每位會員都看得到；融資比例設定只給有規則管理權限的管理員。
  {id:'parameters',label:'參數設定',items:[{id:'rules',icon:'sliders',label:'Excel 分析規則'},{id:'margin-levels',icon:'sliders',label:'融資比例設定'}]},
- {id:'management',label:'管理與設定',items:[{id:'data',icon:'database',label:'資料中心'},{id:'members',icon:'users',label:'會員管理'},{id:'settings',icon:'settings',label:'設定'}]}
+ {id:'management',label:'管理與設定',items:[{id:'data',icon:'database',label:'資料中心'},{id:'members',icon:'users',label:'會員管理'},{id:'notify-admin',icon:'bell',label:'通知管理'},{id:'settings',icon:'settings',label:'設定'}]}
 ]
 
 type NavigationCapabilities = { manage_data?: boolean; manage_members?: boolean; manage_sources?: boolean; manage_rules?: boolean }
@@ -15,7 +15,7 @@ type NavigationCapabilities = { manage_data?: boolean; manage_members?: boolean;
 export function navigationForCapabilities(capabilities: NavigationCapabilities = {}, reminders = false): NavigationGroup[] {
  const groups = navigationGroups.map(group => ({ ...group, items: group.items
   .filter(item => (item.id !== 'data' || capabilities.manage_data)
-   && (item.id !== 'members' || capabilities.manage_members)
+   && (item.id !== 'members' && item.id !== 'notify-admin' || capabilities.manage_members)
    && (item.id !== 'settings' || capabilities.manage_sources)
    && (item.id !== 'margin-levels' || capabilities.manage_rules))
   .map(item => ({ ...item })) }))

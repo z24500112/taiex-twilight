@@ -1,0 +1,28 @@
+//@version=6
+indicator("急漲急跌留下的空隙", overlay = true, max_boxes_count = 100)
+minimum = input.float(0.5, "最小空隙（%）", minval = 0, step = 0.1)
+keep = input.int(10, "漲跌各保留幾個", minval = 1, maxval = 50)
+var ups = array.new<box>()
+var downs = array.new<box>()
+// 價格回來把空隙走完就移除，還沒走完的往右延伸。
+if ups.size() > 0
+    for i = ups.size() - 1 to 0
+        if low <= ups.get(i).get_bottom()
+            box.delete(ups.remove(i))
+        else
+            ups.get(i).set_right(bar_index)
+if downs.size() > 0
+    for i = downs.size() - 1 to 0
+        if high >= downs.get(i).get_top()
+            box.delete(downs.remove(i))
+        else
+            downs.get(i).set_right(bar_index)
+// 連續三根 K 線，第一根和第三根沒有重疊。
+if low > high[2] and close[1] > high[2] and (low - high[2]) / close * 100 >= minimum
+    ups.push(box.new(bar_index - 2, low, bar_index, high[2], border_color = na, bgcolor = color.new(color.red, 82)))
+    if ups.size() > keep
+        box.delete(ups.shift())
+if high < low[2] and close[1] < low[2] and (low[2] - high) / close * 100 >= minimum
+    downs.push(box.new(bar_index - 2, low[2], bar_index, high, border_color = na, bgcolor = color.new(color.green, 82)))
+    if downs.size() > keep
+        box.delete(downs.shift())

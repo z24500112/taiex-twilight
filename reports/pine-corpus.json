@@ -1,5 +1,5 @@
 {
-  "runtime_sha256": "96085b01030bc143513a92f552230ed68fc996105d7015472d4fa426bced0741",
+  "runtime_sha256": "08682c7d3f4a0e58e1270f5191ca0540ea7cd6073d3e3342059617073c64b4d9",
   "inputs": "96 synthetic daily bars. The v5 earnings-map example receives two synthetic EPS disclosures on bars 10 and 72. Old-source security requests and the five ATR examples use the listed secondary feeds.",
   "renderCalendarSHA256": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
   "oldSourceInputs": {
@@ -17,9 +17,9 @@
   "source": "https://github.com/be-thomas/OpenPineScript/tree/a796015632c9b1120fe55f285616adbb924f754e",
   "prepared": 797,
   "counts": {
-    "model": 697,
+    "model": 698,
     "fixture-data": 84,
-    "diagnostic": 34
+    "diagnostic": 33
   },
   "documentedDiagnostics": {
     "expected": 13,
@@ -21215,10 +21215,9 @@
       "reference": "https://www.tradingview.com/pine-script-docs/v5/language/loops/",
       "suite": "documentation",
       "prepared": true,
-      "rendered": false,
+      "rendered": true,
       "warnings": 0,
-      "status": "diagnostic",
-      "message": "Undeclared identifier \"tempString\"",
+      "status": "model",
       "source_sha256": "e54f0b92c0378076c8557a675926e66d3d90d71b64d31876c7e3dd7872915232",
       "spellings": [
         "%",

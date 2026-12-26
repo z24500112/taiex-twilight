@@ -1,0 +1,13 @@
+//@version=6
+strategy("突破前高策略", overlay = true, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, initial_capital = 1000000, commission_type = strategy.commission.percent, commission_value = 0.2925)
+// 手續費與證交稅合計約 0.585%，買賣各算一半。只做多，不放空。
+entryLength = input.int(20, "突破幾根的最高價買進", minval = 1)
+exitLength = input.int(10, "跌破幾根的最低價賣出", minval = 1)
+upper = ta.highest(high, entryLength)[1]
+lower = ta.lowest(low, exitLength)[1]
+if close > upper
+    strategy.entry("買進", strategy.long)
+if close < lower
+    strategy.close("買進", comment = "跌破前低")
+plot(upper, "買進價位", color.red)
+plot(lower, "賣出價位", color.green)

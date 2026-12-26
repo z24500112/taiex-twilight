@@ -1,0 +1,39 @@
+//@version=6
+indicator("成交量分布", overlay = true, max_boxes_count = 100, max_bars_back = 500)
+lookback = input.int(120, "統計最近幾根", minval = 10, maxval = 500)
+rows = input.int(24, "分成幾個價位", minval = 5, maxval = 50)
+width = input.int(30, "圖形寬度（根）", minval = 5, maxval = 100)
+var boxes = array.new<box>()
+var line heavy = na
+var label note = na
+if barstate.islast
+    while boxes.size() > 0
+        box.delete(boxes.pop())
+    line.delete(heavy)
+    label.delete(note)
+    n = math.min(lookback, bar_index + 1)
+    top = high
+    bottom = low
+    for i = 0 to n - 1
+        top := math.max(top, high[i])
+        bottom := math.min(bottom, low[i])
+    step = (top - bottom) / rows
+    if step > 0
+        // 每根 K 線的成交量，平均分給它經過的價位。
+        volumes = array.new<float>(rows, 0.0)
+        for i = 0 to n - 1
+            first = math.min(rows - 1, int((low[i] - bottom) / step))
+            last = math.min(rows - 1, int((high[i] - bottom) / step))
+            share = nz(volume[i]) / (last - first + 1)
+            for r = first to last
+                volumes.set(r, volumes.get(r) + share)
+        most = volumes.max()
+        busiest = volumes.indexof(most)
+        for r = 0 to rows - 1
+            low1 = bottom + step * r
+            size1 = most > 0 ? int(volumes.get(r) / most * width) : 0
+            shade = r == busiest ? color.orange : low1 + step / 2 > close ? color.green : color.red
+            boxes.push(box.new(bar_index - size1, low1 + step, bar_index, low1, border_color = color.new(shade, 60), bgcolor = color.new(shade, 72)))
+        price = bottom + step * (busiest + 0.5)
+        heavy := line.new(bar_index - n + 1, price, bar_index, price, color = color.orange, style = line.style_dashed)
+        note := label.new(bar_index - width, price, "最多人成交 " + str.tostring(price, format.mintick), style = label.style_label_right, color = color.orange, textcolor = color.white, size = size.small)

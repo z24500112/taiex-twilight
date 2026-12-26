@@ -1,0 +1,11 @@
+//@version=6
+indicator("乖離率", format = format.percent, precision = 2)
+length = input.int(20, "均線期數", minval = 1)
+high1 = input.float(10.0, "正乖離過大（%）", step = 1)
+low1 = input.float(-10.0, "負乖離過大（%）", step = 1)
+average = ta.sma(close, length)
+bias = (close - average) / average * 100
+plot(bias, "乖離率", bias >= 0 ? color.red : color.green, 1, plot.style_columns)
+hline(0, "均線", color.gray)
+hline(high1, "正乖離過大", color.red)
+hline(low1, "負乖離過大", color.green)

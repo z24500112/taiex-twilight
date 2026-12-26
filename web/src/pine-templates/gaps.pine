@@ -1,0 +1,28 @@
+//@version=6
+indicator("跳空缺口", overlay = true, max_boxes_count = 100)
+minimum = input.float(0.5, "最小缺口（%）", minval = 0, step = 0.1)
+keep = input.int(20, "最多保留幾個未回補的缺口", minval = 1, maxval = 100)
+var gaps = array.new<box>()
+// 價格走進缺口就縮小，整個補完就移除。
+if gaps.size() > 0
+    for i = gaps.size() - 1 to 0
+        gap = gaps.get(i)
+        top = gap.get_top()
+        bottom = gap.get_bottom()
+        if low <= bottom and high >= top
+            box.delete(gap)
+            gaps.remove(i)
+        else
+            gap.set_right(bar_index)
+            if low < top and low > bottom
+                gap.set_top(low)
+            if high > bottom and high < top
+                gap.set_bottom(high)
+up = low > high[1] and (low - high[1]) / high[1] * 100 >= minimum
+down = high < low[1] and (low[1] - high) / low[1] * 100 >= minimum
+if up
+    gaps.push(box.new(bar_index - 1, low, bar_index, high[1], border_color = color.new(color.red, 50), bgcolor = color.new(color.red, 80)))
+if down
+    gaps.push(box.new(bar_index - 1, low[1], bar_index, high, border_color = color.new(color.green, 50), bgcolor = color.new(color.green, 80)))
+if gaps.size() > keep
+    box.delete(gaps.shift())

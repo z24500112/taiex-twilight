@@ -1,0 +1,24 @@
+//@version=6
+indicator("線性迴歸通道", overlay = true)
+length = input.int(100, "期數", minval = 2)
+width = input.float(2.0, "通道寬度（標準差）", minval = 0.1, step = 0.1)
+// 用最近一段收盤價求出最貼近的直線，上下各加減標準差。
+last = ta.linreg(close, length, 0)
+first = ta.linreg(close, length, length - 1)
+slope = (last - first) / (length - 1)
+squares = 0.0
+if barstate.islast and bar_index >= length - 1
+    for i = 0 to length - 1
+        squares += math.pow(close[i] - (last - slope * i), 2)
+deviation = math.sqrt(squares / length) * width
+var line upper = na
+var line center = na
+var line lower = na
+if barstate.islast and bar_index >= length - 1
+    left = bar_index - length + 1
+    line.delete(upper)
+    line.delete(center)
+    line.delete(lower)
+    upper := line.new(left, first + deviation, bar_index, last + deviation, extend = extend.right, color = color.red)
+    center := line.new(left, first, bar_index, last, extend = extend.right, color = color.gray, style = line.style_dashed)
+    lower := line.new(left, first - deviation, bar_index, last - deviation, extend = extend.right, color = color.green)

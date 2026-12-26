@@ -179,6 +179,8 @@ The 盤中價 group (`intraday_price`, `intraday_change`, `intraday_high`, `intr
 
 `POST /screening-runs` with `intraday: true` (no dates) screens today on the live quotes: a trading day from 09:00 until the day's official prices are in, with a quote under 90 s old during the session, and a condition reading a 盤中價 field. The worker reads `realtime_quotes` once and keeps their time as the run's `data_time`. `latest` is the quote (after the close, its volume is the 13:30 sample's); an earlier time reads the 10-second samples (`sampled_minutes`), whose high and low may miss a moment's extreme; a time not yet reached is unknown. A refinement of a live run is live too, on its day only. A 快速選股 template that reads them cannot be a strategy's pool.
 
+A condition `{"op":"pine_text","text":{"script":<sha256>,"name":…,"match":"any|all|none|drawn","phrases":[…]}}` looks through what a Pine v6 indicator writes on the day's candle (快速選股 only, one day a run). `POST /screening-scripts` with `script_id` or `source` keeps the script and answers with its hash; `GET /screening-scripts/{hash}` has the phrases it can draw (`analysis`) and the lines it wrote on the latest day calculated (`seen`), never its source. A result's `texts` hold every line and the phrases found. See `docs/pine-notify-engine.md`.
+
 Known unit gap: the official minutes of 00636K, 00657K, 00668K and 00687C report ten times the daily volume, so their `intraday_volume_lots` reads ten times too high; their ratio, prices and high/low agree.
 
 ## Daily chip conditions (research-v2-chip-capital)

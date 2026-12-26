@@ -30,7 +30,11 @@ type Arrival struct {
 // of the readiness list. The weekly 大戶持股 and what counts from its
 // announcement (財報, 營收) are not waited for: a run reads the newest there is.
 func WaitedSources(d ScreenDefinition) []string {
-	return waitedSources(NeededFields(d.Research()))
+	sources := waitedSources(NeededFields(d.Research()))
+	if len(d.TextScripts()) > 0 {
+		sources = append(sources, sessionSource)
+	}
+	return sources
 }
 
 func waitedSources(fields map[string]bool) []string {
@@ -105,6 +109,10 @@ func (r Releases) Ended(id string) bool {
 // SourceArrival says whether a source is all in on day.
 func SourceArrival(ctx context.Context, s *store.Store, id, day string, releases Releases) (Arrival, error) {
 	source, ok := readinessSourceByID(id)
+	if id == sessionSource {
+		settled, err := minutesSettled(ctx, s, day, time.Now())
+		return Arrival{ID: id, Name: source.Name, Done: settled && releases.Ended(id)}, err
+	}
 	if !ok || source.count == "" {
 		return Arrival{}, fmt.Errorf("unknown source %q", id)
 	}

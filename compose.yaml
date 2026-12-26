@@ -173,7 +173,7 @@ services:
     environment:
       <<: *app_environment
       PINE_NOTIFY_PARALLEL: ${PINE_NOTIFY_PARALLEL:-4}
-      GOMEMLIMIT: 512MiB
+      GOMEMLIMIT: 1536MiB
     mem_limit: ${PINE_NOTIFY_MEMORY:-6g}
     volumes:
       - app_secrets:/var/lib/twstock

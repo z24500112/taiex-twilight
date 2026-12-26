@@ -1,0 +1,9 @@
+//@version=6
+indicator("每股盈餘", precision = 2)
+quarter = request.financial(syminfo.tickerid, "EARNINGS_PER_SHARE_BASIC", "FQ", ignore_invalid_symbol = true)
+year = request.financial(syminfo.tickerid, "EARNINGS_PER_SHARE_BASIC", "TTM", ignore_invalid_symbol = true)
+plot(quarter, "單季每股盈餘", quarter >= 0 ? color.new(color.red, 40) : color.new(color.green, 40), style = plot.style_columns)
+plot(year, "近四季合計", color.orange, 2, plot.style_stepline)
+hline(0, "損益兩平", color.gray)
+if barstate.islast and na(quarter)
+    label.new(bar_index, 0, "沒有每股盈餘資料", style = label.style_label_down, color = color.gray, textcolor = color.white)

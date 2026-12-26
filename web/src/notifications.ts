@@ -17,10 +17,10 @@ export type NotifyDelivery = {id:number;rule_id:number|null;rule_name:string;dat
   count:number;sent:number;failed:number;created_at:string;read_at?:string|null;symbols?:NotifyHit[];task?:NotifyTask|null
   results?:{subscription?:number;channel?:number;kind?:NotifyKind;label:string;status?:number;ok:boolean;error?:string;file?:boolean;file_error?:string}[]}
 export type NotifyDevice = {id:number;endpoint:string;label:string;created_at:string;updated_at:string;last_success_at:string|null
-  failures:number;last_error:string;disabled_at:string|null}
+  failures:number;last_error:string;disabled_at:string|null;stopped?:boolean}
 /** A Telegram chat (through the site's bot or the member's own) or a Discord webhook. */
 export type NotifyChannel = {id:number;kind:'telegram'|'discord';via:''|'site'|'own';label:string;hint:string;created_at:string
-  last_success_at:string|null;failures:number;last_error:string;disabled_at:string|null}
+  last_success_at:string|null;failures:number;last_error:string;disabled_at:string|null;stopped?:boolean}
 export type ChannelList = {items:NotifyChannel[];limit:number;site_bot:{available:boolean;username?:string};link_minutes:number;list_max:number}
 
 // 任務通知 (user, 2026-12-23): the member's own tasks, told about when they
@@ -50,11 +50,14 @@ export const taskAction = (t:NotifyTask) => t.kind==='disposition'?'看名單':t
 export const taskExcel = (t:NotifyTask) => t.kind==='screening'&&t.run&&!t.failed&&!t.stage?`/api/v1/screening-runs/${t.run}/export?format=xlsx&status=matched&scope=range`
   :t.kind==='pine_notify'&&t.run&&!t.failed&&!t.stage?`/api/v1/pine-notify/runs/${t.run}/export`:''
 /** What a delivery is about, for the lists: a rule, a finished task or a test. */
+const testNames=['測試通知','管理員測試通知']
 export function deliverySource(d:Pick<NotifyDelivery,'rule_id'|'rule_name'|'task'>):string {
   if (d.task?.kind==='disposition') return '處置股推論'
   if (d.task?.kind==='reminder') return '個股提醒'
   if (d.task?.stage) return d.task.stage==='skipped'?'自動選股沒有執行':(d.task.screener?'自動選股':taskLabel(d.task.kind))+'開始'
-  return d.task?`${taskLabel(d.task.kind)}${d.task.failed?'沒有完成':'完成'}`:d.rule_id?`規則「${d.rule_name}」`:'測試通知'
+  if (d.task) return `${taskLabel(d.task.kind)}${d.task.failed?'沒有完成':'完成'}`
+  // A rule that was deleted leaves its name.
+  return d.rule_id||d.rule_name&&!testNames.includes(d.rule_name)?`規則「${d.rule_name}」`:d.rule_name||testNames[0]
 }
 
 export const kinds:NotifyKind[] = ['browser','telegram','discord']
@@ -220,6 +223,7 @@ export function browserLabel(agent:string):string {
 }
 /** A browser's state in the list. */
 export function deviceState(d:NotifyDevice):string {
+  if (d.stopped) return '管理員已停用'
   if (d.disabled_at) return d.last_error ? `已停用：${d.last_error}` : '已停用'
   if (d.failures) return `最近 ${d.failures} 次送出失敗：${d.last_error}`
   return d.last_success_at ? '正常' : '尚未送過'

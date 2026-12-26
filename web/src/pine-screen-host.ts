@@ -35,7 +35,7 @@ import {footprintSource} from './pine-footprints.ts'
 import type {SessionDate} from './pine-periods.ts'
 import {lastBarLabels,type LastLabel} from './pine-last-labels.ts'
 import {serverRuntime} from './pine-server-runtime.ts'
-import {rustEngine,type EngineWorker} from './pine-rust-engine.ts'
+import {barColumns,rustEngines,type EngineWorker,type RustProcess} from './pine-rust-engine.ts'
 import type {MarkerAnalysis} from './pine-markers.ts'
 
 type Analyze = {kind:'analyze';id:number;source:string}
@@ -58,6 +58,8 @@ export type ScreenResult = {kind:'result';id:number;ms:number;error?:string;tick
 const runLimit = 120_000
 const limitOf = (job:Run) => job.limit ? Math.min(Math.max(job.limit,10),900)*1000 : runLimit
 const rust = process.argv[2] || undefined
+// The process of the stock before, with the script it compiled.
+const engines = rust ? rustEngines(rust) : undefined
 const engine = rust ? '' : readFileSync(join(__dirname,'pine-runtime.js'),'utf8')
 // The server's engine keeps no history for variables a script never reads
 // back (src/pine-server-runtime.ts); as it is when that cannot be applied.
@@ -97,7 +99,8 @@ async function screen(job:Run): Promise<ScreenResult> {
   const started = performance.now(), scope = new AbortController()
   // One stock's run reads each path once. A script requesting one timeframe
   // with different windows reads the same source pages (a 91-day page of
-  // one-minute candles is about 5 MB); each reader gets its own copy.
+  // one-minute candles is about 5 MB); each reader gets its own copy, but of
+  // those candles, of which every reader makes bars of its own (pine-data.ts).
   const pages = new Map<string,Promise<unknown>>()
   const once: PineRead = <T>(path:string, options?:RequestInit) => {
     let page = pages.get(path)
@@ -106,10 +109,10 @@ async function screen(job:Run): Promise<ScreenResult> {
       pages.set(path, page = pending)
       pending.catch(() => { if (pages.get(path) === pending) pages.delete(path) })
     }
-    return page.then(value => structuredClone(value) as T)
+    return page.then(value => (path.startsWith('/realtime/candles/') ? value : structuredClone(value)) as T)
   }
   const feed = createPineFeed(job.date, once, scope.signal)
-  let worker: EngineWorker | undefined
+  let worker: EngineWorker | undefined, reusable = false, answered = false
   try {
     const info = indexSymbolInfo(job.symbol) ?? await feed.lookupSymbolInfo(job.symbol)
     let bars = await feed.load!({symbol:job.symbol,timeframe:job.timeframe,bars:job.bars} as never)
@@ -127,7 +130,7 @@ async function screen(job:Run): Promise<ScreenResult> {
     const symbolInfo = (feed.symbolInfo?.({symbol:job.symbol} as never) ?? info) as SymbolInfo
     const ticker = typeof symbolInfo.tickerid==='string' ? symbolInfo.tickerid : job.symbol
     const footprints = footprintSource(job.date, feed, once, scope.signal)
-    const live: EngineWorker = rust ? rustEngine(rust) : new Worker(shim+clock(job.now)+runtime,{eval:true})
+    const live: EngineWorker = engines ? engines.take() : new Worker(shim+clock(job.now)+runtime,{eval:true})
     worker = live
     let call = 0
     const replies = new Map<number,(value:any,error?:string)=>void>()
@@ -143,7 +146,7 @@ async function screen(job:Run): Promise<ScreenResult> {
       live.on('message',message => {
         switch (message.kind) {
           case 'model': model = message.value; break
-          case 'done': resolve({model}); break
+          case 'done': reusable = message.reusable === true; resolve({model}); break
           case 'error': case 'fatal': reject(Error(message.message)); break
           case 'reply': replies.get(message.id)?.(message.value,message.error); replies.delete(message.id); break
           case 'read': {
@@ -152,7 +155,10 @@ async function screen(job:Run): Promise<ScreenResult> {
               switch (message.resource) {
                 case 'calendar': return (await once<{items:SessionDate[]}>('/pine-calendar?from='+a+'-01-01&to='+a+'-12-31',{signal:scope.signal})).items
                 case 'library': return (await read<{source:string}>('/pine-libraries/'+[a,b,String(c)].map(encodeURIComponent).join('/'),{signal:scope.signal})).source
-                case 'bars': return requested(a,b,await feed.loadRange!({symbol:a,timeframe:b},c))
+                case 'bars': {
+                  const rows = requested(a,b,await feed.loadRange!({symbol:a,timeframe:b},c))
+                  return engines ? barColumns(rows as never) : rows
+                }
                 case 'events': return loadPineEventDataset(a,b,c,d,job.date,once,scope.signal,a==='forecast'?job.now??Date.now():undefined)
                 case 'symbol': return indexSymbolInfo(a) ?? feed.lookupSymbolInfo(a)
                 case 'footprints': return footprints(a,b,c)
@@ -168,7 +174,7 @@ async function screen(job:Run): Promise<ScreenResult> {
       })
     })
     live.postMessage({kind:'execute',source:job.source,instanceId:'screener',request:{
-      mode:'static',bars,market:{symbol:ticker,timeframe:job.timeframe,symbolInfo},props:{},
+      mode:'static',bars:engines ? barColumns(bars as never) : bars,market:{symbol:ticker,timeframe:job.timeframe,symbolInfo},props:{},
       inputs:job.inputs??{},requestLimit:job.requestLimit??40,...(rust&&job.now!==undefined?{now:job.now}:{})}})
     let timer: ReturnType<typeof setTimeout> | undefined
     const {model} = await Promise.race([calculated,new Promise<never>((_,reject)=>{
@@ -177,6 +183,7 @@ async function screen(job:Run): Promise<ScreenResult> {
     if (!model) throw Error('腳本沒有輸出')
     const view = await ask<{plots:{id:string;title:string;screener:boolean}[];alerts:{title:string;bar:number;value:boolean;previous?:boolean}[]}>({kind:'screener'})
     const context = await ask<{plots?:Record<string,{time:number;value:unknown}[]>}>({kind:'context',select:['plots']})
+    answered = true
     const last = bars.at(-1)!.time, before = bars.at(-2)?.time
     const titles = new Map<string,number>()
     for (const plot of view.plots) titles.set(plot.title,(titles.get(plot.title)??0)+1)
@@ -202,7 +209,8 @@ async function screen(job:Run): Promise<ScreenResult> {
   } finally {
     scope.abort()
     feed.destroy?.()
-    void worker?.terminate()
+    if (engines && worker) engines.give(worker as RustProcess,reusable && answered)
+    else void worker?.terminate()
     for (const [id,slot] of reads) {reads.delete(id);slot.reject(Error('已停止'))}
   }
 }

@@ -1,0 +1,11 @@
+//@version=6
+indicator("布林通道", overlay = true)
+length = input.int(20, "期數", minval = 1)
+multiplier = input.float(2.0, "標準差倍數", minval = 0.1, step = 0.1)
+[middle, upper, lower] = ta.bb(close, length, multiplier)
+plot(middle, "中軌", color.orange)
+p1 = plot(upper, "上軌", color.red)
+p2 = plot(lower, "下軌", color.green)
+fill(p1, p2, color.new(color.blue, 93), "通道")
+alertcondition(ta.crossover(close, upper), "突破上軌", "收盤價突破布林上軌")
+alertcondition(ta.crossunder(close, lower), "跌破下軌", "收盤價跌破布林下軌")
