@@ -234,6 +234,20 @@ func (s *Server) realtimeQuotes(w http.ResponseWriter, r *http.Request) {
 	write(w, 200, map[string]any{"items": items, "date": date, "excluded_count": excluded, "server_time": now, "volume_unit": "shares", "change_rate_unit": "percentage_points"})
 }
 
+// candleDateSQL finds the last day with minutes up to a date, and the first of
+// all, from the ends of the index: a stock has years of them, and a script
+// asks for every ninety days it reads. The samples only count on days without
+// an official file, and only those outside the official days can move an end.
+const candleDateSQL = `WITH official AS MATERIALIZED (SELECT
+ (SELECT m.date FROM official_minutes m WHERE m.symbol=$1 AND m.date<=$2::date AND ($3 OR m.session='regular') AND m.close>0 ORDER BY m.date DESC LIMIT 1) AS last,
+ (SELECT m.date FROM official_minutes m WHERE m.symbol=$1 AND ($3 OR m.session='regular') AND m.close>0 ORDER BY m.date LIMIT 1) AS first)
+ SELECT GREATEST(o.last,(SELECT m.date FROM sampled_minutes m WHERE m.symbol=$1 AND m.date<=$2::date AND m.date>COALESCE(o.last,'-infinity')
+  AND ($3 OR m.session='regular') AND m.close>0 AND NOT m.missing
+  AND NOT EXISTS(SELECT 1 FROM official_minute_days d WHERE d.symbol=m.symbol AND d.date=m.date) ORDER BY m.date DESC LIMIT 1))::text,
+ LEAST(o.first,(SELECT m.date FROM sampled_minutes m WHERE m.symbol=$1 AND m.date<COALESCE(o.first,'infinity')
+  AND ($3 OR m.session='regular') AND m.close>0 AND NOT m.missing
+  AND NOT EXISTS(SELECT 1 FROM official_minute_days d WHERE d.symbol=m.symbol AND d.date=m.date) ORDER BY m.date LIMIT 1))::text FROM official o`
+
 // Resolve the requested trading date using the same official-day precedence as the chart.
 func (s *Server) candleDate(w http.ResponseWriter, r *http.Request) {
 	date := r.URL.Query().Get("date")
@@ -242,11 +256,7 @@ func (s *Server) candleDate(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var resolved, first *string
-	err := s.S.DB.QueryRow(r.Context(), `WITH days AS (
-      SELECT date FROM official_minutes WHERE symbol=$1 AND ($3 OR session='regular') AND close>0
-      UNION ALL SELECT m.date FROM sampled_minutes m WHERE symbol=$1 AND ($3 OR session='regular') AND close>0 AND NOT missing
-        AND NOT EXISTS (SELECT 1 FROM official_minute_days d WHERE d.symbol=m.symbol AND d.date=m.date)
-    ) SELECT (max(date) FILTER(WHERE date<=$2::date))::text,min(date)::text FROM days`,
+	err := s.S.DB.QueryRow(r.Context(), candleDateSQL,
 		r.PathValue("symbol"), date, r.URL.Query().Get("afterhours") == "true").Scan(&resolved, &first)
 	if err != nil {
 		s.dbError(w, err)
