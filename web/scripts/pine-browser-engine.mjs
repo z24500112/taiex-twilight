@@ -18,11 +18,11 @@ export function browserEngineProblem(report,{engine,worker,runtime}) {
   for (const [name,hash] of [['engine_sha256',engine],['worker_sha256',worker],['runtime_sha256',runtime]])
     if (report?.[name] !== hash) return name+' 不是這次建置的檔案'
   const runs = Array.isArray(report.runs) ? report.runs : []
-  for (const part of ['1D, inputs changed','1D, last bar forming','60, last bar forming'])
+  for (const part of ['1D, inputs changed','1D, last bar forming','60, last bar forming','1D, going on'])
     if (!runs.some(run => String(run.name).startsWith(part))) return '缺少「'+part+'」的對照'
   for (const run of runs) {
-    const {name,scripts,same,both_failed:failed,fell_back:fell,clock,different} = run
-    if (![scripts,same,failed].every(Number.isInteger) || ![fell,clock,different].every(Array.isArray) || !/^[a-f0-9]{64}$/.test(run.corpus_sha256))
+    const {name,scripts,same,both_failed:failed,fell_back:fell,clock,once,different} = run
+    if (![scripts,same,failed].every(Number.isInteger) || ![fell,clock,once,different].every(Array.isArray) || !/^[a-f0-9]{64}$/.test(run.corpus_sha256))
       return name+' 的內容不完整'
     if (scripts < leastScripts) return name+' 只有 '+scripts+' 支腳本'
     // A script came out the same (or failed with the same words in both), read
@@ -35,6 +35,9 @@ export function browserEngineProblem(report,{engine,worker,runtime}) {
     if (unexplained.length) return name+' 有 '+unexplained.length+' 支結果不同 · '+unexplained.slice(0,5).map(d => d.script).join('、')
     if (different.length > scripts*0.02) return name+' 的已知不同太多（'+different.length+' 支）'
     if (clock.length > 10) return name+' 有 '+clock.length+' 支因為讀取時刻而沒有比到'
+    // A busy machine stops a loop now and then; an engine that is not sure of
+    // itself would do so with many.
+    if (once.length > 5) return name+' 有 '+once.length+' 支要重試才相同'
     // What falls back is right but slow: many of them mean a broken build.
     if (fell.length > scripts*0.02) return name+' 有 '+fell.length+' 支改用原本的引擎'
   }
