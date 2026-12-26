@@ -12,6 +12,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"twstock/internal/mailer"
 	"twstock/internal/pinescreen"
+	"twstock/internal/realtime"
 	"twstock/internal/research"
 	"twstock/internal/store"
 )
@@ -385,6 +386,7 @@ func calculate(ctx context.Context, runner Runner, run Run, target Target, read 
 		out.failure = "查無此股票"
 		return out
 	}
+	ctx = realtime.WithPages(ctx)
 	job := pinescreen.Job{Source: run.Source, Symbol: target.Symbol, Timeframe: Timeframe, Date: run.Date, Bars: run.Bars, Labels: true, Limit: StockSeconds}
 	result, err := runner.Run(ctx, job, read)
 	if err != nil && ctx.Err() == nil {

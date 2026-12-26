@@ -14,6 +14,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 	"twstock/internal/pinescreen"
+	"twstock/internal/realtime"
 )
 
 // One script on one stock's day gives everybody the same texts, so it is
@@ -111,6 +112,7 @@ func (r *recorded) reader(read pinescreen.Reader) pinescreen.Reader {
 // texts calculated before, where they still hold, or a calculation that is
 // kept for the next who asks.
 func (w *Worker) calculate(ctx context.Context, runner Runner, run Run, target Target, read pinescreen.Reader) outcome {
+	ctx = realtime.WithPages(ctx)
 	engine := ""
 	if w.Engines != nil {
 		engine = w.Engines(ctx)
