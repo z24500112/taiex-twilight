@@ -44,7 +44,7 @@ fn error(body: &str, n: usize) -> String {
     let source = format!("//@version=6\nindicator(\"T\")\n{body}\n");
     let program = compile(&source).unwrap_or_else(|e| panic!("{e}"));
     let mut vm = Vm::new(&program, BarData::new(bars(n)));
-    vm.run().unwrap_err().message
+    vm.run().unwrap_err().message.clone()
 }
 
 /// Numbers, NaN as `f64::NAN` (compared by `same`).

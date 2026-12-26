@@ -70,7 +70,11 @@ fn only_what_the_script_reaches_is_linked() {
         "g = close * 2\nother = open\nh(float x) => x + g\nexport f(float x) => h(x)\nexport unused() => other",
     )]);
     let body = "import U/A/1 as a\ng = 3\nplot(a.f(close) + g)";
-    let program = compile_with(&source(body), Options::default(), &shelf).expect("a program");
+    let options = Options {
+        short: false,
+        ..Options::default()
+    };
+    let program = compile_with(&source(body), options, &shelf).expect("a program");
     let dump = program.dump();
     assert!(dump.contains("U$A$1$g"), "{dump}");
     assert!(

@@ -391,7 +391,7 @@ impl Captured {
             None => self.columns[0].get(idx),
             Some(_) => {
                 let items: Vec<Value> = self.columns.iter().map(|c| c.get(idx)).collect();
-                Value::Tuple(Rc::from(items))
+                Value::tuple(items)
             }
         }
     }
@@ -421,15 +421,12 @@ mod tests {
     #[test]
     fn tuples_and_other_values() {
         let mut c = Captured::new(Some(2), 3);
-        let pair = |a: Value, b: Value| Value::Tuple(Rc::from(vec![a, b]));
+        let pair = |a: Value, b: Value| Value::tuple(vec![a, b]);
         c.write(0, &pair(Value::Num(1.0), Value::Num(2.0)))
             .expect("written");
         c.write(1, &Value::NA).expect("written");
-        c.write(
-            2,
-            &Value::Tuple(Rc::from(vec![pair(Value::Num(3.0), Value::Undef)])),
-        )
-        .expect("written");
+        c.write(2, &Value::tuple(vec![pair(Value::Num(3.0), Value::Undef)]))
+            .expect("written");
         let Value::Tuple(last) = c.get(2) else {
             panic!("a tuple")
         };

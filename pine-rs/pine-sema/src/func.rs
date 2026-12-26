@@ -681,6 +681,7 @@ impl Lowering {
             captures: cx.captures,
             body,
             ta_states: self.funcs.ta_states[func as usize],
+            calls: Default::default(),
             marked: declared.marked(),
         });
         let spec = Spec { func, ty, tuple };

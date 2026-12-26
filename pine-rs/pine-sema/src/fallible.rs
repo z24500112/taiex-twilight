@@ -428,6 +428,9 @@ impl<'p> Facts<'p> {
             Expr::RecordRead { temp, offset, .. } => self.history(&self.temp(*temp), offset),
             Expr::Record { value, offset, .. } => self.history(&self.value(value), offset),
             Expr::Leftover => Abs::of(UNDEF),
+            Expr::Now(_) | Expr::Back { .. } | Expr::Price { .. } | Expr::Two { .. } => {
+                unreachable!("made behind every analysis")
+            }
             Expr::BarState(_) | Expr::Native { .. } => Abs::of(BOOL),
             // A field the symbol does not have is `undefined`.
             Expr::Env(i) => match pine_std::environment::ty(&self.program.env[*i as usize]) {
@@ -699,6 +702,11 @@ impl<'p> Facts<'p> {
             Some(a) => self.argument(a).numbers(),
         };
         let whole = |n: &f64| n.fract() == 0.0 && (1.0..=5000.0).contains(n);
+        if name == "ta.supertrend"
+            && !constants(0).is_some_and(|n| !n.is_empty() && n.iter().all(|n| *n > 0.0))
+        {
+            return false;
+        }
         lengths
             .iter()
             .all(|i| constants(*i).is_some_and(|n| n.iter().all(whole)))
@@ -754,6 +762,25 @@ const SAFE_TA: &[(&str, &[usize], &[usize])] = &[
     ("math.sum", &[1], &[]),
     ("ta.max", &[], &[]),
     ("ta.min", &[], &[]),
+    // Of these the ones that fail at all do so for a length that is no whole
+    // number from 1 on, or one longer than any here (`pine-std/src/ta.rs`).
+    ("ta.percentrank", &[1], &[]),
+    ("ta.percentile_linear_interpolation", &[1], &[2]),
+    ("ta.percentile_nearest_rank", &[1], &[2]),
+    ("ta.mode", &[1], &[]),
+    ("ta.rci", &[1], &[]),
+    ("ta.cog", &[1], &[]),
+    ("ta.cmo", &[1], &[]),
+    ("ta.tsi", &[1, 2], &[]),
+    ("ta.hma", &[1], &[]),
+    ("ta.alma", &[1], &[2, 3]),
+    ("ta.dmi", &[0, 1], &[]),
+    ("ta.sar", &[], &[0, 1, 2]),
+    ("ta.pivothigh", &[1, 2], &[]),
+    ("ta.pivotlow", &[1, 2], &[]),
+    ("ta.valuewhen", &[], &[2]),
+    // And for a factor that is not above 0 ([`Facts::safe_ta`]).
+    ("ta.supertrend", &[1], &[0]),
 ];
 
 /// `input.*()`: the default, as the notification service runs a script.

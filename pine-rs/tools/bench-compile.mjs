@@ -96,7 +96,7 @@ async function main() {
   const m = market({from: '2025-12-01', to: '2026-02-11', noise: 5}), everything = answers(m), chart = m.chart('1D').slice(-3), now = Date.parse('2026-02-11T18:00:00+08:00')
   const engines = hosts.map(host => new Oracle({engine: 'rust', rustHost: host, raw: true, timing: true, now}))
   const median = v => [...v].sort((a, b) => a - b)[v.length >> 1]
-  let slow = false
+  let slow = false, texts = 0
   for (const shape of option('--shapes', 'plain,drawings,loops,library').split(',')) {
     const source = of(shape), taken = hosts.map(() => [])
     // Three bars of each timeframe: the run is not what is measured.
@@ -108,7 +108,8 @@ async function main() {
     // One run ahead; then the executables in turn, every other time backwards.
     for (let run = 0; run <= runs; run++) for (const i of run % 2 ? hosts.keys() : [...hosts.keys()].reverse()) {
       if (refused.has(i)) continue
-      const r = await engines[i].run(source, chart, m.at('1D'), {answer, timeout: 600_000})
+      // Another text every time: the host keeps the program of the last one.
+      const r = await engines[i].run(`${source}\n// ${++texts}\n`, chart, m.at('1D'), {answer, timeout: 600_000})
       if (r.error) refused.set(i, r.error)
       else if (run) taken[i].push(r.timing.compile / 1000)
     }

@@ -1,0 +1,3836 @@
+// 同樣的呼叫 函式 average
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) => ta.sma(x, 5)
+a = F(close)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 同樣的呼叫 函式 averages
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) => ta.ema(x, 4) - ta.rma(x, len) + ta.rsi(x, 3)
+a = F(close)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 同樣的呼叫 函式 counter
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+a = F(close)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 同樣的呼叫 函式 first
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var float n = x
+    n + x
+a = F(close)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 同樣的呼叫 函式 past
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    y = x * 2
+    nz(y[1]) + nz(x[2]) + nz(ta.change(y))
+a = F(close)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 同樣的呼叫 函式 computed
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) => nz(x[bar_index % 4]) + nz(close[bar_index % 3])
+a = F(close)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 同樣的呼叫 函式 bars
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) => (barstate.isfirst ? 1 : barstate.islast ? 2 : barstate.isconfirmed ? 3 : 4) + bar_index + x
+a = F(close)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 同樣的呼叫 函式 times
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) => nz(ta.change(time("D"))) / 86400000 + hour + x
+a = F(close)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 同樣的呼叫 函式 series
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) => nz(w[1]) + x
+a = F(close)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 同樣的呼叫 函式 variable
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) => count + nz(count[1]) + nz(level) + x
+a = F(close)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 同樣的呼叫 函式 size
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) => items.size() + x
+a = F(close)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 同樣的呼叫 函式 last
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) => array.last(items) + x
+a = F(close)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 同樣的呼叫 函式 pushes
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    items.push(x)
+    items.size()
+a = F(close)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 同樣的呼叫 函式 own
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var q = array.new<float>()
+    q.push(x)
+    if q.size() > 3
+        q.shift()
+    q.sum()
+a = F(close)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 同樣的呼叫 函式 object
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var P p = P.new(0, 0)
+    p.v += x
+    p.n += 1
+    p.v / p.n
+a = F(close)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 同樣的呼叫 函式 fails
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    if bar_index == 60
+        runtime.error("e " + str.tostring(x))
+    x
+a = F(close)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 同樣的呼叫 函式 outside
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    q = array.from(x, x)
+    q.get(bar_index > 60 ? 2 : 1)
+a = F(close)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 同樣的呼叫 函式 random
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) => math.random(0, 1, 7) + x
+a = F(close)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 同樣的呼叫 函式 shared
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) => ta.obv + ta.tr + x
+a = F(close)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 同樣的呼叫 函式 text
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) => str.length(str.tostring(x) + "," + str.tostring(w))
+a = F(close)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 同樣的呼叫 函式 loop
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    s = 0.0
+    for i = 0 to 3
+        s += nz(x[i]) * i
+    s
+a = F(close)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 同樣的呼叫 函式 branch
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    if x > open
+        x
+    else
+        ta.sma(x, 2)
+a = F(close)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 同樣的呼叫 函式 switched
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) => switch
+    x > open => 1.0
+    x < open => -1.0
+    => 0.0
+a = F(close)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 同樣的呼叫 函式 calls
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+G(float x) =>
+    var int n = 0
+    n += 1
+    ta.sma(x, 3) + n
+F(float x) => G(x) - G(x * 2) + G(x)
+a = F(close)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 同樣的呼叫 函式 logs
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    log.info("x")
+    x
+a = F(close)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 同樣的呼叫 函式 asks
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) => request.security(syminfo.tickerid, "D", ta.sma(close, 2)) + x
+a = F(close)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 同樣的呼叫 函式 since
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) => nz(ta.barssince(x > open)) + nz(ta.valuewhen(x > open, x, 1))
+a = F(close)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 兩次之間改了東西 variable
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) => count + nz(count[1]) + nz(level) + x
+a = F(close)
+count += 2
+level := low
+items.push(1)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 兩次之間改了東西 size
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) => items.size() + x
+a = F(close)
+count += 2
+level := low
+items.push(1)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 兩次之間改了東西 pushes
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    items.push(x)
+    items.size()
+a = F(close)
+count += 2
+level := low
+items.push(1)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 兩次之間改了東西 series
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) => nz(w[1]) + x
+a = F(close)
+count += 2
+level := low
+items.push(1)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 兩次之間改了東西 counter
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+a = F(close)
+count += 2
+level := low
+items.push(1)
+b = F(close)
+[ra, rb] = request.security(syminfo.tickerid, "60", [a, b])
+plot(ra)
+plot(rb)
+=====
+// 第二次在 sum
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = F(close)
+    b = F(close) * 2 + 1
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 第一次在 sum
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = F(close) * 2 + 1
+    b = F(close)
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 第二次在 twice
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = F(close)
+    b = F(close) + F(close)
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 第一次在 twice
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = F(close) + F(close)
+    b = F(close)
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 第二次在 if
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = F(close)
+    b = 0.0
+    if bar_index % 3 == 0
+        b := F(close)
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 第一次在 if
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = 0.0
+    if bar_index % 3 == 0
+        a := F(close)
+    b = F(close)
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 第二次在 else
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = F(close)
+    b = 0.0
+    if close > open
+        b := 1
+    else
+        b := F(close)
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 第一次在 else
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = 0.0
+    if close > open
+        a := 1
+    else
+        a := F(close)
+    b = F(close)
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 第二次在 test
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = F(close)
+    b = 0.0
+    if F(close) > 100
+        b := 1
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 第一次在 test
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = 0.0
+    if F(close) > 100
+        a := 1
+    b = F(close)
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 第二次在 loop
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = F(close)
+    b = 0.0
+    for i = 0 to 1
+        b += F(close)
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 第一次在 loop
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = 0.0
+    for i = 0 to 1
+        a += F(close)
+    b = F(close)
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 第二次在 bound
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = F(close)
+    b = 0.0
+    for i = 0 to math.min(F(close), 2)
+        b += i
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 第一次在 bound
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = 0.0
+    for i = 0 to math.min(F(close), 2)
+        a += i
+    b = F(close)
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 第二次在 lazy
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = F(close)
+    b = bar_index % 2 == 0 ? F(close) : 0.0
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 第一次在 lazy
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = bar_index % 2 == 0 ? F(close) : 0.0
+    b = F(close)
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 第二次在 both
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = F(close)
+    b = close > open and F(close) > 0 ? 1.0 : 0.0
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 第一次在 both
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = close > open and F(close) > 0 ? 1.0 : 0.0
+    b = F(close)
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 第二次在 var
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = F(close)
+    var float b = F(close)
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 第一次在 var
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    var float a = F(close)
+    b = F(close)
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 第二次在 later
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = F(close)
+    b = 0.0
+    b := F(close)
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 第一次在 later
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = 0.0
+    a := F(close)
+    b = F(close)
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 引數 other
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = F(close)
+    b = F(open)
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 引數 past
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = F(close[1])
+    b = F(close[1])
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 引數 pasts
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = F(close[1])
+    b = F(close[2])
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 引數 literals
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = F(5)
+    b = F(6)
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 引數 number
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = F(bar_index)
+    b = F(bar_index)
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 引數 through
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = F(w)
+    b = F(close * 2)
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 引數 variable
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = F(count)
+    b = F(count)
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 引數 averages
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = F(ta.sma(close, 3))
+    b = F(ta.sma(close, 4))
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 引數 na
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = F(na)
+    b = F(na)
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 引數 nested
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = F(nz(close[1], open))
+    b = F(nz(close[1], open))
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 引數 shown
+indicator("t", overlay = true)
+w = close * 2
+var int count = 0
+count += 1
+var float level = na
+if close > open
+    level := high
+var items = array.new<float>()
+items.push(close)
+len = input.int(3, "len")
+type P
+    float v
+    int n
+F(float x) =>
+    var int n = 0
+    n += 1
+    n + x
+z() =>
+    a = F(barstate.isfirst ? 0 : close)
+    b = F(barstate.isfirst ? 0 : close)
+    [a, b]
+[ra, rb] = request.security(syminfo.tickerid, "60", z())
+plot(ra)
+plot(rb)
+=====
+// 函式裡的呼叫 average pair
+indicator("t", overlay = true)
+k(float x) =>
+    var float s = 0
+    s := s * 0.5 + x
+    s
+m(float x, int n) =>
+    var q = array.new<float>()
+    q.unshift(x)
+    if q.size() > n
+        q.pop()
+    q.avg()
+a(float x, int n) => ta.sma(x, n)
+b(float x, int n) => a(x, n) - a(x, n + 1)
+z() =>
+    v0 = b(close, 2)
+    v1 = a(close, 2)
+    v2 = a(close, 3)
+    v3 = b(close, 3)
+    [v0, v1, v2, v3]
+[rv0, rv1, rv2, rv3] = request.security(syminfo.tickerid, "60", z())
+plot(rv0)
+plot(rv1)
+plot(rv2)
+plot(rv3)
+=====
+// 函式裡的呼叫 average swapped
+indicator("t", overlay = true)
+k(float x) =>
+    var float s = 0
+    s := s * 0.5 + x
+    s
+m(float x, int n) =>
+    var q = array.new<float>()
+    q.unshift(x)
+    if q.size() > n
+        q.pop()
+    q.avg()
+a(float x, int n) => ta.sma(x, n)
+b(float x, int n) => a(x, n) - a(x, n + 1)
+z() =>
+    v0 = a(close, 3)
+    v1 = b(close, 2)
+    v2 = b(close, 3)
+    v3 = a(close, 2)
+    [v0, v1, v2, v3]
+[rv0, rv1, rv2, rv3] = request.security(syminfo.tickerid, "60", z())
+plot(rv0)
+plot(rv1)
+plot(rv2)
+plot(rv3)
+=====
+// 函式裡的呼叫 average tuple
+indicator("t", overlay = true)
+k(float x) =>
+    var float s = 0
+    s := s * 0.5 + x
+    s
+m(float x, int n) =>
+    var q = array.new<float>()
+    q.unshift(x)
+    if q.size() > n
+        q.pop()
+    q.avg()
+a(float x, int n) => ta.sma(x, n)
+c(float x, int n) =>
+    v = a(x, n)
+    [v, v[1]]
+b(float x, int n) =>
+    [p, q] = c(x, n)
+    p - nz(q)
+z() =>
+    v0 = b(close, 2)
+    v1 = b(close, 2)
+    v2 = a(close, 2)
+    v3 = b(open, 2)
+    [v0, v1, v2, v3]
+[rv0, rv1, rv2, rv3] = request.security(syminfo.tickerid, "60", z())
+plot(rv0)
+plot(rv1)
+plot(rv2)
+plot(rv3)
+=====
+// 函式裡的呼叫 average kept
+indicator("t", overlay = true)
+k(float x) =>
+    var float s = 0
+    s := s * 0.5 + x
+    s
+m(float x, int n) =>
+    var q = array.new<float>()
+    q.unshift(x)
+    if q.size() > n
+        q.pop()
+    q.avg()
+a(float x, int n) => ta.sma(x, n)
+b(float x, int n) =>
+    var float best = na
+    v = a(x, n)
+    if na(best) or v > best
+        best := v
+    best
+z() =>
+    v0 = b(close, 2)
+    v1 = b(close, 2)
+    v2 = a(close, 2)
+    v3 = b(close, 2)[1]
+    [v0, v1, v2, v3]
+[rv0, rv1, rv2, rv3] = request.security(syminfo.tickerid, "60", z())
+plot(rv0)
+plot(rv1)
+plot(rv2)
+plot(rv3)
+=====
+// 函式裡的呼叫 average ends
+indicator("t", overlay = true)
+k(float x) =>
+    var float s = 0
+    s := s * 0.5 + x
+    s
+m(float x, int n) =>
+    var q = array.new<float>()
+    q.unshift(x)
+    if q.size() > n
+        q.pop()
+    q.avg()
+a(float x, int n) => ta.sma(x, n)
+b(float x, int n) =>
+    v = a(x, n)
+    if v > x
+        a(x, n)
+    else
+        a(x, n + 1) + a(x, n)
+z() =>
+    v0 = b(close, 2)
+    v1 = a(close, 2)
+    v2 = a(close, 3)
+    v3 = b(close, 2)
+    [v0, v1, v2, v3]
+[rv0, rv1, rv2, rv3] = request.security(syminfo.tickerid, "60", z())
+plot(rv0)
+plot(rv1)
+plot(rv2)
+plot(rv3)
+=====
+// 函式裡的呼叫 average flag
+indicator("t", overlay = true)
+k(float x) =>
+    var float s = 0
+    s := s * 0.5 + x
+    s
+m(float x, int n) =>
+    var q = array.new<float>()
+    q.unshift(x)
+    if q.size() > n
+        q.pop()
+    q.avg()
+a(float x, int n) => ta.sma(x, n)
+c(bool up) => up ? 1 : up[1] ? 2 : 3
+b(float x, int n) => c(a(x, n) > x) + c(x > open)
+z() =>
+    v0 = b(close, 2)
+    v1 = c(close > open)
+    v2 = b(close, 2)
+    v3 = c(a(close, 2) > close)
+    [v0, v1, v2, v3]
+[rv0, rv1, rv2, rv3] = request.security(syminfo.tickerid, "60", z())
+plot(rv0)
+plot(rv1)
+plot(rv2)
+plot(rv3)
+=====
+// 函式裡的呼叫 counter pair
+indicator("t", overlay = true)
+k(float x) =>
+    var float s = 0
+    s := s * 0.5 + x
+    s
+m(float x, int n) =>
+    var q = array.new<float>()
+    q.unshift(x)
+    if q.size() > n
+        q.pop()
+    q.avg()
+a(float x, int n) => k(x) + n
+b(float x, int n) => a(x, n) - a(x, n + 1)
+z() =>
+    v0 = b(close, 2)
+    v1 = a(close, 2)
+    v2 = a(close, 3)
+    v3 = b(close, 3)
+    [v0, v1, v2, v3]
+[rv0, rv1, rv2, rv3] = request.security(syminfo.tickerid, "60", z())
+plot(rv0)
+plot(rv1)
+plot(rv2)
+plot(rv3)
+=====
+// 函式裡的呼叫 counter swapped
+indicator("t", overlay = true)
+k(float x) =>
+    var float s = 0
+    s := s * 0.5 + x
+    s
+m(float x, int n) =>
+    var q = array.new<float>()
+    q.unshift(x)
+    if q.size() > n
+        q.pop()
+    q.avg()
+a(float x, int n) => k(x) + n
+b(float x, int n) => a(x, n) - a(x, n + 1)
+z() =>
+    v0 = a(close, 3)
+    v1 = b(close, 2)
+    v2 = b(close, 3)
+    v3 = a(close, 2)
+    [v0, v1, v2, v3]
+[rv0, rv1, rv2, rv3] = request.security(syminfo.tickerid, "60", z())
+plot(rv0)
+plot(rv1)
+plot(rv2)
+plot(rv3)
+=====
+// 函式裡的呼叫 counter tuple
+indicator("t", overlay = true)
+k(float x) =>
+    var float s = 0
+    s := s * 0.5 + x
+    s
+m(float x, int n) =>
+    var q = array.new<float>()
+    q.unshift(x)
+    if q.size() > n
+        q.pop()
+    q.avg()
+a(float x, int n) => k(x) + n
+c(float x, int n) =>
+    v = a(x, n)
+    [v, v[1]]
+b(float x, int n) =>
+    [p, q] = c(x, n)
+    p - nz(q)
+z() =>
+    v0 = b(close, 2)
+    v1 = b(close, 2)
+    v2 = a(close, 2)
+    v3 = b(open, 2)
+    [v0, v1, v2, v3]
+[rv0, rv1, rv2, rv3] = request.security(syminfo.tickerid, "60", z())
+plot(rv0)
+plot(rv1)
+plot(rv2)
+plot(rv3)
+=====
+// 函式裡的呼叫 counter kept
+indicator("t", overlay = true)
+k(float x) =>
+    var float s = 0
+    s := s * 0.5 + x
+    s
+m(float x, int n) =>
+    var q = array.new<float>()
+    q.unshift(x)
+    if q.size() > n
+        q.pop()
+    q.avg()
+a(float x, int n) => k(x) + n
+b(float x, int n) =>
+    var float best = na
+    v = a(x, n)
+    if na(best) or v > best
+        best := v
+    best
+z() =>
+    v0 = b(close, 2)
+    v1 = b(close, 2)
+    v2 = a(close, 2)
+    v3 = b(close, 2)[1]
+    [v0, v1, v2, v3]
+[rv0, rv1, rv2, rv3] = request.security(syminfo.tickerid, "60", z())
+plot(rv0)
+plot(rv1)
+plot(rv2)
+plot(rv3)
+=====
+// 函式裡的呼叫 counter ends
+indicator("t", overlay = true)
+k(float x) =>
+    var float s = 0
+    s := s * 0.5 + x
+    s
+m(float x, int n) =>
+    var q = array.new<float>()
+    q.unshift(x)
+    if q.size() > n
+        q.pop()
+    q.avg()
+a(float x, int n) => k(x) + n
+b(float x, int n) =>
+    v = a(x, n)
+    if v > x
+        a(x, n)
+    else
+        a(x, n + 1) + a(x, n)
+z() =>
+    v0 = b(close, 2)
+    v1 = a(close, 2)
+    v2 = a(close, 3)
+    v3 = b(close, 2)
+    [v0, v1, v2, v3]
+[rv0, rv1, rv2, rv3] = request.security(syminfo.tickerid, "60", z())
+plot(rv0)
+plot(rv1)
+plot(rv2)
+plot(rv3)
+=====
+// 函式裡的呼叫 counter flag
+indicator("t", overlay = true)
+k(float x) =>
+    var float s = 0
+    s := s * 0.5 + x
+    s
+m(float x, int n) =>
+    var q = array.new<float>()
+    q.unshift(x)
+    if q.size() > n
+        q.pop()
+    q.avg()
+a(float x, int n) => k(x) + n
+c(bool up) => up ? 1 : up[1] ? 2 : 3
+b(float x, int n) => c(a(x, n) > x) + c(x > open)
+z() =>
+    v0 = b(close, 2)
+    v1 = c(close > open)
+    v2 = b(close, 2)
+    v3 = c(a(close, 2) > close)
+    [v0, v1, v2, v3]
+[rv0, rv1, rv2, rv3] = request.security(syminfo.tickerid, "60", z())
+plot(rv0)
+plot(rv1)
+plot(rv2)
+plot(rv3)
+=====
+// 函式裡的呼叫 past pair
+indicator("t", overlay = true)
+k(float x) =>
+    var float s = 0
+    s := s * 0.5 + x
+    s
+m(float x, int n) =>
+    var q = array.new<float>()
+    q.unshift(x)
+    if q.size() > n
+        q.pop()
+    q.avg()
+a(float x, int n) => nz(x[n]) - x
+b(float x, int n) => a(x, n) - a(x, n + 1)
+z() =>
+    v0 = b(close, 2)
+    v1 = a(close, 2)
+    v2 = a(close, 3)
+    v3 = b(close, 3)
+    [v0, v1, v2, v3]
+[rv0, rv1, rv2, rv3] = request.security(syminfo.tickerid, "60", z())
+plot(rv0)
+plot(rv1)
+plot(rv2)
+plot(rv3)
+=====
+// 函式裡的呼叫 past swapped
+indicator("t", overlay = true)
+k(float x) =>
+    var float s = 0
+    s := s * 0.5 + x
+    s
+m(float x, int n) =>
+    var q = array.new<float>()
+    q.unshift(x)
+    if q.size() > n
+        q.pop()
+    q.avg()
+a(float x, int n) => nz(x[n]) - x
+b(float x, int n) => a(x, n) - a(x, n + 1)
+z() =>
+    v0 = a(close, 3)
+    v1 = b(close, 2)
+    v2 = b(close, 3)
+    v3 = a(close, 2)
+    [v0, v1, v2, v3]
+[rv0, rv1, rv2, rv3] = request.security(syminfo.tickerid, "60", z())
+plot(rv0)
+plot(rv1)
+plot(rv2)
+plot(rv3)
+=====
+// 函式裡的呼叫 past tuple
+indicator("t", overlay = true)
+k(float x) =>
+    var float s = 0
+    s := s * 0.5 + x
+    s
+m(float x, int n) =>
+    var q = array.new<float>()
+    q.unshift(x)
+    if q.size() > n
+        q.pop()
+    q.avg()
+a(float x, int n) => nz(x[n]) - x
+c(float x, int n) =>
+    v = a(x, n)
+    [v, v[1]]
+b(float x, int n) =>
+    [p, q] = c(x, n)
+    p - nz(q)
+z() =>
+    v0 = b(close, 2)
+    v1 = b(close, 2)
+    v2 = a(close, 2)
+    v3 = b(open, 2)
+    [v0, v1, v2, v3]
+[rv0, rv1, rv2, rv3] = request.security(syminfo.tickerid, "60", z())
+plot(rv0)
+plot(rv1)
+plot(rv2)
+plot(rv3)
+=====
+// 函式裡的呼叫 past kept
+indicator("t", overlay = true)
+k(float x) =>
+    var float s = 0
+    s := s * 0.5 + x
+    s
+m(float x, int n) =>
+    var q = array.new<float>()
+    q.unshift(x)
+    if q.size() > n
+        q.pop()
+    q.avg()
+a(float x, int n) => nz(x[n]) - x
+b(float x, int n) =>
+    var float best = na
+    v = a(x, n)
+    if na(best) or v > best
+        best := v
+    best
+z() =>
+    v0 = b(close, 2)
+    v1 = b(close, 2)
+    v2 = a(close, 2)
+    v3 = b(close, 2)[1]
+    [v0, v1, v2, v3]
+[rv0, rv1, rv2, rv3] = request.security(syminfo.tickerid, "60", z())
+plot(rv0)
+plot(rv1)
+plot(rv2)
+plot(rv3)
+=====
+// 函式裡的呼叫 past ends
+indicator("t", overlay = true)
+k(float x) =>
+    var float s = 0
+    s := s * 0.5 + x
+    s
+m(float x, int n) =>
+    var q = array.new<float>()
+    q.unshift(x)
+    if q.size() > n
+        q.pop()
+    q.avg()
+a(float x, int n) => nz(x[n]) - x
+b(float x, int n) =>
+    v = a(x, n)
+    if v > x
+        a(x, n)
+    else
+        a(x, n + 1) + a(x, n)
+z() =>
+    v0 = b(close, 2)
+    v1 = a(close, 2)
+    v2 = a(close, 3)
+    v3 = b(close, 2)
+    [v0, v1, v2, v3]
+[rv0, rv1, rv2, rv3] = request.security(syminfo.tickerid, "60", z())
+plot(rv0)
+plot(rv1)
+plot(rv2)
+plot(rv3)
+=====
+// 函式裡的呼叫 past flag
+indicator("t", overlay = true)
+k(float x) =>
+    var float s = 0
+    s := s * 0.5 + x
+    s
+m(float x, int n) =>
+    var q = array.new<float>()
+    q.unshift(x)
+    if q.size() > n
+        q.pop()
+    q.avg()
+a(float x, int n) => nz(x[n]) - x
+c(bool up) => up ? 1 : up[1] ? 2 : 3
+b(float x, int n) => c(a(x, n) > x) + c(x > open)
+z() =>
+    v0 = b(close, 2)
+    v1 = c(close > open)
+    v2 = b(close, 2)
+    v3 = c(a(close, 2) > close)
+    [v0, v1, v2, v3]
+[rv0, rv1, rv2, rv3] = request.security(syminfo.tickerid, "60", z())
+plot(rv0)
+plot(rv1)
+plot(rv2)
+plot(rv3)
+=====
+// 函式裡的呼叫 array pair
+indicator("t", overlay = true)
+k(float x) =>
+    var float s = 0
+    s := s * 0.5 + x
+    s
+m(float x, int n) =>
+    var q = array.new<float>()
+    q.unshift(x)
+    if q.size() > n
+        q.pop()
+    q.avg()
+a(float x, int n) => m(x, n)
+b(float x, int n) => a(x, n) - a(x, n + 1)
+z() =>
+    v0 = b(close, 2)
+    v1 = a(close, 2)
+    v2 = a(close, 3)
+    v3 = b(close, 3)
+    [v0, v1, v2, v3]
+[rv0, rv1, rv2, rv3] = request.security(syminfo.tickerid, "60", z())
+plot(rv0)
+plot(rv1)
+plot(rv2)
+plot(rv3)
+=====
+// 函式裡的呼叫 array swapped
+indicator("t", overlay = true)
+k(float x) =>
+    var float s = 0
+    s := s * 0.5 + x
+    s
+m(float x, int n) =>
+    var q = array.new<float>()
+    q.unshift(x)
+    if q.size() > n
+        q.pop()
+    q.avg()
+a(float x, int n) => m(x, n)
+b(float x, int n) => a(x, n) - a(x, n + 1)
+z() =>
+    v0 = a(close, 3)
+    v1 = b(close, 2)
+    v2 = b(close, 3)
+    v3 = a(close, 2)
+    [v0, v1, v2, v3]
+[rv0, rv1, rv2, rv3] = request.security(syminfo.tickerid, "60", z())
+plot(rv0)
+plot(rv1)
+plot(rv2)
+plot(rv3)
+=====
+// 函式裡的呼叫 array tuple
+indicator("t", overlay = true)
+k(float x) =>
+    var float s = 0
+    s := s * 0.5 + x
+    s
+m(float x, int n) =>
+    var q = array.new<float>()
+    q.unshift(x)
+    if q.size() > n
+        q.pop()
+    q.avg()
+a(float x, int n) => m(x, n)
+c(float x, int n) =>
+    v = a(x, n)
+    [v, v[1]]
+b(float x, int n) =>
+    [p, q] = c(x, n)
+    p - nz(q)
+z() =>
+    v0 = b(close, 2)
+    v1 = b(close, 2)
+    v2 = a(close, 2)
+    v3 = b(open, 2)
+    [v0, v1, v2, v3]
+[rv0, rv1, rv2, rv3] = request.security(syminfo.tickerid, "60", z())
+plot(rv0)
+plot(rv1)
+plot(rv2)
+plot(rv3)
+=====
+// 函式裡的呼叫 array kept
+indicator("t", overlay = true)
+k(float x) =>
+    var float s = 0
+    s := s * 0.5 + x
+    s
+m(float x, int n) =>
+    var q = array.new<float>()
+    q.unshift(x)
+    if q.size() > n
+        q.pop()
+    q.avg()
+a(float x, int n) => m(x, n)
+b(float x, int n) =>
+    var float best = na
+    v = a(x, n)
+    if na(best) or v > best
+        best := v
+    best
+z() =>
+    v0 = b(close, 2)
+    v1 = b(close, 2)
+    v2 = a(close, 2)
+    v3 = b(close, 2)[1]
+    [v0, v1, v2, v3]
+[rv0, rv1, rv2, rv3] = request.security(syminfo.tickerid, "60", z())
+plot(rv0)
+plot(rv1)
+plot(rv2)
+plot(rv3)
+=====
+// 函式裡的呼叫 array ends
+indicator("t", overlay = true)
+k(float x) =>
+    var float s = 0
+    s := s * 0.5 + x
+    s
+m(float x, int n) =>
+    var q = array.new<float>()
+    q.unshift(x)
+    if q.size() > n
+        q.pop()
+    q.avg()
+a(float x, int n) => m(x, n)
+b(float x, int n) =>
+    v = a(x, n)
+    if v > x
+        a(x, n)
+    else
+        a(x, n + 1) + a(x, n)
+z() =>
+    v0 = b(close, 2)
+    v1 = a(close, 2)
+    v2 = a(close, 3)
+    v3 = b(close, 2)
+    [v0, v1, v2, v3]
+[rv0, rv1, rv2, rv3] = request.security(syminfo.tickerid, "60", z())
+plot(rv0)
+plot(rv1)
+plot(rv2)
+plot(rv3)
+=====
+// 函式裡的呼叫 array flag
+indicator("t", overlay = true)
+k(float x) =>
+    var float s = 0
+    s := s * 0.5 + x
+    s
+m(float x, int n) =>
+    var q = array.new<float>()
+    q.unshift(x)
+    if q.size() > n
+        q.pop()
+    q.avg()
+a(float x, int n) => m(x, n)
+c(bool up) => up ? 1 : up[1] ? 2 : 3
+b(float x, int n) => c(a(x, n) > x) + c(x > open)
+z() =>
+    v0 = b(close, 2)
+    v1 = c(close > open)
+    v2 = b(close, 2)
+    v3 = c(a(close, 2) > close)
+    [v0, v1, v2, v3]
+[rv0, rv1, rv2, rv3] = request.security(syminfo.tickerid, "60", z())
+plot(rv0)
+plot(rv1)
+plot(rv2)
+plot(rv3)
+=====
+// 兩個請求 pair
+indicator("t", overlay = true)
+k(float x) =>
+    var float s = 0
+    s := s * 0.5 + x
+    s
+m(float x, int n) =>
+    var q = array.new<float>()
+    q.unshift(x)
+    if q.size() > n
+        q.pop()
+    q.avg()
+a(float x, int n) => k(x) + n
+b(float x, int n) => a(x, n) - a(x, n + 1)
+v0 = request.security(syminfo.tickerid, "60", b(close, 2))
+plot(v0)
+v1 = request.security(syminfo.tickerid, "60", a(close, 2))
+plot(v1)
+v2 = request.security(syminfo.tickerid, "60", a(close, 3))
+plot(v2)
+v3 = request.security(syminfo.tickerid, "60", b(close, 3))
+plot(v3)
+=====
+// 請求在函式裡 pair
+indicator("t", overlay = true)
+k(float x) =>
+    var float s = 0
+    s := s * 0.5 + x
+    s
+m(float x, int n) =>
+    var q = array.new<float>()
+    q.unshift(x)
+    if q.size() > n
+        q.pop()
+    q.avg()
+a(float x, int n) => k(x) + n
+b(float x, int n) => a(x, n) - a(x, n + 1)
+z(string tf) => request.security(syminfo.tickerid, tf, b(close, 2) + a(close, 2))
+v0 = b(close, 2)
+v1 = a(close, 2)
+v2 = a(close, 3)
+v3 = b(close, 3)
+plot(z("60") + v0)
+plot(z("30") + v1)
+plot(v2 + v3)
+=====
+// percentrank 長度 zero
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 0
+    v = ta.percentrank(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// percentrank 長度 negative
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = -3
+    v = ta.percentrank(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// percentrank 長度 na
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = int(na)
+    v = ta.percentrank(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// percentrank 長度 many
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 400
+    v = ta.percentrank(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// percentrank 長度 most
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 5000
+    v = ta.percentrank(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// percentrank 長度 more
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 5001
+    v = ta.percentrank(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// percentrank 長度 input
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = input.int(4)
+    v = ta.percentrank(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// percentrank 長度 moves
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = bar_index % 3
+    v = ta.percentrank(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// percentrank 長度 turns
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = bar_index + 1
+    v = ta.percentrank(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// percentrank 來源 na
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 5
+    v = ta.percentrank(x, n)
+    v
+a = f(float(na))
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// percentrank 來源 na 有人用
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 5
+    v = ta.percentrank(x, n)
+    v
+plot(request.security(syminfo.tickerid, "60", f(float(na))))
+=====
+// percentrank 來源 late
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 5
+    v = ta.percentrank(x, n)
+    v
+a = f(bar_index < 40 ? na : close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// percentrank 來源 late 有人用
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 5
+    v = ta.percentrank(x, n)
+    v
+plot(request.security(syminfo.tickerid, "60", f(bar_index < 40 ? na : close)))
+=====
+// percentrank 來源 gaps
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 5
+    v = ta.percentrank(x, n)
+    v
+a = f(bar_index % 3 == 0 ? na : close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// percentrank 來源 gaps 有人用
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 5
+    v = ta.percentrank(x, n)
+    v
+plot(request.security(syminfo.tickerid, "60", f(bar_index % 3 == 0 ? na : close)))
+=====
+// percentrank 來源 flat
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 5
+    v = ta.percentrank(x, n)
+    v
+a = f(5.0)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// percentrank 來源 flat 有人用
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 5
+    v = ta.percentrank(x, n)
+    v
+plot(request.security(syminfo.tickerid, "60", f(5.0)))
+=====
+// linear 長度 zero
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 0
+    v = ta.percentile_linear_interpolation(x, n, 50)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// linear 長度 negative
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = -3
+    v = ta.percentile_linear_interpolation(x, n, 50)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// linear 長度 five
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 5
+    v = ta.percentile_linear_interpolation(x, n, 50)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// nearest 長度 zero
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 0
+    v = ta.percentile_nearest_rank(x, n, 50)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// nearest 長度 negative
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = -3
+    v = ta.percentile_nearest_rank(x, n, 50)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// nearest 長度 five
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 5
+    v = ta.percentile_nearest_rank(x, n, 50)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// mode 長度 zero
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 0
+    v = ta.mode(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// mode 長度 negative
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = -3
+    v = ta.mode(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// mode 長度 five
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 5
+    v = ta.mode(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// rci 長度 zero
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 0
+    v = ta.rci(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// rci 長度 negative
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = -3
+    v = ta.rci(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// rci 長度 five
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 5
+    v = ta.rci(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// cog 長度 zero
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 0
+    v = ta.cog(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// cog 長度 negative
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = -3
+    v = ta.cog(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// cog 長度 five
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 5
+    v = ta.cog(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// cmo 長度 zero
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 0
+    v = ta.cmo(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// cmo 長度 negative
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = -3
+    v = ta.cmo(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// cmo 長度 five
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 5
+    v = ta.cmo(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// tsi 長度 zero
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 0
+    v = ta.tsi(x, n, 3)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// tsi 長度 negative
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = -3
+    v = ta.tsi(x, n, 3)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// tsi 長度 five
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 5
+    v = ta.tsi(x, n, 3)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// hma 長度 zero
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 0
+    v = ta.hma(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// hma 長度 negative
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = -3
+    v = ta.hma(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// hma 長度 five
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 5
+    v = ta.hma(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// alma 長度 zero
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 0
+    v = ta.alma(x, n, 0.85, 6)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// alma 長度 negative
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = -3
+    v = ta.alma(x, n, 0.85, 6)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// alma 長度 five
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 5
+    v = ta.alma(x, n, 0.85, 6)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// high 長度 zero
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 0
+    v = ta.pivothigh(x, n, 2)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// high 長度 negative
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = -3
+    v = ta.pivothigh(x, n, 2)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// high 長度 five
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 5
+    v = ta.pivothigh(x, n, 2)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// low 長度 zero
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 0
+    v = ta.pivotlow(x, 2, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// low 長度 negative
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = -3
+    v = ta.pivotlow(x, 2, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// low 長度 five
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 5
+    v = ta.pivotlow(x, 2, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// when 長度 zero
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 0
+    v = ta.valuewhen(x > open, x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// when 長度 negative
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = -3
+    v = ta.valuewhen(x > open, x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// when 長度 five
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 5
+    v = ta.valuewhen(x > open, x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// sar 長度 zero
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 0
+    v = ta.sar(0.02, 0.02, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// sar 長度 negative
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = -3
+    v = ta.sar(0.02, 0.02, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// sar 長度 five
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 5
+    v = ta.sar(0.02, 0.02, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// trend 長度 zero
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 0
+    v = z(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// trend 長度 negative
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = -3
+    v = z(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// trend 長度 five
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 5
+    v = z(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// trends 長度 zero
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 0
+    v = z2(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// trends 長度 negative
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = -3
+    v = z2(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// trends 長度 five
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 5
+    v = z2(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// dmi 長度 zero
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 0
+    v = z3(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// dmi 長度 negative
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = -3
+    v = z3(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))
+=====
+// dmi 長度 five
+indicator("t", overlay = true)
+z(float x, n) =>
+    [a, b] = ta.supertrend(3, n)
+    a
+z2(float x, n) =>
+    [a, b] = ta.supertrend(n, 3)
+    b
+z3(float x, n) =>
+    [a, b, c] = ta.dmi(n, 3)
+    c
+z4(float x, n) =>
+    [a, b, c] = ta.dmi(3, n)
+    a
+k = 3
+f(float x) =>
+    n = 5
+    v = z3(x, n)
+    v
+a = f(close)
+plot(request.security(syminfo.tickerid, "60", close))
+plot(request.security(syminfo.tickerid, "60", ta.sma(open, 2)))

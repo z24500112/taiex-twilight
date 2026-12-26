@@ -36,8 +36,8 @@ use pine_vm::calendar;
 use pine_vm::interp::MAIN;
 use pine_vm::ir::{Intrabars, Plan, PriceColumn, Program, RequestSite};
 use pine_vm::{
-    BarData, Captured, Clock, DataCall, Flags, Requests, RunError, SecurityCall, SessionYear,
-    State, SymInfo, Value, Vm,
+    BarData, Captured, Clock, DataCall, Failure, Flags, Requests, RunError, SecurityCall,
+    SessionYear, State, SymInfo, Value, Vm,
 };
 
 pub use data::{Event, Events};
@@ -374,10 +374,11 @@ struct Entry {
 
 /// A read that failed, with its status.
 fn failed(e: ProviderError) -> RunError {
-    RunError {
+    RunError::of(Failure {
+        message: e.message,
         status: e.status,
-        ..RunError::new(e.message)
-    }
+        ..Failure::default()
+    })
 }
 
 fn unsupported(what: impl std::fmt::Display) -> RunError {

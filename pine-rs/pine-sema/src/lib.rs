@@ -37,7 +37,9 @@ mod order;
 mod outputs;
 mod reassoc;
 mod request;
+mod same;
 mod settings;
+mod short;
 mod slices;
 mod strategy;
 mod ta;
@@ -139,6 +141,16 @@ pub fn compile(source: &str) -> Result<Program, CompileError> {
     compile_with(source, Options::default(), &NoLibraries)
 }
 
+/// [`compile`] without its last step ([`Options::short`]): the program as the analyses
+/// leave it, to look at.
+pub fn readable(source: &str) -> Result<Program, CompileError> {
+    let options = Options {
+        short: false,
+        ..Options::default()
+    };
+    compile_with(source, options, &NoLibraries)
+}
+
 /// [`compile`] with the requests compiled as `options` say and the libraries
 /// from `host`.
 pub fn compile_with(
@@ -209,7 +221,47 @@ pub fn compile_with(
         slices::settle_objects(&mut lowered);
         slices::build(&mut lowered, options, &slices::words(&tree.body))?;
     }
+    irwalk::note_calls(&mut lowered);
+    if options.short {
+        short::shorten(&mut lowered);
+    }
     Ok(lowered)
+}
+
+/// Whether a program can be run again and again: its constants are plain values,
+/// not objects a run could change.
+pub fn holds_no_object(program: &Program) -> bool {
+    use pine_vm::ir::{Expr, Plan};
+    fn plain(v: &pine_vm::Value) -> bool {
+        match v {
+            pine_vm::Value::Obj(_) => false,
+            pine_vm::Value::Tuple(items) => items.iter().all(plain),
+            _ => true,
+        }
+    }
+    let mut found = false;
+    let bodies = std::iter::once(&program.main).chain(program.functions.iter().map(|f| &f.body));
+    for b in bodies {
+        irwalk::body(b, &mut |e| {
+            if let Expr::Const(v) | Expr::Named { value: v, .. } = e {
+                found |= !plain(v);
+            }
+        });
+    }
+    let mut defaults = program.types.iter().flat_map(|t| &t.fields);
+    let programs = |plan: &Plan| match plan {
+        Plan::Run(p) => holds_no_object(p),
+        Plan::Paths(p) => p.iter().all(|(_, p)| holds_no_object(p)),
+        _ => true,
+    };
+    !found
+        && defaults.all(|f| f.default.as_ref().is_none_or(plain))
+        && program.forming.as_ref().is_none_or(|p| holds_no_object(p))
+        && program.requests.iter().all(|r| {
+            programs(&r.plan)
+                && r.limited.as_ref().is_none_or(programs)
+                && r.direct.as_ref().is_none_or(|p| holds_no_object(p))
+        })
 }
 
 /// The declaration as the worker's `prepare` reports it: a type error fails

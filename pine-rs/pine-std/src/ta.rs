@@ -2451,7 +2451,7 @@ fn linreg(call: &mut TaCall<'_>) -> Result<Value, RunError> {
 /// A tuple as a built-in returns it (`[[a, b, c]]`).
 fn tuple(values: &[f64]) -> Value {
     let inner = Value::Tuple(values.iter().map(|v| Value::Num(*v)).collect());
-    Value::Tuple(std::rc::Rc::from(vec![inner]))
+    Value::tuple(vec![inner])
 }
 
 struct Macd {
@@ -3358,20 +3358,15 @@ fn percentrank(call: &mut TaCall<'_>) -> Result<Value, RunError> {
     } else {
         let h = &c.carry.h;
         let i = h.end() as f64 - 1.0;
-        let start = max2(0.0, i - s);
-        let mut l = 0.0;
-        if !missing(&o) {
+        let start = max2(0.0, i - s).ceil();
+        let mut l = 0;
+        if !missing(&o) && start < i {
             let x = o.to_number();
-            let mut k = start.ceil();
-            while k < i {
-                let v = h.v[k as usize];
-                if !v.is_nan() && v <= x {
-                    l += 1.0;
-                }
-                k += 1.0;
-            }
+            // NaN is at or below nothing.
+            let window = &h.v[start as usize..i as usize];
+            l = window.iter().map(|v| usize::from(*v <= x)).sum();
         }
-        l * 100.0 / s
+        l as f64 * 100.0 / s
     };
     *call.state = Some(Box::new(c));
     Ok(Value::Num(result))
@@ -4697,5 +4692,16 @@ fn rci_value(o: &mut Rci, l: usize, c: f64, i: f64) -> f64 {
         f64::NAN
     } else {
         s / i * 100.0 / ((y / i).sqrt() * (x / i).sqrt())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The interpreter has room for as many arguments (`Vm::ta_call`).
+    #[test]
+    fn no_more_than_eight_arguments() {
+        assert!(DEFS.iter().all(|d| d.params.len() <= 8));
     }
 }

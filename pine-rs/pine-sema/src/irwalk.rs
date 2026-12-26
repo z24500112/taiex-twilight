@@ -5,7 +5,8 @@
 //! built-in states, environment values).
 
 use pine_vm::ir::{
-    Body, Capture, Expr, Function, Offset, Operand, Program, SlotId, Step, Stmt, StmtKind, TaSource,
+    Body, Calls, Capture, Expr, Function, Offset, Operand, Program, SlotId, Step, Stmt, StmtKind,
+    TaSource,
 };
 
 /// Every expression of a body in the order it is written, parents first;
@@ -132,6 +133,10 @@ pub fn children<'a>(e: &'a Expr, f: &mut dyn FnMut(&'a Expr)) {
         | Expr::Local(_)
         | Expr::BarState(_)
         | Expr::Leftover
+        | Expr::Now(_)
+        | Expr::Back { .. }
+        | Expr::Price { .. }
+        | Expr::Two { .. }
         | Expr::Env(_) => {}
         Expr::Read { offset: o, .. }
         | Expr::Series { offset: o, .. }
@@ -219,6 +224,23 @@ pub trait Renumber {
     fn block(&mut self, _: &mut Body) {}
     /// An expression, after its parts.
     fn expression(&mut self, _: &mut Expr) {}
+}
+
+/// Notes which calls every body has ([`Calls`]).
+pub fn note_calls(p: &mut Program) {
+    let of = |b: &Body| {
+        let mut calls = Calls::default();
+        body(b, &mut |e| {
+            if let Expr::CallUser { call, .. } = e {
+                calls.add(*call);
+            }
+        });
+        calls
+    };
+    p.main_calls = of(&p.main);
+    for f in &mut p.functions {
+        f.calls = of(&f.body);
+    }
 }
 
 /// The code of a whole program.
@@ -325,7 +347,11 @@ pub fn renumber_expr(e: &mut Expr, r: &mut impl Renumber) {
         | Expr::Temp(_)
         | Expr::Local(_)
         | Expr::BarState(_)
-        | Expr::Leftover => {}
+        | Expr::Leftover
+        | Expr::Now(_)
+        | Expr::Back { .. }
+        | Expr::Price { .. }
+        | Expr::Two { .. } => {}
         Expr::Env(i) => r.environment(i),
         Expr::Read { slot, offset } => {
             r.slot(slot);

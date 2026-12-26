@@ -17,7 +17,7 @@ use pine_vm::broker::{
 };
 use pine_vm::ir::CallSite;
 use pine_vm::object::{Object, PlotHandle};
-use pine_vm::{BuiltinFn, RunError, State, Value};
+use pine_vm::{BuiltinFn, Failure, RunError, State, Value};
 
 use crate::args::{bind, ArgType, Bound, Passing};
 use crate::Json;
@@ -143,10 +143,11 @@ fn refused(site: &CallSite, what: &str) -> RunError {
 fn stopped(stop: Stop) -> RunError {
     match stop {
         Stop::Error(message) => RunError::new(message),
-        Stop::Rate => RunError {
+        Stop::Rate => RunError::of(Failure {
+            message: "not supported yet: the rate of the account's currency here".into(),
             rate: true,
-            ..RunError::new("not supported yet: the rate of the account's currency here")
-        },
+            ..Failure::default()
+        }),
     }
 }
 
