@@ -395,3 +395,267 @@ plot(time >= z and b ? p + i : e)
 plot(time(timeframe.period, x))
 if barstate.islast
     log.info(s + t + y)
+=====
+// goes on: bar states and varip
+// @ live forming
+varip int n = 0
+n += 1
+var int v = 0
+v += 1
+plot(n)
+plot(v)
+plot(barstate.isrealtime ? 1 : 0)
+plot(barstate.isnew ? 1 : 0)
+plot(barstate.isconfirmed ? 1 : 0)
+plot(barstate.ishistory ? 1 : 0)
+plot(barstate.islast ? 1 : 0)
+plot(barstate.islastconfirmedhistory ? 1 : 0)
+=====
+// goes on: varip collections
+// @ live forming
+varip a = array.new<float>()
+array.push(a, close)
+var b = array.new<float>()
+array.push(b, close)
+plot(array.size(a))
+plot(array.size(b))
+plot(array.sum(a))
+=====
+// goes on: varip fields
+// @ live forming
+type T
+    int n = 0
+    varip int m = 0
+    float[] xs
+    varip float[] ys
+var t = T.new(0, 0, array.new<float>(), array.new<float>())
+t.n += 1
+t.m += 1
+array.push(t.xs, close)
+array.push(t.ys, close)
+plot(t.n)
+plot(t.m)
+plot(t.xs.size())
+plot(t.ys.size())
+=====
+// goes on: varip objects
+// @ live forming
+type T
+    int n = 0
+    varip int m = 0
+varip t = T.new()
+t.n += 1
+t.m += 1
+varip u = T.new()
+if barstate.isrealtime
+    u := T.new(5, 7)
+u.n += 1
+plot(t.n)
+plot(t.m)
+plot(u.n)
+plot(u.m)
+=====
+// goes on: varip maps and matrices
+// @ live forming
+varip m = map.new<string, float>()
+m.put(str.tostring(m.size()), close)
+var k = map.new<string, float>()
+k.put(str.tostring(k.size()), close)
+varip x = matrix.new<float>(1, 1, 0)
+matrix.set(x, 0, 0, matrix.get(x, 0, 0) + 1)
+var y = matrix.new<float>(1, 1, 0)
+matrix.set(y, 0, 0, matrix.get(y, 0, 0) + 1)
+plot(m.size())
+plot(k.size())
+plot(matrix.get(x, 0, 0))
+plot(matrix.get(y, 0, 0))
+=====
+// goes on: alerts
+// @ live forming
+if close > open
+    alert("上漲 " + str.tostring(close), alert.freq_all)
+alert("一次")
+alert("收盤", alert.freq_once_per_bar_close)
+alertcondition(true, "條件", "訊息")
+alertcondition(close > open, "條件二")
+plot(close)
+=====
+// goes on: functions with varip
+// @ live forming
+f(x) =>
+    varip int c = 0
+    c += 1
+    var int d = 0
+    d += 1
+    c * 1000 + d + x
+plot(f(1))
+plot(barstate.isrealtime ? f(2) : 0)
+plot(bar_index % 2 == 0 ? f(3) : 0)
+=====
+// goes on: logs
+// @ live forming
+log.info("a " + str.tostring(bar_index))
+if barstate.islast
+    log.warning("最後 " + str.tostring(close) + (barstate.isrealtime ? " 即時" : " 歷史"))
+plot(close)
+=====
+// goes on: drawings that go back
+// @ live forming
+var label l = na
+if barstate.islast
+    label.delete(l)
+    l := label.new(bar_index, high, barstate.isrealtime ? "即時" : "歷史")
+var line g = line.new(bar_index, low, bar_index, high)
+line.set_x2(g, bar_index)
+line.set_y2(g, line.get_y2(g) + 1)
+var t = table.new(position.top_right, 2, 2)
+if barstate.islast
+    table.cell(t, 0, 0, str.tostring(close))
+    table.cell(t, 1, 1, barstate.isconfirmed ? "完" : "走")
+plot(label.all.size())
+=====
+// goes on: ta
+// @ live forming
+plot(ta.ema(close, 9))
+plot(ta.rsi(close, 9))
+plot(ta.atr(9))
+[a, b, c] = ta.macd(close, 5, 9, 3)
+plot(a)
+plot(b)
+plot(c)
+plot(ta.cum(volume))
+plot(ta.barssince(close > open))
+plot(ta.valuewhen(close > open, close, 1))
+plot(ta.crossover(close, ta.sma(close, 5)) ? 1 : 0)
+plot(ta.highestbars(high, 7))
+plot(ta.sar(0.02, 0.02, 0.2))
+plot(ta.vwap(hlc3))
+[s, d] = ta.supertrend(3, 10)
+plot(s)
+plot(d)
+=====
+// goes on: ta 2
+// @ live forming
+plot(ta.pivothigh(3, 3))
+plot(ta.pivotlow(3, 0))
+plot(ta.change(close))
+plot(ta.mom(close, 3))
+plot(ta.stdev(close, 9))
+plot(ta.linreg(close, 9, 1))
+plot(ta.obv)
+plot(ta.accdist)
+plot(ta.tr)
+plot(ta.mfi(hlc3, 9))
+plot(ta.wma(close, 5))
+plot(ta.hma(close, 9))
+plot(ta.vwma(close, 5))
+plot(ta.percentrank(close, 9))
+plot(ta.median(close, 9))
+plot(ta.falling(close, 3) ? 1 : 0)
+plot(fixnan(close > open ? close : na))
+plot(timeframe.change("W") ? 1 : 0)
+plot(timeframe.change("D") ? 1 : 0)
+=====
+// goes on: branches and loops
+// @ live forming
+var float x = na
+if close > open
+    var int c = 0
+    c += 1
+    x := c + ta.ema(close, 3)
+else
+    x := nz(x[1]) + 1
+plot(x)
+var int w = 0
+while w < bar_index
+    w += 1
+plot(w)
+for i = 0 to 3
+    var int q = 0
+    q += i
+    if i == 3
+        x := q
+plot(x)
+plot(math.random(0, 1, 5))
+=====
+// goes on: requests of longer bars
+// @ live forming
+w = request.security(syminfo.tickerid, "W", close)
+wl = request.security(syminfo.tickerid, "W", close, lookahead = barmerge.lookahead_on)
+wg = request.security(syminfo.tickerid, "W", close, gaps = barmerge.gaps_on)
+we = request.security(syminfo.tickerid, "W", ta.ema(close, 3))
+m = request.security(syminfo.tickerid, "M", high)
+d = request.security(syminfo.tickerid, "D", close)
+o = request.security("TWSE:2317", "D", close)
+plot(w)
+plot(wl)
+plot(wg)
+plot(we)
+plot(m)
+plot(d)
+plot(o)
+=====
+// goes on: requests of shorter bars
+// @ live forming
+l = request.security_lower_tf(syminfo.tickerid, "60", close)
+plot(l.size())
+plot(l.size() > 0 ? l.last() : na)
+h = request.security(syminfo.tickerid, "60", close)
+hl = request.security(syminfo.tickerid, "60", close, lookahead = barmerge.lookahead_on)
+hg = request.security(syminfo.tickerid, "60", close, gaps = barmerge.gaps_on)
+plot(h)
+plot(hl)
+plot(hg)
+=====
+// goes on: polylines
+// @ live forming
+var polyline p = na
+var pts = array.new<chart.point>()
+array.push(pts, chart.point.now(close))
+if barstate.islast
+    polyline.delete(p)
+    p := polyline.new(pts)
+if bar_index % 9 == 0
+    polyline.new(array.from(chart.point.now(low), chart.point.now(high)))
+plot(polyline.all.size())
+=====
+// goes on: collections of drawings, shapes and candles
+// @ live forming
+a = array.new<float>(3, close)
+var b = a
+b := bar_index % 5 == 0 ? a : b
+array.set(b, 0, array.get(b, 0) + 1)
+plot(array.get(b, 0))
+var c = array.new<label>()
+if bar_index % 10 == 0 or barstate.islast
+    array.push(c, label.new(bar_index, close))
+if c.size() > 3
+    label.delete(c.shift())
+plot(c.size())
+plotshape(barstate.isrealtime, text = "即時")
+bgcolor(barstate.isrealtime ? color.new(color.red, 80) : na)
+barcolor(barstate.isconfirmed ? na : color.yellow)
+plotchar(close > open, char = "x")
+plotcandle(open, high, low, close, color = barstate.isrealtime ? color.blue : color.gray)
+=====
+// goes on: finished bars
+// @ live
+n = input.int(3)
+plot(ta.sma(close, n))
+plot(barstate.isrealtime ? 1 : 0)
+alertcondition(close > open, "a", "b")
+if barstate.islast
+    label.new(bar_index, high, str.tostring(close))
+    alert("x")
+log.info(str.tostring(bar_index))
+=====
+// goes on: a missing symbol
+// @ live
+plot(request.security("TWSE:9999", "D", close, ignore_invalid_symbol = true))
+=====
+// goes on: a strategy waits for the end of the bar
+// @ live
+strategy("t", process_orders_on_close = true)
+if bar_index == 3
+    strategy.entry("L", strategy.long)
+plot(strategy.position_size)

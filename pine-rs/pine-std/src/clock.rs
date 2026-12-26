@@ -521,10 +521,10 @@ pub fn log_error(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
     log(state, site, args, "error")
 }
 
-/// `alert(message, freq)`: on a bar that is still forming, once for each call
+/// `alert(message, freq)`: on a realtime bar, which is still forming, once for each call
 /// written unless `freq` says always (`Nu.any` of the bundle).
 pub fn alert(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
-    if !state.bars.forming(state.idx) {
+    if !state.realtime() {
         return Ok(Value::Undef);
     }
     let freq = match args.get(1) {

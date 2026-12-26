@@ -31,10 +31,13 @@ const ask = (resource:string,args:unknown[]) => new Promise<string>(resolve => {
 })
 
 let engine: PineModule|undefined, compiled: WebAssembly.Module|undefined
+// What a run says that may come to nothing (`again`).
+let held: Message[]|undefined
 const start = () => pineModule(compiled!,{
   send(text) {
     const message = decodeText(text)
     if (message.kind !== 'prefetch') {
+      if (held) {held.push(message); return}
       // What it takes: the page keeps some workers for the next run.
       respond(message.kind === 'done' || message.kind === 'reply' ? {...message,memory:engine?.memory} : message)
       return
@@ -55,11 +58,11 @@ const start = () => pineModule(compiled!,{
 // The run on the chart: what a later message changes of it. One that waits for
 // the chart's history is not calculated before that is complete.
 let shown: {source:string;instanceId:string;request:ExecutionRequest & Record<string,unknown>}|undefined
-const execute = async () => {
+const execute = async (more?:{again:boolean}) => {
   const {source,instanceId,request} = shown!
   if (request.historyState === 'backfill') return
   ahead.clear()
-  await engine!.message(encodeText({kind:'execute',source,instanceId,request:{...request,bars:columns(request.bars)}}))
+  await engine!.message(encodeText({kind:'execute',source,instanceId,request:{...request,...more,bars:columns(request.bars)}}))
 }
 
 async function dispatch(m:Message) {
@@ -78,6 +81,16 @@ async function dispatch(m:Message) {
         if (m.reason === 'complete') shown!.request.historyState = 'complete'
         await execute(); break
       case 'range': shown!.request.visibleRange = m.range; await execute(); break
+      // The chart's last bar, which is still forming, as an update of it: whether the
+      // engine can say what that comes to.
+      case 'again': {
+        const said: Message[] = held = []
+        try { await execute({again:true}) } finally { held = undefined }
+        const known = said.at(-1)?.kind === 'done'
+        if (known || !String(said.at(-1)?.message).startsWith(UNSUPPORTED)) for (const message of said) if (message.kind !== 'done') respond(message)
+        respond({kind:'reply',id:m.id,value:known,memory:engine?.memory})
+        break
+      }
       default: await engine!.message(encodeText(m))
     }
   } catch (error) {

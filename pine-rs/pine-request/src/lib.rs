@@ -38,7 +38,7 @@ use pine_vm::interp::MAIN;
 use pine_vm::ir::{Intrabars, Plan, PriceColumn, Program, RequestSite};
 use pine_vm::{
     BarData, Captured, Clock, DataCall, Failure, Flags, Requests, RunError, SecurityCall,
-    SessionYear, State, SymInfo, Value, Vm,
+    SessionYear, Stage, State, SymInfo, Value, Vm,
 };
 
 pub use data::{Event, Events};
@@ -174,6 +174,8 @@ pub struct RequestEnv<'a> {
     warnings: RefCell<Vec<Warning>>,
     /// Nothing is read: what cannot be is na, to see what else is asked for.
     probing: Cell<bool>,
+    /// [`State::asked_new`] of a request's run.
+    asked_new: Cell<bool>,
     /// The missing symbols it has warned of.
     warned: RefCell<HashSet<(u32, u32, String, String)>>,
     /// The time and the exchange's calendar, shared by every run.
@@ -417,6 +419,7 @@ impl<'a> RequestEnv<'a> {
             warnings: RefCell::default(),
             warned: RefCell::default(),
             probing: Cell::default(),
+            asked_new: Cell::default(),
             levels: Default::default(),
         }
     }
@@ -507,6 +510,11 @@ impl<'a> RequestEnv<'a> {
         self.inner_counts.set(false);
         self.footprint.take();
         let years = self.years.take();
+        // The JavaScript engine had run again for what a try told ahead.
+        let spared = self.data.spared.take() | self.windows.spared();
+        if spared {
+            self.data.passes.set(self.data.passes.get() + 1);
+        }
         let wider = self.windows.again()?;
         let mut again = self.read_pending() || wider;
         if self.chart.data {
@@ -520,10 +528,31 @@ impl<'a> RequestEnv<'a> {
         if again {
             self.data.passes.set(self.data.passes.get() + 1);
         }
-        match again || !years.is_empty() {
+        match again || spared || !years.is_empty() {
             true => self.objects_kept().map(|()| again),
             false => Ok(false),
         }
+    }
+
+    /// The end of a try of the script ([`RequestEnv::probing`]): whether another one has
+    /// wider windows.
+    pub fn tried(&self) -> bool {
+        self.quota.borrow_mut().clear();
+        self.inner_counts.set(false);
+        self.footprint.take();
+        self.years.take();
+        self.read_pending();
+        let wider = self.windows.again().unwrap_or(false);
+        if wider {
+            self.datasets.borrow_mut().clear();
+        }
+        wider
+    }
+
+    /// Takes what a try of the script asked for: the first pass knows it.
+    pub fn expect(&self, tried: &RequestEnv<'_>) {
+        self.windows.expect(&tried.windows);
+        *self.data.expected.borrow_mut() = tried.queries();
     }
 
     /// Refuses a pass that wrote into the objects of a request (`Held`) and that
@@ -727,6 +756,12 @@ impl Caller<'_> {
 }
 
 impl RequestEnv<'_> {
+    /// Whether a request's run would say otherwise on its last bar, which is still
+    /// forming, if that were run again.
+    pub fn asked_new(&self) -> bool {
+        self.asked_new.get()
+    }
+
     /// The warnings of the pass that ended.
     pub fn warnings(&self) -> Vec<Warning> {
         self.warnings.borrow().clone()
@@ -1512,7 +1547,11 @@ impl Caller<'_> {
         vm.state.env = values;
         vm.state.given = Rc::clone(&env.chart.given);
         vm.state.clock = env.clock();
-        vm.capture(width)
+        let values = vm.capture(width);
+        if vm.state.asked_new.get() {
+            env.asked_new.set(true);
+        }
+        values
     }
 
     /// The values a call gets: opened before, or read and run now. `None`:
@@ -1627,7 +1666,7 @@ impl Requests for Caller<'_> {
         let Some(index) = entry.place.index(call.state)? else {
             return Ok(Value::NA);
         };
-        if index == 0 && entry.window.is_some() {
+        if index == 0 && entry.window.is_some() && call.state.stage != Stage::Update {
             // Another request may have asked for all of them since.
             let asked = Asked {
                 ticker: self.env.ticker(&entry.ticker)?,

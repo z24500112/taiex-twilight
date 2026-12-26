@@ -795,7 +795,7 @@ pub fn alertcondition(
         false => String::new(),
     };
     let told = a[0].truthy()
-        && state.bars.forming(bar)
+        && state.realtime()
         && !state
             .alerts
             .fired

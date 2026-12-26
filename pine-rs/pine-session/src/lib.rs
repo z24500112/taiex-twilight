@@ -18,9 +18,9 @@ use pine_request::{
     SymbolInfo,
 };
 use pine_vm::instant::Instant;
-use pine_vm::ir::Setting;
+use pine_vm::ir::{Plan, Setting};
 use pine_vm::plots::PlotStore;
-use pine_vm::{Bar, BarData, Given, Program, SessionYear, Value, Vm};
+use pine_vm::{Bar, BarData, Given, Program, SessionYear, Stage, Value, Vm};
 use serde_json::Value as JsonValue;
 
 mod closes;
@@ -643,9 +643,14 @@ fn execute(
         .unwrap_or("");
     let request = message.get("request").cloned().unwrap_or(JsonValue::Null);
     let unsupported = |what: &str| error(&format!("{}{what}", pine_sema::UNSUPPORTED));
-    if request.get("mode").and_then(JsonValue::as_str) != Some("static") {
-        return Some(unsupported("live mode"));
-    }
+    // A chart that goes on: its bars so far, or (`again`) the last of them, which is
+    // still forming, given once more.
+    let live = match request.get("mode").and_then(JsonValue::as_str) {
+        Some("static") => false,
+        Some("live") if options.whole_context => true,
+        _ => return Some(unsupported("live mode")),
+    };
+    let again = live && request.get("again") == Some(&JsonValue::Bool(true));
     let Some(dialog) = dialog(&request) else {
         return Some(unsupported("a setting of this form"));
     };
@@ -726,6 +731,15 @@ fn execute(
         Ok(study) => study,
         Err(e) => return Some(error(&e)),
     };
+    if live && study.is_some() {
+        return Some(unsupported(
+            "a timeframe of its own on a chart that goes on",
+        ));
+    }
+    let again = again && bars.is_forming();
+    if again && (program.decl.strategy || starts_again(program)) {
+        return Some(unsupported("this script on a bar that is updated"));
+    }
     let chart_bars = bars.bars.clone();
     let bars = match &study {
         None => Rc::new(bars),
@@ -853,19 +867,32 @@ fn execute(
                 info: Rc::clone(&info),
             }),
         };
-        let requests = RequestEnv::new(&probe, on).probing();
-        let bars = Rc::new(window(&bars, requests.chart_bars()));
-        if let Ok(caller) = requests.chart(Rc::clone(&bars)) {
+        let tried = RequestEnv::new(&probe, on).probing();
+        // Once more where a request made another's window wider.
+        for _ in 0..2 {
+            let bars = Rc::new(window(&bars, tried.chart_bars()));
+            let Ok(caller) = tried.chart(Rc::clone(&bars)) else {
+                break;
+            };
             let mut vm = Vm::new(program, bars).with_requests(&caller);
             vm.state.syminfo = caller.quoted_as(info.quotation(chart, hours));
             vm.state.env = env.clone();
             vm.state.given = Rc::clone(&given);
-            vm.state.clock = requests.clock();
-            vm.try_first();
-            // The data a pass meets is read behind it.
-            let _ = requests.again();
+            vm.state.clock = tried.clock();
+            if live {
+                vm.state.stage = Stage::History;
+            }
+            vm.try_ends();
+            if !tried.tried() {
+                break;
+            }
+            // Those of the wider windows are asked for instead.
+            let asked = probe.asked.as_ref().expect("it notes them");
+            let bars = |read: &Json| read.get("resource") == Some(&Json::from("bars"));
+            asked.reads.borrow_mut().retain(|read| !bars(read));
         }
-        drop(requests);
+        requests.expect(&tried);
+        drop(tried);
         let asked = probe.asked.map(|a| a.reads.into_inner());
         let reads = asked.unwrap_or_default();
         if !reads.is_empty() {
@@ -878,7 +905,9 @@ fn execute(
     }
     // The script runs again when a request turns out to need more bars than an
     // earlier one got (`discover` of `web/src/pine-worker.ts`).
+    let mut passes: Vec<f64> = Vec::new();
     let (mut state, outcome, anchor, variables) = loop {
+        let pass = Instant::now();
         let bars = window(&bars, requests.chart_bars());
         let anchor = match &study {
             None => bars.bars.first().map(|b: &Bar| b.time),
@@ -901,9 +930,23 @@ fn execute(
         vm.state.env = env.clone();
         vm.state.given = Rc::clone(&given);
         vm.state.clock = requests.clock();
-        let outcome = vm.run_with(&mut after_bar);
+        if live {
+            vm.state.stage = Stage::History;
+        }
+        let outcome = match again {
+            true => vm.run_updated(&mut after_bar).and_then(|()| {
+                let known = !requests.asked_new();
+                let what = "not supported yet: barstate.isnew of a request that is updated";
+                known
+                    .then_some(())
+                    .ok_or_else(|| pine_vm::RunError::new(what))
+            }),
+            false => vm.run_with(&mut after_bar),
+        };
         let refused = |e: &pine_vm::RunError| e.message.starts_with(pine_sema::UNSUPPORTED);
-        let outcome = match (outcome, requests.again()) {
+        let again = requests.again();
+        passes.push(pass.elapsed().as_micros() as f64);
+        let outcome = match (outcome, again) {
             // What a pass gave counts for nothing, unless this engine stopped
             // it itself.
             (Err(e), _) if refused(&e) => Err(e),
@@ -931,17 +974,27 @@ fn execute(
         (true, Ok(())) => requests.warnings(),
         _ => Vec::new(),
     };
-    let warnings: Vec<Json> = warnings.iter().map(warning).collect();
-    for alert in state
-        .alerts
-        .fired
+    // The run of an update tells of what is new.
+    let warnings: Vec<Json> = match again {
+        true => Vec::new(),
+        false => warnings.iter().map(warning).collect(),
+    };
+    let alerts = state.alerts.fired.iter();
+    let alerts = alerts.filter(|_| options.whole_context && outcome.is_ok());
+    let mut told: Vec<Json> = alerts
+        .map(|a| Json::obj().with("kind", "alert").with("value", told(a)))
+        .collect();
+    let warned = warnings
         .iter()
-        .filter(|_| options.whole_context && outcome.is_ok())
-    {
-        host.send(&Json::obj().with("kind", "alert").with("value", told(alert)));
+        .map(|w| Json::obj().with("kind", "warning").with("value", w.clone()));
+    // A chart that goes on tells of them behind the model, the warnings first, and then
+    // has none.
+    match live {
+        true => told.splice(..0, warned).for_each(drop),
+        false => told.extend(warned),
     }
-    for w in &warnings {
-        host.send(&Json::obj().with("kind", "warning").with("value", w.clone()));
+    if !live {
+        told.drain(..).for_each(|t| host.send(&t));
     }
     host.send(&logs(&state.logs));
     if options.whole_context && outcome.is_ok() {
@@ -953,7 +1006,8 @@ fn execute(
             plots: Rc::clone(&plots),
             variables,
             strategy: state.strategy.as_deref(),
-            warnings,
+            warnings: if live { Vec::new() } else { warnings },
+            live,
         }));
     }
     if let Err(e) = outcome {
@@ -1046,6 +1100,7 @@ fn execute(
         );
     }
     host.send(&Json::obj().with("kind", "model").with("value", model));
+    told.iter().for_each(|t| host.send(t));
     if options.timing {
         host.send(
             &Json::obj()
@@ -1059,6 +1114,11 @@ fn execute(
                 .with("secondary", secondary.as_micros() as f64)
                 .with("inner", inner.as_micros() as f64)
                 .with("deepest", deepest.as_micros() as f64)
+                // Each time the whole script ran.
+                .with(
+                    "passes",
+                    Json::Arr(passes.into_iter().map(Json::from).collect()),
+                )
                 .with(
                     "chart",
                     ran.saturating_sub(waited + parsed + secondary).as_micros() as f64,
@@ -1067,6 +1127,19 @@ fn execute(
         );
     }
     None
+}
+
+/// Whether a request's own run would be run on its last bar again, and not come to what
+/// it came to: one that makes requests itself, whose bars go on then too, or has a
+/// `varip`.
+fn starts_again(program: &Program) -> bool {
+    let own = |p: &Program| !p.requests.is_empty() || p.slots.iter().any(|s| s.varip);
+    let whole = |p: &Program| own(p) || p.forming.as_deref().is_some_and(own);
+    program.requests.iter().any(|r| match &r.plan {
+        Plan::Run(p) => whole(p),
+        Plan::Paths(paths) => paths.iter().any(|(_, p)| whole(p)),
+        _ => false,
+    })
 }
 
 /// `calculationWindow().bars` (`web/src/pine-declaration.ts:52-82`): the

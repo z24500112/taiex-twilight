@@ -166,3 +166,44 @@ fn the_page_hears_the_same() {
     child.wait().expect("an end");
     assert!(failures.is_empty(), "{}", failures.join("\n\n"));
 }
+
+/// The history of an expression on a bar that is updated is the bar before, where the
+/// JavaScript engine has what the bar itself gave before.
+#[test]
+fn an_updated_bar_has_the_history_of_expressions() {
+    let bars: Vec<Value> = (0..6)
+        .map(|i| {
+            let open = 1_700_000_000_000.0 + f64::from(i) * 86_400_000.0;
+            let close = f64::from([3, 5, 4, 8, 7, 12][i as usize]);
+            json!({"time": open, "closeTime": open + 16_200_000.0, "open": 1.0, "high": 20.0,
+                "low": 1.0, "close": close, "volume": 1.0, "forming": i == 5})
+        })
+        .collect();
+    let source = "//@version=6\nindicator(\"t\")\nplot(ta.sma(close, 2)[1])\nplot((close + 1)[1])\nplot(ta.sma(close, 2))\n";
+    let market = json!({"symbol": "X", "timeframe": "1D", "symbolInfo": {"tickerid": "X"}});
+    let request = json!({"mode": "live", "again": true, "bars": bars, "market": market,
+        "historyState": "complete"});
+    let message =
+        json!({"kind": "execute", "source": source, "instanceId": "x", "request": request});
+    let mut child = Command::new(env!("CARGO_BIN_EXE_pine-host"))
+        .arg("--whole-context")
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .spawn()
+        .expect("pine-host");
+    let mut input = child.stdin.take().expect("its input");
+    writeln!(input, "{message}").expect("it listens");
+    let lines = BufReader::new(child.stdout.take().expect("its output")).lines();
+    let model = lines
+        .map(|line| serde_json::from_str::<Value>(&line.expect("a line")).expect("a message"))
+        .find(|m| m["kind"] == "model" || m["kind"] == "error")
+        .expect("an answer");
+    let last = |i: usize| model["value"]["series"][i]["points"][5]["value"].as_f64();
+    assert_eq!(
+        [last(0), last(1), last(2)],
+        [Some(7.5), Some(8.0), Some(9.5)],
+        "{model}"
+    );
+    drop(input);
+    child.wait().expect("an end");
+}

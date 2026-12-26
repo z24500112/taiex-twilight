@@ -54,6 +54,11 @@ impl Object {
 
     /// Marks a drawing deleted; whether it was not.
     pub fn delete(&mut self) -> bool {
+        self.mark(true)
+    }
+
+    /// Sets whether a drawing is deleted; whether that changed.
+    pub fn mark(&mut self, as_deleted: bool) -> bool {
         let deleted = match self {
             Object::Label(l) => &mut l.deleted,
             Object::Table(t) => &mut t.deleted,
@@ -63,7 +68,7 @@ impl Object {
             Object::Polyline(p) => &mut p.deleted,
             _ => return false,
         };
-        !std::mem::replace(deleted, true)
+        std::mem::replace(deleted, as_deleted) != as_deleted
     }
 }
 

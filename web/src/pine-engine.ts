@@ -23,6 +23,8 @@ type EventData = {kind:string; [key:string]:any}
 // minute candles from March 2026 (about 50,000 one-minute bars, the history
 // TradingView itself requests) needs about a minute in this engine.
 const executionLimit = 120_000
+// Behind a result the chart shows already, of a script that comes to an end.
+const patientLimit = 3*executionLimit
 type KeptModel = Parameters<ExecutionHandlers['onModel']>[0]
 type KeptWarning = Parameters<NonNullable<ExecutionHandlers['onWarning']>>[0]
 type KeptResult = {key:string; bars:string; model:KeptModel; warnings:KeptWarning[]; logs:PineLog[]
@@ -89,7 +91,7 @@ const engineNow = ():PineEngineKind => rustFiles && wantsRust() ? 'rust' : 'js'
 /** One opaque frame and terminable worker per compilation/execution. No account credentials
  * cross the bridge. Data callbacks, including nested library imports, run in the host.
  * What the Rust engine cannot run goes to the JavaScript engine, as it is by then. */
-function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>void, engine:PineEngineKind) {
+function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>void, engine:PineEngineKind, onRefused?:()=>void, limit=executionLimit) {
   let iframe!:HTMLIFrameElement, wire!:MessageChannel
   let alive = true, connected = false
   const queue: EventData[] = []
@@ -114,7 +116,7 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
     clearTimeout(timer); timer = undefined
     budget = Math.max(0, budget-(Date.now()-started))
   }
-  function arm() {if (budget === undefined) {budget = executionLimit; run()}}
+  function arm() {if (budget === undefined) {budget = limit; run()}}
   function settleTimer() {clearTimeout(timer);timer=undefined;budget=undefined}
   function stop(message='Pine 執行已停止') {
     if (!alive) return
@@ -135,6 +137,7 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
     queue.splice(0,queue.length,...(shown?[shown]:[]),...asked.values())
     shown = undefined
     arm(); open()
+    onRefused?.()
   }
   /** Keeps what the run has become; false: the JavaScript engine is to go on with it. */
   function follow(msg:EventData) {
@@ -216,8 +219,12 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
     settleTimer(); shown = undefined
     return true
   }
-  return {send,call,arm,stop,quiet,memory:()=>memory}
+  return {send,call,arm,stop,quiet,memory:()=>memory,engine:()=>engine}
 }
+
+const sameBar = (a:unknown,b:unknown) => JSON.stringify(a) === JSON.stringify(b)
+// How long the chart waits for the last of the updates a script is given behind it.
+const handOver = 3_000
 
 export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLookup, lookupSymbol?:(symbol:string)=>Promise<SymbolInfo>,
   footprints?:FootprintSource, seeds?:SeedLookup, seriesLookup?:ExecutionRequest['fetchSeries'], calendar?:(year:number)=>Promise<SessionDate[]>,
@@ -225,7 +232,12 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
   getTheme?:()=>'dark'|'light'): ScriptingEngine & {terminate():void} {
   type Endpoint = ReturnType<typeof channel>
   type Client = {handlers:ExecutionHandlers; fetchSeries?:ExecutionRequest['fetchSeries']; forecastAsOf?:()=>number
-    logInstance?:()=>string; tapLogs?:(logs:PineLog[],replace:boolean)=>void}
+    logInstance?:()=>string; tapLogs?:(logs:PineLog[],replace:boolean)=>void
+    /** The Rust engine left the script to the other one. */
+    onRefused?:()=>void
+    /** Takes the logs in the page's place. */
+    holdLogs?:(logs:PineLog[],replace:boolean)=>void
+    limit?:number}
   const workers = new Set<Endpoint>(), clients = new WeakMap<Endpoint,Client>()
   // The Rust engine's workers of the scripts just stopped, with the program each
   // has compiled: for the next stock, timeframe or application of the script.
@@ -243,7 +255,7 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
       return endpoint
     }
     const endpoint:Endpoint = channel(message=>{
-      const {handlers,fetchSeries,forecastAsOf,logInstance,tapLogs} = clients.get(endpoint)!
+      const {handlers,fetchSeries,forecastAsOf,holdLogs} = clients.get(endpoint)!
       switch (message.kind) {
         case 'model':
           for(const level of message.value.priceLines??[])level.pineLevel=true
@@ -254,9 +266,11 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
         case 'alert': handlers.onAlert?.(message.value); break
         case 'logs': {
           const logs = message.value as PineLog[]
-          for(const {level,text} of logs)console[level](text)
-          tapLogs?.(logs,message.replace===true)
-          onLogs?.(logs,message.replace===true,logInstance?.()??'')
+          if (holdLogs) holdLogs(logs,message.replace===true)
+          else {
+            for(const {level,text} of logs)console[level](text)
+            tellLogs(clients.get(endpoint)!,logs,message.replace===true)
+          }
           break
         }
         case 'error': handlers.onError?.(Error(message.message)); break
@@ -277,10 +291,14 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
           break
         }
       }
-    },error=>{workers.delete(endpoint); clients.get(endpoint)!.handlers.onError?.(error)},engine)
+    },error=>{workers.delete(endpoint); clients.get(endpoint)!.handlers.onError?.(error)},engine,()=>clients.get(endpoint)!.onRefused?.(),client.limit)
     clients.set(endpoint,client)
     workers.add(endpoint)
     return endpoint
+  }
+  function tellLogs({tapLogs,logInstance}:Client,logs:PineLog[],replace:boolean) {
+    tapLogs?.(logs,replace)
+    onLogs?.(logs,replace,logInstance?.()??'')
   }
   function close(worker:Endpoint) {workers.delete(worker);worker.stop()}
   /** Done with a worker: another run of the script may have it. */
@@ -292,6 +310,131 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
     // The last one stays whatever it takes: its program is the longest to compile.
     const used = () => idle.reduce((sum,entry)=>sum+entry.endpoint.memory(),0)
     while (idle.length>idleLimit || idle.length>1 && used()>idleMemory) {const [oldest]=idle.splice(0,1);clearTimeout(oldest.timer);close(oldest.endpoint)}
+  }
+  /** A script on a chart that goes on from bar to bar. The Rust engine shows what the
+   *  bars so far come to, and with every new setting again. It does not go on with
+   *  them yet: with the first bar that changes, the JavaScript engine calculates the
+   *  same behind it, and takes its place when it has caught up with the chart. */
+  function relay(client:Client, source:string, barsNow:()=>ExecutionRequest['bars']): Endpoint {
+    const {handlers} = client
+    // The calculation the chart shows, with its bars as they were then, and what
+    // these have become since. `told`: how many of these updates the chart shows.
+    let run!:EventData, since:EventData[] = [], told = 0
+    // The Rust engine has shown it; it ended with an error; it left the script to the
+    // other engine, which goes on with it as ever.
+    let shown = false, over = false, refused = false, model:KeptModel|undefined
+    // The calculations it has not come to the end of: only the last one counts.
+    let under = 0
+    let front:Endpoint = start(), back:Endpoint|undefined, timer:ReturnType<typeof setTimeout>|undefined
+    // The models the one behind has given: its first is what the chart shows.
+    let models = 0
+    // The bars came once more as they were ahead of it.
+    let repeated = false
+
+    function start() {
+      return spawn({...client,handlers:{...handlers,
+        onModel(next) {model = next; handlers.onModel(next)},
+        onDone() {
+          if (--under > 0) return
+          shown = true
+          if (repeated && model) handlers.onModel(model)
+          goOn()
+        },
+        onError(error) {over = --under <= 0; handlers.onError?.(error)},
+      },onRefused() {
+        refused = true
+        drop()
+        for (const update of since.splice(0)) front.send(update)
+      }},'rust',source)
+    }
+    function drop() {clearTimeout(timer); if (back) close(back); back = undefined}
+    function restart(changes:Partial<ExecutionRequest>) {
+      run = {...run,request:{...run.request,...changes,bars:barsNow().slice()}}
+      since = []; told = 0; shown = over = repeated = false; model = undefined
+      drop()
+      if (front.engine() === 'js') {close(front); under = 0; front = start()}
+      begin()
+    }
+    /** Calculates it; one that waits for the chart's history comes to no end. */
+    function begin() {
+      if (run.request.historyState !== 'backfill') under++
+      front.arm(); front.send(run)
+    }
+    /** What the updates come to, once the bars before them are on the chart. */
+    function goOn() {
+      if (!since.length || !shown || over || back) return
+      if (since.length > 1 || told || !since[0].same) return takeOver()
+      // The last bar as it was, but as an update of it (`barstate.isrealtime`).
+      const asked = since
+      void front.call<boolean>({kind:'again'}).then(known=>{
+        if (since !== asked || refused || over) return
+        if (known) told = 1
+        if (!known || since.length > 1) takeOver()
+      },()=>{})
+    }
+    function takeOver() {
+      if (back) return
+      models = 0
+      let latest:KeptModel|undefined, logs:PineLog[] = []
+      // By the update they came with.
+      const alerts:{at:number;value:Parameters<NonNullable<ExecutionHandlers['onAlert']>>[0]}[] = [], warnings:{at:number;value:KeptWarning}[] = []
+      const hand = () => {
+        clearTimeout(timer)
+        const before = front
+        front = back!; back = undefined
+        clients.set(front,client)
+        give(before,source)
+        tellLogs(client,logs,true)
+        handlers.onModel(latest!)
+        for (const {at,value} of warnings) if (at > told) handlers.onWarning?.(value)
+        for (const {at,value} of alerts) if (at > told) handlers.onAlert?.(value)
+      }
+      back = spawn({...client,handlers:{
+        onModel(next) {
+          latest = next
+          // The updates come behind the history, when all its data is there.
+          if (!models++) for (const update of since) back!.send(update)
+          clearTimeout(timer)
+          // Its alerts come behind the model.
+          timer = setTimeout(hand,models > since.length ? 0 : handOver)
+        },
+        onWarning(value) {warnings.push({at:models-1,value})},
+        onAlert(value) {alerts.push({at:models-1,value})},
+        onError(error) {over = true; drop(); handlers.onError?.(error)},
+      },holdLogs(more,replace) {logs = replace ? more.slice() : logs.concat(more)},limit:patientLimit},'js',source)
+      back.send(run)
+    }
+    function send(message:EventData) {
+      if (message.kind === 'execute') {
+        run = {...message,request:{...message.request,bars:message.request.bars.slice()}}
+        begin()
+      } else if (refused) {front.arm(); front.send(message)}
+      else if (message.kind === 'update')
+        restart({inputs:{...run.request.inputs,...message.inputs},props:{...run.request.props,...message.props}})
+      else if (message.kind === 'range') run = {...run,request:{...run.request,visibleRange:message.range}}
+      else if (message.kind === 'bars') {
+        if (message.reason === 'complete' || run.request.historyState === 'backfill') return restart({historyState:'complete'})
+        if (front.engine() === 'js') {front.arm(); front.send(message); return}
+        const bars = barsNow().slice(), last = bars.at(-1)
+        const before = (since.at(-1) ?? run.request).bars as typeof bars
+        const same = message.reason !== 'secondary' && bars.length === before.length && sameBar(last,before.at(-1))
+        // The chart gives its last bar once more when it opens, and tells of the script's
+        // run with the model that comes of it.
+        if (same && !(last as {forming?:boolean}|undefined)?.forming) {
+          if (over || back) return
+          if (shown && model) handlers.onModel(model)
+          else repeated = true
+          return
+        }
+        const update = {...message,bars,same}
+        since.push(update)
+        if (!back) goOn()
+        else if (models) back.send(update)
+      }
+    }
+    const relayed:Endpoint = {send,call:message=>front.call(message),arm(){},quiet:()=>false,memory:()=>front.memory(),engine:()=>front.engine(),
+      stop() {drop(); give(front,source)}}
+    return relayed
   }
   return {
     language:'pine', capabilities:{streaming:true,visibleRange:true,inputs:true,props:true},
@@ -328,8 +471,8 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
     terminate() {disposed=true; keptResults.length=0; for (const {timer} of idle.splice(0)) clearTimeout(timer); for (const worker of workers) close(worker)}
   }
 
-  // A live chart and bar replay go on from bar to bar, which the Rust engine
-  // does not do yet.
+  // Bar replay goes on from bar to bar, which the Rust engine does not do yet
+  // (channel's follow); neither does it on a live chart (relay).
   function engineOf(request:ExecutionRequest): PineEngineKind {return request.mode==='static'?engineNow():'js'}
 
   // The script's result on this chart, as calculated before: the chart, its
@@ -465,9 +608,10 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
           warnings=[]
           if(!parked)target.onDone?.()
         }}
-      const worker = spawn({handlers:styled,fetchSeries:tracked?.fetch??seriesLookup??fetchSeries,
+      const client:Client = {handlers:styled,fetchSeries:tracked?.fetch??seriesLookup??fetchSeries,
         forecastAsOf:()=>{readsClock=true;return initialCalculation},logInstance:()=>logInstance,
-        tapLogs:(batch,replace)=>{logs=replace?batch.slice():logs.concat(batch)}},engineOf(request),source)
+        tapLogs:(batch,replace)=>{logs=replace?batch.slice():logs.concat(batch)}}
+      const worker = request.mode==='live'&&engineNow()==='rust' ? relay(client,source,()=>getBars?.()??request.bars) : spawn(client,engineOf(request),source)
       // The stock page opens a chart by its local code (e.g. 2330). Pine
       // identifies that same chart by the exchange ID returned by the feed.
       const {market}=execution

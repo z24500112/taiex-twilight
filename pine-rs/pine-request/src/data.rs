@@ -13,7 +13,7 @@
 //! asks for because of a value that was na is asked for here too.
 
 use std::cell::{Cell, OnceCell, RefCell};
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 
 use pine_num::js::{math_max, math_min, number_to_string};
@@ -21,7 +21,7 @@ use pine_std::ticker;
 use pine_std::timeframe;
 use pine_vm::calendar::days;
 use pine_vm::ir::DataKind;
-use pine_vm::{BarState, DataCall, RunError, State, Value};
+use pine_vm::{DataCall, RunError, State, Value};
 
 use crate::{failed, unsupported, Caller, ProviderError, RequestEnv};
 
@@ -91,6 +91,10 @@ pub struct Store {
     seen: RefCell<HashMap<Query, bool>>,
     /// Passes run again to read data.
     pub(crate) passes: Cell<u32>,
+    /// What a try of the script asked for: read when a pass asks for it.
+    pub(crate) expected: RefCell<HashSet<Query>>,
+    /// That saved a pass.
+    pub(crate) spared: Cell<bool>,
 }
 
 /// A call with its arguments read, for the next bars.
@@ -448,10 +452,23 @@ impl RequestEnv<'_> {
             query: query.clone(),
             loaded: OnceCell::new(),
         });
+        let expected = self.data.expected.borrow().contains(&query);
         let mut known = self.data.known.borrow_mut();
         known.insert(query, Rc::clone(&dataset));
-        self.data.pending.borrow_mut().push(Rc::clone(&dataset));
+        drop(known);
+        match expected {
+            true => {
+                self.data.spared.set(true);
+                self.load(&dataset);
+            }
+            false => self.data.pending.borrow_mut().push(Rc::clone(&dataset)),
+        }
         dataset
+    }
+
+    /// The queries it has asked for.
+    pub(crate) fn queries(&self) -> HashSet<Query> {
+        self.data.known.borrow().keys().cloned().collect()
     }
 
     fn load<'d>(&self, dataset: &'d Dataset) -> &'d Result<Loaded, ProviderError> {
@@ -516,7 +533,7 @@ impl Caller<'_> {
             minute: frame
                 .filter(|f| f.unit.is_empty())
                 .map(|f| f64::from(f.multiplier) * 60_000.0),
-            realtime: state.bars.bar_state(BarState::IsRealtime, i),
+            realtime: state.realtime(),
             intraday: !matches!(unit, "D" | "W" | "M"),
             period: matches!(unit, "W" | "M"),
             month: one_month && self.ticker.taiwan.is_some(),

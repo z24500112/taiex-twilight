@@ -9,6 +9,8 @@
 //   frame=60   the chart's timeframe            style=heikinashi   its candles
 //   forming    the last bar is not finished     view=3,-2          the bars it shows
 //   change     other values of the inputs, and some settings of the dialog
+//   live       a chart that goes on; with `forming` its last bar comes once more as it
+//              was (`again`), which the JavaScript engine takes for an update of it
 //
 //   node pine-rs/tools/pin-page.mjs pine-rs/pine-host/tests/page-cases.txt
 //     → pine-rs/pine-host/tests/page-cases.json
@@ -37,7 +39,7 @@ for (const block of readFileSync(file, 'utf8').split(/^=====\n/m)) {
   // Each case has a worker of its own: the drawings are numbered from 0.
   let hear
   const engine = startJsEngine({runtime}, clock, m => hear(m), message => hear({kind: 'fatal', message}))
-  const say = message => new Promise(resolve => {
+  const say = (message, last) => new Promise(resolve => {
     const heard = []
     hear = m => {
       if (m.kind === 'read') {
@@ -49,18 +51,31 @@ for (const block of readFileSync(file, 'utf8').split(/^=====\n/m)) {
       }
       heard.push(JSON.parse(encodeLine(m)))
       if (['done', 'error', 'reply', 'fatal'].includes(m.kind)) resolve(heard)
+      // What it tells behind a model on a chart that goes on; it says no `done` there.
+      if (m.kind === last) setTimeout(() => { heard.push({kind: 'done'}); resolve(heard) }, 20)
     }
     engine.post(message)
   })
-  const talk = [], step = async (message, rust = message) => { const heard = await say(message); talk.push({say: JSON.parse(encodeLine(rust)), heard}); return heard }
+  const talk = [], step = async (message, rust = message, last, before) => {
+    let heard = await say(message, last)
+    // The Rust engine runs the whole again: its logs are all of them.
+    if (before) heard = [{kind: 'logs', value: [...before, ...heard.flatMap(m => m.kind === 'logs' ? m.value : [])], replace: true}, ...heard.filter(m => m.kind !== 'logs')]
+    talk.push({say: JSON.parse(encodeLine(rust)), heard})
+    return heard
+  }
   const [{value: prepared}] = await step({kind: 'prepare', id: 1, source, instanceId: 'x'})
   if (prepared) {
     const defaults = list => Object.fromEntries((list ?? []).map(i => [i.key, i.defval])), inputs = options.change ? others(prepared.inputs) : defaults(prepared.inputs)
     const props = {...defaults(prepared.props), ...options.change && {overlay: true, precision: 4, max_labels_count: 3, ...prepared.props.some(p => p.key === 'pyramiding') && {pyramiding: 2, initial_capital: 50000, commission_value: 0.1, risk_free_rate: 5}}}
     const [left, right] = (options.view ?? '').split(',').map(Number), visibleRange = options.view && {left: bars[left].time, right: bars.at(right).time}
-    const request = {mode: 'static', market: {...own.at(frame), chartStyle: options.style ?? 'candles'}, inputs, props, visibleRange, requestLimit: 40, chartTheme: 'dark', historyState: 'complete'}
-    const heard = await step({kind: 'execute', source, instanceId: 'x', request: {...request, bars}}, {kind: 'execute', source, instanceId: 'x', request: {...request, now, bars: toColumns(bars)}})
+    const mode = options.live ? 'live' : 'static', request = {mode, market: {...own.at(frame), chartStyle: options.style ?? 'candles'}, inputs, props, visibleRange, requestLimit: 40, chartTheme: 'dark', historyState: 'complete'}
+    const given = more => ({kind: 'execute', source, instanceId: 'x', request: {...request, ...more, now, bars: toColumns(bars)}}), last = options.live && 'model'
+    const heard = await step({kind: 'execute', source, instanceId: 'x', request: {...request, bars}}, given(), last)
     if (heard.at(-1).kind === 'done') for (const select of contexts) await step({kind: 'context', id: 2, ...select && {select}})
+    if (options.live && options.forming) {
+      await step({kind: 'bars', bars}, given({again: true}), last, heard.find(m => m.kind === 'logs').value)
+      await step({kind: 'context', id: 2})
+    }
   }
   engine.close()
   cases.push({name, talk})

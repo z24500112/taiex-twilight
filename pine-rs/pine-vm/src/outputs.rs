@@ -132,6 +132,14 @@ pub struct Drawings {
     budget: Option<Budget>,
 }
 
+/// The drawings as they were ahead of a calculation that is made again.
+#[derive(Debug)]
+pub struct Before {
+    counts: [usize; 4],
+    polylines: Vec<ObjRef>,
+    budget: Option<Budget>,
+}
+
 /// `_collection` of the polylines (`web/pine-drawing-build.ts:116-160`): how
 /// many more may be made before the oldest go.
 #[derive(Debug, Clone, Copy)]
@@ -181,29 +189,36 @@ impl Drawings {
         self.tables.sync();
     }
 
-    /// How many of each kind there are ahead of a calculation on a fill.
-    pub fn counts(&mut self) -> [usize; 5] {
+    /// What [`Drawings::roll_back`] needs of the drawings as they are at the close of
+    /// the bar before.
+    pub fn keep(&mut self) -> Before {
         self.linefills.renewed.clear();
-        let list = [
-            &self.labels,
-            &self.lines,
-            &self.boxes,
-            &self.linefills,
-            &self.polylines,
-        ];
-        list.map(|s| s.list.len())
+        let list = [&self.labels, &self.lines, &self.boxes, &self.linefills];
+        Before {
+            counts: list.map(|s| s.list.len()),
+            polylines: self.polylines.list.clone(),
+            budget: self.budget,
+        }
     }
 
-    /// `rollbackDrawings`: the drawings a calculation on a fill made go; a table
-    /// stays. Whether it could: the polylines go back to what they were at the
-    /// close of the bar before, which nothing here keeps.
-    pub fn roll_back(&mut self, counts: [usize; 5]) -> bool {
-        self.labels.cut(counts[0]);
-        self.lines.cut(counts[1]);
-        self.boxes.cut(counts[2]);
-        self.linefills.cut(counts[3]);
+    /// `rollbackDrawings`, ahead of [`Drawings::sync`]: the drawings a calculation made
+    /// go; a table stays. The polylines are those of the close of the bar before again,
+    /// the ones that went since too.
+    pub fn roll_back(&mut self, before: &Before) {
+        self.labels.cut(before.counts[0]);
+        self.lines.cut(before.counts[1]);
+        self.boxes.cut(before.counts[2]);
+        self.linefills.cut(before.counts[3]);
         self.tables.sync();
-        counts[4] == 0 && self.polylines.list.is_empty()
+        for made in &self.polylines.list {
+            made.borrow_mut().delete();
+        }
+        for kept in &before.polylines {
+            kept.borrow_mut().mark(false);
+        }
+        self.polylines.list.clone_from(&before.polylines);
+        self.polylines.live_count = before.polylines.len();
+        self.budget = before.budget;
     }
 
     /// `line.delete(id)`: the fills between it and another line go too
