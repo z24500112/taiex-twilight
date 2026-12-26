@@ -1,0 +1,39 @@
+# 進階分析的 Pine 引擎
+
+個股頁「進階分析」可以用兩個引擎計算 Pine 腳本：原本的引擎（`pine-runtime.js`）和 Rust 引擎。Rust 引擎與腳本通知是同一份程式（`pine-rs/`），編成 WebAssembly 在瀏覽器裡執行（`pine-engine.wasm`），大型腳本的計算快約 10 倍以上，結果相同。
+
+## 什麼時候用哪一個
+
+- 看歷史 K 線時用 Rust 引擎。
+- 以下情況自動用原本的引擎，畫面不會出錯：
+  - 盤中即時更新的圖、K 棒回放（尚未支援）。
+  - Rust 引擎還不支援的寫法（引擎在送出任何結果前就會說明，網頁再改用原本的引擎重跑）。
+  - 瀏覽器太舊。需要能在 WebAssembly 裡等待資料（JSPI）：Chrome 與 Edge 137、Firefox 153、Safari 27、Samsung Internet 30 以上。
+  - 引擎檔拿不到，或管理員選了原本的引擎。
+
+系統管理員在「設定 › 進階分析引擎」二選一，存在 `settings` 的 `pine-chart-engine`（`{"engine":"rust"}` 或 `{"engine":"javascript"}`，沒有設定時是 Rust）。選「原本的引擎」時，伺服器不再送出 `/pine-engine.wasm` 與 `/pine-rust-worker.js`，會員重新整理網頁後生效。單一瀏覽器可以用 `localStorage['pine-engine'] = 'js'` 改用原本的引擎，方便比對。
+
+## 怎麼運作
+
+- `web/src/pine-engine.ts`：每次編譯與執行開一個不透明來源的沙箱與背景程式；`pine-rust-worker.ts`、`pine-wasm.ts` 是 Rust 版的背景程式。
+- 引擎需要行情時暫停，頁面抓好再繼續，不會重算。開始計算前先試走一根，把會用到的資料一次問完，所以多週期腳本不必一筆一筆等。
+- 同一支腳本換股票、換週期、改參數時沿用編譯結果與背景程式（最多 60 秒、合計約 150 MB，最近一個一定保留）。
+- 改「動態資料請求」這個屬性時會改用原本的引擎。
+
+## 建置與上線檢查
+
+- 映像在 `pine-rust` 階段編出 `pine_wasm.wasm`，網頁建置以環境變數 `PINE_ENGINE_WASM` 帶入；沒有設定就不會附上 Rust 引擎，網站照常使用原本的引擎。
+- 正式建置要求 `reports/pine-browser-engine.json` 的三個雜湊（引擎、背景程式、原本的引擎）與這次的檔案相同，而且沒有未說明的不同（`web/scripts/pine-browser-engine.mjs`）。引擎有任何改動都要重新產生：
+
+  ```
+  node web/tests/browser/pine-browser-engine.cjs web/dist/pine-preview reports/pine-browser-engine.json
+  ```
+
+  這份網頁要用映像裡編出來的引擎檔建置，雜湊才會相同。
+- 映像會替較大的檔案附上 brotli 與 gzip 版本（`web/scripts/precompress.mjs`），伺服器依瀏覽器送出。
+
+## 已知的差別
+
+- 約 1% 的腳本在內部的變數清單多一個從未執行的分支裡的變數，畫面沒有差別。
+- 迴圈時間上限是 500 毫秒：原本的引擎會超時的迴圈，Rust 引擎可能算得完。
+- 函式一層呼叫一層約 200 層以上時，瀏覽器的堆疊可能不夠，會改用原本的引擎。
