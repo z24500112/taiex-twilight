@@ -147,6 +147,9 @@ async function verifyTableIndexWorkspace(browser,base,cookie,renderedBuild) {
             cell=blueTableCell(bytes)
             assert.equal(!!cell,!!expected)
             if(cell)assert.ok(cell.w>=20 && cell.h>=10)
+            // The table can be there ahead of the volume and the zoom.
+            await page.waitForTimeout(400)
+            assert.ok(bytes.equals(await canvas.screenshot({animations:'disabled'})),'the chart is still settling')
           }).toPass({timeout:12000,intervals:[200,350]})
           if(output)await writeFile(join(dirname(output),'indices-'+backend+'-'+id+'.png'),bytes)
           if(id==='origin-bg'||id==='inside-bg')controls[id]={expected,cell}

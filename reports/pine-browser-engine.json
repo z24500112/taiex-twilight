@@ -1,0 +1,235 @@
+{
+ "engine_sha256": "943b978ba95f1a8534290b2803edb3f3b4ac3980aabed869c244af98fde1d166",
+ "worker_sha256": "569dfda2ec287f242f48381b3a8dd58334490a0cea6ac46cdfeb8a9a3a7d2d44",
+ "runtime_sha256": "08682c7d3f4a0e58e1270f5191ca0540ea7cd6073d3e3342059617073c64b4d9",
+ "chrome": "159.0.8154.113",
+ "runs": [
+  {
+   "name": "1D, inputs changed and changed back",
+   "scripts": 1292,
+   "corpus_sha256": "00adac1f81cf9a15fcef3ea4ac0d9be7bfb90689270fb14759d80b5e55fecaee",
+   "same": 1276,
+   "both_failed": 279,
+   "fell_back": [
+    "pine-tv-taiwan-closing-executions-20261125-v6.pine"
+   ],
+   "clock": [],
+   "different": [
+    {
+     "script": "pine-tv-taiwan-display-20261128-aliases-off.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-aliases.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-complement.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-pair-small.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-pairs-0.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-positive.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-0.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-1.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-2.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-3.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-4.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-5.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-6.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-7.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-oca-fills-20261203.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-v6-screener-session-20261207.pine",
+     "kind": "loop-limit"
+    }
+   ]
+  },
+  {
+   "name": "1D, last bar forming",
+   "scripts": 1292,
+   "corpus_sha256": "00adac1f81cf9a15fcef3ea4ac0d9be7bfb90689270fb14759d80b5e55fecaee",
+   "same": 1276,
+   "both_failed": 280,
+   "fell_back": [
+    "pine-tv-taiwan-closing-executions-20261125-v6.pine"
+   ],
+   "clock": [],
+   "different": [
+    {
+     "script": "pine-tv-taiwan-display-20261128-aliases-off.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-aliases.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-complement.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-pair-small.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-pairs-0.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-positive.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-0.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-1.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-2.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-3.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-4.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-5.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-6.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-7.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-oca-fills-20261203.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-v6-screener-session-20261207.pine",
+     "kind": "loop-limit"
+    }
+   ]
+  },
+  {
+   "name": "60, last bar forming",
+   "scripts": 1292,
+   "corpus_sha256": "00adac1f81cf9a15fcef3ea4ac0d9be7bfb90689270fb14759d80b5e55fecaee",
+   "same": 1277,
+   "both_failed": 292,
+   "fell_back": [
+    "pine-tv-taiwan-closing-executions-20261125-v6.pine"
+   ],
+   "clock": [],
+   "different": [
+    {
+     "script": "pine-tv-taiwan-display-20261128-aliases-off.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-aliases.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-complement.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-pair-small.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-pairs-0.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-positive.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-0.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-1.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-2.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-3.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-4.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-5.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-6.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-7.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-v6-screener-session-20261207.pine",
+     "kind": "loop-limit"
+    }
+   ]
+  }
+ ]
+}

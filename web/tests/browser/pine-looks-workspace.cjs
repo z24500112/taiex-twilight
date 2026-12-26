@@ -74,6 +74,9 @@ async function verifyLooksWorkspace(browser,base,cookie,renderedBuild) {
         await dialog.getByRole('button',{name:'套用到圖表'}).click()
         const title=canvas.getByText(ref.title,{exact:true})
         await title.waitFor({timeout:20000})
+        // The title is there ahead of the result, whose price labels widen the
+        // scale: the range is set on the finished chart.
+        await page.waitForTimeout(1200)
         // The same visible bars as the TradingView snapshot: the last
         // image.bars bars through the analysis date.
         const first=prices.at(-image.bars).date, last=prices.at(-1).date
@@ -110,6 +113,10 @@ async function verifyLooksWorkspace(browser,base,cookie,renderedBuild) {
           const settled=stillFrame(previous,png)
           previous=png
           assert.ok(settled)
+          // Two alike can also be from before the plots begin to fade in.
+          await page.waitForTimeout(1500)
+          previous=await canvas.screenshot({animations:'disabled'})
+          assert.ok(stillFrame(png,previous))
         }).toPass({timeout:45000,intervals:[250,500,750,1000]})
         const name='looks-'+ref.id+(ref.images.length>1?'-'+image.bars:'')+'-'+backend+'.png'
         if(output)await writeFile(join(dirname(output),name),png)
