@@ -1,7 +1,7 @@
 {
   "fixture": "pine-tv-taiwan-scope-history-20261126.json",
   "method": "stock-function-scope-and-dataset-replay",
-  "runtime_sha256": "08682c7d3f4a0e58e1270f5191ca0540ea7cd6073d3e3342059617073c64b4d9",
+  "runtime_sha256": "c22d5b51e510a18af5581e6fa6791916287e269bceba9dc58066a9c068ab6c80",
   "inputs": {
     "native": "e17785fd2ce94aa7502831067aca1491176ea94c74519572eabdb1c042f7cdf3",
     "halts": "44a3a3df804137e07fcbdf0a89a787ebe1ff7f8210a54aea1d3888ab9b64f81d",
