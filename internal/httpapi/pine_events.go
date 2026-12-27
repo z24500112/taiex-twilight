@@ -372,7 +372,7 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 		// The fields computed from other fields, for an issuer without curated
 		// statements or registered publication evidence, whose fields read the
 		// provider statements at the fiscal close.
-		if ratio, ok := pineGenericFieldDefinitions[key.Field]; ok && key.Period != "FH" && !tsmc &&
+		if ratio, ok := pineFieldDefinition(key.Field, key.Period); ok && !tsmc &&
 			len(pineMOPSFinancialSources[key.Symbol]) == 0 && pineBalanceSheetFilings[key.Symbol] == "" {
 			var stock, published bool
 			if err := s.S.DB.QueryRow(r.Context(), `SELECT EXISTS(SELECT 1 FROM instruments WHERE symbol=$1 AND kind='stock'),
@@ -885,7 +885,7 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if key.Function == "dividends" && key.Field == "net" {
-		factors, err := s.pineShareFactors(r.Context(), code, end, exchange, kind, pineShareRegisterStart(exchange+":"+code))
+		factors, _, err := s.pineShareRestatements(r.Context(), code, end, exchange, kind)
 		if err != nil {
 			s.dbError(w, err)
 			return
@@ -913,7 +913,7 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 	}
 	// TSMC's quarters without a curated value of a field computed from other
 	// fields come from those fields, as for an issuer without curated statements.
-	if ratio, ok := pineGenericFieldDefinitions[key.Field]; ok && (tsmc || curatedIssuer) && key.Period != "FH" && pineCuratedDerivedHistory[key.Field] {
+	if ratio, ok := pineFieldDefinition(key.Field, key.Period); ok && (tsmc || curatedIssuer) && pineCuratedDerivedHistory[key.Field] {
 		derived, err := s.pineDerivedItems(r, key, exchange, code, end, ratio)
 		if err != nil {
 			s.dbError(w, err)
@@ -928,6 +928,9 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 		first := ""
 		if curatedIssuer {
 			first = pineFirstFiledPeriod(key.Symbol)
+		}
+		if perShare := pineFirstPerShareQuarter(key.Symbol, key.Field); perShare != "" {
+			first = perShare
 		}
 		for _, point := range derived {
 			if period := pineStatementPeriod(point); !covered[period] && (first == "" || period < first) {

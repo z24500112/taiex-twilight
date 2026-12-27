@@ -74,9 +74,6 @@ type pineDerivedFinancial struct {
 	scale                  float64
 	unit                   string
 	rounding               pineRounding
-	// periods, when set, is the term whose dates are the reported periods;
-	// otherwise every date of a term is one.
-	periods *pineTerm
 }
 
 func pineLine(dataset, key string) pineTerm         { return pineTerm{dataset, key, 1, false} }
@@ -149,15 +146,11 @@ var pineGenericFieldDefinitions = map[string]pineDerivedFinancial{
 	"COMMON_EQUITY_TOTAL": pineSumOf(pineCommonEquity...),
 	"EQUITY_TO_ASSET": {numerator: pineCommonEquity, denominator: []pineTerm{pineLine(pineBalance, "TotalAssets")},
 		scale: 1, unit: "ratio", rounding: pineMillionsRatio},
-	// Shares outstanding are the exchange's issued shares on the fiscal close
-	// less the shares the issuer's subsidiaries hold: MediaTek's native count
-	// on every quarter from 2021 Q4 to 2025 Q2 except 2024 Q3 and Q4, where
-	// TradingView repeats the year-earlier count. From 2025 Q3 its count uses
-	// the issued shares in thousands. The exchange's counts start in November
-	// 2021.
-	"TOTAL_SHARES_OUTSTANDING": {numerator: []pineTerm{pineIssued,
-		pineNegatedOptionalLine(pineBalance, "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries")},
-		scale: 1, unit: "shares", periods: &pineEquityPeriods},
+	// Shares outstanding and basic earnings per share are restated for the
+	// share actions after the period (pine_share_restatement.go). The
+	// exchange's counts of issued shares start in December 2019.
+	"TOTAL_SHARES_OUTSTANDING": {numerator: []pineTerm{{pineOutstandingShares, "", 1, false}}, scale: 1, unit: "shares"},
+	"EARNINGS_PER_SHARE_BASIC": {numerator: []pineTerm{{pineEarningsShare, "", 1, false}}, scale: 1, unit: "TWD/share"},
 	// Book value per share is common equity per outstanding share to 5 decimal
 	// places, on all 32 quarters of both issuers.
 	"BOOK_VALUE_PER_SHARE": {numerator: []pineTerm{pineFieldOf("COMMON_EQUITY_TOTAL")},
@@ -172,11 +165,10 @@ var (
 )
 
 // pineCuratedDerivedHistory are the fields computed from other fields that
-// also fill a curated issuer's quarters without a curated value. TSMC's native
-// share count is in thousands, so the share count and book value per share do
-// not.
+// also fill a curated issuer's quarters without a curated value.
 var pineCuratedDerivedHistory = map[string]bool{"CURRENT_RATIO": true, "QUICK_RATIO": true, "GROSS_MARGIN": true,
-	"OPERATING_MARGIN": true, "NET_MARGIN": true, "DILUTED_NET_INCOME": true, "COMMON_EQUITY_TOTAL": true, "EQUITY_TO_ASSET": true}
+	"OPERATING_MARGIN": true, "NET_MARGIN": true, "DILUTED_NET_INCOME": true, "COMMON_EQUITY_TOTAL": true, "EQUITY_TO_ASSET": true,
+	"TOTAL_SHARES_OUTSTANDING": true, "BOOK_VALUE_PER_SHARE": true, "EARNINGS_PER_SHARE_BASIC": true}
 
 var pineDerivedFinancials = map[string]pineDerivedFinancial{
 	// Balance sheet lines and sums.
@@ -260,8 +252,8 @@ var pineDerivedFinancials = map[string]pineDerivedFinancial{
 func (s *Server) pineDerivedComponent(ctx context.Context, code, end, exchange string, term pineTerm, period string) (map[string]float64, error) {
 	var query string
 	switch term.dataset {
-	case pineField, pineTrailingField, pineMOPSIncome, pineMOPSFunction:
-		return nil, nil // read by pineFieldComponent and pineMOPSIncomeComponent
+	case pineField, pineTrailingField, pineMOPSIncome, pineMOPSFunction, pineOutstandingShares, pineEarningsShare:
+		return nil, nil // read by pineFieldComponent, pineMOPSIncomeComponent and pineRestatementTerm
 	case pineIssuedShares:
 		rows, err := s.S.DB.Query(ctx, `SELECT date::text,(payload->>$3)::float8 FROM dataset_records
 			WHERE dataset=$1 AND symbol=$2 AND date<=$4::date AND jsonb_typeof(payload->$3)='number'`, term.dataset, code, term.key, end)
@@ -356,9 +348,6 @@ func (s *Server) pineDerivedItems(r *http.Request, key pineSeriesKey, exchange, 
 	components := map[pineTerm]map[string]float64{}
 	dates := map[string]bool{}
 	terms := append(append([]pineTerm{}, derived.numerator...), derived.denominator...)
-	if derived.periods != nil {
-		terms = append([]pineTerm{*derived.periods}, terms...)
-	}
 	for _, term := range terms {
 		if _, done := components[term]; done {
 			continue
@@ -371,6 +360,8 @@ func (s *Server) pineDerivedItems(r *http.Request, key pineSeriesKey, exchange, 
 			values, err = s.pineTrailingFieldComponent(r, term.key)
 		case pineMOPSIncome:
 			values, err = s.pineMOPSIncomeComponent(r, pineMOPSIncome, code, end, term.key, "value", key.Period)
+		case pineOutstandingShares, pineEarningsShare:
+			values, err = s.pineRestatementTerm(r, term, code, end, exchange, key.Period)
 		case pineMOPSFunction:
 			nature, column, _ := strings.Cut(term.key, ":")
 			values, err = s.pineMOPSIncomeComponent(r, pineMOPSFunction, code, end, nature, column, key.Period)
@@ -379,9 +370,6 @@ func (s *Server) pineDerivedItems(r *http.Request, key pineSeriesKey, exchange, 
 			return nil, err
 		}
 		components[term] = values
-		if derived.periods != nil && term != *derived.periods {
-			continue
-		}
 		for date := range values {
 			dates[date] = true
 		}
