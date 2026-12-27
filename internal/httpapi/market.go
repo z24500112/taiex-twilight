@@ -52,12 +52,17 @@ func (s *Server) instruments(w http.ResponseWriter, r *http.Request) {
 		fail(w, 400, msg)
 		return
 	}
-	items, total, e := s.marketListItems(r.Context(), m, true)
+	// The columns of the page's list are read stock by stock; who only wants
+	// the stocks (ai_tools.go) goes without.
+	columns := r.URL.Query().Get("columns") != "none"
+	items, total, e := s.marketListItems(r.Context(), m, columns)
 	if e != nil {
 		s.dbError(w, e)
 		return
 	}
-	s.warmMarketColumns(m.date)
+	if columns {
+		s.warmMarketColumns(m.date)
+	}
 	write(w, 200, map[string]any{"items": items, "total": float64(total), "page": m.page, "page_size": m.size, "date": m.date, "profile": m.profile, "rule_id": m.rule})
 }
 

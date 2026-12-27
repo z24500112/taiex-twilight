@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/modelcontextprotocol/go-sdk/mcp"
 	"github.com/redis/go-redis/v9"
 	"log"
 	"mime"
@@ -15,6 +16,7 @@ import (
 	"strings"
 	"sync"
 	"time"
+	"twstock/internal/aiauth"
 	"twstock/internal/analysis"
 	"twstock/internal/industry"
 	"twstock/internal/mailer"
@@ -58,6 +60,15 @@ type Server struct {
 	// NotifyMessenger sends to Telegram and Discord; a default one when nil
 	// (tests point it at stand-in services).
 	NotifyMessenger *notify.Messenger
+	// AIDocuments reads the descriptions of AI software (ai_auth.go).
+	AIDocuments *aiauth.Documents
+	aiTidied    time.Time
+	// api is the routes of Handler, which the tools of an AI call without
+	// going out (ai_mcp.go), and aiServers the tools by what is allowed.
+	api       http.Handler
+	aiServers map[string]*mcp.Server
+	// aiQueue is held while an AI's screening or backtest is counted and queued.
+	aiQueue sync.Mutex
 }
 type identity struct {
 	ID                        int64
@@ -74,6 +85,10 @@ type identity struct {
 type ctxKey int
 
 const identityKey ctxKey = 1
+
+// aiIdentityKey carries the member of a tool call made inside the server. No
+// request from outside can set it.
+const aiIdentityKey ctxKey = 2
 
 func (s *Server) Handler() http.Handler {
 	mux := http.NewServeMux()
@@ -252,6 +267,28 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("POST /api/v1/admin/notify/bindings/{kind}/{id}/{action}", s.admin(s.adminNotifyBinding))
 	mux.HandleFunc("GET /api/v1/admin/notify/records", s.admin(s.adminNotifyRecords))
 	mux.HandleFunc("GET /api/v1/admin/notify/records/{id}", s.admin(s.adminNotifyRecord))
+	mux.HandleFunc("GET /api/v1/ai/summary", s.protect(s.aiSummary))
+	mux.HandleFunc("GET /api/v1/ai/connections", s.aiOnly(s.aiConnections))
+	mux.HandleFunc("PUT /api/v1/ai/connections/{id}", s.aiOnly(s.aiConnectionSave))
+	mux.HandleFunc("DELETE /api/v1/ai/connections/{id}", s.aiOnly(s.aiDisconnect))
+	mux.HandleFunc("POST /api/v1/ai/keys", s.aiOnly(s.aiKeyMake))
+	mux.HandleFunc("GET /api/v1/ai/calls", s.aiOnly(s.aiCalls))
+	mux.HandleFunc("GET /api/v1/ai/authorize", s.aiOnly(s.aiAuthorizeAsk))
+	mux.HandleFunc("POST /api/v1/ai/authorize", s.aiOnly(s.aiAuthorize))
+	mux.HandleFunc("GET /api/v1/admin/ai/connections", s.admin(s.aiAdminConnections))
+	mux.HandleFunc("DELETE /api/v1/admin/ai/connections/{id}", s.admin(s.aiAdminDisconnect))
+	mux.HandleFunc("GET /api/v1/admin/ai/calls", s.admin(s.aiAdminCalls))
+	mux.HandleFunc("GET /api/v1/admin/ai/settings", s.admin(s.aiAdminSettings))
+	mux.HandleFunc("PUT /api/v1/admin/ai/settings", s.admin(s.aiAdminOpen))
+	mux.HandleFunc("PUT /api/v1/admin/ai/sites/{host}", s.admin(s.aiAdminSite))
+	// What an AI assistant itself calls (docs/ai-connection.md).
+	mux.HandleFunc("/.well-known/oauth-protected-resource", s.aiResourceMetadata)
+	mux.HandleFunc("/.well-known/oauth-protected-resource"+aiPath, s.aiResourceMetadata)
+	mux.HandleFunc("GET /.well-known/oauth-authorization-server", s.aiServerMetadata)
+	mux.HandleFunc("POST /oauth/register", s.aiRegister)
+	mux.HandleFunc("POST /oauth/token", s.aiToken)
+	mux.HandleFunc("POST /oauth/revoke", s.aiRevocation)
+	mux.Handle(aiPath, s.aiEndpoint())
 	mux.HandleFunc("GET /api/v1/admin/users", s.admin(s.adminUsers))
 	mux.HandleFunc("PUT /api/v1/admin/users/{id}", s.admin(s.adminUserUpdate))
 	mux.HandleFunc("GET /api/v1/admin/users/{id}/audit", s.admin(s.adminUserAudit))
@@ -334,6 +371,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/v1/coverage", s.protect(s.coverage))
 	mux.HandleFunc("GET /api/v1/coverage/{symbol}", s.protect(s.coverageSymbol))
 	mux.HandleFunc("/", s.static)
+	s.api = mux
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		defer func() {
 			if v := recover(); v != nil {
@@ -351,7 +389,7 @@ func (s *Server) Handler() http.Handler {
 			w.Header().Set("X-Frame-Options", "SAMEORIGIN")
 			w.Header().Set("Content-Security-Policy", "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; worker-src blob:; connect-src 'none'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'")
 		}
-		if !s.validHost(r) {
+		if !s.validHost(r) && !(r.URL.Path == aiPath && aiDockerHost(r.Host)) {
 			// Log only the rejected authority, never cookies, credentials or request URLs.
 			log.Printf("request origin rejected: host=%q", r.Host)
 			fail(w, 403, "網站位址不符")
@@ -376,6 +414,10 @@ func (s *Server) Handler() http.Handler {
 }
 func (s *Server) protect(next http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		if u, ok := r.Context().Value(aiIdentityKey).(identity); ok {
+			next(w, r.WithContext(context.WithValue(r.Context(), identityKey, u)))
+			return
+		}
 		c, e := r.Cookie("twstock_session")
 		if e != nil {
 			fail(w, 401, "請先登入")
