@@ -52,22 +52,30 @@ export function applyHornShortcut(root:Condition,field:HornField,prefilled:boole
 export const foreignTrustPeriods=[1,5,10,20] as const
 export const foreignTrustTop=15
 const foreignTrustRank=(period:number)=>`foreign_trust_rank${period}`
-// A period's condition is recognised by its form, so it stays the button's
+// 所屬產業資金流入前 N 名：資金流向頁近 5 天合計，股票所屬產業在全部產業中的名次。
+export const industryTop=5
+const industryShortcuts=[
+ {id:'industry_share_top5',field:'industry_share5_rank',label:`所屬產業資金流入前${industryTop}`,description:`股票所屬產業近 5 日的成交占比，比更早 20 日的平均增加最多的前 ${industryTop} 個產業；和「資金流向」頁的排行相同`},
+ {id:'industry_inst_top5',field:'industry_inst5_rank',label:`所屬產業法人買超前${industryTop}`,description:`股票所屬產業近 5 日外資、投信、自營商合計買超金額（估算）最多的前 ${industryTop} 個產業`},
+ {id:'industry_broker_top5',field:'industry_broker5_rank',label:`所屬產業主力買超前${industryTop}`,description:`股票所屬產業近 5 日主力（前 15 大分點）合計買超金額（估算）最多的前 ${industryTop} 個產業`},
+]
+// A 前 N 名 condition is recognised by its form, so it stays the button's
 // after the user changes how many places it keeps.
-const foreignTrustCondition=(c:Condition,period:number)=>c.op==='lte'&&c.left?.field===foreignTrustRank(period)&&!c.left.lag&&!c.left.aggregate&&typeof c.right?.value==='number'
+const rankCondition=(c:Condition,field:string)=>c.op==='lte'&&c.left?.field===field&&!c.left.lag&&!c.left.aggregate&&typeof c.right?.value==='number'
+const hasRank=(root:Condition,field:string)=>(root.op==='and'?root.children||[]:[root]).some(c=>rankCondition(c,field))
 export function foreignTrustShortcuts(root:Condition):number[]{
- const own=root.op==='and'?root.children||[]:[root]
- return foreignTrustPeriods.filter(period=>own.some(c=>foreignTrustCondition(c,period)))
+ return foreignTrustPeriods.filter(period=>hasRank(root,foreignTrustRank(period)))
 }
-// Adds the period's 前 15 名 condition to the conditions that all must hold,
+// Adds the field's 前 N 名 condition to the conditions that all must hold,
 // or removes it when it is there; an untouched new template starts over with it.
-export function toggleForeignTrustShortcut(root:Condition,period:number,prefilled:boolean):Condition{
- const item=keyed({op:'lte',left:{field:foreignTrustRank(period)},right:{value:foreignTrustTop}})
+function toggleRank(root:Condition,field:string,top:number,prefilled:boolean):Condition{
+ const item=keyed({op:'lte',left:{field},right:{value:top}})
  if(prefilled||(!root.children?.length&&(root.op==='and'||root.op==='or')))return groupRoot(item)
- if(root.op!=='and')return foreignTrustCondition(root,period)?keyed({op:'and',children:[]}):{...keyed({op:'and'}),children:[root,item]}
+ if(root.op!=='and')return rankCondition(root,field)?keyed({op:'and',children:[]}):{...keyed({op:'and'}),children:[root,item]}
  const children=root.children||[]
- return children.some(c=>foreignTrustCondition(c,period))?{...root,children:children.filter(c=>!foreignTrustCondition(c,period))}:{...root,children:[...children,item]}
+ return children.some(c=>rankCondition(c,field))?{...root,children:children.filter(c=>!rankCondition(c,field))}:{...root,children:[...children,item]}
 }
+export const toggleForeignTrustShortcut=(root:Condition,period:number,prefilled:boolean):Condition=>toggleRank(root,foreignTrustRank(period),foreignTrustTop,prefilled)
 // The horn condition a shortcut added leaves the tree; the other conditions stay.
 function removeHornShortcut(root:Condition):Condition{
  const target=hornShortcut(root)
@@ -84,12 +92,13 @@ export const quickShortcuts:QuickShortcut[]=[
  {id:'boll_bear_horn',group:'技術面',label:'布林空喇叭',description:'日 K 布林 20 期／2 倍標準差：前一根帶寬排名在最低 20% 內，當根收盤達到下降的下軌',fields:['boll_bear_horn'],choice:'boll_horn'},
  ...foreignTrustPeriods.map(period=>({id:`foreign_trust_top${period}`,group:'籌碼面',label:`${period}日外投本比前${foreignTrustTop}`,
   description:`外資＋投信近 ${period} 日買超張數 ÷ 發行張數，在全部上市、上櫃股票中排名前 ${foreignTrustTop}；套用後名次可在條件裡改成 100 等`,fields:[`foreign_trust_rank${period}`]})),
+ ...industryShortcuts.map(({id,field,label,description})=>({id,group:'產業面',label,description,fields:[field]})),
 ]
 const foreignTrustShortcutID=(period:number)=>`foreign_trust_top${period}`
 // The picker's items the conditions hold now.
 export function appliedShortcuts(root:Condition):string[]{
  const horn=hornShortcut(root)?.left?.field,periods=foreignTrustShortcuts(root)
- return quickShortcuts.map(item=>item.id).filter(id=>id===horn||periods.some(period=>foreignTrustShortcutID(period)===id))
+ return quickShortcuts.map(item=>item.id).filter(id=>id===horn||periods.some(period=>foreignTrustShortcutID(period)===id)||industryShortcuts.some(item=>item.id===id&&hasRank(root,item.field)))
 }
 // Brings the conditions to the picked items: adds what is newly picked and
 // removes what is no longer. An untouched new template starts over with the
@@ -106,6 +115,12 @@ export function applyShortcuts(root:Condition,wanted:string[],prefilled:boolean)
   if(want===before.includes(period))continue
   condition=toggleForeignTrustShortcut(condition,period,untouched&&want)
   if(want){added.push(period);untouched=false}else removed.push(period)
+ }
+ for(const item of industryShortcuts){
+  const want=wanted.includes(item.id)
+  if(want===hasRank(root,item.field))continue
+  condition=toggleRank(condition,item.field,industryTop,untouched&&want)
+  if(want)untouched=false
  }
  return {condition,added,removed}
 }
@@ -212,7 +227,7 @@ export function formatConditionValue(value:unknown,unit?:string):string {
  if(typeof value!=='number')return String(value)
  if(unit==='小數比例')return `${(value*100).toLocaleString('zh-TW',{minimumFractionDigits:2,maximumFractionDigits:2})}%`
  if(unit==='名')return `第 ${value.toLocaleString('zh-TW')} 名`
- return value.toLocaleString('zh-TW',{maximumFractionDigits:unit==='張'?3:2})+(unit==='張'?' 張':unit==='百分點'?' 百分點':'')
+ return value.toLocaleString('zh-TW',{maximumFractionDigits:unit==='張'?3:2})+(unit==='張'?' 張':unit==='百分點'?' 百分點':unit==='億元'?' 億元':'')
 }
 
 export function fieldAvailabilityText(field:{availability?:string;screen_only?:boolean}|undefined,administrator=false):string|undefined {
@@ -223,6 +238,7 @@ export function fieldAvailabilityText(field:{availability?:string;screen_only?:b
 export function fieldEvidenceText(info:Record<string,any>,administrator=false):string {
  if(info.algorithm==='chart-volume-inclusive-v1')return `成交量計算 ${info.from?`${info.from}～`:''}${info.date} · 含當根近${info.period}根${info.reason?` · ${info.reason}`:''}`
  if(/^valuation-days-/.test(info.algorithm??''))return `估值日 ${info.date}${info.reason?` · ${info.reason}`:' · 個股頁「估值」同一套算法'}`
+ if(/^industry-flow-/.test(info.algorithm??''))return `${info.note?`所屬產業：${info.note} · `:''}截至 ${info.date}${info.reason?` · ${info.reason}`:' · 和「資金流向」頁近 5 天合計相同'}`
  if(info.stat_date)return `採用統計週 ${info.stat_date}${info.previous_stat_date?` · 比較週 ${info.previous_stat_date}`:''}${administrator?` · ${info.note||'歷史發布時間未驗證'}`:''}`
  const whole=info.rounding==='daily_lots'
  return `籌碼截止 ${info.date} · 近 ${info.period} 個交易日${whole?` · 整張累計${info.from?` · ${info.from}～${info.date}`:''}${info.ranking?' · 區間前15名重新排名':''}`:''}${info.shares_date?` · 股數生效 ${info.shares_date}`:''}${whole&&info.issued_shares!=null?` · 分母 ${Number(info.issued_shares).toLocaleString('zh-TW',{maximumFractionDigits:3})} 股`:''}`

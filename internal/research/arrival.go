@@ -4,10 +4,12 @@ import (
 	"context"
 	"fmt"
 	"slices"
+	"strings"
 	"time"
 
 	"github.com/jackc/pgx/v5"
 
+	"twstock/internal/industryflow"
 	"twstock/internal/store"
 )
 
@@ -142,6 +144,9 @@ func SourceArrival(ctx context.Context, s *store.Store, id, day string, releases
 		err = s.DB.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM foreign_trust_rank_days r WHERE r.date=$1::date
  AND split_part(r.signature,'|',2)::bigint=(SELECT count(*) FROM prices p JOIN institutional n USING(symbol,date) WHERE p.date=$1::date AND p.market IN ('twse','tpex'))
  AND split_part(r.signature,'|',3)::bigint=(SELECT COALESCE(max(n.revision),0) FROM prices p JOIN institutional n USING(symbol,date) WHERE p.date=$1::date AND p.market IN ('twse','tpex')))`, day).Scan(&out.Done)
+	}
+	if out.Done && strings.HasPrefix(id, "flow") {
+		out.Done, err = industryflow.Settled(ctx, s, day)
 	}
 	return out, err
 }

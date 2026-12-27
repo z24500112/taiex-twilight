@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"twstock/internal/analysis"
+	"twstock/internal/industryflow"
 	"twstock/internal/realtime"
 )
 
@@ -47,6 +48,9 @@ func (rowSource) valuationRows(context.Context, string, string, string) ([]map[s
 	return nil, nil
 }
 func (rowSource) valuationOn(context.Context, string, string) (map[string]any, error) {
+	return nil, nil
+}
+func (rowSource) industryPlaces(context.Context, string, string, string) (map[string]industryflow.Place, error) {
 	return nil, nil
 }
 func (rowSource) branchDays(context.Context, string, string, string) (map[string]analysis.BranchDay, error) {

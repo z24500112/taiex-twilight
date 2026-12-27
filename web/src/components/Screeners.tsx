@@ -364,7 +364,7 @@ export function Screeners({openStock,notify,onStrategy,onMethods,task,onTask}:{o
      <td className="screening-volume"><span className="screening-field-label" aria-hidden="true">成交張數</span>{fmt(r.volume_lots,3)}</td>
      <td className="screening-values"><span className="screening-field-label" aria-hidden="true">條件數值／完整性</span>
        {r.operands?r.operands.map((v:Row,i:number)=><div key={i}>{operandText(v.operand,fields as any)}：{display(v.value,v.unit)}
-         {(v.info?.stat_date||v.info?.algorithm==='chart-volume-inclusive-v1'||v.info?.rounding==='daily_lots')&&<small className="condition-evidence">{fieldEvidenceText(v.info,administrator)}</small>}
+         {(v.info?.stat_date||v.info?.algorithm==='chart-volume-inclusive-v1'||v.info?.rounding==='daily_lots'||/^industry-flow-/.test(v.info?.algorithm??''))&&<small className="condition-evidence">{fieldEvidenceText(v.info,administrator)}</small>}
        </div>):[...used].map(k=><div key={k}>{fields.find(f=>f.id===k)?.name||k}：{display(r.values?.[k],fields.find(f=>f.id===k)?.unit)}</div>)}
        {r.texts?.map((t:Row)=><div key={t.script} className="screening-texts"><span>腳本「{t.name}」：</span>{t.status==='ok'?<ScriptLines value={t}/>:<span className="unavailable">沒有結果</span>}</div>)}
        {!!r.missing?.length&&<small className="unavailable">{publicText(r.missing.join('；'))}</small>}</td>

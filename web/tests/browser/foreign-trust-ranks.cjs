@@ -62,7 +62,7 @@ const percent = v => v == null ? '—' : (v * 100).toLocaleString('zh-TW', {mini
     await listed(() => page.getByRole('button', exact('市場篩選')).click())
     // The site's columns, whatever an earlier test arranged.
     const bar = page.locator('.market-column-bar')
-    if (!(await bar.innerText()).includes('顯示 16／16 欄')) {
+    if (!/顯示 16／\d+ 欄/.test(await bar.innerText())) {
       await bar.getByRole('button', exact('欄位設定')).click()
       await page.getByRole('dialog', {name: '表格欄位'}).getByRole('button', exact('恢復預設')).click()
       await page.getByRole('dialog', {name: '表格欄位'}).getByRole('button', exact('完成')).click()
@@ -155,9 +155,10 @@ const percent = v => v == null ? '—' : (v * 100).toLocaleString('zh-TW', {mini
     assert.equal(await editor.locator('.horn-shortcuts button').count(), 1, 'one button for every ready-made condition')
     await quick.click()
     await picker.waitFor()
-    assert.deepEqual(await picker.locator('legend').allInnerTexts(), ['技術面', '籌碼面'])
+    assert.deepEqual(await picker.locator('legend').allInnerTexts(), ['技術面', '籌碼面', '產業面'])
     assert.deepEqual(await picker.locator('.quick-apply-item b').allInnerTexts(),
-      ['布林多喇叭', '布林空喇叭', '1日外投本比前15', '5日外投本比前15', '10日外投本比前15', '20日外投本比前15'])
+      ['布林多喇叭', '布林空喇叭', '1日外投本比前15', '5日外投本比前15', '10日外投本比前15', '20日外投本比前15',
+        '所屬產業資金流入前5', '所屬產業法人買超前5', '所屬產業主力買超前5'])
     assert.equal(await picker.getByRole('checkbox', {checked: true}).count(), 0)
     assert.equal(await picker.getByLabel('P2 喇叭回看').isDisabled(), true, 'the horn setting waits for a horn')
     // The two horns exclude each other; closing without applying changes nothing.
@@ -175,7 +176,7 @@ const percent = v => v == null ? '—' : (v * 100).toLocaleString('zh-TW', {mini
     // An untouched template starts over with the picked items: a horn with its setting, and a period.
     await pick({'布林空喇叭': true, '5日外投本比前15': true}, '120')
     assert.equal(await applied.innerText(), '已套用：布林空喇叭、5日外投本比前15')
-    assert.equal(await editor.locator('.condition-summary').innerText(), '全部符合 AND（布林空喇叭 等於 true 且 5日外投本比全市場排名 小於等於 第 15 名）')
+    assert.equal(await editor.locator('.condition-summary').innerText(), '全部符合 AND（布林空喇叭 等於 是 且 5日外投本比全市場排名 小於等於 第 15 名）')
     assert.equal(await editor.locator('.is-leaf').count(), 2)
     assert.equal(await editor.getByRole('combobox', {name: 'P2 喇叭回看'}).inputValue(), '120')
     assert.equal(await editor.getByLabel('預設排序依據').inputValue(), 'operand')

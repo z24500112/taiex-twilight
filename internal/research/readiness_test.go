@@ -28,7 +28,7 @@ func TestReadinessSourceOfEveryField(t *testing.T) {
 		"trust_days": "institution", "broker_net": "broker", "broker_net_lots5": "broker", "m5": "broker", "broker_interval_lots5": "branch", ForeignTrustID(5, true): "rank",
 		wholeChipID("broker", 5, false): "branch", wholeChipID("trust", 5, false): "institution", "margin_change": "margin", "bank_net": "bank", "lending": "lending", "per": "valuation",
 		"market_value": "market_value", "foreign_holding": "shareholding", "large_holder": "holder", "taiex_sma20": "index", "intraday_price": "minute", "daytrade_eligible": "daytrade",
-		"revenue": "", "listing_days": "", "suspended": "", "position_return": ""} {
+		"industry_share5": "flow", "industry_inst5_rank": "flow_institution", "industry_broker5": "flow_broker", "revenue": "", "listing_days": "", "suspended": "", "position_return": ""} {
 		f, ok := FieldByID(id)
 		if !ok || readinessSourceOf(f) != want {
 			t.Error(id, ok, readinessSourceOf(f), want)

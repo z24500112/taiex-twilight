@@ -46,10 +46,20 @@ func recordSource(id, name, dataset string, share float64) readinessSource {
 		count: `SELECT count(*) FROM prices p WHERE p.date=d.date AND EXISTS(SELECT 1 FROM dataset_records r WHERE r.dataset='` + dataset + `' AND r.symbol=p.symbol AND r.date=p.date)`}
 }
 
+// flowSource counts the stocks the day's industries were added up from, at
+// part of the day's mark (industryflow.marks).
+func flowSource(id, name string, part int, release string) readinessSource {
+	return readinessSource{ID: id, Name: name, release: release, share: readinessShare,
+		count: fmt.Sprintf(`SELECT COALESCE(max(split_part(p.signature,'|',%d)::int),0) FROM industry_flow_marks p WHERE p.date=d.date`, part)}
+}
+
 var readinessSources = []readinessSource{
 	{ID: "price", Name: "日行情", count: `SELECT count(*) FROM prices p WHERE p.date=d.date`, release: "stock/TaiwanStockPrice", share: readinessShare},
 	{ID: "institution", Name: "三大法人買賣超", count: `SELECT count(*) FROM institutional p WHERE p.date=d.date`, release: "stock/TaiwanStockInstitutionalInvestorsBuySell", share: readinessShare},
 	{ID: "rank", Name: "外投本比與排名", count: `SELECT count(*) FROM foreign_trust_ranks p WHERE p.date=d.date`, release: "stock/TaiwanStockInstitutionalInvestorsBuySell", share: readinessShare},
+	flowSource("flow", "產業資金流向", 3, "stock/TaiwanStockPrice"),
+	flowSource("flow_institution", "產業資金流向的法人買賣超", 5, "stock/TaiwanStockInstitutionalInvestorsBuySell"),
+	flowSource("flow_broker", "產業資金流向的主力買賣超", 7, "chips/chip-market-daily"),
 	{ID: "broker", Name: "主力買賣超（每日前 15 大分點）", count: `SELECT count(*) FROM effective_broker_daily p WHERE p.date=d.date`, release: "chips/chip-market-daily", share: readinessShare},
 	{ID: "branch", Name: "區間主力（券商分點明細）", count: `SELECT count(*) FROM broker_branch_days p WHERE p.date=d.date`, release: "stock/TaiwanStockTradingDailyReport", share: readinessShare},
 	recordSource("margin", "融資融券", "TaiwanStockMarginPurchaseShortSale", readinessShare),
@@ -105,6 +115,9 @@ func readinessSourceOf(field Field) string {
 	}
 	if _, ok := valuationFieldByID(id); ok {
 		return "valuation"
+	}
+	if f, ok := industryFieldByID(id); ok {
+		return f.source
 	}
 	if _, _, ok := intervalField(id); ok {
 		return "branch"

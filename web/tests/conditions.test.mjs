@@ -94,8 +94,8 @@ test('外投本比 shortcuts add and remove a 前 15 名 condition for each peri
  assert.equal(formatConditionValue(1234,'名'),'第 1,234 名')
 })
 test('快速套用 brings the conditions to the picked items and leaves the member\'s own conditions alone',()=>{
- assert.deepEqual(quickShortcuts.map(item=>item.id),['boll_bull_horn','boll_bear_horn','foreign_trust_top1','foreign_trust_top5','foreign_trust_top10','foreign_trust_top20'])
- assert.deepEqual([...new Set(quickShortcuts.map(item=>item.group))],['技術面','籌碼面'])
+ assert.deepEqual(quickShortcuts.map(item=>item.id),['boll_bull_horn','boll_bear_horn','foreign_trust_top1','foreign_trust_top5','foreign_trust_top10','foreign_trust_top20','industry_share_top5','industry_inst_top5','industry_broker_top5'])
+ assert.deepEqual([...new Set(quickShortcuts.map(item=>item.group))],['技術面','籌碼面','產業面'])
  // An untouched new template starts over with the first item; the others join it.
  const start=groupRoot(fresh())
  const picked=applyShortcuts(start,['boll_bear_horn','foreign_trust_top5','foreign_trust_top20'],true)
@@ -123,6 +123,23 @@ test('快速套用 brings the conditions to the picked items and leaves the memb
  // A saved template without the picker's items shows none.
  assert.deepEqual(appliedShortcuts(start),[])
  assert.equal(applyShortcuts(start,[],true).condition,start)
+})
+test('快速套用 adds and takes out the industry conditions beside the others',()=>{
+ const start=groupRoot(fresh()),top=field=>({op:'lte',left:{field},right:{value:5}})
+ const first=applyShortcuts(start,['industry_share_top5'],true)
+ assert.deepEqual(clean(first.condition),{op:'and',children:[top('industry_share5_rank')]})
+ assert.deepEqual([first.added,first.removed],[[],[]])
+ const more=applyShortcuts(first.condition,['foreign_trust_top5','industry_share_top5','industry_inst_top5'],false)
+ assert.deepEqual(clean(more.condition).children,[top('industry_share5_rank'),{op:'lte',left:{field:'foreign_trust_rank5'},right:{value:15}},top('industry_inst5_rank')])
+ // Another number of places is still the item's; unticking it takes it out.
+ const edited={...more.condition,children:more.condition.children.map((c,i)=>i===0?{...c,right:{value:10}}:c)}
+ assert.deepEqual(appliedShortcuts(edited),['foreign_trust_top5','industry_share_top5','industry_inst_top5'])
+ assert.equal(applyShortcuts(edited,appliedShortcuts(edited),false).condition,edited)
+ const less=applyShortcuts(edited,['foreign_trust_top5'],false)
+ assert.deepEqual([appliedShortcuts(less.condition),less.condition.children.length],[['foreign_trust_top5'],1])
+ assert.equal(formatConditionValue(-1234.5,'億元'),'-1,234.5 億元')
+ assert.equal(fieldEvidenceText({algorithm:'industry-flow-5d-v1',date:'2026-12-24',note:'半導體業'}),'所屬產業：半導體業 · 截至 2026-12-24 · 和「資金流向」頁近 5 天合計相同')
+ assert.equal(fieldEvidenceText({algorithm:'industry-flow-5d-v1',date:'2026-12-24',reason:'這一天的法人買賣超還沒公布'}),'截至 2026-12-24 · 這一天的法人買賣超還沒公布')
 })
 test('a condition block moves between groups, and a group it empties goes with it',()=>{
  const leaf=name=>({op:'gt',left:{field:name},right:{value:0},_key:name})

@@ -130,7 +130,8 @@ const exact = name => ({name, exact: true})
     await refine.getByRole('button', exact('快速套用')).click()
     await picker.waitFor()
     assert.deepEqual(await picker.locator('.quick-apply-item b').allInnerTexts(),
-      ['布林多喇叭', '布林空喇叭', '1日外投本比前15', '5日外投本比前15', '10日外投本比前15', '20日外投本比前15'])
+      ['布林多喇叭', '布林空喇叭', '1日外投本比前15', '5日外投本比前15', '10日外投本比前15', '20日外投本比前15',
+        '所屬產業資金流入前5', '所屬產業法人買超前5', '所屬產業主力買超前5'])
     await picker.getByRole('checkbox', {name: /^1日外投本比前15/}).check()
     await picker.getByRole('button', exact('套用')).click()
     await picker.waitFor({state: 'detached'})

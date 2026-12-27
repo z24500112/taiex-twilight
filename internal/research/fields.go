@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"twstock/internal/analysis"
 	"twstock/internal/foreigntrust"
+	"twstock/internal/industryflow"
 	"twstock/internal/valuation"
 )
 
@@ -95,6 +96,9 @@ func init() {
 	add("估值與基本面", "小數比例", "具公告證據的 FinMind 財務資料", "published", 1, "revenue_mom", "月營收月增率", "revenue_yoy", "月營收年增率", "gross_margin", "毛利率", "operating_margin", "營業利益率", "net_margin", "淨利率", "roe", "股東權益報酬率 ROE", "roa", "資產報酬率 ROA", "debt_ratio", "負債比率")
 	for _, f := range valuationFields {
 		add("公司估值", "小數比例", "個股頁估值（財報、月營收、FactSet 共識與歷史倍數）", "daily", 1, f.id, f.name)
+	}
+	for _, f := range industryFields {
+		add("產業資金流向", f.unit, "資金流向頁（行情、三大法人、主力分點與產業分類）", "daily", 1, f.id, f.name)
 	}
 	add("事件及市場", "日", "官方掛牌事件", "daily", 1, "listing_days", "掛牌經過日數")
 	add("事件及市場", "分類", "當時市場紀錄", "daily", 1, "market", "市場別", "industry", "具歷史證據的產業分類")
@@ -212,6 +216,11 @@ func init() {
 			f.StockOnly, f.ScreenOnly = true, true
 			f.Algorithm = ValuationAlgorithm
 			f.Availability = v.note + "。只用當天已公開的資料，每天盤後計算，" + valuation.First + " 起提供。這是模型估算，過去的檢驗顯示不能預測漲跌；僅供快速選股，不能用於交易策略；ETF 不適用"
+		}
+		if v, ok := industryFieldByID(f.ID); ok {
+			f.StockOnly, f.ScreenOnly = true, true
+			f.Algorithm = industryflow.PlacesAlgorithm
+			f.Availability = v.note + "。和「資金流向」頁的近 5 天合計相同，每天收盤後計算，" + industryflow.First + " 起提供；盤中執行時用前一個交易日的數字。過去的日子也用目前的產業分類，所以僅供快速選股，不能用於交易策略；ETF 不適用"
 		}
 		if chip, ok := wholeChipFieldByID(f.ID); ok {
 			f.StockOnly = chip.Capital

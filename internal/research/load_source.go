@@ -6,6 +6,7 @@ import (
 	"slices"
 	"sort"
 	"twstock/internal/analysis"
+	"twstock/internal/industryflow"
 	"twstock/internal/store"
 )
 
@@ -22,6 +23,8 @@ type loadSource interface {
 	// valuationRows are the stored valuation days, valuationOn one derived now.
 	valuationRows(ctx context.Context, symbol, start, end string) ([]map[string]any, error)
 	valuationOn(ctx context.Context, symbol, date string) (map[string]any, error)
+	// industryPlaces are the figures of the stock's industry, by day.
+	industryPlaces(ctx context.Context, symbol, start, end string) (map[string]industryflow.Place, error)
 	branchDays(ctx context.Context, symbol, start, end string) (map[string]analysis.BranchDay, error)
 	datasetRecords(ctx context.Context, symbol, end string, datasets []string) ([]map[string]any, error)
 	instrumentEvents(ctx context.Context, symbol string) ([]map[string]any, error)

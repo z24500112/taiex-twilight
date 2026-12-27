@@ -19,6 +19,22 @@
 - **漲跌**：以前一日市值加權。多天與月是每天的漲跌連乘；用成交金額加權連乘會明顯高估，所以不用。
 - **產業**：和熱力圖相同的細分類，每檔只屬於一類（`internal/industry`），過去的日子也用目前的分類。分類改變時全部重算。
 
+## 快速選股的條件
+
+使用者 2026-12-27 要求（第二階段）。條件欄位分類「產業資金流向」，看的是股票**所屬產業**，數字和本頁預設的「近 5 天合計」相同：
+
+| 欄位 | 內容 |
+|---|---|
+| `industry_share5`、`industry_share5_rank` | 成交占比變化（百分點）與名次 |
+| `industry_inst5`、`industry_inst5_rank` | 法人買賣超估算（億元）與名次 |
+| `industry_broker5`、`industry_broker5_rank` | 主力買賣超估算（億元）與名次 |
+
+- 名次是全部產業由大到小，第 1 名流入最多。「快速套用」有三個現成的前 5 名條件（產業面）；選股結果會列出股票所屬的產業。
+- 計算在 `internal/industryflow/places.go`（`Places`），和 `web/src/industry-flow.ts` 的 `playFrames` 同一套算法。2026-12-27 用正式資料的 1,299 天、34 個產業逐一比對，全部相同（本頁每天的金額先四捨五入到百萬元，所以最多差 0.05 億元）。
+- 前 14 個交易日不能比較；法人或主力還沒公布的那天是未知，不當成 0。盤中即時選股用前一個交易日的數字。
+- 過去的日子也用目前的產業分類，所以只能用在快速選股，不能用在交易策略。
+- 資料到齊檢查看的是產業加總時已經有幾檔股票的資料（`industry_flow_marks` 的來源版本）；自動選股等到加總和最新的資料一致才開始。
+
 ## 計算與更新
 
 - 工作程式每分鐘執行一次 `industryflow.Sync`，結果在 `industry_flow_days`，每天的來源版本在 `industry_flow_marks`。最近 10 天每次都檢查，其餘的日子輪流檢查 20 天；行情、法人或主力有更新就重算那一天。從 2021-08-02 開始。
@@ -33,4 +49,4 @@
 
 ## 測試
 
-- `internal/httpapi/industry_flow_test.go`、`web/tests/industry-flow.test.mjs`、`web/tests/browser/industry-flow.cjs`。
+- `internal/httpapi/industry_flow_test.go`、`internal/httpapi/industry_screen_test.go`、`web/tests/industry-flow.test.mjs`、`web/tests/browser/industry-flow.cjs`。
