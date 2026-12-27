@@ -1,0 +1,54 @@
+//@version=6
+indicator("停損與可買張數試算", overlay = true)
+money = input.float(1000000, "可用資金（元）", minval = 1000, step = 10000)
+risk = input.float(1.0, "這一筆最多願意賠資金的 %", minval = 0.1, maxval = 100, step = 0.1)
+wanted = input.float(0, "打算買進的價格（0＝用最新收盤價）", minval = 0)
+multiplier = input.float(2.0, "停損距離是平均波幅的幾倍", minval = 0.5, step = 0.5)
+length = input.int(14, "平均波幅期數", minval = 1)
+discount = input.float(10, "手續費打幾折（10＝不打折）", minval = 0, maxval = 10, step = 0.5)
+corner = input.string("中上", "表格位置", options = ["中上", "右上", "左上", "左下", "右下"])
+fund = syminfo.type == "fund"
+tick(float price) =>
+    fund ? (price < 50 ? 0.01 : 0.05) : price < 10 ? 0.01 : price < 50 ? 0.05 : price < 100 ? 0.1 : price < 500 ? 0.5 : price < 1000 ? 1.0 : 5.0
+swing = ta.atr(length)
+buy = wanted > 0 ? wanted : close
+raw = math.max(buy - swing * multiplier, 0.01)
+stop = math.round(math.floor(raw / tick(raw) + 0.000001) * tick(raw), 2)
+// 買賣手續費各 0.1425%，賣出證交稅股票 0.3%、ETF 0.1%；不計每筆最低 20 元。
+fee = 0.001425 * discount / 10
+tax = fund ? 0.001 : 0.003
+cost = buy * (1 + fee)
+lose = cost - stop * (1 - fee - tax)
+// 可以賠的錢除以每股會賠的錢，再看資金夠不夠。
+shares = math.floor(math.min(money * risk / 100 / lose, money / cost))
+var table board = table.new(corner == "右上" ? position.top_right : corner == "左上" ? position.top_left : corner == "左下" ? position.bottom_left : corner == "右下" ? position.bottom_right : position.top_center, 2, 7, border_width = 1, border_color = #6b7688)
+cell(int row, string name, string words, color shade) =>
+    table.cell(board, 0, row, name, text_color = color.white, bgcolor = #1f3b5c, text_halign = text.align_left)
+    table.cell(board, 1, row, words, text_color = color.white, bgcolor = shade, text_halign = text.align_left)
+var line buyLine = na
+var line stopLine = na
+var label buyNote = na
+var label stopNote = na
+plot(stop, "停損價", display = display.data_window)
+plot(shares, "最多可買股數", display = display.data_window)
+if barstate.islast
+    line.delete(buyLine)
+    line.delete(stopLine)
+    label.delete(buyNote)
+    label.delete(stopNote)
+    if na(swing)
+        cell(0, "停損試算", "資料不足", #55606e)
+    else
+        from = math.max(0, bar_index - 30)
+        buyLine := line.new(from, buy, bar_index + 6, buy, color = color.orange, width = 2)
+        stopLine := line.new(from, stop, bar_index + 6, stop, color = color.green, width = 2)
+        buyNote := label.new(from, buy, "買進 " + str.tostring(buy, "0.00"), style = label.style_label_right, color = color.orange, textcolor = color.white, size = size.small)
+        stopNote := label.new(from, stop, "停損 " + str.tostring(stop, "0.00"), style = label.style_label_right, color = color.green, textcolor = color.white, size = size.small)
+        lots = math.floor(shares / 1000)
+        cell(0, "買進價", str.tostring(buy, "0.00"), #2b3445)
+        cell(1, "平均一根波動", str.tostring(swing, "0.00") + "（" + str.tostring(swing / close * 100, "0.0") + "%）", #2b3445)
+        cell(2, "停損價", str.tostring(stop, "0.00") + "（" + str.tostring((stop / buy - 1) * 100, "0.0") + "%）", #1b7a3d)
+        cell(3, "最多可買", str.tostring(shares, "#,##0") + " 股（" + str.tostring(lots) + " 張又 " + str.tostring(shares - lots * 1000) + " 股）", #b3261e)
+        cell(4, "需要資金", str.tostring(shares * cost, "#,##0") + " 元", #2b3445)
+        cell(5, "占可用資金", str.tostring(shares * cost / money * 100, "0") + "%", #2b3445)
+        cell(6, "停損時大約賠", str.tostring(shares * lose, "#,##0") + " 元", #1b7a3d)

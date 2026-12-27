@@ -1,0 +1,65 @@
+//@version=6
+indicator("缺口回補統計", overlay = true)
+minimum = input.float(0.5, "最小缺口（%）", minval = 0, step = 0.1)
+lookback = input.int(1000, "統計最近幾根", minval = 100, maxval = 5000)
+corner = input.string("中上", "表格位置", options = ["中上", "右上", "左上", "左下", "右下"])
+up = low > high[1] and (low - high[1]) / high[1] * 100 >= minimum
+down = high < low[1] and (low[1] - high) / low[1] * 100 >= minimum
+// 還沒補的缺口：遠端的價位、出現在第幾根、方向（0 是往上，1 是往下）。
+var prices = array.new<float>()
+var starts = array.new<int>()
+var sides = array.new<int>()
+var times = array.new<int>(2, 0)
+var fast = array.new<int>(2, 0)
+var slow = array.new<int>(2, 0)
+var filled = array.new<int>(2, 0)
+var waits = array.new<int>(2, 0)
+var ripe = array.new<int>(2, 0)
+add(array<int> list, int position, int amount) =>
+    list.set(position, list.get(position) + amount)
+if prices.size() > 0
+    for i = prices.size() - 1 to 0
+        side = sides.get(i)
+        waited = bar_index - starts.get(i)
+        // 價格走回跳空前的高點（或低點），整個缺口才算補完。
+        if side == 0 ? low <= prices.get(i) : high >= prices.get(i)
+            add(filled, side, 1)
+            add(waits, side, waited)
+            if waited <= 20
+                add(slow, side, 1)
+                add(ripe, side, 1)
+            if waited <= 5
+                add(fast, side, 1)
+            prices.remove(i)
+            starts.remove(i)
+            sides.remove(i)
+        else if waited == 20
+            add(ripe, side, 1)
+if (up or down) and last_bar_index - bar_index < lookback
+    prices.push(up ? high[1] : low[1])
+    starts.push(bar_index)
+    sides.push(up ? 0 : 1)
+    add(times, up ? 0 : 1, 1)
+plotshape(up, "向上跳空", shape.triangleup, location.belowbar, color.red, size = size.tiny)
+plotshape(down, "向下跳空", shape.triangledown, location.abovebar, color.green, size = size.tiny)
+var table board = table.new(corner == "右上" ? position.top_right : corner == "左上" ? position.top_left : corner == "左下" ? position.bottom_left : corner == "右下" ? position.bottom_right : position.top_center, 3, 7, border_width = 1, border_color = #6b7688)
+cell(int column, int row, string words, color shade) =>
+    table.cell(board, column, row, words, text_color = color.white, bgcolor = shade, text_size = size.small)
+share(int part, int whole) => whole > 0 ? str.tostring(100.0 * part / whole, "0") + "%" : "－"
+write(int column, string name, int side, color tone) =>
+    n = filled.get(side)
+    cell(column, 0, name, tone)
+    cell(column, 1, str.tostring(times.get(side)) + " 次", #2b3445)
+    cell(column, 2, share(fast.get(side), ripe.get(side)), #2b3445)
+    cell(column, 3, share(slow.get(side), ripe.get(side)), #2b3445)
+    cell(column, 4, str.tostring(times.get(side) - n) + " 個", #2b3445)
+    cell(column, 5, n > 0 ? str.tostring(waits.get(side) / n, "0") + " 根" : "－", #2b3445)
+if barstate.islast
+    cell(0, 0, "最近 " + str.tostring(math.min(lookback, bar_index + 1)) + " 根", #1f3b5c)
+    cell(0, 1, "出現次數", #1f3b5c)
+    cell(0, 2, "5 根內補完", #1f3b5c)
+    cell(0, 3, "20 根內補完", #1f3b5c)
+    cell(0, 4, "到現在還沒補", #1f3b5c)
+    cell(0, 5, "補完平均花", #1f3b5c)
+    write(1, "向上跳空", 0, #b3261e)
+    write(2, "向下跳空", 1, #1b7a3d)

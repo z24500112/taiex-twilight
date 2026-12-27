@@ -1,0 +1,29 @@
+//@version=6
+strategy("三個條件都成立才買策略", overlay = true, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, initial_capital = 1000000, commission_type = strategy.commission.percent, commission_value = 0.2925)
+// 手續費與證交稅合計約 0.585%，買賣各算一半。只做多，不放空。
+length = input.int(60, "看大方向的均線", minval = 2)
+recent = input.int(3, "KD 黃金交叉在最近幾根以內", minval = 1)
+ratio = input.float(1.5, "成交量至少是 20 均量的幾倍", minval = 0.1, step = 0.1)
+stopPercent = input.float(8.0, "停損（%）", minval = 0.5, step = 0.5)
+season = ta.sma(close, length)
+average = ta.sma(volume, 20)
+rsv = ta.stoch(close, high, low, 9)
+var float k = 50
+var float d = 50
+if not na(rsv)
+    k := (k * 2 + rsv) / 3
+    d := (d * 2 + k) / 3
+since = ta.barssince(ta.crossover(k, d))
+// 一、股價在上揚的季線之上；二、KD 剛黃金交叉；三、帶量收紅。三個都成立，下一根開盤才買。
+rising = close > season and season > season[5]
+turning = since < recent and k > d
+heavy = volume > average[1] * ratio and close > open
+ready = rising and turning and heavy
+if ready and strategy.position_size == 0
+    strategy.entry("買進", strategy.long)
+if strategy.position_size > 0
+    strategy.exit("停損", "買進", stop = strategy.position_avg_price * (1 - stopPercent / 100), comment = "停損")
+if ta.crossunder(close, season)
+    strategy.close("買進", comment = "跌破均線")
+plot(season, "看大方向的均線", rising ? color.red : color.gray, 2)
+plotshape(ready, "三個條件都成立", shape.circle, location.belowbar, color.orange, size = size.tiny)

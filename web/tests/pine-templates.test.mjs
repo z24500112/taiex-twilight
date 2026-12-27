@@ -25,7 +25,11 @@ test('every template has a script, a group and words of its own',()=>{
 })
 
 test('the ones that are the site\'s own design say so',()=>{
-  assert.deepEqual(pineTemplates.filter(t=>t.own).map(t=>t.name),['多空儀表板','本益比河流圖','和大盤比強弱','布林加 RSI 雙重確認策略'])
+  assert.deepEqual(pineTemplates.filter(t=>t.own).map(t=>t.name),[
+    '多空儀表板','本益比河流圖','股價淨值比河流圖','殖利率河流圖','除息與填息統計','和大盤比強弱',
+    '日週月趨勢一覽表','均線扣抵與未來方向','均線糾結後帶量突破','KD 鈍化追蹤',
+    '連漲連跌統計','停損與可買張數試算','從高點回檔幅度','漲跌停統計','近 6 日累積漲跌提醒','大量 K 棒關鍵價',
+    '我的持股損益線','缺口回補統計','布林加 RSI 雙重確認策略','三個條件都成立才買策略','定期定額回測'])
 })
 
 let bundle
@@ -43,7 +47,7 @@ const bars=Array.from({length:320},(_,i)=>{
 const quarters={unit:'TWD/share',items:Array.from({length:8},(_,i)=>({time:open+(i-4)*91*day,value:2+i*.25}))}
 const symbol={ticker:'2330',tickerid:'TWSE:2330',prefix:'TWSE',type:'stock',mintick:0.1,pricescale:10,minmove:1,timezone:'Asia/Taipei',currency:'TWD',session:'0900-1330'}
 
-function run(text) {
+function run(text,candles=bars,figures=quarters) {
   return new Promise((resolve,reject)=>{
     const worker=new Worker(`const {parentPort}=require('node:worker_threads');global.self=global;
       self.postMessage=m=>parentPort.postMessage(m);parentPort.on('message',data=>self.onmessage({data}));`+bundle,{eval:true,stdout:true})
@@ -57,17 +61,18 @@ function run(text) {
       if(m.kind==='model')model=m.value
       if(m.kind==='done')finish(()=>resolve(model))
       if(m.kind==='read'){
-        const value=m.resource==='events'?quarters:m.resource==='symbol'?symbol:m.resource==='calendar'?bars.map(b=>({date:new Date(b.time+8*3600_000).toISOString().slice(0,10),open:true}))
-          .filter(d=>d.date.startsWith(String(m.args[0]))):bars
+        const value=m.resource==='events'?figures:m.resource==='symbol'?symbol:m.resource==='calendar'?bars.map(b=>({date:new Date(b.time+8*3600_000).toISOString().slice(0,10),open:true}))
+          .filter(d=>d.date.startsWith(String(m.args[0]))):candles
         worker.postMessage({kind:'data',id:m.id,value})
       }
     })
-    worker.postMessage({kind:'execute',source:text,instanceId:'demo',request:{market:{symbol:'TWSE:2330',timeframe:'1D',symbolInfo:symbol},mode:'static',bars}})
+    worker.postMessage({kind:'execute',source:text,instanceId:'demo',request:{market:{symbol:'TWSE:2330',timeframe:'1D',symbolInfo:symbol},mode:'static',bars:candles}})
   })
 }
 
 test('every template runs and draws something',async()=>{
   const wrong=[]
+  assert.equal(pineTemplates.length,75)
   const check=async t=>{
     try{
       const model=await run(source(t.id))
@@ -76,6 +81,13 @@ test('every template runs and draws something',async()=>{
       if(!numbers&&!drawn)wrong.push([t.id,'nothing drawn'])
     }catch(error){wrong.push([t.id,error.message])}
   }
+  for(let i=0;i<pineTemplates.length;i+=6)await Promise.all(pineTemplates.slice(i,i+6).map(check))
+  assert.deepEqual(wrong,[])
+})
+
+test('a stock with a few candles and no figures stops none of them',async()=>{
+  const wrong=[], few=bars.slice(0,3), none={unit:'',items:[]}
+  const check=async t=>{ try{await run(source(t.id),few,none)}catch(error){wrong.push([t.id,error.message])} }
   for(let i=0;i<pineTemplates.length;i+=6)await Promise.all(pineTemplates.slice(i,i+6).map(check))
   assert.deepEqual(wrong,[])
 })

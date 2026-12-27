@@ -1,21 +1,54 @@
 //@version=6
-indicator("本益比河流圖", overlay = true, max_bars_back = 3000)
+indicator("本益比河流圖", overlay = true)
 length = input.int(1000, "用過去幾根日 K 算本益比區間", minval = 60, maxval = 3000)
-eps = request.financial(syminfo.tickerid, "EARNINGS_PER_SHARE_BASIC", "TTM", ignore_invalid_symbol = true)
+corner = input.string("右上", "說明位置", options = ["中上", "右上", "左上", "左下", "右下"])
+quarter = request.financial(syminfo.tickerid, "EARNINGS_PER_SHARE_BASIC", "FQ", barmerge.gaps_on, ignore_invalid_symbol = true)
+// 每股盈餘記在季底那天，但要等財報公布才知道：過了申報期限（5/15、8/14、11/14、隔年 3/31）才採用。
+// 最後一根例外，因為看得到就代表已經公布了。
+due(int day) =>
+    m = month(day, "Asia/Taipei")
+    y = year(day, "Asia/Taipei")
+    m == 3 ? timestamp("Asia/Taipei", y, 5, 16) : m == 6 ? timestamp("Asia/Taipei", y, 8, 15) : m == 9 ? timestamp("Asia/Taipei", y, 11, 15) : timestamp("Asia/Taipei", y + 1, 4, 1)
+var waiting = array.new<float>()
+var waitingDays = array.new<int>()
+var four = array.new<float>()
+var fourDays = array.new<int>()
+if not na(quarter)
+    waiting.push(quarter)
+    waitingDays.push(time)
+while waiting.size() > 0 and (barstate.islast or time >= due(waitingDays.first()))
+    four.push(waiting.shift())
+    fourDays.push(waitingDays.shift())
+    if four.size() > 4
+        four.shift()
+        fourDays.shift()
+// 四季要連續（頭尾差九個月左右），最新一季也不能太舊，才加總成近四季每股盈餘。
+oneDay = 86400000
+complete = four.size() == 4 and fourDays.last() - fourDays.first() < 300 * oneDay and time - fourDays.last() < 215 * oneDay
+eps = complete ? four.sum() : na
 pe = eps > 0 ? close / eps : na
-count = math.min(length, bar_index + 1)
-// 過去這段時間，本益比由低到高的五個位置，再乘回目前的每股盈餘。
-p1 = plot(eps * ta.percentile_linear_interpolation(pe, count, 10), "便宜", color.green)
-p2 = plot(eps * ta.percentile_linear_interpolation(pe, count, 30), "偏低", color.lime)
-p3 = plot(eps * ta.percentile_linear_interpolation(pe, count, 50), "中間", color.yellow, 2)
-p4 = plot(eps * ta.percentile_linear_interpolation(pe, count, 70), "偏高", color.orange)
-p5 = plot(eps * ta.percentile_linear_interpolation(pe, count, 90), "昂貴", color.red)
+// 只留有賺錢的日子，由低排到高，找出五個位置，再乘回目前的每股盈餘。
+var values = array.new<float>()
+if not na(pe)
+    values.push(pe)
+    if values.size() > length
+        values.shift()
+ordered = values.copy()
+ordered.sort()
+level(float percent) =>
+    place = (ordered.size() - 1) * percent / 100
+    under = int(place)
+    ordered.size() < 60 or na(pe) ? na : eps * (ordered.get(under) + (ordered.get(math.min(under + 1, ordered.size() - 1)) - ordered.get(under)) * (place - under))
+p1 = plot(level(10), "便宜", color.green)
+p2 = plot(level(30), "偏低", color.lime)
+p3 = plot(level(50), "中間", color.yellow, 2)
+p4 = plot(level(70), "偏高", color.orange)
+p5 = plot(level(90), "昂貴", color.red)
 fill(p1, p2, color.new(color.green, 85))
 fill(p2, p3, color.new(color.lime, 88))
 fill(p3, p4, color.new(color.orange, 88))
 fill(p4, p5, color.new(color.red, 85))
-var label note = na
+var table board = table.new(corner == "右上" ? position.top_right : corner == "左上" ? position.top_left : corner == "左下" ? position.bottom_left : corner == "右下" ? position.bottom_right : position.top_center, 1, 1)
 if barstate.islast
-    label.delete(note)
-    words = na(eps) ? "沒有每股盈餘資料" : eps <= 0 ? "近四季虧損，本益比不適用" : "目前本益比 " + str.tostring(pe, "0.0") + " 倍\n近四季每股盈餘 " + str.tostring(eps, "0.00") + " 元"
-    note := label.new(bar_index, high, words, style = label.style_label_down, color = color.new(color.navy, 20), textcolor = color.white)
+    words = four.size() == 0 ? "沒有每股盈餘資料" : not complete ? "近四季的每股盈餘不齊全，先不畫" : eps <= 0 ? "近四季虧損，本益比不適用" : "目前本益比 " + str.tostring(pe, "0.0") + " 倍\n近四季每股盈餘 " + str.tostring(eps, "0.00") + " 元" + (values.size() < 60 ? "\n資料天數太少，先不畫" : "")
+    table.cell(board, 0, 0, words, text_color = color.white, bgcolor = #1f3b5c, text_halign = text.align_left)

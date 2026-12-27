@@ -1,0 +1,45 @@
+//@version=6
+indicator("連漲連跌統計", overlay = true)
+lookback = input.int(1000, "統計最近幾根", minval = 100, maxval = 5000)
+corner = input.string("中上", "表格位置", options = ["中上", "右上", "左上", "左下", "右下"])
+var int up = 0
+var int down = 0
+var times = array.new<int>(8, 0)
+var wins = array.new<int>(8, 0)
+var sums = array.new<float>(8, 0.0)
+// 前一根連漲（或連跌）2、3、4、5 根以上時，記下這一根是漲還是跌。
+note(int position) =>
+    change = (close / close[1] - 1) * 100
+    times.set(position, times.get(position) + 1)
+    sums.set(position, sums.get(position) + change)
+    if change > 0
+        wins.set(position, wins.get(position) + 1)
+if last_bar_index - bar_index < lookback and not na(close[1])
+    if up >= 2
+        note(math.min(up, 5) - 2)
+    if down >= 2
+        note(math.min(down, 5) + 2)
+up := close > close[1] ? up + 1 : 0
+down := close < close[1] ? down + 1 : 0
+plot(up > 0 ? up : -down, "連漲（正）或連跌（負）幾根", display = display.data_window)
+plotshape(up == 5, "連漲 5 根", shape.labeldown, location.abovebar, color.red, text = "連漲5", textcolor = color.white, size = size.tiny)
+plotshape(down == 5, "連跌 5 根", shape.labelup, location.belowbar, color.green, text = "連跌5", textcolor = color.white, size = size.tiny)
+var table board = table.new(corner == "右上" ? position.top_right : corner == "左上" ? position.top_left : corner == "左下" ? position.bottom_left : corner == "右下" ? position.bottom_right : position.top_center, 4, 10, border_width = 1, border_color = #6b7688)
+cell(int column, int row, string words, color shade) =>
+    table.cell(board, column, row, words, text_color = color.white, bgcolor = shade, text_size = size.small)
+if barstate.islast
+    cell(0, 0, "情況", #1f3b5c)
+    cell(1, 0, "發生次數", #1f3b5c)
+    cell(2, 0, "下一根上漲", #1f3b5c)
+    cell(3, 0, "下一根平均", #1f3b5c)
+    for i = 0 to 7
+        streak = i % 4 + 2
+        now = i < 4 ? math.min(up, 5) == streak : math.min(down, 5) == streak
+        n = times.get(i)
+        average = n > 0 ? sums.get(i) / n : 0.0
+        cell(0, i + 1, (i < 4 ? "連漲 " : "連跌 ") + str.tostring(streak) + " 根" + (streak == 5 ? "以上" : "") + (now ? "（現在）" : ""), now ? #b45309 : i < 4 ? #b3261e : #1b7a3d)
+        cell(1, i + 1, str.tostring(n), #2b3445)
+        cell(2, i + 1, n > 0 ? str.tostring(100.0 * wins.get(i) / n, "0") + "%" : "－", #2b3445)
+        cell(3, i + 1, n > 0 ? (average > 0 ? "+" : "") + str.tostring(average, "0.00") + "%" : "－", n == 0 ? #55606e : average >= 0 ? #b3261e : #1b7a3d)
+    cell(0, 9, "統計最近 " + str.tostring(math.min(lookback, bar_index)) + " 根，過去的結果不代表接下來會一樣", #2b3445)
+    table.merge_cells(board, 0, 9, 3, 9)

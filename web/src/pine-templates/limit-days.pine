@@ -1,0 +1,82 @@
+//@version=6
+indicator("漲跌停統計", overlay = true)
+lookback = input.int(1000, "統計最近幾根日 K", minval = 100, maxval = 5000)
+corner = input.string("中上", "表格位置", options = ["中上", "右上", "左上", "左下", "右下"])
+// 除息日當天開盤就知道股利，用 lookahead_on 才會落在除息日那一根，沒有用到未來的資料。
+// net 是依之後的股票分割和配股還原過的金額；沒有分割或配股時是空的，就用 gross。
+gross = request.dividends(syminfo.tickerid, dividends.gross, barmerge.gaps_on, barmerge.lookahead_on, ignore_invalid_symbol = true)
+net = request.dividends(syminfo.tickerid, dividends.net, barmerge.gaps_on, barmerge.lookahead_on, ignore_invalid_symbol = true)
+cash = na(net) ? gross : net
+fund = syminfo.type == "fund"
+// 台股的升降單位；漲跌停是前一天收盤價（除息日要扣掉股利）的 10%，往內取到最近的價位。
+tick(float price) =>
+    fund ? (price < 50 ? 0.01 : 0.05) : price < 10 ? 0.01 : price < 50 ? 0.05 : price < 100 ? 0.1 : price < 500 ? 0.5 : price < 1000 ? 1.0 : 5.0
+topOf(float price) =>
+    step = tick(price * 1.1)
+    math.round(math.floor(price * 1.1 / step + 0.000001) * step, 2)
+bottomOf(float price) =>
+    step = tick(price * 0.9)
+    math.round(math.ceil(price * 0.9 / step - 0.000001) * step, 2)
+daily = timeframe.isdaily and timeframe.multiplier == 1
+base = close[1] - nz(cash)
+// 2015 年 6 月起漲跌幅才是 10%，更早的不統計。
+valid = daily and not na(base) and time >= timestamp("Asia/Taipei", 2015, 6, 1) and last_bar_index - bar_index < lookback
+up = valid and close == high and close > base * 1.1 - tick(base * 1.1) * 0.999 and close < base * 1.101
+down = valid and close == low and close < base * 0.9 + tick(base * 0.9) * 0.999 and close > base * 0.899
+type Record
+    int times = 0
+    int followed = 0
+    int wins = 0
+    float opens = 0
+    float closes = 0
+    int streak = 0
+    int longest = 0
+var ups = Record.new()
+var downs = Record.new()
+follow(Record record, bool hit) =>
+    if hit[1]
+        record.followed += 1
+        record.opens += (open / base - 1) * 100
+        record.closes += (close / base - 1) * 100
+        if close > base
+            record.wins += 1
+    if hit
+        record.times += 1
+        record.streak += 1
+        record.longest := math.max(record.longest, record.streak)
+    else
+        record.streak := 0
+follow(ups, up)
+follow(downs, down)
+plotshape(up, "漲停", shape.labelup, location.belowbar, color.red, text = "漲停", textcolor = color.white, size = size.tiny)
+plotshape(down, "跌停", shape.labeldown, location.abovebar, color.green, text = "跌停", textcolor = color.white, size = size.tiny)
+var table board = table.new(corner == "右上" ? position.top_right : corner == "左上" ? position.top_left : corner == "左下" ? position.bottom_left : corner == "右下" ? position.bottom_right : position.top_center, 3, 8, border_width = 1, border_color = #6b7688)
+cell(int column, int row, string words, color shade) =>
+    table.cell(board, column, row, words, text_color = color.white, bgcolor = shade, text_size = size.small)
+signed(float value) => na(value) ? "－" : (value > 0 ? "+" : "") + str.tostring(value, "0.0") + "%"
+shade(float value) => na(value) ? #55606e : value >= 0 ? #b3261e : #1b7a3d
+write(int column, string name, Record record, color tone) =>
+    n = record.followed
+    opened = n > 0 ? record.opens / n : na
+    closed = n > 0 ? record.closes / n : na
+    cell(column, 0, name, tone)
+    cell(column, 1, str.tostring(record.times) + " 次", #2b3445)
+    cell(column, 2, str.tostring(record.longest) + " 天", #2b3445)
+    cell(column, 3, signed(opened), shade(opened))
+    cell(column, 4, n > 0 ? str.tostring(100.0 * record.wins / n, "0") + "%" : "－", #2b3445)
+    cell(column, 5, signed(closed), shade(closed))
+if barstate.islast
+    if not daily
+        cell(0, 0, "請切換到日線", #1f3b5c)
+    else
+        cell(0, 0, "最近 " + str.tostring(math.min(lookback, bar_index + 1)) + " 天", #1f3b5c)
+        cell(0, 1, "發生次數", #1f3b5c)
+        cell(0, 2, "最多連續", #1f3b5c)
+        cell(0, 3, "隔天開盤平均", #1f3b5c)
+        cell(0, 4, "隔天收漲比例", #1f3b5c)
+        cell(0, 5, "隔天收盤平均", #1f3b5c)
+        write(1, "漲停", ups, #b3261e)
+        write(2, "跌停", downs, #1b7a3d)
+        cell(0, 6, "下一天的價位", #1f3b5c)
+        cell(1, 6, str.tostring(topOf(close), "0.00"), #b3261e)
+        cell(2, 6, str.tostring(bottomOf(close), "0.00"), #1b7a3d)

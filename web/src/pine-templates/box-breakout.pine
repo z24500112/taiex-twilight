@@ -1,0 +1,48 @@
+//@version=6
+indicator("箱型整理與突破", overlay = true, max_boxes_count = 50, max_labels_count = 100)
+length = input.int(20, "至少整理幾根", minval = 5)
+range1 = input.float(10.0, "高低差在幾 % 以內算整理", minval = 1, step = 1)
+keep = input.int(8, "最多保留幾個箱子", minval = 1, maxval = 50)
+top = ta.highest(high, length)
+bottom = ta.lowest(low, length)
+var box frame = na
+var float roof = na
+var float floor1 = na
+var int start = 0
+var int ended = -1
+var frames = array.new<box>()
+var up = false
+var down = false
+up := false
+down := false
+if na(frame)
+    // 最近這幾根的高低差夠小，而且都在上一個箱子結束之後，就畫成一個箱子。
+    if bar_index >= length - 1 and bar_index - ended >= length and (top - bottom) / bottom * 100 <= range1
+        roof := top
+        floor1 := bottom
+        start := bar_index - length + 1
+        frame := box.new(start, roof, bar_index, floor1, border_color = color.orange, bgcolor = color.new(color.orange, 85))
+        frames.push(frame)
+        if frames.size() > keep
+            box.delete(frames.shift())
+else
+    frame.set_right(bar_index)
+    // 收盤價離開箱子才算突破或跌破，盤中碰到不算。
+    if close > roof or close < floor1
+        up := close > roof
+        down := not up
+        shade = up ? color.red : color.green
+        frame.set_border_color(shade)
+        frame.set_bgcolor(color.new(shade, 85))
+        ended := bar_index
+        frame := na
+plotshape(up, "向上突破", shape.labelup, location.belowbar, color.red, text = "突破", textcolor = color.white, size = size.tiny)
+plotshape(down, "向下跌破", shape.labeldown, location.abovebar, color.green, text = "跌破", textcolor = color.white, size = size.tiny)
+var label note = na
+if barstate.islast
+    label.delete(note)
+    if not na(frame)
+        words = "整理第 " + str.tostring(bar_index - start + 1) + " 根，上緣 " + str.tostring(roof, format.mintick) + "，下緣 " + str.tostring(floor1, format.mintick)
+        note := label.new(int((start + bar_index) / 2), roof, words, style = label.style_label_down, color = #b45309, textcolor = color.white, size = size.small)
+alertcondition(up, "箱型向上突破", "收盤價突破箱子上緣")
+alertcondition(down, "箱型向下跌破", "收盤價跌破箱子下緣")

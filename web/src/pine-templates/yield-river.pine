@@ -1,0 +1,53 @@
+//@version=6
+indicator("殖利率河流圖", overlay = true)
+length = input.int(1000, "用過去幾根日 K 算殖利率區間", minval = 60, maxval = 3000)
+corner = input.string("右上", "說明位置", options = ["中上", "右上", "左上", "左下", "右下"])
+// 除息日當天開盤就知道股利，用 lookahead_on 才會落在除息日那一根，沒有用到未來的資料。
+// net 是依之後的股票分割和配股還原過的金額；沒有分割或配股時是空的，就用 gross。
+gross = request.dividends(syminfo.tickerid, dividends.gross, barmerge.gaps_on, barmerge.lookahead_on, ignore_invalid_symbol = true)
+net = request.dividends(syminfo.tickerid, dividends.net, barmerge.gaps_on, barmerge.lookahead_on, ignore_invalid_symbol = true)
+cash = na(net) ? gross : net
+// 近一年的現金股利。新的一次出現時，去年同一期的那次就不再計入；停止配息超過 14 個月也會拿掉。
+oneDay = 86400000
+var days = array.new<int>()
+var amounts = array.new<float>()
+drop() =>
+    days.shift()
+    amounts.shift()
+if not na(cash) and cash > 0
+    gap = days.size() > 0 ? time - days.last() : 0
+    while days.size() > 0 and time - days.first() > 365 * oneDay - gap / 2
+        drop()
+    days.push(time)
+    amounts.push(cash)
+while days.size() > 0 and time - days.first() > 425 * oneDay
+    drop()
+total = days.size() > 0 ? amounts.sum() : 0.0
+rate = total > 0 ? total / close * 100 : na
+// 只留有配息的日子，由低排到高。殖利率越高代表越便宜，把五個位置換算成目前配息下的股價。
+var values = array.new<float>()
+if not na(rate)
+    values.push(rate)
+    if values.size() > length
+        values.shift()
+ordered = values.copy()
+ordered.sort()
+level(float percent) =>
+    place = (ordered.size() - 1) * percent / 100
+    under = int(place)
+    ordered.size() < 60 or na(rate) ? na : ordered.get(under) + (ordered.get(math.min(under + 1, ordered.size() - 1)) - ordered.get(under)) * (place - under)
+high1 = level(90)
+low1 = level(10)
+p1 = plot(total / high1 * 100, "便宜", color.green)
+p2 = plot(total / level(70) * 100, "偏低", color.lime)
+p3 = plot(total / level(50) * 100, "中間", color.yellow, 2)
+p4 = plot(total / level(30) * 100, "偏高", color.orange)
+p5 = plot(total / low1 * 100, "昂貴", color.red)
+fill(p1, p2, color.new(color.green, 85))
+fill(p2, p3, color.new(color.lime, 88))
+fill(p3, p4, color.new(color.orange, 88))
+fill(p4, p5, color.new(color.red, 85))
+var table board = table.new(corner == "右上" ? position.top_right : corner == "左上" ? position.top_left : corner == "左下" ? position.bottom_left : corner == "右下" ? position.bottom_right : position.top_center, 1, 1)
+if barstate.islast
+    words = na(rate) ? "近一年沒有現金股利資料" : "目前殖利率 " + str.tostring(rate, "0.0") + "%\n近一年現金股利 " + str.tostring(total, "0.00") + " 元（" + str.tostring(days.size()) + " 次）" + (na(high1) ? "" : "\n綠線＝殖利率 " + str.tostring(high1, "0.0") + "%，紅線＝" + str.tostring(low1, "0.0") + "%")
+    table.cell(board, 0, 0, words, text_color = color.white, bgcolor = #1f3b5c, text_halign = text.align_left)

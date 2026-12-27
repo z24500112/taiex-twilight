@@ -1,0 +1,70 @@
+//@version=6
+indicator("開盤區間突破", overlay = true)
+minutes = input.int(30, "開盤後幾分鐘當作區間", minval = 1, maxval = 240)
+days = input.int(20, "統計最近幾天", minval = 1, maxval = 250)
+corner = input.string("中上", "表格位置", options = ["中上", "右上", "左上", "左下", "右下"])
+newDay = timeframe.change("1D")
+fresh = timeframe.isintraday and newDay
+var int opened = na
+var float top = na
+var float bottom = na
+var int side = 0
+var int signal = 0
+// 每天的結果：0 沒有離開區間、1 先突破且收盤守住、2 先突破但沒守住、-1 先跌破且收盤仍在下面、-2 先跌破但拉回來。
+var results = array.new<int>()
+if fresh
+    if side != 0 and not na(close[1])
+        results.push(side > 0 ? (close[1] > top ? 1 : 2) : close[1] < bottom ? -1 : -2)
+    else if not na(opened)
+        results.push(0)
+    if results.size() > days
+        results.shift()
+    opened := time
+    top := high
+    bottom := low
+    side := 0
+forming = not na(opened) and time < opened + minutes * 60000
+if forming
+    top := math.max(top, high)
+    bottom := math.min(bottom, low)
+signal := 0
+// 區間確定之後，當天第一次收在區間外才標示。
+if not na(opened) and not forming and side == 0
+    side := close > top ? 1 : close < bottom ? -1 : 0
+    signal := side
+shown = not na(opened) and not forming
+high1 = plot(shown ? top : na, "區間高點", color.red, 2, plot.style_linebr)
+low1 = plot(shown ? bottom : na, "區間低點", color.green, 2, plot.style_linebr)
+fill(high1, low1, color.new(color.gray, 90))
+bgcolor(forming ? color.new(color.orange, 88) : na, title = "開盤區間")
+plotshape(signal > 0, "向上突破", shape.labelup, location.belowbar, color.red, text = "突破", textcolor = color.white, size = size.tiny)
+plotshape(signal < 0, "向下跌破", shape.labeldown, location.abovebar, color.green, text = "跌破", textcolor = color.white, size = size.tiny)
+var table board = table.new(corner == "右上" ? position.top_right : corner == "左上" ? position.top_left : corner == "左下" ? position.bottom_left : corner == "右下" ? position.bottom_right : position.top_center, 3, 4, border_width = 1, border_color = #6b7688)
+cell(int column, int row, string words, color shade) =>
+    table.cell(board, column, row, words, text_color = color.white, bgcolor = shade, text_size = size.small)
+if barstate.islast
+    if not timeframe.isintraday
+        cell(0, 0, "請切換到 1～30 分鐘線", #1f3b5c)
+    else
+        held = 0
+        lost = 0
+        kept = 0
+        back = 0
+        for result in results
+            held += result == 1 ? 1 : 0
+            lost += result == 2 ? 1 : 0
+            kept += result == -1 ? 1 : 0
+            back += result == -2 ? 1 : 0
+        cell(0, 0, "前 " + str.tostring(results.size()) + " 天", #1f3b5c)
+        cell(1, 0, "先突破", #b3261e)
+        cell(2, 0, "先跌破", #1b7a3d)
+        cell(0, 1, "發生幾天", #1f3b5c)
+        cell(1, 1, str.tostring(held + lost) + " 天", #2b3445)
+        cell(2, 1, str.tostring(kept + back) + " 天", #2b3445)
+        cell(0, 2, "收盤仍在區間外", #1f3b5c)
+        cell(1, 2, str.tostring(held) + " 天", #2b3445)
+        cell(2, 2, str.tostring(kept) + " 天", #2b3445)
+        cell(0, 3, forming ? "今天的區間還在形成" : side > 0 ? "今天先向上突破" : side < 0 ? "今天先向下跌破" : "今天還在區間裡", side > 0 ? #b3261e : side < 0 ? #1b7a3d : #55606e)
+        table.merge_cells(board, 0, 3, 2, 3)
+alertcondition(signal > 0, "突破開盤區間", "收盤價突破開盤區間高點")
+alertcondition(signal < 0, "跌破開盤區間", "收盤價跌破開盤區間低點")
