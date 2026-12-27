@@ -88,6 +88,12 @@ export function adaptPineStrings(source:string) {
       if(i && e instanceof G)return "["+e.array.map(value=>this.tostring(value,i)).join(", ")+"]";
       if(i && e instanceof pe)return e.matrix.map(row=>"["+row.map(value=>this.tostring(value,i)).join(", ")+"]").join("\\n");
       if(typeof e!="number")`],
+    // A script's own patterns go by DecimalFormat's rules, which an empty one
+    // is under too (src/pine-number-format.ts); the engine reads any text.
+    ['if(!i)return hu(e);if(i==="mintick")','if(!i&&i!=="")return hu(e);if(i==="mintick")'],
+    ['i==="volume"?Tf(e):wr(e,i,"halfUp")}','i==="volume"?Tf(e):typeof i==="string"?stockTostringPattern(this.context,e,i):wr(e,i,"halfUp")}'],
+    ['Number.isNaN(t)?"NaN":wr(t,yh[""],"halfEven")','Number.isNaN(t)?"NaN":messagePattern(t,yh[""])'],
+    ['Number.isNaN(l)?"NaN":wr(l,yh[r.trim().toLowerCase()]??r,"halfEven")','Number.isNaN(l)?"NaN":messagePattern(l,yh[r.trim().toLowerCase()]??r)'],
     ['const o=i.trim().toLowerCase();if(o!==""&&o!=="number"){if(o==="date"||o==="time"||o==="choice")return n;',
       `const o=i.trim().toLowerCase();if(o!==""&&o!=="number"){
         if((o==="date"||o==="time")&&r.trim()&&typeof s[a]==="number"&&Number.isFinite(s[a]))
@@ -122,8 +128,12 @@ export function adaptPineStrings(source:string) {
   const strings=[...source.matchAll(/class ([\w$]+)\{constructor\(e\)\{this\.context=e\}param\(e,i=0,r\)\{return y\.from\(e\)\.get\(i\)\}tostring\(e,i\)/g)]
   if(strings.length!==1)throw Error('Revalidate the PineTS message formatter')
   const formatter=strings[0][1]+'.prototype'
-  return source+'\nexport const stockFormatPineMessage = '+formatter+'.format.bind('+formatter+');\n'+
-    String.raw`function stockPineParserMessage(error,version){
+  return 'import { messagePattern, tostringPattern } from "stock-pine-number-format";\n'+source+'\nexport const stockFormatPineMessage = '+formatter+'.format.bind('+formatter+');\n'+
+    String.raw`function stockTostringPattern(context,x,pattern){
+      try{return tostringPattern(x,pattern)}
+      catch{throw stockBuiltinRuntimeError(context,"RE10050","Incorrect \`format\` used in \`str.tostring()\`: \""+pattern+"\".","str.tostring")}
+    }
+    function stockPineParserMessage(error,version){
       if(version===6&&error.stockPineCode){
         const position=/^(.*) at (\d+):(\d+)$/.exec(error.message);
         error.name="PineTypeError";

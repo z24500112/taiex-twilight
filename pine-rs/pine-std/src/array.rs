@@ -934,26 +934,26 @@ pub fn sort(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
 }
 
 /// `str.tostring(array, format)`: every element by `str.tostring` with the
-/// format, `[a, b]`.
-pub fn to_string_with(v: &Value, format: &Value) -> Option<String> {
+/// format, `[a, b]`; the error is a format it refuses.
+pub fn to_string_with(v: &Value, format: &Value) -> std::result::Result<Option<String>, String> {
     let Value::Obj(o) = v else {
-        return None;
+        return Ok(None);
     };
     let Object::Array(a) = &*o.borrow() else {
-        return None;
+        return Ok(None);
     };
     if !format.truthy() {
-        return Some(a.to_text());
+        return Ok(Some(a.to_text()));
     }
-    let parts: Vec<String> = a
+    let parts = a
         .elements()
         .iter()
         .map(|x| match x {
-            Value::Obj(_) => to_string_with(x, format).unwrap_or_default(),
+            Value::Obj(_) => Ok(to_string_with(x, format)?.unwrap_or_default()),
             other => crate::string::to_string_with(other, format),
         })
-        .collect();
-    Some(format!("[{}]", parts.join(", ")))
+        .collect::<std::result::Result<Vec<String>, String>>()?;
+    Ok(Some(format!("[{}]", parts.join(", "))))
 }
 
 // ---------------------------------------------------------------------

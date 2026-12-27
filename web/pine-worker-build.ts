@@ -53,6 +53,7 @@ export async function workerBundle() {
       builder.onResolve({filter:/^stock-pine-moments$/},()=>({path:join(root,'src/pine-moments.ts')}))
       builder.onResolve({filter:/^stock-pine-libm$/},()=>({path:join(root,'src/pine-libm.ts')}))
       builder.onResolve({filter:/^stock-pine-matrix$/},()=>({path:join(root,'src/pine-matrix.ts')}))
+      builder.onResolve({filter:/^stock-pine-number-format$/},()=>({path:join(root,'src/pine-number-format.ts')}))
       builder.onResolve({filter:/^stock-pine-direction$/},()=>({path:join(root,'src/pine-direction.ts')}))
       builder.onResolve({filter:/^stock-pine-colors$/},()=>({path:join(root,'src/pine-colors.ts')}))
       builder.onResolve({filter:/^stock-pine-display$/},()=>({path:join(root,'src/pine-display.ts')}))

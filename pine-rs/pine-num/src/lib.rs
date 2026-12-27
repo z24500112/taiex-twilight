@@ -22,6 +22,7 @@ mod intel;
 #[rustfmt::skip]
 #[allow(clippy::all)]
 mod intel_program;
+pub mod java_format;
 pub mod js;
 pub mod math;
 pub mod numbers;

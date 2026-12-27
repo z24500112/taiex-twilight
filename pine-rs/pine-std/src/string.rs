@@ -11,6 +11,7 @@ use pine_vm::value::{number_to_string, string_to_number};
 use pine_vm::{JsStr, RunError, State, Value};
 
 use crate::format::{decimal_format, format_float, format_volume, Rounding};
+use pine_num::java_format::{message_pattern, tostring_pattern};
 
 type Result = std::result::Result<Value, RunError>;
 
@@ -60,8 +61,8 @@ fn index_of(hay: &[u16], needle: &[u16], from: usize) -> Option<usize> {
 /// `str.tostring(value, format)` (`sd.tostring`): a non-number is itself (a
 /// string) or `String(x)`; a number is `formatFloat`, or formatted by the
 /// pattern (`format.percent`, `format.volume`, or a `DecimalFormat`
-/// pattern, half up; `format.price`/`format.inherit` are patterns without
-/// digits, §4 T42).
+/// pattern, `pine_num::java_format`; `format.price`/`format.inherit` are
+/// patterns without digits, §4 T42).
 /// V8's longest string (`String::kMaxLength`, 2^29 - 24 UTF-16 code units).
 pub const MAX_STRING: usize = (1 << 29) - 24;
 
@@ -115,7 +116,19 @@ fn tostring_value(state: &mut State, _: &CallSite, args: &[Value]) -> Result {
             return Ok(Value::Str(JsStr::from(format_mintick(*x, &state.syminfo))));
         }
     }
-    Ok(Value::Str(JsStr::from(to_string_with(&value, &format))))
+    match to_string_with(&value, &format) {
+        Ok(text) => Ok(Value::Str(JsStr::from(text))),
+        Err(_) => Err(RunError::builtin(
+            state.idx,
+            "RE10050",
+            &format!(
+                "Incorrect `format` used in `str.tostring()`: \"{}\".",
+                format.to_js_string().as_str()
+            ),
+            "str.tostring",
+            None,
+        )),
+    }
 }
 
 /// `format.mintick` (`yre`): digits of the tick (`mintick || 0.01`), or of
@@ -145,46 +158,50 @@ pub fn format_mintick(value: f64, info: &pine_vm::SymInfo) -> String {
     decimal_format(x, &pattern, Rounding::HalfUp)
 }
 
-pub fn to_string_with(value: &Value, format: &Value) -> String {
+/// The error is a format TradingView refuses, for `RE10050`.
+pub fn to_string_with(value: &Value, format: &Value) -> std::result::Result<String, String> {
     // An array with a format: each element formatted (`[a, b]`).
-    if let Some(text) = crate::array::to_string_with(value, format) {
-        return text;
+    if let Some(text) = crate::array::to_string_with(value, format)? {
+        return Ok(text);
     }
     // A matrix with a format: each row's elements formatted, rows on lines.
     if format.truthy() {
         if let Value::Obj(o) = value {
             if let pine_vm::object::Object::Matrix(m) = &*o.borrow() {
-                return m
+                let rows = m
                     .rows
                     .iter()
                     .map(|r| {
-                        let items: Vec<String> =
-                            r.iter().map(|x| to_string_with(x, format)).collect();
-                        format!("[{}]", items.join(", "))
+                        let items = r
+                            .iter()
+                            .map(|x| to_string_with(x, format))
+                            .collect::<std::result::Result<Vec<String>, String>>()?;
+                        Ok(format!("[{}]", items.join(", ")))
                     })
-                    .collect::<Vec<_>>()
-                    .join("\n");
+                    .collect::<std::result::Result<Vec<String>, String>>()?;
+                return Ok(rows.join("\n"));
             }
         }
     }
     let x = match value {
         Value::Num(x) => *x,
-        Value::Str(s) => return s.as_str().to_string(),
-        other => return other.to_js_string().as_str().to_string(),
+        Value::Str(s) => return Ok(s.as_str().to_string()),
+        other => return Ok(other.to_js_string().as_str().to_string()),
     };
-    if !format.truthy() {
-        return format_float(x);
+    // An empty format is a pattern of its own, not a missing one.
+    if !format.truthy() && !matches!(format, Value::Str(_)) {
+        return Ok(format_float(x));
     }
-    // `ju` walks the pattern's characters: a number has none.
+    // `wr` walks the pattern's characters: a number has none.
     if let Value::Num(_) | Value::Bool(_) = format {
-        return decimal_format(x, "", Rounding::HalfUp);
+        return Ok(decimal_format(x, "", Rounding::HalfUp));
     }
     let pattern = format.to_js_string();
     match pattern.as_str() {
-        "percent" => format!("{}%", decimal_format(x, "0.00", Rounding::HalfUp)),
-        "volume" => format_volume(x),
+        "percent" => Ok(format!("{}%", decimal_format(x, "0.00", Rounding::HalfUp))),
+        "volume" => Ok(format_volume(x)),
         // `format.mintick` reads the symbol (`tostring`).
-        p => decimal_format(x, p, Rounding::HalfUp),
+        p => tostring_pattern(x, p),
     }
 }
 
@@ -579,7 +596,7 @@ fn number_style(name: &str) -> Option<&'static str> {
 fn plain_argument(v: &Value) -> String {
     match v {
         Value::Num(x) if x.is_nan() => "NaN".into(),
-        Value::Num(x) => decimal_format(*x, "#,##0.###", Rounding::HalfEven),
+        Value::Num(x) => message_pattern(*x, "#,##0.###").unwrap_or_default(),
         Value::Obj(_) => crate::array::java_text(v),
         other => other.to_js_string().as_str().to_string(),
     }
@@ -634,7 +651,7 @@ fn format_argument(
             } else {
                 let key = style.trim().to_lowercase();
                 let pattern = number_style(&key).map_or(style.as_str(), |p| p);
-                decimal_format(x, pattern, Rounding::HalfEven)
+                message_pattern(x, pattern).map_err(RunError::new)?
             }
         }
         other => plain_argument(&other),
@@ -685,7 +702,7 @@ mod tests {
 
     #[test]
     fn tostring_forms() {
-        let s = |v: Value, f: Value| to_string_with(&v, &f);
+        let s = |v: Value, f: Value| to_string_with(&v, &f).unwrap();
         assert_eq!(s(Value::Num(2.5), Value::str("price")), "price3");
         assert_eq!(s(Value::Num(0.1234), Value::str("percent")), "0.12%");
         assert_eq!(s(Value::Num(1234567.0), Value::str("volume")), "1.235M");
@@ -693,5 +710,15 @@ mod tests {
         assert_eq!(s(Value::str("x"), Value::str("#.#")), "x");
         assert_eq!(s(Value::NA, Value::Undef), "NaN");
         assert_eq!(s(Value::Num(1.0), Value::str("")), "1");
+        assert_eq!(s(Value::Num(1234.5), Value::str("")), "1,234.5");
+        assert_eq!(s(Value::Num(-1.5), Value::str("0.0;(0.0)")), "(1.5)");
+        assert_eq!(s(Value::NA, Value::str("0.0.0")), "NaN");
+        assert!(to_string_with(&Value::Num(1.0), &Value::str("0.0.0")).is_err());
+        assert_eq!(
+            message_format("{0,number,0#}", &[Value::Num(1.0)])
+                .unwrap_err()
+                .message,
+            "Malformed pattern \"0#\""
+        );
     }
 }
