@@ -46,6 +46,7 @@ func seedArima(t *testing.T, s *store.Store) {
 	t.Helper()
 	ctx := context.Background()
 	if _, err := s.DB.Exec(ctx, `INSERT INTO instruments(symbol,name,market,kind) VALUES('8101','華冠','twse','stock'),('2330','台積電','twse','stock');
+		INSERT INTO calendar(market,date,is_open,source) SELECT 'all',d::date,extract(isodow FROM d)<6,'test' FROM generate_series('2024-08-01'::date,'2024-12-31'::date,'1 day') d ON CONFLICT DO NOTHING;
 		INSERT INTO prices(symbol,date,close,volume,market,source,revision) VALUES
 		 ('8101','2024-08-20',2.11,1000,'twse','test',1),('8101','2024-08-21',1.9,1000,'twse','test',1),('8101','2024-11-19',10.45,1000,'twse','test',1),('8101','2024-11-20',11.45,1000,'twse','test',1),
 		 ('2330','2024-11-18',1000,1000,'twse','test',1),('2330','2024-11-19',1010,1000,'twse','test',1);
@@ -147,5 +148,32 @@ func TestSyncAsksWhereTheRecordsDisagree(t *testing.T) {
 	}
 	if days, checks := reductionsOf(t, s); days != "" || checks != "8101 2024-11-19 dismissed 2024-09-13" {
 		t.Errorf("put aside: %q %q", days, checks)
+	}
+}
+
+// Where the exchange still counts the old shares only the price asks for a look,
+// and the count of some weeks later answers.
+func TestSyncWaitsForTheCount(t *testing.T) {
+	s, ctx := testStore(t), context.Background()
+	seedArima(t, s)
+	if _, err := s.DB.Exec(ctx, `DELETE FROM dataset_records WHERE symbol='8101' AND dataset='TaiwanStockShareholding' AND date='2024-09-13'`); err != nil {
+		t.Fatal(err)
+	}
+	if err := Sync(ctx, s, "2024-11-19", time.Minute); err != nil {
+		t.Fatal(err)
+	}
+	if days, checks := reductionsOf(t, s); days != "" || checks != "8101 2024-11-19 review " {
+		t.Fatalf("%q %q", days, checks)
+	}
+	if _, err := s.DB.Exec(ctx, `INSERT INTO prices(symbol,date,close,volume,market,source,revision) VALUES('8101','2024-12-20',12,1000,'twse','test',1);
+		INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) VALUES('TaiwanStockShareholding','8101','2024-12-16','0','{"NumberOfSharesIssued":14566216}',1),
+		 ('TaiwanStockPriceLimit','8101','2024-12-20','0','{"reference_price":12,"limit_up":13.2,"limit_down":10.8}',1)`); err != nil {
+		t.Fatal(err)
+	}
+	if err := Sync(ctx, s, "2024-12-20", time.Minute); err != nil {
+		t.Fatal(err)
+	}
+	if days, checks := reductionsOf(t, s); days != "8101 2024-11-19 1.9 9.5 Making up losses" || checks != "8101 2024-11-19 recorded 2024-12-16" {
+		t.Errorf("%q %q", days, checks)
 	}
 }

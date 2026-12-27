@@ -16,7 +16,7 @@ import (
 // days before the last look, whose share counts came later.
 const (
 	First    = "2021-08-02"
-	lookBack = 45
+	lookBack = late + 15
 )
 
 const reductions = "TaiwanStockCapitalReductionReferencePrice"
@@ -69,33 +69,9 @@ func Look(ctx context.Context, s *store.Store, symbol, today string) error {
 	if err != nil && !errors.Is(err, pgx.ErrNoRows) {
 		return err
 	}
-	bars, err := loadBars(ctx, s, symbol, from, today)
+	found, err := Search(ctx, s, symbol, from, today)
 	if err != nil {
 		return err
-	}
-	found := []Finding{}
-	if len(bars) > 1 {
-		// The suspension of the first day began earlier.
-		counts, err := collect(ctx, s, `SELECT date::text,(payload->>'NumberOfSharesIssued')::float8 FROM dataset_records WHERE symbol=$1 AND dataset='TaiwanStockShareholding'
-			AND date BETWEEN $2::date-10 AND $3::date AND jsonb_typeof(payload->'NumberOfSharesIssued')='number' ORDER BY date`,
-			func(row pgx.CollectableRow) (c Count, err error) { return c, row.Scan(&c.Date, &c.Issued) }, symbol, bars[0].Date, today)
-		if err != nil {
-			return err
-		}
-		recorded, err := collect(ctx, s, `SELECT DISTINCT day::text FROM (
-			SELECT date AS day FROM dataset_records WHERE symbol=$1 AND date>=$2::date
-				AND dataset IN ('`+reductions+`','TaiwanStockSplitPrice','TaiwanStockParValueChange','TaiwanStockDividendResult')
-			UNION ALL SELECT (payload->>key)::date FROM dataset_records CROSS JOIN unnest(ARRAY['StockExDividendTradingDate','CashExDividendTradingDate']) key
-				WHERE symbol=$1 AND dataset='TaiwanStockDividend' AND payload->>key ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'
-			) known WHERE day>=$2::date`, pgx.RowTo[string], symbol, bars[0].Date)
-		if err != nil {
-			return err
-		}
-		par, err := parValue(ctx, s, symbol, today)
-		if err != nil {
-			return err
-		}
-		found = Find(bars, counts, recorded, par)
 	}
 	return pgx.BeginFunc(ctx, s.DB, func(tx pgx.Tx) error {
 		for _, f := range found {
@@ -117,17 +93,52 @@ func Look(ctx context.Context, s *store.Store, symbol, today string) error {
 	})
 }
 
+// Search is what Look would find from a day on; it writes nothing.
+func Search(ctx context.Context, s *store.Store, symbol, from, today string) ([]Finding, error) {
+	bars, err := loadBars(ctx, s, symbol, from, today)
+	if err != nil || len(bars) < 2 {
+		return nil, err
+	}
+	// The suspension of the first day began earlier.
+	counts, err := collect(ctx, s, `SELECT date::text,(payload->>'NumberOfSharesIssued')::float8 FROM dataset_records WHERE symbol=$1 AND dataset='TaiwanStockShareholding'
+		AND date BETWEEN $2::date-10 AND $3::date AND jsonb_typeof(payload->'NumberOfSharesIssued')='number' ORDER BY date`,
+		func(row pgx.CollectableRow) (c Count, err error) { return c, row.Scan(&c.Date, &c.Issued) }, symbol, bars[0].Date, today)
+	if err != nil {
+		return nil, err
+	}
+	recorded, err := collect(ctx, s, `SELECT date::text,0::float8,true FROM dataset_records WHERE symbol=$1 AND date>=$2::date
+			AND dataset IN ('`+reductions+`','TaiwanStockSplitPrice','TaiwanStockParValueChange')
+		UNION ALL SELECT date::text,0,true FROM dataset_records WHERE symbol=$1 AND date>=$2::date AND dataset='TaiwanStockDividendResult'
+			AND COALESCE(payload->>'stock_or_cache_dividend','') NOT IN ('息','除息')
+		UNION ALL SELECT payload->>'StockExDividendTradingDate',0,true FROM dataset_records WHERE symbol=$1 AND dataset='TaiwanStockDividend'
+			AND payload->>'StockExDividendTradingDate' ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' AND payload->>'StockExDividendTradingDate'>=to_char($2::date,'YYYY-MM-DD')
+		UNION ALL SELECT * FROM (SELECT DISTINCT ON (payload->>'CashExDividendTradingDate') payload->>'CashExDividendTradingDate',
+				COALESCE((payload->>'CashEarningsDistribution')::float8,0)+COALESCE((payload->>'CashStatutorySurplus')::float8,0),false
+			FROM dataset_records WHERE symbol=$1 AND dataset='TaiwanStockDividend'
+				AND payload->>'CashExDividendTradingDate' ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' AND payload->>'CashExDividendTradingDate'>=to_char($2::date,'YYYY-MM-DD')
+			ORDER BY payload->>'CashExDividendTradingDate',payload->>'AnnouncementDate' DESC,revision DESC) cash`,
+		func(row pgx.CollectableRow) (a Action, err error) { return a, row.Scan(&a.Date, &a.Cash, &a.Shares) }, symbol, bars[0].Date)
+	if err != nil {
+		return nil, err
+	}
+	par, err := parValue(ctx, s, symbol, today)
+	if err != nil {
+		return nil, err
+	}
+	return Find(bars, counts, recorded, par), nil
+}
+
 func keep(ctx context.Context, tx pgx.Tx, symbol string, f Finding) error {
 	status := "review"
 	if f.Reason != "" {
 		status = "recorded"
 	}
 	tag, err := tx.Exec(ctx, `INSERT INTO share_action_checks(symbol,date,status,previous_date,close,reference,counted,issued_before,issued_after,reason)
-		VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
+		VALUES($1,$2,$3,$4,$5,$6,NULLIF($7,'')::date,NULLIF($8::bigint,0),NULLIF($9::bigint,0),$10)
 		ON CONFLICT(symbol,date) DO UPDATE SET status=EXCLUDED.status,counted=EXCLUDED.counted,issued_before=EXCLUDED.issued_before,
 			issued_after=EXCLUDED.issued_after,reason=EXCLUDED.reason
 		WHERE share_action_checks.status='review' AND EXCLUDED.status='recorded'`,
-		symbol, f.Date, status, f.Previous.Date, f.Previous.Close, f.Reference, f.Counted, int64(f.Before), int64(f.After), f.Reason)
+		symbol, f.Date, status, f.Previous.Date, f.Previous.Close, f.Price, f.Counted, int64(f.Before), int64(f.After), f.Reason)
 	if err != nil || tag.RowsAffected() == 0 || status != "recorded" {
 		return err
 	}
@@ -138,7 +149,7 @@ func keep(ctx context.Context, tx pgx.Tx, symbol string, f Finding) error {
 // The provider's own record of the day, should it come, takes its place.
 func Record(ctx context.Context, tx pgx.Tx, symbol string, f Finding) error {
 	payload, err := json.Marshal(map[string]any{"date": f.Date, "stock_id": symbol, "ClosingPriceonTheLastTradingDay": f.Previous.Close,
-		"PostReductionReferencePrice": f.Reference, "OpeningReferencePrice": f.Reference, "ExrightReferencePrice": -1, "ReasonforCapitalReduction": f.Reason,
+		"PostReductionReferencePrice": f.Price, "OpeningReferencePrice": f.Price, "ExrightReferencePrice": -1, "ReasonforCapitalReduction": f.Reason,
 		"evidence": fmt.Sprintf("TWSE/TPEx issued shares %.0f -> %.0f on %s, reference price of %s", f.Before, f.After, f.Counted, f.Date)})
 	if err != nil {
 		return err
@@ -151,14 +162,17 @@ func Record(ctx context.Context, tx pgx.Tx, symbol string, f Finding) error {
 
 func loadBars(ctx context.Context, s *store.Store, symbol, from, today string) ([]Bar, error) {
 	// The day before from is where a suspension that ends after it began.
-	return collect(ctx, s, `SELECT p.date::text,p.close::float8,COALESCE((l.payload->>'reference_price')::float8,0),
-			COALESCE((l.payload->>'limit_up')::float8 BETWEEN .01 AND 9994,false)
-		FROM prices p LEFT JOIN LATERAL (SELECT payload FROM dataset_records r WHERE r.symbol=p.symbol AND r.dataset='TaiwanStockPriceLimit' AND r.date=p.date
-			AND jsonb_typeof(r.payload->'reference_price')='number' AND jsonb_typeof(r.payload->'limit_up')='number' LIMIT 1) l ON true
-		WHERE p.symbol=$1 AND p.close>0 AND p.market IN ('twse','tpex') AND p.date<=$3::date
-			AND p.date>=COALESCE((SELECT max(date) FROM prices WHERE symbol=$1 AND close>0 AND date<$2::date),$2::date) ORDER BY p.date`,
+	return collect(ctx, s, `SELECT d.date::text,d.close,COALESCE((l.payload->>'reference_price')::float8,0),COALESCE((l.payload->>'limit_up')::float8>=9000,false),
+			CASE WHEN d.date-d.last<4 THEN 0 ELSE (SELECT count(DISTINCT c.date) FROM calendar c WHERE c.is_open AND c.date>d.last AND c.date<d.date) END::int,
+			CASE WHEN d.date-d.last<4 THEN '[]' ELSE COALESCE((SELECT jsonb_agg(jsonb_build_object('Date',h.date,'Price',(h.payload->>'reference_price')::float8) ORDER BY h.date)
+				FROM dataset_records h WHERE h.symbol=$1 AND h.dataset='TaiwanStockPriceLimit' AND h.date>d.last AND h.date<d.date
+				AND jsonb_typeof(h.payload->'reference_price')='number' AND (h.payload->>'reference_price')::float8>0),'[]') END
+		FROM (SELECT date,close::float8 AS close,lag(date) OVER (ORDER BY date) AS last FROM prices WHERE symbol=$1 AND close>0 AND market IN ('twse','tpex') AND date<=$3::date
+			AND date>=COALESCE((SELECT max(date) FROM prices WHERE symbol=$1 AND close>0 AND date<$2::date),$2::date)) d
+		LEFT JOIN LATERAL (SELECT payload FROM dataset_records r WHERE r.symbol=$1 AND r.dataset='TaiwanStockPriceLimit' AND r.date=d.date
+			AND jsonb_typeof(r.payload->'reference_price')='number' LIMIT 1) l ON true ORDER BY d.date`,
 		func(row pgx.CollectableRow) (b Bar, err error) {
-			return b, row.Scan(&b.Date, &b.Close, &b.Reference, &b.Limited)
+			return b, row.Scan(&b.Date, &b.Close, &b.Reference, &b.Listing, &b.Closed, &b.Quotes)
 		}, symbol, from, today)
 }
 
