@@ -123,9 +123,14 @@ function stockTradingDays(rows: CandleRow[], cutoff: string) {
   let gapBefore = false
   for (const row of rows.filter(r => r.date.slice(0, 10) <= cutoff).sort((a,b) => a.date.localeCompare(b.date))) {
     gapBefore ||= !!row.gap_before
-    // A suspended stock can have a source row with four zero prices and
-    // zero traded shares. It has no candle; keep genuine partial quotes.
-    if ([row.open,row.high,row.low,row.close,row.volume].every(v => finiteNumber(v) === 0)) continue
+    // A day without a regular trade has a source row without a high, a low or a
+    // close: zeros, or nothing. The open of such a day on the emerging market
+    // is no trade but the average price of the day before (2941 on 2021-11-10).
+    // Its shares, if any, changed hands in odd lots or in a block. TradingView
+    // has no candle for it, whatever the volume, and leaves that volume out of
+    // the week and the month (5455 on 2026-04-08: 6,000,002 shares, and 5,068
+    // in its week). Keep genuine partial quotes.
+    if ([row.high,row.low,row.close].every(v => !finiteNumber(v))) continue
     traded.push(gapBefore && !row.gap_before ? {...row,gap_before:true} : row)
     gapBefore = false
   }

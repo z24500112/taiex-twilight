@@ -1,0 +1,115 @@
+{
+ "captured": "2026-12-27",
+ "chart": "TradingView, regular session, 2021-08-02 through 2026-12-24",
+ "rule": "a day whose source row has no high, low and close has no daily bar, and its volume is in no weekly or monthly bar",
+ "tv_days_fnv1a": "FNV-1a (base 36) of the days with a daily bar, each as yymmdd and a comma",
+ "differences": {
+  "TPEX:1594": "TradingView lacks 2023-01-30, a trade of 1,000 shares",
+  "TWSE:00625K": "TradingView has 2023-12-04, the site's source has zeros"
+ },
+ "periods": [
+  {
+   "symbol": "TPEX:5455",
+   "day": "2026-04-08",
+   "day_volume": 6000002,
+   "week_volume": 5068,
+   "month_volume": 541135
+  },
+  {
+   "symbol": "TPEX:6212",
+   "day": "2021-10-19",
+   "day_volume": 4000000,
+   "week_volume": 1250,
+   "month_volume": 74461
+  },
+  {
+   "symbol": "TPEX:6021",
+   "day": "2023-09-07",
+   "day_volume": 2620000,
+   "week_volume": 157011,
+   "month_volume": 468703
+  },
+  {
+   "symbol": "TPEX:6661",
+   "day": "2026-10-02",
+   "day_volume": 2313933,
+   "week_volume": 19011,
+   "month_volume": 48306
+  },
+  {
+   "symbol": "TWSE:1541",
+   "day": "2026-09-16",
+   "day_volume": 8000,
+   "week_volume": 65193,
+   "month_volume": 177579
+  },
+  {
+   "symbol": "TPEX:6762",
+   "day": "2026-12-21",
+   "day_volume": 550099,
+   "week_volume": 2650
+  },
+  {
+   "symbol": "TWSE:1435",
+   "day": "2025-06-02",
+   "day_volume": 194,
+   "week_volume": 12075
+  },
+  {
+   "symbol": "TPEX:6236",
+   "day": "2026-03-13",
+   "day_volume": 204,
+   "week_volume": null
+  }
+ ],
+ "minutes": "no bar of any interval on these days: 1541 2026-09-16 (5), 6762 2026-12-21 (1), 00867B 2026-09-21 (5), 6661 2026-10-02 (5), 5455 2026-04-08 (60), 1423 2026-09-16 (60), 4728 2026-11-11 (5), 2751 2026-09-18 (60)",
+ "daily": [
+  {"symbol": "TWSE:006204", "tv_bars": 1310, "tv_days_fnv1a": "d7ieud", "site_days_with_a_close": 1310, "site_days_without": 3, "of_them_with_volume": 3, "same_days": true},
+  {"symbol": "TWSE:00625K", "tv_bars": 96, "tv_days_fnv1a": "dtspow", "site_days_with_a_close": 95, "site_days_without": 1218, "of_them_with_volume": 0, "same_days": false},
+  {"symbol": "TWSE:00651R", "tv_bars": 1312, "tv_days_fnv1a": "13ipeuj", "site_days_with_a_close": 1312, "site_days_without": 1, "of_them_with_volume": 1, "same_days": true},
+  {"symbol": "TPEX:00867B", "tv_bars": 1273, "tv_days_fnv1a": "11tqc4c", "site_days_with_a_close": 1273, "site_days_without": 40, "of_them_with_volume": 22, "same_days": true},
+  {"symbol": "TWSE:1203", "tv_bars": 1297, "tv_days_fnv1a": "1qyo0dq", "site_days_with_a_close": 1297, "site_days_without": 16, "of_them_with_volume": 16, "same_days": true},
+  {"symbol": "TWSE:1225", "tv_bars": 1239, "tv_days_fnv1a": "znslza", "site_days_with_a_close": 1239, "site_days_without": 21, "of_them_with_volume": 21, "same_days": true},
+  {"symbol": "TPEX:1240", "tv_bars": 1304, "tv_days_fnv1a": "1t38ljn", "site_days_with_a_close": 1304, "site_days_without": 9, "of_them_with_volume": 9, "same_days": true},
+  {"symbol": "TWSE:1423", "tv_bars": 1284, "tv_days_fnv1a": "8t59gu", "site_days_with_a_close": 1284, "site_days_without": 22, "of_them_with_volume": 22, "same_days": true},
+  {"symbol": "TWSE:1435", "tv_bars": 913, "tv_days_fnv1a": "fpqgop", "site_days_with_a_close": 913, "site_days_without": 117, "of_them_with_volume": 117, "same_days": true},
+  {"symbol": "TWSE:1470", "tv_bars": 1197, "tv_days_fnv1a": "1ris3vl", "site_days_with_a_close": 1197, "site_days_without": 116, "of_them_with_volume": 52, "same_days": true},
+  {"symbol": "TWSE:1541", "tv_bars": 1295, "tv_days_fnv1a": "waa34k", "site_days_with_a_close": 1295, "site_days_without": 18, "of_them_with_volume": 13, "same_days": true},
+  {"symbol": "TPEX:2073", "tv_bars": 953, "tv_days_fnv1a": "1q73ebb", "site_days_with_a_close": 953, "site_days_without": 324, "of_them_with_volume": 70, "same_days": true},
+  {"symbol": "TWSE:2424", "tv_bars": 1248, "tv_days_fnv1a": "emje6x", "site_days_with_a_close": 1248, "site_days_without": 65, "of_them_with_volume": 37, "same_days": true},
+  {"symbol": "TPEX:2751", "tv_bars": 831, "tv_days_fnv1a": "5nqdmg", "site_days_with_a_close": 831, "site_days_without": 18, "of_them_with_volume": 10, "same_days": true},
+  {"symbol": "TPEX:2941", "tv_bars": 957, "tv_days_fnv1a": "1fbhvpn", "site_days_with_a_close": 957, "site_days_without": 299, "of_them_with_volume": 145, "same_days": true},
+  {"symbol": "TPEX:2949", "tv_bars": 798, "tv_days_fnv1a": "1s0vs1p", "site_days_with_a_close": 798, "site_days_without": 176, "of_them_with_volume": 119, "same_days": true},
+  {"symbol": "TPEX:3226", "tv_bars": 1122, "tv_days_fnv1a": "rjxutr", "site_days_with_a_close": 1122, "site_days_without": 191, "of_them_with_volume": 94, "same_days": true},
+  {"symbol": "TPEX:4154", "tv_bars": 1202, "tv_days_fnv1a": "1lve1q0", "site_days_with_a_close": 1202, "site_days_without": 105, "of_them_with_volume": 39, "same_days": true},
+  {"symbol": "TPEX:4728", "tv_bars": 1270, "tv_days_fnv1a": "fwt0bi", "site_days_with_a_close": 1270, "site_days_without": 43, "of_them_with_volume": 43, "same_days": true},
+  {"symbol": "TPEX:5013", "tv_bars": 1200, "tv_days_fnv1a": "la8qtf", "site_days_with_a_close": 1200, "site_days_without": 113, "of_them_with_volume": 95, "same_days": true},
+  {"symbol": "TPEX:5205", "tv_bars": 1029, "tv_days_fnv1a": "pyhf45", "site_days_with_a_close": 1029, "site_days_without": 284, "of_them_with_volume": 136, "same_days": true},
+  {"symbol": "TPEX:5455", "tv_bars": 879, "tv_days_fnv1a": "hj85gx", "site_days_with_a_close": 879, "site_days_without": 434, "of_them_with_volume": 258, "same_days": true},
+  {"symbol": "TPEX:5878", "tv_bars": 1105, "tv_days_fnv1a": "k5s229", "site_days_with_a_close": 1105, "site_days_without": 208, "of_them_with_volume": 175, "same_days": true},
+  {"symbol": "TPEX:6021", "tv_bars": 1260, "tv_days_fnv1a": "11umyhc", "site_days_with_a_close": 1260, "site_days_without": 53, "of_them_with_volume": 29, "same_days": true},
+  {"symbol": "TPEX:6212", "tv_bars": 1057, "tv_days_fnv1a": "1iw4m2l", "site_days_with_a_close": 1057, "site_days_without": 256, "of_them_with_volume": 78, "same_days": true},
+  {"symbol": "TPEX:6236", "tv_bars": 600, "tv_days_fnv1a": "bgadsj", "site_days_with_a_close": 600, "site_days_without": 713, "of_them_with_volume": 114, "same_days": true},
+  {"symbol": "TPEX:6661", "tv_bars": 1257, "tv_days_fnv1a": "1kh0u0k", "site_days_with_a_close": 1257, "site_days_without": 56, "of_them_with_volume": 16, "same_days": true},
+  {"symbol": "TPEX:6762", "tv_bars": 1083, "tv_days_fnv1a": "2s6vzl", "site_days_with_a_close": 1083, "site_days_without": 230, "of_them_with_volume": 176, "same_days": true},
+  {"symbol": "TPEX:6904", "tv_bars": 857, "tv_days_fnv1a": "ffnp2l", "site_days_with_a_close": 857, "site_days_without": 207, "of_them_with_volume": 66, "same_days": true},
+  {"symbol": "TWSE:6949", "tv_bars": 670, "tv_days_fnv1a": "1kh7812", "site_days_with_a_close": 670, "site_days_without": 5, "of_them_with_volume": 1, "same_days": true},
+  {"symbol": "TPEX:8423", "tv_bars": 1150, "tv_days_fnv1a": "3lr4ix", "site_days_with_a_close": 1150, "site_days_without": 163, "of_them_with_volume": 147, "same_days": true},
+  {"symbol": "TPEX:8921", "tv_bars": 964, "tv_days_fnv1a": "13nh3cx", "site_days_with_a_close": 964, "site_days_without": 349, "of_them_with_volume": 110, "same_days": true},
+  {"symbol": "TPEX:8923", "tv_bars": 1049, "tv_days_fnv1a": "14ktmh6", "site_days_with_a_close": 1049, "site_days_without": 264, "of_them_with_volume": 190, "same_days": true},
+  {"symbol": "TPEX:1594", "tv_bars": 1008, "tv_days_fnv1a": "106ufqw", "site_days_with_a_close": 1009, "site_days_without": 303, "of_them_with_volume": 0, "same_days": false},
+  {"symbol": "TPEX:6758", "tv_bars": 829, "tv_days_fnv1a": "1hjnms4", "site_days_with_a_close": 829, "site_days_without": 484, "of_them_with_volume": 0, "same_days": true},
+  {"symbol": "TPEX:7443", "tv_bars": 847, "tv_days_fnv1a": "1p6yhu7", "site_days_with_a_close": 847, "site_days_without": 466, "of_them_with_volume": 0, "same_days": true},
+  {"symbol": "TPEX:4553", "tv_bars": 866, "tv_days_fnv1a": "lqygm4", "site_days_with_a_close": 866, "site_days_without": 447, "of_them_with_volume": 0, "same_days": true},
+  {"symbol": "TPEX:6428", "tv_bars": 923, "tv_days_fnv1a": "1qxvpl", "site_days_with_a_close": 923, "site_days_without": 389, "of_them_with_volume": 0, "same_days": true},
+  {"symbol": "TPEX:6583", "tv_bars": 990, "tv_days_fnv1a": "no08y4", "site_days_with_a_close": 990, "site_days_without": 322, "of_them_with_volume": 0, "same_days": true},
+  {"symbol": "TPEX:6705", "tv_bars": 992, "tv_days_fnv1a": "8784x4", "site_days_with_a_close": 992, "site_days_without": 321, "of_them_with_volume": 0, "same_days": true},
+  {"symbol": "TPEX:5267", "tv_bars": 1008, "tv_days_fnv1a": "129um4e", "site_days_with_a_close": 1008, "site_days_without": 305, "of_them_with_volume": 0, "same_days": true},
+  {"symbol": "TPEX:6963", "tv_bars": 521, "tv_days_fnv1a": "1m6r28o", "site_days_with_a_close": 521, "site_days_without": 328, "of_them_with_volume": 1, "same_days": true},
+  {"symbol": "TPEX:6857", "tv_bars": 1000, "tv_days_fnv1a": "jdhk7g", "site_days_with_a_close": 1000, "site_days_without": 254, "of_them_with_volume": 0, "same_days": true},
+  {"symbol": "TPEX:6990", "tv_bars": 699, "tv_days_fnv1a": "oocq40", "site_days_with_a_close": 699, "site_days_without": 100, "of_them_with_volume": 0, "same_days": true},
+  {"symbol": "TPEX:6980", "tv_bars": 800, "tv_days_fnv1a": "gbk56w", "site_days_with_a_close": 800, "site_days_without": 21, "of_them_with_volume": 2, "same_days": true},
+  {"symbol": "TPEX:8098", "tv_bars": 757, "tv_days_fnv1a": "1mvdwyx", "site_days_with_a_close": 757, "site_days_without": 9, "of_them_with_volume": 1, "same_days": true},
+  {"symbol": "TPEX:6922", "tv_bars": 967, "tv_days_fnv1a": "e3agmw", "site_days_with_a_close": 967, "site_days_without": 46, "of_them_with_volume": 0, "same_days": true}
+ ]
+}

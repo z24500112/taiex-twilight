@@ -80,9 +80,41 @@ test('an all-zero suspended day contributes no candle or price low, and retains 
   assert.deepEqual(daily.bars.map(b=>[b.date,b.gapBefore]),[[previous.date,false],[resumed.date,true]])
   const weekly=await loadPineDataset('0050','1W','2025-07-31',read)
   assert.deepEqual(weekly.bars.map(b=>[b.low,b.volume,b.missing]),[[171,140143188,true]])
-  const partial=provider({prices:[{...stopped,low:null},day('2025-07-31',178,178,178,178,0)]})
+  const partial=provider({prices:[{...stopped,open:null,high:null,low:null,close:171.5},day('2025-07-31',178,178,178,178,0)]})
   const kept=await loadPineDataset('0050','1D','2025-07-31',partial.read)
-  assert.deepEqual(kept.bars.map(b=>[b.low,b.missing]),[[null,true],[178,false]])
+  assert.deepEqual(kept.bars.map(b=>[b.low,b.close,b.missing]),[[null,171.5,true],[178,178,false]])
+})
+
+// TPEX:5455 around 2026-04-08, when 6,000,000 shares changed hands in a block
+// and 2 in odd lots: read on TradingView's daily, weekly and monthly charts.
+test('a day without a regular trade has no candle, and its odd lots and blocks no share of the week or month', async () => {
+  const row=(date,open,high,low,close,volume,non_block_volume=volume)=>({...day(date,open,high,low,close,volume),market:'tpex',non_block_volume})
+  const prices=[row('2026-04-01',23.8,23.8,23.8,23.8,10000),row('2026-04-07',23.8,23.8,23.4,23.4,6004001,4001),
+    row('2026-04-08','0',0,0,0,6000002,2),row('2026-04-09',0,0,0,0,0),row('2026-04-10',23.8,23.8,23.8,23.8,1067),
+    row('2026-04-13',24.6,24.6,24.6,24.6,20000),row('2026-04-14',0,0,0,0,451),row('2026-04-20',0,0,0,0,80),row('2026-04-22',0,0,0,0,12)]
+  const calendar=['01','07','08','09','10','13','14','15','16','17','20','21','22'].map(d=>({date:'2026-04-'+d,open:true}))
+  const {read}=provider({stock:{...info,symbol:'5455',market:'tpex',kind:'stock'},prices,calendar})
+  const [daily,weekly,monthly]=await Promise.all(['D','W','M'].map(frame=>loadPineDataset('TPEX:5455',frame,'2026-04-22',read)))
+  assert.deepEqual(daily.bars.map(b=>[b.date,b.low,b.close,b.volume,b.gapBefore]),[
+    ['2026-04-01',23.8,23.8,10000,false],['2026-04-07',23.4,23.4,4001,false],['2026-04-10',23.8,23.8,1067,false],['2026-04-13',24.6,24.6,20000,false]])
+  // The week of 2026-04-20 has no regular trade, so it has no candle either.
+  assert.deepEqual(weekly.bars.map(b=>[b.openTime,b.open,b.high,b.low,b.close,b.volume]),[
+    [at('2026-04-01','09:00'),23.8,23.8,23.8,23.8,10000],[at('2026-04-07','09:00'),23.8,23.8,23.4,23.8,5068],[at('2026-04-13','09:00'),24.6,24.6,24.6,24.6,20000]])
+  assert.deepEqual(monthly.bars.map(b=>[b.low,b.close,b.volume]),[[23.4,24.6,35068]])
+  // The emerging market has no opening price. A day without a trade has zeros
+  // for the others (1594 on 2021-08-03), or nothing (6980 on 2023-11-22, with
+  // 501 shares in odd lots), or the day before's average price as its open
+  // (2941 on 2021-11-10); TradingView has a candle for none of them.
+  const emerging=(date,high,low,close,volume)=>({...day(date,null,high,low,close,volume),market:'emerging'})
+  const board=provider({stock:{...info,symbol:'1594',market:'emerging',kind:'stock'},calendar,prices:[emerging('2026-04-07',13.1,12.5,13.1,58653),
+    emerging('2026-04-08',0,0,0,0),emerging('2026-04-09',null,null,null,501),{...emerging('2026-04-10',0,0,0,0),open:47.15,market:'tpex'},
+    emerging('2026-04-13',13,13,13,7000)]})
+  const [days,week]=await Promise.all(['D','W'].map(frame=>loadPineDataset('TPEX:1594',frame,'2026-04-13',board.read)))
+  assert.deepEqual(days.bars.map(b=>[b.date,b.open,b.low,b.volume]),[['2026-04-07',null,12.5,58653],['2026-04-13',null,13,7000]])
+  assert.deepEqual(week.bars.map(b=>[b.high,b.low,b.close,b.volume]),[[13.1,12.5,13.1,58653],[13,13,13,7000]])
+  // The first day on the emerging market has every price but its open.
+  const first=provider({stock:{...info,symbol:'5455',market:'tpex',kind:'stock'},prices:[row('2026-04-07',0,53,34,43,219705),row('2026-04-08',0,0,0,0,3)]})
+  assert.deepEqual((await loadPineDataset('TPEX:5455','D','2026-04-08',first.read)).bars.map(b=>[b.open,b.high,b.low,b.close,b.volume]),[[0,53,34,43,219705]])
 })
 
 test('weekly and monthly clocks follow the exchange through a symbol suspension', async () => {
