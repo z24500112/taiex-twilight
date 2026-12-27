@@ -2008,19 +2008,23 @@ it has caught up; so too where the engine fails on an update (the last 20 are ke
 session has the week or month a request asks for as it stands today, and showed Friday's close on
 the Monday of a replay. Behind the replay it is live again, with the bars that came meanwhile.
 
-**Where the JavaScript engine is wrong** (found by comparing every update; a script of a few lines
-for each in `tools/going-js-errors.txt`, for `tools/going.mjs`):
+**Where the JavaScript engine was wrong** (found by comparing every update; a script of a few lines
+for each in `tools/going-js-errors.txt`, for `tools/going.mjs`), and what it does now
+(`web/tests/pine-chart-goes-on.test.mjs`: step by step what a script has on all the bars at once):
 
-- a request in a request does not go on with the chart's own bars: these are given to the first alone
-  that asks for them in an update (`dirty` of `makeLiveProvider`), and to the next as nothing new;
-- `request.security_lower_tf()` of a price as it is has its window read again on every update: with
-  `calc_bars_count = 5` the bar has the last five and no more, whatever came since;
-- in replay, a script that was run twice for its data keeps a request of the chart's own symbol (with
-  a setting of its ticker) as it was at the start; and a request in a request is read up to the
-  chart's end, though the bar around it may go on behind that.
-
-The release check (`web/tests/browser/pine-browser-engine.cjs`) lets no name pass: it asks the
-JavaScript engine again in a way that leaves the error out, and it has to say then what this one says.
+- a request in a request did not go on with the chart's own bars: these were given to the first alone
+  that asked for them in an update (`dirty` of `makeLiveProvider`), and in replay the requests had one
+  list with the chart. Each now has them, in a list of its own;
+- `request.security_lower_tf()` of a price as it is had its window read again on every update: with
+  `calc_bars_count = 5` the bar had the last five and no more, whatever came since. The count is the
+  history a request begins with (as of `close + 0`, which was right): the first bar stays;
+- in replay, a script that was run twice for its data kept a request of the chart's own symbol (with
+  a setting of its ticker) as it was at the start: the bars of the chart are one record now for all
+  runs (`stockSeries`);
+- in replay, a request in a request is read up to the chart's end, though the bar around it may go on
+  behind that: such a bar is run again at the next step (`stockReadEnd`), as here (`Going::now`);
+- new settings while it calculated: the logs of the run cut short were told with those of the new one.
+  That run is stopped now and says nothing more (`stockStopped`).
 
 ---
 

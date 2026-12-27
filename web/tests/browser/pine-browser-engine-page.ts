@@ -10,9 +10,8 @@ type Values = Record<string,any>
 // `worlds`: the market at each of these times and ahead of them, by its number.
 type Bars = ExecutionRequest['bars']
 type Setting = {name:string; bars:Bars; market:ExecutionRequest['market']; change:boolean; live?:boolean; updates?:Bars[]; worlds?:number[]}
-// `witness`: a run that only a question of `witnessed` wants, its history longer by some
-// bars: a script's `calc_bars_count` is too then.
-type Job = {source:string; libraries:number; settings:Setting[]; witness?:number}
+// `witness`: a run that only the question of `witnessed` wants.
+type Job = {source:string; libraries:number; settings:Setting[]; witness?:boolean}
 type Step = {model?:Values; warnings:unknown[]; alerts:unknown[]; logs?:PineLog[]; error?:string; [context:string]:unknown}
 // `left`: the settings that the Rust engine left to the other one, a strategy's with its
 // bars so far: it does not go on with one.
@@ -62,11 +61,10 @@ async function calculate(engine:'js'|'rust',job:Job): Promise<Outcome> {
     out.prepare = {...prepared,token:null}
     const defaults = (list:readonly Values[] = []) => Object.fromEntries(list.map(i => [i.key,i.defval]))
     const inputs = defaults(prepared.inputs), props = defaults(prepared.props)
-    for (const key of Object.keys(inputs)) if (/\bcalc_bars_count$/.test(key) && inputs[key] > 0) inputs[key] += job.witness ?? 0
     const strategy = /^\s*strategy\s*\(/m.test(job.source)
     for (const {name,bars,market,change,live,updates,worlds = []} of job.settings) {
       // Without a model nothing tells that a chart that goes on has its result.
-      if (live && job.witness === undefined && !out.runs[job.settings[0].name].run.model) continue
+      if (live && !job.witness && !out.runs[job.settings[0].name].run.model) continue
       let chart = bars
       world = worlds[0] ?? 0
       const steps:Record<string,Step> = out.runs[name] = {}
@@ -86,7 +84,7 @@ async function calculate(engine:'js'|'rust',job:Job): Promise<Outcome> {
         step.logs = logs.slice()
         if (step.error === undefined) {
           step['context all'] = await session.getContext!()
-          if (job.witness === undefined && name === job.settings[0].name && label === 'run') for (const select of parts) step['context '+select] = await session.getContext!(select as never)
+          if (!job.witness && name === job.settings[0].name && label === 'run') for (const select of parts) step['context '+select] = await session.getContext!(select as never)
         }
         return step.error === undefined
       }
@@ -192,90 +190,21 @@ function compare(js:Record<string,Step>,rust:Record<string,Step>) {
 }
 
 // ---------------------------------------------------------------------------
-// What the JavaScript engine has wrong on a chart that goes on (a script of a few lines
-// for each: pine-rs/tools/going-js-errors.txt). It is its own witness: asked in a way that
-// leaves the error out, it has to say what the Rust engine says, at every step.
-//
-//  lower-window       `request.security_lower_tf()` of a price as it is (`close`), written as
-//                     an expression (`close + 0`): of the former it reads the window again
-//                     on every update, of the latter it goes on with the bars it has.
-//  kept-request       in replay: it came to the step at once, from the bars it began with, or
-//                     calculated all of its bars from the first one on. What it says
-//                     otherwise, it kept from the steps between.
-//  taken-over         on a live chart, where the Rust engine leaves the script to it: it
-//                     began when the first update came, with what a request read then, and
-//                     not with the chart. The page starts it so.
-//  chart-asked-twice  on a live chart, by pine-browser-engine.cjs: the same engine with one
-//                     line repaired, which gives the bars of an update to the first alone
-//                     that asks for them, and `nothing new` to a request in a request.
-const prices = /^(?:open|high|low|close|volume|hl2|hlc3|ohlc4|hlcc4|time|time_close|bar_index)$/
-
-/** The script with every price that `request.security_lower_tf()` is asked for as an expression. */
-function withExpressions(source:string) {
-  let out = '', from = 0
-  for (const call of source.matchAll(/request\.security_lower_tf\(/g)) {
-    const parts:[number,number][] = []
-    let at = call.index+call[0].length, start = at, depth = 0, quote = ''
-    for (; at < source.length; at++) {
-      const c = source[at]
-      if (quote) {if (c === '\\') at++; else if (c === quote) quote = ''}
-      else if (c === '"' || c === "'") quote = c
-      else if ('([<{'.includes(c) && !(c === '<' && source[at+1] === ' ')) depth++
-      else if (!depth && (c === ',' || c === ')')) {parts.push([start,at]); start = at+1; if (c === ')') break}
-      else if (')]>}'.includes(c) && depth) depth--
-    }
-    const named = parts.find(([a,b]) => /^\s*expression\s*=/.test(source.slice(a,b))) ?? parts[2]
-    const text = named && source.slice(...named), price = text?.replace(/^\s*expression\s*=/,'').trim()
-    if (!named || !price || !prices.test(price) || named[0] < from) continue
-    out += source.slice(from,named[1])+' + 0'; from = named[1]
-  }
-  return out+source.slice(from)
-}
-
-/** The step as the witness has it: the same, with what the step told behind the rest. */
-function agrees(witness:Step|undefined,step:Step) {
-  if (!witness?.model || !step.model) return false
-  Object.assign(witness.model,{propValues:step.model.propValues,inputValues:step.model.inputValues,inputs:step.model.inputs})
-  const told = [step.logs!,step.alerts,step.warnings]
-  const last = [witness.logs!,witness.alerts,witness.warnings].map((all,i) => all.slice(Math.max(0,all.length-told[i].length)))
-  const seen = ({model,'context all':context}:Step) => ({model,context})
-  return !difference(seen(witness),seen(step)) && !difference(last,told)
-}
-
+// Where the Rust engine leaves a script to the JavaScript one on a live chart (a strategy),
+// that one begins when the first update comes, with what a request reads then, and not with
+// the chart: `taken-over`. It is its own witness: begun so, it has to say what the page
+// says, at every step.
 async function witnessed(job:Job,setting:Setting,js:Record<string,Step>,rust:Record<string,Step>) {
-  const {name,bars,live,updates,worlds = []} = setting, steps = updates?.map((_,i) => 'update '+(i+1)) ?? []
-  const said = (runs:Record<string,Step>) => steps.every(label => runs[label]?.model)
-  if (!steps.length || !said(js) || !said(rust) || difference(js.run,rust.run)) return
-  const ask = async (source:string,change:Partial<Setting>,more = 0) => {
-    const outcome = await calculate('js',{...job,source,witness:more,settings:[{...setting,change:false,...change}]})
-    tidy(outcome)
-    return outcome.runs[name] ?? {}
-  }
-  const written = withExpressions(job.source)
-  if (written !== job.source) {
-    const runs = await ask(written,{})
-    dropExtra(runs,rust)
-    if (!difference(runs,rust)) return 'lower-window'
-  }
-  if (live) {
-    const runs = await ask(job.source,{worlds:[worlds[1],...worlds.slice(1)]}), then = {...rust}
-    // The chart shows its start as the Rust engine had it.
-    delete runs.run; delete then.run
-    dropExtra(runs,then)
-    return difference(runs,then) ? undefined : 'taken-over'
-  }
-  for (const [i,label] of steps.entries()) {
-    if (!difference(js[label],rust[label])) continue
-    const own = updates![i]
-    const right = async (runs:Promise<Record<string,Step>>,last:string) => {
-      const witness = (await runs)[last], step = structuredClone(rust[label])
-      dropExtra({step:witness ?? {} as Step},{step})
-      return agrees(witness,step)
-    }
-    if (!(i && await right(ask(job.source,{updates:[own]}),'update 1')) &&
-      !await right(ask(job.source,{bars:own,updates:undefined},own.length-bars.length),'run')) return
-  }
-  return 'kept-request'
+  const {name,live,updates = [],worlds = []} = setting
+  const said = (runs:Record<string,Step>) => updates.every((_,i) => runs['update '+(i+1)]?.model)
+  if (!live || !updates.length || !said(js) || !said(rust) || difference(js.run,rust.run)) return
+  const outcome = await calculate('js',{...job,witness:true,settings:[{...setting,change:false,worlds:[worlds[1],...worlds.slice(1)]}]})
+  tidy(outcome)
+  // The chart shows its start as the Rust engine had it.
+  const runs = {...outcome.runs[name]}, then = {...rust}
+  delete runs.run; delete then.run
+  dropExtra(runs,then)
+  return difference(runs,then) ? undefined : 'taken-over'
 }
 
 Object.assign(window,{async comparePineEngines(text:string) {
@@ -290,7 +219,7 @@ Object.assign(window,{async comparePineEngines(text:string) {
     const found = js.failed || rust.failed ? {kind:'unexpected',detail:`JavaScript: ${js.failed}, Rust: ${rust.failed}`}
       : difference(js.prepare,rust.prepare) ? {kind:'unexpected',detail:'/prepare'+difference(js.prepare,rust.prepare)} : a && b ? compare(a,b) : undefined
     // `at`: where they differ first, and what each says.
-    const kind = job.witness === undefined && found?.kind === 'unexpected' && a && b && await witnessed(job,setting,a,b)
+    const kind = !job.witness && found?.kind === 'unexpected' && a && b && await witnessed(job,setting,a,b)
     settings[name] = {...(kind ? {kind,at:found!.detail} : found),fellBack:rust.left.includes(name) || rust.failed !== undefined,bothFailed:!found && (refused || a?.run.error !== undefined)}
   }
   return {settings}

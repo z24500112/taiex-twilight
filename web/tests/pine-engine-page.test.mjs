@@ -434,3 +434,17 @@ test('every calculation has its limit of time', async t => {
   await settled()
   assert.deepEqual(idle.shown, ['one'])
 })
+
+test('a clock that is set does not end a calculation', async t => {
+  // As one is by the network, or by a computer that wakes up.
+  const chart = apply('static', bars(1))
+  await settled()
+  const now = Date.now
+  t.mock.method(Date, 'now', () => now() + 600_000)
+  workers[0].say({kind: 'read', id: 1, resource: 'symbol', args: ['2317']})
+  await settled()
+  assert.equal(workers[0].got.at(-1).kind, 'data')
+  workers[0].say(model('one'), ends)
+  await settled()
+  assert.deepEqual(chart.shown, ['one'])
+})

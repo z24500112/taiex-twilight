@@ -48,7 +48,11 @@ export function adaptVelaRealtime(upstream:string) {
     }
     enqueue(reload);
     return {
-      stop:()=>{stopped=true},
+      stop:()=>{
+        stopped=true;
+        if(pine)pine.stockStopped=true;
+        globalThis.stockDropPineLogs?.();
+      },
       markDirty:(secondary=false)=>{
         const next=opts.bars();
         enqueue(async()=>{
@@ -133,7 +137,7 @@ export function adaptPineRealtime(upstream:string) {
       }
       for(const v of n.pending_orders)!_.has(v)`],
     ['for(let a=r;a<n;a++){if(e.idx=a,e._execTick=',
-      'for(let a=r;a<n;a++){e.idx=a,e._execTick='],
+      `e.stockRun=this;for(let a=r;a<n;a++){if(stockHasStopped(this))throw Error("Pine 執行已停止");e.idx=a,e._execTick=`],
     ['e.data.bar_index.data.push(a),e.strategy){const c=this._snapBarForBroker(e);rh(e),qb(e),Qb(e),e.strategy.config?.calc_on_order_fills?await this._processBarWithOrderFills(e,i,c):zl(e),ex(e),c&&this._restoreRawBar(e,c)}const o=await i(e);',
       `e.data.bar_index.data.push(a);
       const liveStrategy=!e.isSecondaryContext&&e.source?.stockLiveStrategy;
@@ -279,7 +283,12 @@ export function adaptPineRealtime(upstream:string) {
     if(upstream.split(site).length!==2)throw Error('Revalidate PineTS chart update at '+site)
     upstream=upstream.replace(site,()=>replacement)
   }
-  return `function stockOrderIsReady(context,order){
+  return `// Nobody waits for what this run comes to, nor for a request of it.
+  function stockHasStopped(run){
+    for(;run;run=run.stockParent)if(run.stockStopped)return true;
+    return false;
+  }
+  function stockOrderIsReady(context,order){
     return order.bar<context.idx || context.stockBrokerTick===true;
   }
   // The position of the bar's close on its price path.

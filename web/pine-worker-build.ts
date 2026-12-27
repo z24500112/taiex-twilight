@@ -226,6 +226,9 @@ export async function workerBundle() {
            '      ...(i+offset>=plot.data.length?{xloc:"bar_index",x:i+offset}:{xloc:"bar_time",x:offset?slotTime(plot.data,i+offset,interval):d.time}),'],
           ['bars: getBars,\n          market:', 'bars: getBars,\n          alignPlots: req.alignPlots,\n          market:'],
           ['bars: getBars(),\n          market:', 'bars: getBars(),\n          alignPlots: req.alignPlots,\n          market:'],
+          // The chart's updates come one by one (openLiveStream): whoever asks for
+          // the bars from one of them on gets them, a request in a request too.
+          ['      if (!dirty && sig === lastKey) return [];\n', ''],
           ['getSymbolInfo: async (sym) => syminfoForSymbol(market, sym)','getSymbolInfo: async (sym) => lookupStockInfo(market, sym)'],
           ['getSymbolInfo: async (ticker) => syminfoForSymbol(getMarket(), ticker)','getSymbolInfo: async (ticker) => lookupStockInfo(getMarket(), ticker)'],
           ['function syminfoForSymbol(market, sym)',`async function lookupStockInfo(market, sym) {
@@ -246,25 +249,36 @@ export async function workerBundle() {
         // each revealed bar as a new bar. A requested timeframe extends only
         // to the chart's last bar. Replay's start and end calculate afresh.
         // New inputs or a reset can arrive while a calculation runs: that
-        // calculation is then not continued, and the one queued after it
-        // starts over with them.
+        // calculation has nothing to say any more. It is not continued, and the
+        // one queued after it starts over with them. One of the whole history
+        // ends at its next bar; one that continues comes to its end, for the
+        // contexts it shares with the next.
+        // A context kept from an earlier calculation reads the chart through the
+        // source it was made with: all of them share one record of the chart's
+        // bars, which every calculation renews (`stockSeries` of its market). Each
+        // has a list of its own of them: it appends the bars that come.
         for(const [site,replacement] of [
           ['  const klines = toKlines(bars, market.timeframe, market.symbolInfo);\n  const source = {\n    getMarketData: (sym, tf, limit, sDate, eDate) => isChartSeries(sym, tf, market) ? Promise.resolve(klines) : secondaryKlines(fetchSeries, sym, tf, limit, sDate, eDate, syminfoForSymbol(market, sym)),',
-            '  const klines = toKlines(bars, market.timeframe, market.symbolInfo);\n  const holder = { klines, tail: void 0 };\n  const chartEnd = () => holder.klines.at(-1)?.closeTime;\n  const source = {\n'+
-            '    getMarketData: (sym, tf, limit, sDate, eDate) => isChartSeries(sym, tf, market) ? Promise.resolve(holder.tail !== void 0 && sDate === holder.tail ? holder.klines.filter((k) => k.openTime > sDate) : holder.klines) : secondaryKlines(fetchSeries, sym, tf, limit, sDate, eDate ?? chartEnd(), syminfoForSymbol(market, sym)),'],
+            '  const klines = toKlines(bars, market.timeframe, market.symbolInfo);\n  const holder = Object.assign(market.stockSeries ??= {}, { klines, tail: void 0 });\n  const chartEnd = () => holder.klines.at(-1)?.closeTime;\n  const source = {\n    stockReadEnd: chartEnd,\n'+
+            '    getMarketData: (sym, tf, limit, sDate, eDate) => isChartSeries(sym, tf, market) ? Promise.resolve(holder.tail !== void 0 && sDate === holder.tail ? holder.klines.filter((k) => k.openTime > sDate) : holder.klines.slice()) : secondaryKlines(fetchSeries, sym, tf, limit, sDate, eDate ?? chartEnd(), syminfoForSymbol(market, sym)),'],
           ['    reactsToViewport,\n    ctx\n', '    reactsToViewport,\n    ctx,\n    stockContinuation: { pine, ctx, holder, alerts: (ctx.alerts ?? []).length, warnings: (ctx.warnings ?? []).length }\n'],
           ['    let deferred = req.historyState === "backfill";\n    let lastCtx = null;\n    let running = false;\n',
-            '    let deferred = req.historyState === "backfill";\n    let lastCtx = null;\n    let running = false;\n    let continuation = null, continuedBars = null, continuedRange = void 0, era = 0;\n'],
+            '    let deferred = req.historyState === "backfill";\n    let lastCtx = null;\n    let running = false;\n    let continuation = null, continuedBars = null, continuedRange = void 0, era = 0;\n    const stockRun = { pine: null };\n'+
+            '    const supersede = () => {\n      continuation = null;\n      era++;\n      if (!running) return;\n      if (stockRun.pine) stockRun.pine.stockStopped = true;\n      globalThis.stockDropPineLogs?.();\n    };\n'],
           ['      try {\n        const outcome = await runPineStatic({',
-            '      try {\n        const nextBars = getBars(), started = era;\n        let outcome = continuation && continuedRange === visibleRange && globalThis.stockExtendsChartBars?.(continuedBars, nextBars)\n'+
+            '      const started = era;\n      stockRun.pine = null;\n      try {\n        const nextBars = getBars();\n        let outcome = continuation && continuedRange === visibleRange && globalThis.stockExtendsChartBars?.(continuedBars, nextBars)\n'+
             '          ? await continuePineStatic(continuation, nextBars, req.market, req.prepared, token.instanceId, inputs, props, req.alignPlots) : null;\n'+
-            '        if (!outcome) outcome = await runPineStatic({'],
+            '        if (!outcome) outcome = await runPineStatic({\n          stockRun,'],
+          ['  const pine = new PineTS(source, chartTickerOf(market), market.timeframe, klines.length);\n  const libraries',
+            '  const pine = opts.stockRun.pine = new PineTS(source, chartTickerOf(market), market.timeframe, klines.length);\n  const libraries'],
+          ['      } catch (err) {\n        handlers.onError?.(err instanceof Error ? err : new Error(String(err)));\n      } finally {',
+            '      } catch (err) {\n        if (started !== era) globalThis.stockDropPineLogs?.();\n        else handlers.onError?.(err instanceof Error ? err : new Error(String(err)));\n      } finally {'],
           ['        if (stopped) return;\n        lastCtx = outcome.ctx;\n        running = false;\n',
-            '        if (stopped) return;\n        continuation = started === era ? outcome.stockContinuation ?? continuation : null;\n        continuedBars = nextBars;\n        continuedRange = visibleRange;\n        lastCtx = outcome.ctx;\n        running = false;\n'],
+            '        if (stopped) return;\n        if (started !== era) { globalThis.stockDropPineLogs?.(); return; }\n        continuation = outcome.stockContinuation ?? continuation;\n        continuedBars = nextBars;\n        continuedRange = visibleRange;\n        lastCtx = outcome.ctx;\n        running = false;\n'],
           ['      update: (next, nextProps) => {\n        inputs = { ...inputs, ...next };\n        if (nextProps) props = { ...props, ...nextProps };\n        if (!deferred) void runOnce();',
-            '      update: (next, nextProps) => {\n        inputs = { ...inputs, ...next };\n        if (nextProps) props = { ...props, ...nextProps };\n        continuation = null;\n        era++;\n        if (!deferred) void runOnce();'],
+            '      update: (next, nextProps) => {\n        inputs = { ...inputs, ...next };\n        if (nextProps) props = { ...props, ...nextProps };\n        supersede();\n        if (!deferred) void runOnce();'],
           ['      notifyBars: (reason) => {\n        if (reason === "backfill") return;\n        if (reason === "complete") deferred = false;\n        if (!deferred) void runOnce();',
-            '      notifyBars: (reason) => {\n        if (reason === "backfill") return;\n        if (reason === "complete") deferred = false;\n        if (reason === "complete" || reason === "stockReset") { continuation = null; era++; }\n        if (!deferred) void runOnce();'],
+            '      notifyBars: (reason) => {\n        if (reason === "backfill") return;\n        if (reason === "complete") deferred = false;\n        if (reason === "complete" || reason === "stockReset") supersede();\n        if (!deferred) void runOnce();'],
           ['function pineCtxToModel(ctx, instanceId, prepared, inputs, props, anchorTime, alignPlots) {',
             `async function continuePineStatic(state, bars, market, prepared, instanceId, inputs, props, alignPlots) {
   state.holder.klines = toKlines(bars, market.timeframe, market.symbolInfo);
@@ -349,7 +363,7 @@ function pineCtxToModel(ctx, instanceId, prepared, inputs, props, anchorTime, al
         for(const level of ['log','warn','error']){
           const site='this.context.isSecondaryContext||console.'+level+'('
           if(contents.split(site).length!==2)throw Error('Revalidate the PineTS log adapter for '+level)
-          contents=contents.replace(site,'this.context.isSecondaryContext||globalThis.stockBufferPineLog("'+level+'",')
+          contents=contents.replace(site,'this.context.isSecondaryContext||globalThis.stockBufferPineLog(this.context,"'+level+'",')
         }
         // Pine v5+ uses distinct barmerge enums. Its v4 boolean aliases
         // remain in the legacy engine.
@@ -910,8 +924,8 @@ function pineCtxToModel(ctx, instanceId, prepared, inputs, props, anchorTime, al
              else if(n.kind==="tuple")f=h.map((_,row)=>p.map((__,column)=>priceAt(row,column)));`],
           ['if(t.isSecondaryContext){const Me=xa(v)','if(t.isSecondaryContext&&!t.canNestRequest(E)){const Me=xa(v)'],
           ['if(t.isSecondaryContext)return Array.isArray(f)?[f.map(O=>new G','if(t.isSecondaryContext&&!t.canNestRequest(d))return Array.isArray(f)?[f.map(O=>new G'],
-          ['cr.markAsSecondary(t);let vt','cr.markAsSecondary(t);cr.requestScope=t.childRequestScope(E);let vt'],
-          ['Q.markAsSecondary(t);const D=await Lu','Q.markAsSecondary(t);Q.requestScope=t.childRequestScope(d);const D=await Lu'],
+          ['cr.markAsSecondary(t);let vt','cr.markAsSecondary(t);cr.stockParent=t.stockRun;cr.requestScope=t.childRequestScope(E);let vt'],
+          ['Q.markAsSecondary(t);const D=await Lu','Q.markAsSecondary(t);Q.stockParent=t.stockRun;Q.requestScope=t.childRequestScope(d);const D=await Lu'],
         ]) {
           if(contents.split(site).length!==2)throw Error('Revalidate PineTS dynamic request scope against the installed version')
           contents=contents.replace(site,replacement)
@@ -922,11 +936,11 @@ function pineCtxToModel(ctx, instanceId, prepared, inputs, props, anchorTime, al
         // (src/pine-request-reuse.ts), and keep a new one.
         for(const [site,replacement] of [
           ['du(t,"request.security");const cr=new tl(t.source,g,_,L,Yt,Ki);',
-            'du(t,"request.security");const stockKept=!L&&!k?globalThis.stockKeptRequest?.(t,fe,E,Yt,Ki):void 0;const cr=stockKept?stockKept.pineTS:new tl(t.source,g,_,L,Yt,Ki);'],
+            'du(t,"request.security");const stockKept=!L&&!k?globalThis.stockKeptRequest?.(t,fe,E,Yt,Ki):void 0;if(stockKept)stockKept.pineTS.stockParent=t.stockRun;const cr=stockKept?stockKept.pineTS:new tl(t.source,g,_,L,Yt,Ki);'],
           ['vt=await (expr&&expr.kind!=="udt"?globalThis.stockRunDirectSecurity(cr,t,E,expr):Lu(t,cr,E))',
             'vt=stockKept?stockKept.context:await (expr&&expr.kind!=="udt"?globalThis.stockRunDirectSecurity(cr,t,E,expr):Lu(t,cr,E))'],
           ['t.cache[fe]={pineTS:cr,context:vt,dataVersion:t.dataVersion};',
-            'if(!stockKept&&!L&&!k)globalThis.stockKeepRequest?.(t,fe,E,Yt,Ki,cr,vt);t.cache[fe]={pineTS:cr,context:vt,dataVersion:t.dataVersion};'],
+            'if(!stockKept)cr.stockReadEnd=t.source?.stockReadEnd?.();if(!stockKept&&!L&&!k)globalThis.stockKeepRequest?.(t,fe,E,Yt,Ki,cr,vt);t.cache[fe]={pineTS:cr,context:vt,dataVersion:t.dataVersion};'],
         ]) {
           if(contents.split(site).length!==2)throw Error('Revalidate the PineTS secondary context reuse')
           contents=contents.replace(site,()=>replacement)

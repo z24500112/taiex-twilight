@@ -10,14 +10,14 @@ const sha256 = bytes => createHash('sha256').update(bytes).digest('hex')
 //  extra-variable: the engine names one more variable of the script (a branch that never runs);
 //  loop-limit: the JavaScript engine takes longer than a loop may, the Rust one does not.
 export const knownDifferences = ['extra-variable','loop-limit']
-// Differences on a chart that goes on in which the JavaScript engine is wrong, or began
-// later: the check asked it again in a way that leaves the error out (`witnesses` of the
-// report), and it said what the Rust engine says, at every step. A script of a few lines
-// for each is in pine-rs/tools/going-js-errors.txt. Each entry has the place where they
-// differ first and what both said there (`at`), and none may be of a chart that stands.
+// Differences on a chart that goes on that are none of the engine's: it leaves a strategy
+// to the JavaScript one when the first update comes, with what a request reads then. The
+// check began that one so (`witnesses` of the report), and it said the same, at every step.
+// Each entry has the place where they differ first and what both said there (`at`), and
+// none may be of a chart that stands. Bar replay has to be there, and has none.
 export const witnessedDifferences = {
-  '1D, going on':['lower-window','chart-asked-twice','taken-over'],
-  '60, replayed':['lower-window','kept-request'],
+  '1D, going on':['taken-over'],
+  '60, replayed':[],
 }
 // The version 6 scripts of testdata and the templates.
 const leastScripts = 1250
@@ -45,8 +45,8 @@ export function browserEngineProblem(report,{engine,worker,runtime}) {
     const unexplained = different.filter(d => !knownDifferences.includes(d.kind) && !witnessed.includes(d))
     if (unexplained.length) return name+' 有 '+unexplained.length+' 支結果不同 · '+unexplained.slice(0,5).map(d => d.script).join('、')
     if (different.length-witnessed.length > scripts*0.02) return name+' 的已知不同太多（'+(different.length-witnessed.length)+' 支）'
-    // Some 30 scripts of testdata are about just this.
-    if (witnessed.length > scripts*0.03) return name+' 有 '+witnessed.length+' 支是原本的引擎算錯，比預期多'
+    // Strategies of testdata that request what has changed since: a dozen.
+    if (witnessed.length > scripts*0.02) return name+' 有 '+witnessed.length+' 支因為中途接手而不同，比預期多'
     if (clock.length > 10) return name+' 有 '+clock.length+' 支因為讀取時刻而沒有比到'
     // A busy machine stops a loop now and then; an engine that is not sure of
     // itself would do so with many.

@@ -5,6 +5,7 @@ import { pineSourceOffer } from './pine-source-offer'
 import { pineVelaCompatibility } from './pine-vela-build'
 import { pineVelaLegend } from './pine-vela-legend-build'
 import { pineVelaReplay } from './pine-vela-replay-build'
+import { pineVelaLoad } from './pine-vela-load-build'
 
 const api = 'http://localhost:8080'
 
@@ -14,7 +15,7 @@ const api = 'http://localhost:8080'
 const sharedPineEditor = /[\\/]src[\\/]components[\\/](?:PineCodeEditor\.tsx|PineWorkspace\.css)$/
 
 export default defineConfig({build:{rollupOptions:{output:{manualChunks:id=>sharedPineEditor.test(id)?'pine-code-editor':undefined}}},
-  plugins:[react(),pineWorkerAssets(),pineSourceOffer(),pineVelaCompatibility(),pineVelaReplay(),pineVelaLegend()],server:{proxy:{'/api':{
+  plugins:[react(),pineWorkerAssets(),pineSourceOffer(),pineVelaCompatibility(),pineVelaReplay(),pineVelaLoad(),pineVelaLegend()],server:{proxy:{'/api':{
   target: api, changeOrigin: true,
   // The API accepts writes only from its own origin ("請求來源不符"). The dev
   // server stands in for it: a request from the dev server's own pages

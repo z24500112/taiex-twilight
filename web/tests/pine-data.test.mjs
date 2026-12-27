@@ -530,6 +530,30 @@ test('same-stock and cross-stock lower timeframe updates wake only the scripts w
   } finally {feed.destroy()}
 })
 
+test('a live chart keeps none of the windows it no longer reads', async t=>{
+  const date='2024-04-02',open=at(date,'09:00'),minute=60_000
+  t.mock.timers.enable({apis:['Date'],now:open})
+  const Real=Map,made=[]
+  globalThis.Map=class extends Real{constructor(...given){super(...given);made.push(this)}}
+  let feed
+  try{
+    feed=createPineFeed(date,async path=>path.startsWith('/instruments/')?info:{items:[{date,session:'regular',source:'sampled',forming:false,missing:false,
+      start:new Date(open).toISOString(),end:new Date(open+minute).toISOString(),open:100,high:100,low:100,close:100,volume:1}]})
+  }finally{globalThis.Map=Real}
+  try{
+    // A script asks for the minutes up to the chart's last bar, which moves on.
+    for(let i=1;i<=200;i++){
+      t.mock.timers.setTime(open+i*minute)
+      await feed.loadRange({symbol:'TWSE:0050',timeframe:'1'},{from:open,to:open+i*minute})
+    }
+    assert.ok(Math.max(...made.map(map=>map.size))<=2,made.map(map=>map.size).join())
+    // One it is still to read again within ten seconds is not asked for twice.
+    const one=feed.loadRange({symbol:'TWSE:0050',timeframe:'1'},{from:open,to:open})
+    t.mock.timers.tick(9_000)
+    assert.deepEqual(await feed.loadRange({symbol:'TWSE:0050',timeframe:'1'},{from:open,to:open}),await one)
+  }finally{feed.destroy()}
+})
+
 test('the exchange price indices read the official index series without volume or adjustments', async () => {
   const calls = []
   const index = history.map(row => ({...row, volume: null}))

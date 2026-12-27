@@ -4,6 +4,7 @@ const {dirname,join}=require('node:path')
 const {expect}=require('playwright/test')
 const {quoteReferences,nativeBars}=require('./pine-taiwan-table-cells.cjs')
 const {input,verified,sha}=require('./pine-taiwan-market.cjs')
+const {pointerAway}=require('./pine-pointer-away.cjs')
 const {gunzipSync}=require('node:zlib')
 const {measureTable,compareTable,blueTableCell}=require('../../scripts/pine-table-pixels.cjs')
 
@@ -64,7 +65,7 @@ async function verifyQuoteWorkspace(browser,base,cookie,renderedBuild,observe=fa
           await page.getByRole('option',{name:mode,exact:true}).click()
           await settings.getByRole('button',{name:'確定',exact:true}).click()
         }
-        await page.mouse.move(3,3)
+        await pointerAway(page,canvas)
         const expected=measureTable(await verified(image))
         let bytes,measured
         try {
@@ -140,7 +141,7 @@ async function verifyTableIndexWorkspace(browser,base,cookie,renderedBuild) {
       const script=source.match(/indicator\("([^"]+)"/)[1]
       await withStockTable(browser,base,cookie,{...refs,source,spec:{...refs.spec,script}},backend,
         {width:1280,height:900},async ({page,canvas})=>{
-          await page.mouse.move(3,3)
+          await pointerAway(page,canvas)
           let bytes,cell
           await expect(async()=>{
             bytes=await canvas.screenshot({animations:'disabled'})

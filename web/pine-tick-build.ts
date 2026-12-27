@@ -80,14 +80,19 @@ export function adaptTickRequests(source:string) {
         return lookahead&&previous?.closeTime===open&&closes[last]===open&&closes[last-1]>previous.openTime?last:-1;
       }`],
     ['async function Pl(t,e,i,r,n,s){const a=t.sDate||(t.marketData?.length>0?t.marketData[0].openTime:void 0)',
-      `async function Pl(t,e,i,r,n,s){
+      `async function Pl(t,e,i,r,n,s,stockFirst){
         const stockLower=stockHasTimeBasedIntrabars(i,t.timeframe)||t.stockUsesPriceSpans(tr(e).modifier??"");
-        if(stockLower)r??=mu;
-        const a=stockLower||r&&t.pineVersion===6?undefined:t.sDate||(t.marketData?.length>0?t.marketData[0].openTime:void 0)`],
+        // calc_bars_count is the history a request begins with. A chart that
+        // goes on reads on from the first bar it had, as an expression does
+        // (updateTail): the bars that come are more than those.
+        if(stockFirst!==undefined)r=undefined;
+        else if(stockLower)r??=mu;
+        const a=stockFirst!==undefined?stockFirst:stockLower||r&&t.pineVersion===6?undefined:t.sDate||(t.marketData?.length>0?t.marketData[0].openTime:void 0)`],
     ['const O=t.sDate||(t.marketData?.length>0?t.marketData[0].openTime:void 0),K=',
       `const stockLower=stockHasTimeBasedIntrabars(p,t.timeframe)||t.stockUsesPriceSpans(tr(u).modifier??"");
        const O=stockLower||m&&t.pineVersion===6?undefined:t.sDate||(t.marketData?.length>0?t.marketData[0].openTime:void 0),K=`],
     ['new tl(t.source,u,p,m,O,K)','new tl(t.source,u,p,stockLower?(m??mu):m,O,K)'],
+    ['Pl(t,u,p,m,k._fastPathArgs.builtinExpr,d)','Pl(t,u,p,m,k._fastPathArgs.builtinExpr,d,k.context.data.openTime.data[0])'],
     ['Ki='+end+';', 'Ki=stockRequestedEnd(t,_);'],
     ['o='+end+',l=new tl(t.source,e,i,r,a,o)','o=stockRequestedEnd(t,i),l=new tl(t.source,e,i,r,a,o)'],
     ['K='+end+',Q=stockSameDataset?', 'K=stockRequestedEnd(t,p),Q=stockSameDataset?'],
