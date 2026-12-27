@@ -184,7 +184,7 @@ const pineIssuedSteps = `
 	SELECT date::text,previous,issued FROM (
 		SELECT date,issued,lag(issued) OVER (ORDER BY date) AS previous FROM (
 			SELECT date,(payload->>'NumberOfSharesIssued')::float8 AS issued FROM dataset_records
-			WHERE symbol=$1 AND dataset='TaiwanStockShareholding' AND date>$2::date-90 AND date<=$3::date
+			WHERE symbol=$1 AND dataset='TaiwanStockShareholding' AND date>=$2::date AND date<=$3::date
 				AND jsonb_typeof(payload->'NumberOfSharesIssued')='number'
 		) counts
 	) steps WHERE previous>issued ORDER BY date`
@@ -222,7 +222,7 @@ func (s *Server) pineCapitalReductions(ctx context.Context, code, end, exchange 
 	if err = rows.Err(); err != nil || len(reductions) == 0 {
 		return nil, err
 	}
-	if rows, err = s.S.DB.Query(ctx, pineIssuedSteps, code, reductions[0].Date, end); err != nil {
+	if rows, err = s.S.DB.Query(ctx, pineIssuedSteps, code, min(pineDaysAfter(reductions[0].Date, -90), reductions[0].Observed), end); err != nil {
 		return nil, err
 	}
 	defer rows.Close()
@@ -241,8 +241,10 @@ func (s *Server) pineCapitalReductions(ctx context.Context, code, end, exchange 
 	for i, reduction := range reductions {
 		notice := notices[i]
 		// The exchange counts the shares a few weeks before they trade at the
-		// earliest, and the count of one reduction is not that of the next.
-		early := pineDaysAfter(reduction.Date, -45)
+		// earliest, or at any time of a longer suspension (8101 did not trade from
+		// 2024-08-22 to 2024-11-18 and was counted on 2024-09-13), and the count
+		// of one reduction is not that of the next.
+		early := min(pineDaysAfter(reduction.Date, -45), reduction.Observed)
 		if i > 0 {
 			early = max(early, reductions[i-1].Date)
 		}

@@ -16,7 +16,7 @@ func seedReductions(t *testing.T, f *recoveryFixture) {
 	t.Helper()
 	f.sql(t, `INSERT INTO instruments(symbol,name,market,kind) VALUES
 		('2603','長榮','twse','stock'),('1810','和成','twse','stock'),('2323','中環','twse','stock'),('6541','泰福-KY','twse','stock'),
-		('3321','同泰','twse','stock'),('3085','新零售','tpex','stock'),('4806','桂田文創','tpex','stock'),('5314','世紀*','tpex','stock'),('9999','測試','twse','stock');
+		('3321','同泰','twse','stock'),('3085','新零售','tpex','stock'),('4806','桂田文創','tpex','stock'),('5314','世紀*','tpex','stock'),('8101','華冠','twse','stock'),('9999','測試','twse','stock');
 		INSERT INTO calendar(market,date,is_open,source)
 		SELECT 'all',d::date,extract(isodow FROM d)<6,'test' FROM generate_series('2021-08-02'::date,'2026-12-31'::date,'1 day') d ON CONFLICT DO NOTHING;
 		INSERT INTO prices(symbol,date,close,volume,market,source,revision)
@@ -24,6 +24,7 @@ func seedReductions(t *testing.T, f *recoveryFixture) {
 		 ('2603','2022-03-31',135),('2603','2022-06-30',84.7),('2603','2022-09-06',80.8),('2603','2022-09-19',169),('2603','2022-09-30',150),('1810','2022-10-12',10.1),('1810','2022-10-21',10.3),
 		 ('2323','2022-10-13',6.53),('2323','2022-10-24',6.46),('6541','2023-03-01',37.2),('6541','2023-03-13',100.5),('3321','2023-08-23',6.52),('3321','2023-08-31',14.25),
 		 ('3085','2023-02-01',11),('3085','2023-02-13',22.1),('4806','2026-03-31',10.5),('4806','2026-06-30',10),('4806','2026-09-22',10.4),('4806','2026-10-02',13.4),
+		 ('8101','2024-08-21',1.9),('8101','2024-11-19',10.45),
 		 ('5314','2022-11-23',4.78),('5314','2022-12-02',19.9),('5314','2025-03-30',1390),('5314','2025-09-30',138),('5314','2026-08-13',61.3),('5314','2026-08-14',14),
 		 ('9999','2022-10-12',10.1),('9999','2022-10-21',10.3)) p(s,d,c)`)
 	for _, row := range []struct {
@@ -39,6 +40,7 @@ func seedReductions(t *testing.T, f *recoveryFixture) {
 		{"3085", "2023-02-13", "彌補虧損", 11, 22},
 		{"4806", "2026-10-02", "彌補虧損", 10.4, 14.87},
 		{"5314", "2022-12-02", "彌補虧損", 4.78, 19.51},
+		{"8101", "2024-11-19", "Making up losses", 1.9, 9.5},
 	} {
 		f.sql(t, `INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) VALUES('TaiwanStockCapitalReductionReferencePrice',$1,$2::date,'',
 			jsonb_build_object('ReasonforCapitalReduction',$3::text,'ClosingPriceonTheLastTradingDay',$4::numeric,'PostReductionReferencePrice',$5::numeric),1)`,
@@ -55,6 +57,8 @@ func seedReductions(t *testing.T, f *recoveryFixture) {
 		// The count of 6541 changed for new shares too: 2.99579 is not the ratio.
 		{"6541", "2023-03-09", 352500701}, {"6541", "2023-03-10", 117665367},
 		{"3321", "2023-08-29", 156144825}, {"3321", "2023-08-30", 67159793},
+		// Counted two months before it traded again, and new shares since.
+		{"8101", "2024-09-12", 72831078}, {"8101", "2024-09-13", 14566216}, {"8101", "2024-10-24", 22666216}, {"8101", "2024-11-20", 26666216},
 		{"3085", "2023-02-08", 30000000}, {"3085", "2023-02-09", 15000000},
 		{"4806", "2026-03-31", 99947092}, {"4806", "2026-06-30", 99947092}, {"4806", "2026-09-22", 99947092}, {"4806", "2026-09-28", 99947092}, {"4806", "2026-09-29", 69924107}, {"4806", "2026-09-30", 69924107},
 		{"5314", "2022-11-30", 60000000}, {"5314", "2022-12-01", 14700000}, {"5314", "2025-03-28", 294000000}, {"5314", "2025-09-30", 292000000},
@@ -106,6 +110,8 @@ func TestPineCapitalReductionsRestatePrices(t *testing.T) {
 		{"TWSE:2323", "dividends", "2026-12-24", 200, []factor{{"2022-10-24", 1.06383 * .89280245, .89280245}}},
 		{"TWSE:6541", "default", "2026-12-24", 200, []factor{{"2023-03-13", 2.99772, 0}}},
 		{"TPEX:3085", "default", "2026-12-24", 200, []factor{{"2023-02-13", 2, 0}}},
+		{"TWSE:8101", "default", "2024-11-18", 200, nil},
+		{"TWSE:8101", "default", "2026-12-24", 200, []factor{{"2024-11-19", 5, 0}}},
 		{"TPEX:4806", "default", "2026-10-01", 200, nil},
 		{"TPEX:4806", "default", "2026-12-24", 200, []factor{{"2026-10-02", 1.42937, 0}}},
 		// A registered reduction keeps its ratio of the exchange's notice.
@@ -307,4 +313,39 @@ func TestPineReductionRatiosAgreeWithTradingView(t *testing.T) {
 		t.Errorf("%d reductions, %d compared, %d equal, %d paid", len(fixture.Rows), compared, equal, paid)
 	}
 	t.Logf("%d compared, %d equal, %d with cash", compared, equal, paid)
+}
+
+// The exchange's list of reductions leaves out 8101's of 2024: a migration has
+// it, once, where the site has the prices, and the provider's own record of the
+// day stands.
+func TestReductionOf8101IsRecorded(t *testing.T) {
+	f := recoverySetup(t)
+	script, err := os.ReadFile("../store/migrations/089_reduction_8101.sql")
+	if err != nil {
+		t.Fatal(err)
+	}
+	count := func() (n int, reference float64) {
+		t.Helper()
+		if err := f.app.S.DB.QueryRow(t.Context(), `SELECT count(*),COALESCE(max((payload->>'PostReductionReferencePrice')::float8),0) FROM dataset_records
+			WHERE dataset='TaiwanStockCapitalReductionReferencePrice' AND symbol='8101' AND date='2024-11-19'`).Scan(&n, &reference); err != nil {
+			t.Fatal(err)
+		}
+		return n, reference
+	}
+	f.sql(t, string(script))
+	if n, _ := count(); n != 0 {
+		t.Fatalf("%d records without the prices", n)
+	}
+	f.sql(t, `INSERT INTO instruments(symbol,name,market,kind) VALUES('8101','華冠','twse','stock');
+		INSERT INTO prices(symbol,date,close,volume,market,source,revision) VALUES('8101','2024-11-19',10.45,1000,'twse','test',1)`)
+	f.sql(t, string(script))
+	f.sql(t, string(script))
+	if n, reference := count(); n != 1 || reference != 9.5 {
+		t.Fatalf("%d records, reference price %v", n, reference)
+	}
+	f.sql(t, `UPDATE dataset_records SET payload=jsonb_set(payload,'{PostReductionReferencePrice}','9.51') WHERE symbol='8101'`)
+	f.sql(t, string(script))
+	if n, reference := count(); n != 1 || reference != 9.51 {
+		t.Fatalf("the provider's record is gone: %d, %v", n, reference)
+	}
 }
