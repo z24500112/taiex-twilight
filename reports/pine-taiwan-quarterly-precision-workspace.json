@@ -17,7 +17,7 @@
   "nativeChart": "TWSE_DLY:2330",
   "siteChart": "TWSE:2330",
   "runtime_sha256": "9b4d428cb0ed549d65a677e1a9bfc6f90a3a5c14eb3cf39b17cdeee3f7a13cc1",
-  "renderer_sha256": "b973d5b7d030132723bf54455226985d4827c729cdc76c96d46b5e1f32099bf8",
+  "renderer_sha256": "6c051ddda3a8c20d6680e4b9035a7db9b1564b92ba2c2cb61addfaafdac7f3fa",
   "charts": [
     {
       "timeframe": "1D",
