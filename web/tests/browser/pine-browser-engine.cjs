@@ -4,10 +4,9 @@
 // on daily bars, with the last bar still forming, on hours, and with the inputs
 // changed and changed back; and on a chart that goes on, a live one and one that is
 // replayed, where the other engine takes over a strategy with the first bar that
-// changes. The models, logs, warnings, alerts and contexts have to be the same. Where
-// the JavaScript engine is the one that is wrong there, it has to agree with the Rust
-// engine once nothing old is left to it (`witnessed` of the page): the report has the
-// place and what each engine said, and the kind says which way it was asked.
+// changes. The models, logs, warnings, alerts and contexts have to be the same. What
+// comes of its taking over then and not with the chart, it has to say itself when it is
+// begun then (`witnessed` of the page): the report has the place and what each said.
 //
 //   node tests/browser/pine-browser-engine.cjs DIST REPORT [--pages <n>] [--only <regex>]
 //
@@ -74,20 +73,9 @@ const settings = [setting('1D, inputs changed and changed back', '1D', own.chart
   setting('1D, last bar forming', '1D', forming(own.chart('1D', 40))), setting('60, last bar forming', '60', forming(own.chart('60', 40))),
   goingOn('1D, going on', '1D', 40), replayed('60, replayed', '60', 40)]
 
-/** What the kinds say that need a witness (`witnessed` of the page): how the JavaScript
- *  engine was asked again, whose answers were then the Rust engine's at every step. */
-const witnesses = {
-  'lower-window': 'the script with the price of request.security_lower_tf() written as an expression (close + 0)',
-  'kept-request': 'each step of the replay at once from the first bars, or all its bars afresh',
-  'taken-over': 'the script begun when the first update came, as the page begins it where the Rust engine leaves it',
-  'chart-asked-twice': 'its line repaired that gives the bars of an update to the first alone that asks for them',
-}
-
-/** The JavaScript engine without its error `chart-asked-twice`; undefined where it is not there. */
-function repaired(runtime) {
-  const line = /(\.volume\}`:"";)return!(\w+)&&(\w+)===(\w+)\?\[\]:\(\2=!1,\4=\3,(\w+)\)/g, text = runtime.toString('utf8')
-  if ([...text.matchAll(line)].length === 1) return Buffer.from(text.replace(line, '$1return $5'))
-}
+/** What the kind says that needs a witness (`witnessed` of the page): how the JavaScript
+ *  engine was asked again, whose answers were then the page's at every step. */
+const witnesses = {'taken-over': 'the script begun when the first update came, as the page begins it where the Rust engine leaves it'}
 
 async function main() {
   const file = name => readFileSync(path.join(dist, name))
@@ -104,8 +92,8 @@ async function main() {
     '/pine-engine.wasm': ['application/wasm', file('pine-engine.wasm')]}
   const asked = {'/answer': text => { const [world, resource, args] = decodeLine(text); return encodeLine(worlds[world].answer(resource, args)) },
     '/library': text => { const [script, args] = JSON.parse(text); return JSON.stringify(answerLibrary(chosen[script].libraries, args)?.value ?? null) }}
-  const listen = own => createServer((request, response) => {
-    const reply = asked[request.url], found = own[request.url] ?? served[request.url]
+  const server = createServer((request, response) => {
+    const reply = asked[request.url], found = served[request.url]
     if (reply) {
       const parts = []
       request.on('data', part => parts.push(part)).on('end', () => {
@@ -117,10 +105,8 @@ async function main() {
       response.end(found[1])
     } else { response.writeHead(404); response.end() }
   })
-  const runtime = repaired(file('pine-runtime.js'))
-  const servers = [listen({}), ...runtime ? [listen({'/pine-runtime.js': ['application/javascript', Buffer.concat([clock, runtime])]})] : []]
-  await Promise.all(servers.map(server => new Promise(resolve => server.listen(0, '127.0.0.1', resolve))))
-  const [address, witness] = servers.map(server => 'http://127.0.0.1:' + server.address().port + '/')
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
+  const address = 'http://127.0.0.1:' + server.address().port + '/'
   const executablePath = [process.env.PINE_BROWSER_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe', chromium.executablePath()].find(p => p && existsSync(p))
   const browser = await chromium.launch({headless: true, ...(executablePath && {executablePath})})
   const runs = settings.map(({name}) => ({name, scripts: chosen.length, corpus_sha256: corpusHash, same: 0, both_failed: 0, fell_back: [], clock: [], once: [], different: []}))
@@ -159,17 +145,8 @@ async function main() {
             console.log(`${run.name}: ${name}, only the first time: ${detail}`)
           }
         }
-        for (const [i, run] of runs.entries()) {
-          const found = result.settings[run.name]
-          if (witness && settings[i].live && found.kind === 'unexpected') {
-            const page = await context.newPage()
-            await page.goto(witness)
-            await page.waitForFunction(() => window.comparePineEngines)
-            const again = await page.evaluate(text => window.comparePineEngines(text), encodeLine({source, libraries: index, settings: [settings[i]], witness: 0})).catch(() => undefined)
-            await page.close()
-            if (again && [undefined, 'extra-variable'].includes(again.settings[run.name].kind)) Object.assign(found, {kind: 'chart-asked-twice', at: found.detail})
-          }
-          const {kind, detail, at, bothFailed, fellBack} = found
+        for (const run of runs) {
+          const {kind, detail, at, bothFailed, fellBack} = result.settings[run.name]
           if (fellBack) run.fell_back.push(name)
           // The page has a clock of its own (when a forecast was published).
           if (kind === 'unexpected' && /\btimenow\b/.test(source)) run.clock.push(name)
@@ -182,7 +159,7 @@ async function main() {
     }))
   } finally {
     await browser.close()
-    for (const server of servers) server.close()
+    server.close()
   }
   const order = (a, b) => a < b ? -1 : a > b ? 1 : 0
   for (const run of runs) { run.fell_back.sort(order); run.clock.sort(order); run.once.sort((a, b) => order(a.script, b.script)); run.different.sort((a, b) => order(a.script, b.script)) }

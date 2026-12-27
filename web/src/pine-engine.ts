@@ -144,13 +144,13 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
   let sequence = 0, timer:ReturnType<typeof setTimeout>|undefined, budget:number|undefined, started = 0, reads = 0
   function tick() {
     if (budget === undefined || reads || timer) return
-    started = Date.now()
+    started = performance.now()
     timer = setTimeout(()=>fail(Error('Pine 執行逾時，已停止該腳本')),budget)
   }
   function pause() {
     if (!timer || budget === undefined) return
     clearTimeout(timer); timer = undefined
-    budget = Math.max(0, budget-(Date.now()-started))
+    budget = Math.max(0, budget-(performance.now()-started))
   }
   function arm() {if (budget === undefined) {budget = limit; tick()}}
   function settleTimer() {clearTimeout(timer);timer=undefined;budget=undefined}

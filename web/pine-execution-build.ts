@@ -691,6 +691,17 @@ export function adaptPineExecution(source:string) {
        if(this._restoreVarState(a,l),Array.isArray(a.result))`],
     ['n&&_>=c&&g===1?await this._executeIterations(a,this._transpiledCode,o,_)',
       'n&&_>=c&&g===1?(l??=this._snapshotVarState(a),await this._executeIterations(a,this._transpiledCode,o,_))'],
+    // In bar replay a requested bar can go on behind the chart's last one. What
+    // a request made on it had read by then was not all of the bar: it is
+    // executed again, though the bar itself is the same.
+    ['const{newCandles:i,updatedLastCandle:r}=await this._updateMarketData();if(i===0&&!r)return!1;',
+      `const stockOpen=this.data[this.data.length-1].closeTime>this.stockReadEnd&&
+         Object.values(e.cache??{}).some(entry=>entry?.context);
+       this.stockReadEnd=this.source.stockReadEnd?.();
+       const stockUpdate=await this._updateMarketData(),i=stockUpdate.newCandles,r=stockUpdate.updatedLastCandle||stockOpen;
+       if(i===0&&!r)return!1;`],
+    ['t.cache[N]={pineTS:Q,context:D,dataVersion:t.dataVersion}',
+      'Q.stockReadEnd=t.source?.stockReadEnd?.();t.cache[N]={pineTS:Q,context:D,dataVersion:t.dataVersion}'],
     ['const n=e._varSnapshot;n?(this._restoreVarState(e,n),this._popLastBar(e)):this._removeLastResult(e),e.dataVersion=',
       'const n=e._varSnapshot;if(r){n?(this._restoreVarState(e,n),this._popLastBar(e)):this._removeLastResult(e)}e.dataVersion='],
     ['const s=this.data.length-(i+1);e.rollbackDrawings(s);const a=this.data.length;',
@@ -724,7 +735,7 @@ export function adaptPineExecution(source:string) {
     ['return e.runPretranspiled(s??t.transpiledFn,t.inputs)',
       'return t.stockRunSecondary(()=>e.runPretranspiled(s??t.transpiledFn._stockRequestReplay??t.transpiledFn,t.inputs))'],
     ...['Me.pineTS.updateTail(Me.context)','k.pineTS.updateTail(k.context)',
-      'Pl(t,u,p,m,T,d)','Pl(t,u,p,m,k._fastPathArgs.builtinExpr,d)'].map(call=>
+      'Pl(t,u,p,m,T,d)','Pl(t,u,p,m,k._fastPathArgs.builtinExpr,d,k.context.data.openTime.data[0])'].map(call=>
       ['await '+call,'await t.stockRunSecondary(()=>'+call+')'] as const),
   ] as const
   for (const [site,replacement] of patches) {

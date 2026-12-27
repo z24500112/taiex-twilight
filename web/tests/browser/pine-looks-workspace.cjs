@@ -4,6 +4,7 @@ const {join,dirname}=require('node:path')
 const {gunzipSync}=require('node:zlib')
 const {expect}=require('playwright/test')
 const {input,verified,sha}=require('./pine-taiwan-market.cjs')
+const {pointerAway}=require('./pine-pointer-away.cjs')
 const {measureMarkers,measureColumns}=require('../../scripts/pine-look-pixels.cjs')
 const {PNG}=require('pngjs')
 
@@ -99,7 +100,7 @@ async function verifyLooksWorkspace(browser,base,cookie,renderedBuild) {
           await page.mouse.move(bounds.x+bounds.width*.65,label.y+label.height+10)
           await canvas.locator('button[data-role="maximize"]:visible').click()
         }
-        await page.mouse.move(4,4)
+        await pointerAway(page,canvas)
         const types=await canvas.locator('canvas').evaluateAll(cs=>cs.map(el=>window.lookRenderers.get(el)))
         assert.equal(types.includes('webgl2')?'webgl2':'canvas2d',backend,'Requested chart renderer unavailable')
         // The plots fade in: wait until two screenshots in a row agree

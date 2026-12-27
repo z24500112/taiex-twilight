@@ -31,7 +31,14 @@ type PineExecutionSession=Omit<ExecutionSession,'notifyBars'> & {notifyBars(reas
 const respond=(data:Message)=>self.postMessage(data)
 const messageOf=(error:unknown)=>error instanceof Error?error.message:String(error)
 const pineLogs:PineLog[]=[]
-Object.assign(globalThis,{stockBufferPineLog:(level:PineLog['level'],text:string)=>pineLogs.push({level,text})})
+// A run that has been stopped may still come to the end of a bar: its logs, and
+// those it left behind, are of nothing the chart shows.
+Object.assign(globalThis,{
+  stockBufferPineLog:(context:{stockRun?:{stockStopped?:boolean}},level:PineLog['level'],text:string)=>{
+    if(!context.stockRun?.stockStopped)pineLogs.push({level,text})
+  },
+  stockDropPineLogs:()=>{pineLogs.length=0},
+})
 // TradingView's Pine Logs hold the latest calculation of a script: a run
 // over the history replaces them, while new realtime ticks add to them. The
 // first logs a full calculation publishes, even none, say so.
@@ -259,9 +266,12 @@ function execute(request:ExecutionRequest & {requestLimit?:PineRequestLimit},ver
     },
     onAlert:value=>{if(!data.hasPending()&&!clock.pending()&&!resolving)respond({kind:'alert',value})},
     onWarning:value=>{if(!data.hasPending()&&!clock.pending()&&!resolving)respond({kind:'warning',value})},
-    onError:error=>publish(()=>onError(error)),
-    onDone:()=>publish(()=>respond({kind:'done'}))
+    onError:error=>publish(()=>{onError(error);ended()}),
+    onDone:()=>publish(()=>{respond({kind:'done'});ended()})
   }
+  // What a static session calculates next has logs of its own, also where the
+  // message that asked for it came before this end.
+  function ended(){if(req.mode!=='live')freshLogs=true}
   function start(){if(!stopped&&!loading&&!resolving){freshLogs=true;run=modern.execute(req,handlers) as PineExecutionSession}}
   // A static run always recalculates the whole history; a live stream only
   // when its history completes.

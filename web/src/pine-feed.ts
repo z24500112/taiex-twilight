@@ -160,6 +160,9 @@ export function createPineFeed(cutoff: string, read: PineRead, signal?: AbortSig
       const tick=symbolInfo(data).mintick
       return {...data,bars:derivePineChart(selected,context,typeof tick==='number'?tick:undefined)}
     })
+    // Today's data are read again after this long. A live chart asks for another window
+    // with every new bar: the old ones would stay for as long as the page is open.
+    if (isCurrent()) for (const [name, entry] of cache) if (Date.now() - entry.since >= pollMs) cache.delete(name)
     cache.set(key, { promise: pending, since: Date.now(), chartRevision })
     try {
       const data = await pending

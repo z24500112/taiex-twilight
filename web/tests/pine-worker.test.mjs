@@ -417,11 +417,11 @@ plot(close * k + peer * 0)`
     hourly.filter(b=>(range?.from==null||b.time>=range.from)&&(range?.to==null||b.time<=range.to))
   const shorter=bars.slice(0,7)
   const {frames}=await run(source,{resources,updates:[
-    {messages:[{kind:'bars',bars:shorter},{kind:'update',inputs:{Multiplier:3}}]},{messages:[]}]})
-  // The calculation on the shorter history shows the first input; the one
-  // after it shows the new input on every bar.
-  assert.deepEqual(values(frames[1]),shorter.map(bar=>bar.close))
-  assert.deepEqual(values(frames[2]),shorter.map(bar=>bar.close*3))
+    {messages:[{kind:'bars',bars:shorter},{kind:'update',inputs:{Multiplier:3}}]}]})
+  // The calculation the new input cut short says nothing: the next result has
+  // that input on every bar of the shorter history.
+  assert.equal(frames.length,2)
+  assert.deepEqual(values(frames[1]),shorter.map(bar=>bar.close*3))
 })
 
 test('Pine v5 and v6 omit unused reads but still evaluate reads used by plots',async()=>{

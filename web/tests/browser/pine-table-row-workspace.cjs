@@ -3,6 +3,7 @@ const {writeFile} = require('node:fs/promises')
 const {dirname,join} = require('node:path')
 const {expect} = require('playwright/test')
 const {verified,sha} = require('./pine-taiwan-market.cjs')
+const {pointerAway} = require('./pine-pointer-away.cjs')
 const {rowReferences} = require('./pine-taiwan-table-rows.cjs')
 const {withStockTable} = require('./pine-quote-workspace.cjs')
 const {tableTextRows,compareTextRows,tableBorderRows,compareBorderRows} = require('../../scripts/pine-table-text-pixels.cjs')
@@ -30,7 +31,7 @@ async function verifyTableRowWorkspace(browser,base,cookie,renderedBuild,observe
           // The numeric text width is 18% of the chart space between margins.
           // This independently checks the pixel scale of the native export.
           assert.ok(Math.abs(native[0][1].width-(image.pane[0]-20)*0.18*scale)<=2)
-          await page.mouse.move(3,3)
+          await pointerAway(page,canvas)
           let bytes,measured
           await expect(async () => {
             bytes = await canvas.screenshot({animations:'disabled'})
@@ -56,7 +57,7 @@ async function verifyTableRowWorkspace(browser,base,cookie,renderedBuild,observe
         // the first narrow table. Fold it using the normal chart control.
         const fold=canvas.getByRole('button',{name:'隱藏指標圖例',exact:true})
         if(await fold.isVisible())await fold.click()
-        await page.mouse.move(3,3)
+        await pointerAway(page,canvas)
         let bytes,measured
         try {
           await expect(async ()=>{

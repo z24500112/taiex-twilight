@@ -1,21 +1,11 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {readdirSync, readFileSync} from 'node:fs'
+import {velaMethods} from './helpers/vela-chart.mjs'
 import {pineVelaCompatibility} from '../pine-vela-build.ts'
 import {pineVelaReplay} from '../pine-vela-replay-build.ts'
 
-// The chart's own methods as the build changes them, on a chart of nothing but bars.
-const dist = new URL('../node_modules/@luxalgo/vela/dist/', import.meta.url)
-const file = readdirSync(dist).find(name => /^chunk-.*\.js$/.test(name) && readFileSync(new URL(name, dist), 'utf8').includes('  reexecuteIndicators() {'))
-const code = [pineVelaCompatibility(), pineVelaReplay()].reduce((code, plugin) => {
-  const built = plugin.transform(code, '/node_modules/@luxalgo/vela/dist/' + file)
-  return typeof built === 'string' ? built : built.code
-}, readFileSync(new URL(file, dist), 'utf8'))
-const method = name => {
-  const start = code.search(new RegExp('^  (async )?' + name + '\\(.*\\) \\{$', 'm'))
-  return code.slice(start, code.indexOf('\n  }\n', start) + 5)
-}
-const Chart = Function(`return class {\n${['replayStart', 'replayStep', 'completeReveal', 'endReplay', 'restartBarConsumers', 'stockModeOf', 'reexecuteIndicators', 'executeIndicator'].map(method).join('')}}`)()
+const Chart = velaMethods([pineVelaCompatibility(), pineVelaReplay()],
+  ['replayStart', 'replayStep', 'completeReveal', 'endReplay', 'restartBarConsumers', 'stockModeOf', 'reexecuteIndicators', 'executeIndicator'])
 
 /** A chart of the bars 1 to 5 with one script, and what its session is told. */
 function chartOf(live, reactsToViewport = false) {

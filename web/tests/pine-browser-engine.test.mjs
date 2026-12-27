@@ -35,13 +35,13 @@ test('a release takes the Rust engine only as it was compared',() => {
   assert.match(browserEngineProblem(report({corpus_sha256:''}),hashes),/不完整/)
 })
 
-test('where the JavaScript engine is wrong on a chart that goes on, the report has to show it',() => {
+test('where the JavaScript engine takes over on a chart that goes on, the report has to show it',() => {
   const at = '/update 1/model/series/9/points/12/value: JavaScript 5, Rust 89'
   // `kind` on the chart of that name, the others as they should be.
   const having = (name,kind,count=1,more={}) => (report({},...names.slice(1).map(n => run(n,1292,
     n === name ? {same:1292-count,different:[...Array(count)].map((_,i) => ({script:'w'+i+'.pine',kind,at,...more}))} : {}))))
   for (const [name,kinds] of Object.entries(witnessedDifferences)) for (const kind of kinds) {
-    assert.equal(browserEngineProblem(having(name,kind,30),hashes),undefined)
+    assert.equal(browserEngineProblem(having(name,kind,20),hashes),undefined)
     // Without the place, or what both said there, nobody can tell; and not without the way it was asked.
     for (const place of [undefined,'','/run/model/title: JavaScript a, Rust b','/update 1/model/title: JavaScript a'])
       assert.match(browserEngineProblem(having(name,kind,1,{at:place}),hashes),/w0\.pine/)
@@ -52,6 +52,7 @@ test('where the JavaScript engine is wrong on a chart that goes on, the report h
   }
   assert.match(browserEngineProblem(having('60, replayed','taken-over'),hashes),/w0\.pine/)
   assert.match(browserEngineProblem(having('1D, going on','kept-request'),hashes),/w0\.pine/)
+  assert.match(browserEngineProblem(having('60, replayed','kept-request'),hashes),/w0\.pine/)
   // Those that are known do not count for the others.
   assert.match(browserEngineProblem(having('1D, going on','extra-variable',30),hashes),/太多/)
 })
