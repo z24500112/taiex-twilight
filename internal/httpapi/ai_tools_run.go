@@ -73,7 +73,7 @@ var aiRunTools = []aiTool{
 	{Name: "save_combo", Title: "存規則組合", Scope: aiauth.ScopeRun,
 		Text: "在策略裡建立或修改一個規則組合；rules 是各種類要用的規則版本編號，一定要有 entry 和 exit，其他可有可無，例如 {\"entry\":3,\"exit\":5}。",
 		Params: []aiParam{{Name: "strategy", Type: "integer", Text: "策略編號，新建時必填"}, {Name: "id", Type: "integer", Text: "要修改的組合編號"}, {Name: "name", Type: "string", Text: "名稱", Required: true},
-			{Name: "rules", Type: "object", Text: "種類對規則版本編號", Required: true}, {Name: "enabled", Type: "boolean", Text: "啟用，預設是"}}, Run: aiSaveCombo},
+			{Name: "rules", Type: "object", Text: "種類對規則版本編號", Required: true}, {Name: "enabled", Type: "boolean", Text: "啟用，新的預設是，修改時不填就不變"}}, Run: aiSaveCombo},
 	{Name: "run_combos", Title: "比較規則組合", Scope: aiauth.ScopeRun,
 		Text: "把策略的幾個規則組合一起回測並比較。",
 		Params: []aiParam{{Name: "strategy", Type: "integer", Text: "策略編號", Required: true}, {Name: "combos", Type: "array", Items: "integer", Text: "組合編號", Required: true}, {Name: "start", Type: "string", Text: "開始日期 YYYY-MM-DD", Required: true},
@@ -352,15 +352,18 @@ func aiRunScreening(c *aiCall) (any, error) {
 	if within := c.id("within"); within > 0 {
 		body["parent_run_id"] = within
 	}
-	late := []any{}
+	late, first, last := []any{}, start, end
 	if ready, err := c.send(http.MethodPost, "/screening-check", body); err == nil {
 		late = aiRows(ready["items"])
+		if start == "" {
+			first, last = aiString(ready["start"]), aiString(ready["end"])
+		}
 	} else if known, ok := err.(aiProblem); ok {
 		return nil, known
 	}
 	c.s.aiQueue.Lock()
 	defer c.s.aiQueue.Unlock()
-	same, err := c.sameScreening(d, body)
+	same, err := c.sameScreening(d, body, first, last)
 	if err != nil {
 		return nil, err
 	}
@@ -387,7 +390,10 @@ func aiRunScreening(c *aiCall) (any, error) {
 }
 
 // sameScreening is a run of the same conditions on the same days under way.
-func (c *aiCall) sameScreening(d, body map[string]any) (int64, error) {
+func (c *aiCall) sameScreening(d, body map[string]any, first, last string) (int64, error) {
+	if last == "" {
+		return 0, nil
+	}
 	raw, err := json.Marshal(d)
 	if err != nil {
 		return 0, err
@@ -399,8 +405,8 @@ func (c *aiCall) sameScreening(d, body map[string]any) (int64, error) {
 	wanted, _ := json.Marshal(def)
 	var id int64
 	err = c.s.S.DB.QueryRow(c.ctx, `SELECT COALESCE(max(s.id),0) FROM screening_runs s JOIN jobs j ON j.id=s.job_id WHERE s.user_id=$1 AND j.state IN ('queued','running','waiting') AND s.definition=$2::jsonb
-		AND s.intraday=$3 AND COALESCE(s.parent_run_id,0)=$4 AND ($5='' OR s.range_start::text=$5) AND ($6='' OR s.range_end::text=$6) AND ($5<>'' OR $7>0 OR s.range_start IS NULL) AND s.created_at>now()-interval '1 hour'`,
-		c.caller.Member.ID, wanted, body["intraday"] == true, int64(c.id("within")), c.text("start"), c.text("end"), c.id("days")).Scan(&id)
+		AND s.intraday=$3 AND COALESCE(s.parent_run_id,0)=$4 AND CASE WHEN $5 THEN s.range_start=$6::date AND s.range_end=$7::date ELSE s.range_start IS NULL AND s.date=$7::date END AND s.created_at>now()-interval '1 hour'`,
+		c.caller.Member.ID, wanted, body["intraday"] == true, int64(c.id("within")), body["start"] != nil || body["recent"] != nil, first, last).Scan(&id)
 	return id, err
 }
 
@@ -491,17 +497,18 @@ func aiSaveStrategy(c *aiCall) (any, error) {
 		}
 		d[k] = v
 	}
-	if settings["sets"] == nil && (settings["entry"] != nil || settings["exit"] != nil) {
-		// The first set says the same as entry and exit do.
-		if sets := aiRows(d["sets"]); len(sets) == 1 {
-			first := aiMap(sets[0])
-			for _, k := range []string{"entry", "exit"} {
-				if settings[k] != nil {
-					first[k] = settings[k]
-				}
+	if sets := aiRows(d["sets"]); settings["sets"] == nil && len(sets) > 0 {
+		// What a set says goes before the strategy's own, so it has to say the
+		// same: entry and exit always, the others where it has one.
+		for _, k := range []string{"entry", "exit", "hold_days", "stop_loss", "take_profit"} {
+			held := slices.ContainsFunc(sets, func(v any) bool { return aiMap(v)[k] != nil })
+			switch {
+			case settings[k] == nil || !held:
+			case len(sets) > 1:
+				return nil, aiProblem{"這個策略有好幾套進出場，各有自己的 " + k + "，請改用 settings.sets 一次寫全部"}
+			default:
+				aiMap(sets[0])[k] = settings[k]
 			}
-		} else if len(sets) > 1 {
-			return nil, aiProblem{"這個策略有好幾套進出場，請改用 settings.sets 一次寫全部"}
 		}
 	}
 	if screen := aiMap(d["screen"]); screen != nil && settings["screen"] != nil {
@@ -654,7 +661,11 @@ func aiSaveCombo(c *aiCall) (any, error) {
 		return nil, err
 	}
 	c.detail = c.text("name")
-	combo := map[string]any{"name": c.text("name"), "enabled": !c.given("enabled") || c.flag("enabled"), "rules": rules}
+	// One that is not said to be on or off stays as it is; a new one is on.
+	combo := map[string]any{"name": c.text("name"), "rules": rules}
+	if c.given("enabled") {
+		combo["enabled"] = c.flag("enabled")
+	}
 	if id := c.id("id"); id > 0 {
 		_, err := c.send(http.MethodPut, "/strategy-combos/"+strconv.Itoa(id), combo)
 		return map[string]any{"組合編號": id}, err
@@ -893,7 +904,7 @@ func aiSaveReminder(c *aiCall) (any, error) {
 		}
 		rule["condition"] = condition
 	}
-	if rule["days"] != nil && rule["condition"] != nil {
+	if rule["days"] != nil && rule["condition"] != nil && (c.given("both") || aiString(rule["op"]) == "") {
 		rule["op"] = "or"
 		if c.flag("both") {
 			rule["op"] = "and"

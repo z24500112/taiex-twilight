@@ -5,7 +5,9 @@ import (
 	"encoding/json"
 	"errors"
 	"log"
+	"net"
 	"net/http"
+	"net/netip"
 	"net/url"
 	"slices"
 	"strconv"
@@ -188,10 +190,26 @@ func (s *Server) aiDocuments() *aiauth.Documents {
 	return s.AIDocuments
 }
 
+// aiTooOften counts what software asks for before anybody is known, by where
+// it comes from: one who keeps asking must not use up the others' turns. The
+// tunnel names the visitor, and nobody but this computer comes in without it.
+// All of them together have twenty times as many.
+func (s *Server) aiTooOften(r *http.Request, what string, most int) bool {
+	from, _, _ := net.SplitHostPort(r.RemoteAddr)
+	if at, err := netip.ParseAddr(r.Header.Get("CF-Connecting-IP")); err == nil {
+		if from = at.Unmap().String(); at.Unmap().Is6() {
+			// Whoever has one address of version 6 has the 64 bits below it.
+			whole, _ := at.WithZone("").Prefix(64)
+			from = whole.String()
+		}
+	}
+	return s.limited(r.Context(), "ai:"+what+":"+security.Hash(from), most, 10*time.Minute) || s.limited(r.Context(), "ai:"+what, 20*most, 10*time.Minute)
+}
+
 // aiRegister is how software without a public description introduces itself
 // (RFC 7591).
 func (s *Server) aiRegister(w http.ResponseWriter, r *http.Request) {
-	if s.limited(r.Context(), "ai:register", 60, 10*time.Minute) {
+	if s.aiTooOften(r, "register", 60) {
 		aiFail(w, 429, "temporarily_unavailable", "登記次數過多，請稍後再試")
 		return
 	}
@@ -413,7 +431,7 @@ func (s *Server) aiToken(w http.ResponseWriter, r *http.Request) {
 		aiFail(w, 400, "invalid_request", "請使用 application/x-www-form-urlencoded")
 		return
 	}
-	if s.limited(r.Context(), "ai:token", 600, 10*time.Minute) {
+	if s.aiTooOften(r, "token", 600) {
 		aiFail(w, 429, "temporarily_unavailable", "次數過多，請稍後再試")
 		return
 	}

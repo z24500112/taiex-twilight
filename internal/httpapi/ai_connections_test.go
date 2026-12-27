@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"fmt"
 	"io"
 	"net/http"
 	"net/http/cookiejar"
@@ -639,5 +640,48 @@ func TestAIText(t *testing.T) {
 	}
 	if got := aiText(map[string]any{"文": strings.Repeat("長", 90000)}, true); len([]rune(got)) > aiAnswerCompact || !strings.Contains(got, "省略") {
 		t.Fatal(len([]rune(got)))
+	}
+}
+
+// Somebody who keeps asking uses up their own turns, not everybody's.
+func TestAIAskedTooOften(t *testing.T) {
+	f := aiSetup(t)
+	post := func(path, kind, from, body string) int {
+		t.Helper()
+		r, _ := http.NewRequest("POST", f.srv.URL+path, strings.NewReader(body))
+		r.Header.Set("Content-Type", kind)
+		r.Header.Set("CF-Connecting-IP", from)
+		res, err := http.DefaultClient.Do(r)
+		if err != nil {
+			t.Fatal(err)
+		}
+		res.Body.Close()
+		return res.StatusCode
+	}
+	for _, x := range []struct {
+		path, kind, body string
+		most, fine       int
+	}{{"/oauth/register", "application/json", `{"client_name":"Claude","redirect_uris":["` + claudeBack + `"]}`, 60, 201},
+		{"/oauth/token", "application/x-www-form-urlencoded", "grant_type=refresh_token&refresh_token=x", 600, 400}} {
+		for i := range x.most {
+			if got := post(x.path, x.kind, "203.0.113.7", x.body); got != x.fine {
+				t.Fatal(x.path, i, got)
+			}
+		}
+		if got := post(x.path, x.kind, "203.0.113.7", x.body); got != 429 {
+			t.Fatal(x.path, got)
+		}
+		if got := post(x.path, x.kind, "198.51.100.9", x.body); got != x.fine {
+			t.Fatal("others are kept out as well", x.path, got)
+		}
+		for i := range x.most + 1 {
+			want := x.fine
+			if i == x.most {
+				want = 429
+			}
+			if got := post(x.path, x.kind, fmt.Sprintf("2001:db8:1:2::%x", i+1), x.body); got != want {
+				t.Fatal("the addresses of one network", x.path, i, got)
+			}
+		}
 	}
 }

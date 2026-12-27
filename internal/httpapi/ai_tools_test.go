@@ -287,3 +287,115 @@ func TestAIAdministrator(t *testing.T) {
 		t.Fatal(text)
 	}
 }
+
+// What an AI changes in part keeps the rest, takes effect, and is not taken
+// for something else under way.
+func TestAIKeepsTheRest(t *testing.T) {
+	f := aiSetup(t)
+	f.sql(t, `INSERT INTO instruments(symbol,name,market,kind,listed_on,industry) VALUES('2330','台積電','twse','stock','1994-09-05','半導體業');
+		INSERT INTO calendar(market,date,is_open,source) SELECT 'all',d,extract(isodow from d)<6,'test' FROM generate_series('2026-07-01'::date,'2026-10-30','1 day')d;
+		INSERT INTO prices(symbol,date,open,high,low,close,volume,amount,change,market,source,revision)
+		SELECT '2330',date,200,201,199,200,10000000,2000000000,0,'twse','test',1 FROM calendar WHERE is_open`)
+	f.call(f.client, "PUT", "/admin/ai/settings", map[string]any{"open": true}, 200)
+	amy, _ := f.member("amy")
+	s := f.open(f.connect(amy, "run", "manage")["access_token"].(string))
+	compare := func(op string, value float64) map[string]any {
+		return map[string]any{"op": op, "left": map[string]any{"field": "close"}, "right": map[string]any{"value": value}}
+	}
+
+	// A screening of other days is another screening.
+	screen := func(args map[string]any) any {
+		t.Helper()
+		args["condition"] = compare("gt", 60)
+		out := f.answer(s, "run_screening", args)
+		return out["執行編號"]
+	}
+	week := screen(map[string]any{"days": 5})
+	if again := screen(map[string]any{"days": 5}); again != week {
+		t.Fatal("queued twice", again)
+	}
+	month := screen(map[string]any{"days": 20})
+	if month == week {
+		t.Fatal("twenty days taken for five")
+	}
+	f.sql(t, `UPDATE jobs SET state='completed'`)
+	latest := screen(map[string]any{})
+	if again := screen(map[string]any{"date": "2026-10-30"}); again != latest {
+		t.Fatal("queued twice", again)
+	}
+	if day := screen(map[string]any{"date": "2026-10-20"}); day == latest {
+		t.Fatal("one day taken for another")
+	}
+	f.sql(t, `UPDATE jobs SET state='completed'`)
+	span := screen(map[string]any{"start": "2026-10-03", "end": "2026-10-16"})
+	if again := screen(map[string]any{"start": "2026-10-03", "end": "2026-10-16"}); again != span {
+		t.Fatal("queued twice", again)
+	}
+	if more := screen(map[string]any{"start": "2026-10-01", "end": "2026-10-16"}); more == span {
+		t.Fatal("one span taken for another")
+	}
+
+	// A reminder of days and a condition together stays one.
+	reminder := f.answer(s, "save_reminder", map[string]any{"symbol": "2330", "entry_date": "2026-10-20", "entry_price": 200, "days": 5, "condition": compare("lt", 180), "both": true})["提醒編號"]
+	op := func(want string) {
+		t.Helper()
+		if n := f.count(t, `SELECT count(*) FROM position_reminders WHERE id=$1 AND rule->>'op'=$2`, reminder, want); n != 1 {
+			t.Fatal("not ", want)
+		}
+	}
+	op("and")
+	f.answer(s, "save_reminder", map[string]any{"id": reminder, "note": "只改備註"})
+	op("and")
+	f.answer(s, "save_reminder", map[string]any{"id": reminder, "both": false})
+	op("or")
+	f.answer(s, "save_reminder", map[string]any{"id": reminder, "days": 9})
+	op("or")
+
+	// A strategy of one set that has its own stop: the new one is what holds.
+	stop := func(settings map[string]any, id any) map[string]any {
+		t.Helper()
+		args := map[string]any{"settings": settings}
+		if id == nil {
+			args["name"] = "一套"
+		} else {
+			args["id"] = id
+		}
+		return f.answer(s, "save_strategy", args)
+	}
+	set := func(name string) map[string]any {
+		return map[string]any{"name": name, "entry": compare("gt", 60), "exit": compare("lt", 60), "stop_loss": .1, "hold_days": 20}
+	}
+	one := stop(map[string]any{"sets": []any{set("甲")}}, nil)["策略編號"]
+	stop(map[string]any{"stop_loss": .05, "take_profit": .3}, one)
+	drafted := func(id any) research.Definition {
+		t.Helper()
+		var d research.Definition
+		if err := f.app.S.DB.QueryRow(context.Background(), `SELECT draft FROM strategies WHERE id=$1`, id).Scan(&d); err != nil {
+			t.Fatal(err)
+		}
+		return d
+	}
+	if got := drafted(one).ConditionSets()[0]; got.StopLoss != .05 || got.TakeProfit != .3 || got.HoldDays != 20 {
+		t.Fatal(got)
+	}
+	two := stop(map[string]any{"sets": []any{set("甲"), set("乙")}}, nil)["策略編號"]
+	if text, failed := f.use(s, "save_strategy", map[string]any{"id": two, "settings": map[string]any{"stop_loss": .05}}); !failed || !strings.Contains(text, "settings.sets") {
+		t.Fatal(text)
+	}
+	stop(map[string]any{"take_profit": .3, "max_positions": 3}, two)
+	if got := drafted(two).ConditionSets(); got[1].TakeProfit != .3 || got[1].StopLoss != .1 {
+		t.Fatal(got)
+	}
+
+	// A combination switched off stays off when it is renamed.
+	f.rest()
+	version := func(kind string, c map[string]any) any {
+		return f.answer(s, "save_rule", map[string]any{"kind": kind, "name": kind, "rule": map[string]any{"condition": c}})["規則版本編號"]
+	}
+	rules := map[string]any{"entry": version("entry", compare("gt", 60)), "exit": version("exit", compare("lt", 60))}
+	combo := f.answer(s, "save_combo", map[string]any{"strategy": one, "name": "組合", "rules": rules, "enabled": false})["組合編號"].([]any)[0]
+	f.answer(s, "save_combo", map[string]any{"id": combo, "name": "改名", "rules": rules})
+	if n := f.count(t, `SELECT count(*) FROM strategy_combos WHERE id=$1 AND name='改名' AND NOT enabled`, combo); n != 1 {
+		t.Fatal("switched on by a new name")
+	}
+}
