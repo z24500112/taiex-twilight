@@ -5,7 +5,15 @@ import {build} from 'esbuild'
 
 // The page's side of a script's calculation (src/pine-engine.ts) without a
 // browser: the worker behind each frame is played by hand.
-const later = globalThis.setTimeout, settled = () => new Promise(resolve => later(resolve, 25))
+const later = globalThis.setTimeout
+/** Nothing has been said for a while: a busy computer takes its time. */
+let said = 0
+async function settled() {
+  for (let before = -1; before !== said;) {
+    before = said
+    await new Promise(resolve => later(resolve, 50))
+  }
+}
 const workers = [], ports = []
 const stand = (name, value) => Object.defineProperty(globalThis, name, {value, configurable: true, writable: true})
 WebAssembly.Suspending = class {}
@@ -16,11 +24,14 @@ stand('fetch', async path => new Response(path.includes('rust') ? 'rust' : path.
 stand('document', {
   querySelector: () => null,
   createElement: () => {
+    said++
     const frame = {setAttribute() {}, remove() {}, contentWindow: {async postMessage(blob, _, [port]) {
-      const worker = {engine: await blob.text(), got: [], say: (...all) => all.forEach(m => port.postMessage(m))}
+      const worker = {engine: await blob.text(), got: [], say: (...all) => all.forEach(m => {said++; port.postMessage(m)})}
+      said++
       workers.push(worker)
       ports.push(port)
       port.onmessage = ({data}) => {
+        said++
         worker.got.push(data)
         if (data.kind === 'prepare') port.postMessage({kind: 'reply', id: data.id, value: {inputs: [], props: [], meta: {}}})
         if (data.kind === 'dispose') port.close()
@@ -287,6 +298,93 @@ test('a result is kept with the bars it is of', async () => {
   const last = apply('static', bars(1, 2, 3, 4))
   await settled()
   assert.deepEqual(last.shown, ['four'])
+})
+
+test('so has the JavaScript engine, where it knows them', async () => {
+  // The same bars once more while it calculates; then others.
+  for (const [more, expected] of [[bars(1, 2, 3), ['three']], [bars(1, 2, 3, 4), []]]) {
+    engine.terminate()
+    await open()
+    const chart = apply('static', bars(1, 2, 3))
+    await settled()
+    workers[0].say(refused)
+    await settled()
+    await chart.change(more)
+    workers[1].say(model('three'), {kind: 'done'})
+    await settled()
+    const again = apply('static', more)
+    await settled()
+    assert.deepEqual(again.shown, expected)
+  }
+})
+
+test('a kept result whose chart is replayed is calculated on the bars of the replay', async () => {
+  apply('static', bars(1, 2, 3))
+  await settled()
+  workers[0].say(model('three'), ends)
+  await settled()
+  const again = apply('static', bars(1, 2, 3))
+  await settled()
+  assert.deepEqual(again.shown, ['three'])
+  await again.change(bars(1), 'stockReplay')
+  await settled()
+  assert.deepEqual(told(workers.at(-1)).slice(-1), ['run 1 replay'])
+})
+
+test('whatever starts a calculation, it has the bars of the chart as they are then', async () => {
+  // Older bars come and nobody is told; then the script gets another setting, or is asked
+  // for what it never answered, or for what the chart shows.
+  for (const [act, expected, more] of [
+    [session => session.update({len: 5}, {}), 'run 0,1,2,3 len 5'],
+    [session => {void session.getContext('plots')}, 'run 0,1,2,3'],
+    [session => session.setVisibleRange({left: 1, right: 2}), 'run 0,1,2,3', {prepared: {...prepared, reactsToViewport: true}}],
+  ]) {
+    engine.terminate()
+    await open()
+    const own = {prepared: {...prepared, ...more && {reactsToViewport: true}}}
+    apply('static', bars(1, 2, 3), own)
+    await settled()
+    workers[0].say(model('three'), ends)
+    await settled()
+    const kept = apply('static', bars(1, 2, 3), own)
+    await settled()
+    assert.deepEqual(kept.shown, ['three'])
+    await kept.change(bars(0, 1, 2, 3), 'backfill')
+    act(kept.session)
+    await settled()
+    assert.deepEqual(told(workers.at(-1)).filter(m => m.startsWith('run')).slice(-1), [expected])
+  }
+  // The first one of a session as well.
+  for (const mode of ['static', 'live']) {
+    apply(mode, bars(5, 6, 7), {bars: bars(5, 6)})
+    await settled()
+    assert.deepEqual(told(workers.at(-1)), ['run 5,6,7'])
+  }
+})
+
+test('and so has a JavaScript engine that was kept with its result', async () => {
+  for (const [now, reason, act, expected] of [
+    [bars(0, 1, 2, 3), 'backfill', session => session.update({len: 5}, {}), ['update', 'bars 0,1,2,3']],
+    [bars(1), 'stockReplay', () => {}, ['bars 1 stockReset']],
+  ]) {
+    engine.terminate()
+    await open()
+    const first = apply('static', bars(1, 2, 3))
+    await settled()
+    workers[0].say(refused)
+    await settled()
+    const js = workers[1]
+    js.say(model('three'), {kind: 'done'})
+    await settled()
+    first.session.stop()
+    const kept = apply('static', bars(1, 2, 3))
+    await settled()
+    js.got.length = 0
+    await kept.change(now, reason)
+    act(kept.session)
+    await settled()
+    assert.deepEqual(told(js), expected)
+  }
 })
 
 test('every calculation has its limit of time', async t => {
