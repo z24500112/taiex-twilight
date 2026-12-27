@@ -251,7 +251,8 @@ the preceding widths are less than or equal to it. A bull signal then requires
 a close at or above the rising upper band. A bear signal requires a close at
 or below the falling lower band. Each qualifying bar signals independently.
 The first result requires 81 or 141 valid bars. Unconfirmed gaps restart
-the window. Confirmed no-trade bars are skipped.
+the window. Confirmed no-trade bars are skipped, and so are days of odd lots
+only (research-v22, below).
 
 Templates and new runs store the lookback. Opening a P2 screen result uses
 that run's lookback for the daily chart. A copied strategy carries the same
@@ -725,3 +726,16 @@ The steps of a backtest read one day of the snapshot at a time and are handed th
 - On the day of the purchase itself, and in the first days of the range, the bars before were not there: a condition that reads back (`close < the lowest low of the last 10 days`) stopped the backtest as unknown.
 
 From research-v21 the bars are those of the snapshot, a stock the day may buy gets them too, and the snapshot keeps the bars the conditions read back from before the first day (`backtest_bars`, kind `before`). Finished backtests keep their results; one without such conditions trades the same as before. The first eighteen backtests replayed with the correction trade as an independent calculation over the whole series does (`TestTheDayAfterAPurchaseMatchesTheWholeSeries` keeps it so).
+
+### A screening passes over days of odd lots only (research-v22-odd-lot-days)
+
+On a day a stock trades only odd lots or a block, the exchange's row has prices of 0 and a small volume. Until 2026-12-27 a screening took it for a gap: the averages, EMA, RSI, ATR, KD, MACD, Bollinger bands and the horns started anew on the next day, so 150 of 2,743 stocks had no 20-day average on 2026-12-24. The stock page did the same.
+
+- From research-v22 a screening passes over such a day as it does over a day without any trade: the indicators of the other days are those of the series without it. TradingView has no candle on the day either.
+- The day itself has no price: a condition that reads the price of that day is unknown, as before.
+- Its volume still counts in the 5- and 20-day volume averages, and its institutional and broker figures in theirs.
+- A day whose price is missing (no price in the row, or no row without a suspension) is still a gap.
+- The live notification rules, the day-trading list and a strategy's 快速選股 pool are judged as a screening is, so they follow.
+- A backtest keeps treating the day as a suspended one (research-v10); its own conditions, trades and results are those of research-v21. Finished screenings and backtests keep their results.
+
+The stock page's chart (`untradedDay` in `web/src/chart.ts`) follows the same rule. Compared on 2026-12-24 with the production data, 605 stocks have such days in their last 2,000 days: 439 have other values, none lost one, and the stock page and the screening agree on all of them but stocks with a suspension, which the page passes over and a screening does not.
