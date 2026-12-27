@@ -4,6 +4,7 @@ import (
 	"context"
 	"log"
 	"time"
+	"twstock/internal/shareaction"
 	"twstock/internal/store"
 	"twstock/internal/valuation"
 
@@ -193,6 +194,9 @@ func (w *Worker) runSchedules(ctx context.Context) {
 			}
 			if err := valuation.Sync(ctx, w.S, now.Format(time.DateOnly), 20*time.Second); err != nil {
 				log.Printf("valuation days: %v", err)
+			}
+			if err := shareaction.Sync(ctx, w.S, now.Format(time.DateOnly), 20*time.Second); err != nil {
+				log.Printf("share actions: %v", err)
 			}
 			if err := w.syncExchangeNotices(ctx, now); err != nil {
 				log.Printf("exchange notices: %v", err)
