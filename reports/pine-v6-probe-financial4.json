@@ -2742,7 +2742,7 @@
       "differences": 0
     }
   ],
-  "runtime_sha256": "c22d5b51e510a18af5581e6fa6791916287e269bceba9dc58066a9c068ab6c80",
+  "runtime_sha256": "9b4d428cb0ed549d65a677e1a9bfc6f90a3a5c14eb3cf39b17cdeee3f7a13cc1",
   "site": {
     "file": "pine-site-taiwan-v6-financial-20261204-api.json",
     "sha256": "2517c5b06dd6f60c0a53ac6f62005fca0cae8c13a1c8755aac4fcc7a2ed654c2"
