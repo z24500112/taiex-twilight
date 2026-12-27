@@ -209,6 +209,8 @@ export function PineLibraryDialog({ library, start, ready, onClose, onApply }: {
         onChange={e => setQuery(e.target.value)} autoFocus={library.items.length > 6}/>
       {tab === 'mine' && <button disabled={library.busy} onClick={() => void open(null)}>＋ 新腳本</button>}
     </div>
+    {/* The box that scrolls is around the fieldset: Chrome cuts a fieldset off where it is to scroll itself. */}
+    <div key={tab} className="pine-library-scroll">
     {tab === 'templates' && <PineTemplates query={query} busy={library.busy} ready={ready} onCopy={(template, source) => void keep(template, source)}
       onApply={(_, source) => { onApply(source); onClose() }}/>}
     {tab === 'shared' && <fieldset className="pine-library-list" aria-label="他人分享的腳本" disabled={library.busy}>
@@ -259,6 +261,7 @@ export function PineLibraryDialog({ library, start, ready, onClose, onApply }: {
         </li>
       })}</ul>}
     </fieldset>}
+    </div>
     {(library.message || library.error) && <p className="pine-library-status" role="status">{library.message || library.error}</p>}
   </dialog>
 }

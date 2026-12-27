@@ -11,7 +11,7 @@ const path = require('node:path')
 const base = 'http://127.0.0.1:8081', out = process.argv[2] || '', exact = name => ({name, exact: true})
 const widths = [[1920, 950], [1440, 900], [1100, 800], [768, 1000], [390, 844]]
 
-/** What of root is cut off or covered. A box that scrolls may hold more than it shows. */
+/** What of root is cut off or covered. A box that scrolls may hold more than it shows: it has to scroll then. */
 const faults = root => {
   const found = [], name = e => `${e.tagName.toLowerCase()}.${String(e.className?.baseVal ?? e.className).split(' ')[0]} "${(e.innerText || e.value || '').replace(/\s+/g, ' ').slice(0, 24)}"`
   const parts = [...root.querySelectorAll('button,input,select,label,p,h2,h3,h4,small,td,th,b,li,svg')].filter(e => e.getClientRects().length && e.checkVisibility({opacityProperty: false}))
@@ -27,6 +27,15 @@ const faults = root => {
       if (s.position === 'fixed' || p.matches('dialog:modal')) break
     }
     if (!scrolls && (r.right > innerWidth + 1 || r.left < -1)) found.push('past the edge: ' + name(e))
+  }
+  // Chrome 161 leaves a fieldset with `overflow: auto` where it is (user, 2026-12-27: 「沒有卷軸 不能往下拉」).
+  for (const box of [root, ...root.querySelectorAll('*')]) {
+    const s = getComputedStyle(box)
+    if (!/auto|scroll/.test(s.overflowY) || box.scrollHeight <= box.clientHeight + 1 || !box.getClientRects().length) continue
+    const was = box.scrollTop
+    box.scrollTop = was ? 0 : 40
+    if (box.scrollTop === was) found.push('does not scroll: ' + name(box).slice(0, 60))
+    box.scrollTop = was
   }
   // A box to tick is beside its words, and small.
   for (const box of root.querySelectorAll('label > input[type=checkbox]')) {
