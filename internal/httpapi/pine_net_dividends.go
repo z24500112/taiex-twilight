@@ -83,8 +83,7 @@ func pineActionDays(ratios map[string]float64) []string { return slices.Sorted(m
 
 // TradingView's Taiwan dividends.net is the gross cash amount restated for
 // the share actions on and after its ex-date: stock dividends, rights issues,
-// splits (and capital reductions, which the site's prices do not account for;
-// see pine_share_restatement.go). Without one the net series has no value. The
+// splits and capital reductions. Without one the net series has no value. The
 // inverse of each ratio is rounded to six decimals, as the price feed's, and
 // carried like the gross amounts, in single precision with nine digits; the
 // payout is multiplied by their product without rounding again. That gives

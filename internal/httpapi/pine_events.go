@@ -774,7 +774,12 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 			dates = append(dates, twseETFSplits.dates[code]...)
 		}
 		registryDates, _ := json.Marshal(dates)
-		args = append(args, string(registryDates), string(pineShareActionJSON), string(pineVerifiedPayoutJSON), pineShareRegisterStart(key.Symbol))
+		actions, err := s.pineDerivedActions(r.Context(), code, end, exchange)
+		if err != nil {
+			s.dbError(w, err)
+			return
+		}
+		args = append(args, string(registryDates), actions, string(pineVerifiedPayoutJSON), pineShareRegisterStart(key.Symbol))
 	}
 	if !balanceRatio && !incomeMargin && !growth && key.Function != "splits" && kind == "etf" && strings.ContainsAny(code[len(code)-1:], "KMSC") {
 		fail(w, 422, "此 ETF 的配息幣別缺乏證據")
@@ -883,6 +888,14 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 	if err = rows.Err(); err != nil {
 		s.dbError(w, err)
 		return
+	}
+	if key.Function == "dividends" && kind == "stock" {
+		terms, err := s.pineIssueTerms(r.Context(), code, end, exchange)
+		if err != nil {
+			s.dbError(w, err)
+			return
+		}
+		items = terms.withReductionCash(items)
 	}
 	if key.Function == "dividends" && key.Field == "net" {
 		factors, _, err := s.pineShareRestatements(r.Context(), code, end, exchange, kind)

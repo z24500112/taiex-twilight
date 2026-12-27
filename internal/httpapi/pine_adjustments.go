@@ -155,7 +155,7 @@ func hasDatedSplitNotice(code, end string) bool {
 const pineSplitHistory = `$3::boolean OR EXISTS(SELECT 1 FROM dataset_records WHERE symbol=$1
 	AND dataset IN ('TaiwanStockSplitPrice','TaiwanStockParValueChange') AND date<=NULLIF($2,'')::date)
 	OR EXISTS(SELECT 1 FROM pine_data_series WHERE function_name='splits' AND symbol IN ('TWSE:'||$1,'TPEX:'||$1))
-	OR (i.kind='stock' AND ` + pineStockDividendHistory + `)`
+	OR (i.kind='stock' AND (` + pineStockDividendHistory + ` OR ` + pineHasReductions + `))`
 
 // TradingView's cross-symbol series puts the 00662 event on the first
 // suspension day. The issuer announced both dates and the 5:1 ratio on
@@ -265,6 +265,12 @@ func (s *Server) pineAdjustments(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	ctx := r.Context()
+	// The terms have reads of their own and come first: one connection a request.
+	terms, err := s.pineIssueTerms(ctx, code, end, venue)
+	if err != nil {
+		s.dbError(w, err)
+		return
+	}
 	tx, err := s.S.DB.BeginTx(ctx, pgx.TxOptions{IsoLevel: pgx.RepeatableRead, AccessMode: pgx.ReadOnly})
 	if err != nil {
 		s.dbError(w, err)
@@ -282,7 +288,7 @@ func (s *Server) pineAdjustments(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	cutoff := pineAnalysisCutoff(end)
-	items, err := loadPineFactors(ctx, tx, symbol, code, venue, kind, mode, from, end, cutoff)
+	items, err := loadPineFactors(ctx, tx, symbol, code, venue, kind, mode, from, end, cutoff, terms)
 	if err != nil {
 		var gap adjustmentError
 		if errors.As(err, &gap) {
@@ -375,7 +381,7 @@ func priceActionSeries(ctx context.Context, tx pgx.Tx, symbol, fn, field, from s
 	return &out, rows.Err()
 }
 
-func loadPineFactors(ctx context.Context, tx pgx.Tx, symbol, code, venue, kind, mode, from, end string, cutoff int64) ([]pineFactor, error) {
+func loadPineFactors(ctx context.Context, tx pgx.Tx, symbol, code, venue, kind, mode, from, end string, cutoff int64, terms pineIssueTerms) ([]pineFactor, error) {
 	factors := map[string]pineFactor{}
 	shareDividends := map[string]float64{}
 	if from == end {
@@ -473,6 +479,7 @@ func loadPineFactors(ctx context.Context, tx pgx.Tx, symbol, code, venue, kind, 
 				}
 			}
 		}
+		terms.addCapitalReductions(factors, mode == "dividends", from, end, cutoff)
 		rows, err := tx.Query(ctx, `SELECT DISTINCT r.date::text FROM dataset_records r WHERE symbol=$1 AND date>$2::date AND date<=$3::date
 			AND (dataset IN ('TaiwanStockSplitPrice','TaiwanStockParValueChange') OR ($6 AND dataset='TaiwanStockCapitalReductionReferencePrice'))
 			AND CASE `+actionVenue+` WHEN 'twse' THEN 'TWSE' WHEN 'tpex' THEN 'TPEX' WHEN 'emerging' THEN 'TPEX' END=$4
@@ -498,7 +505,7 @@ func loadPineFactors(ctx context.Context, tx pgx.Tx, symbol, code, venue, kind, 
 			return nil, err
 		}
 		if mode == "default" && kind == "stock" {
-			if err = addStockDividendFactors(ctx, tx, code, from, end, cutoff, factors); err != nil {
+			if err = addStockDividendFactors(ctx, tx, code, from, end, cutoff, factors, terms.par); err != nil {
 				return nil, err
 			}
 		}

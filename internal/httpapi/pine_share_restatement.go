@@ -40,9 +40,12 @@ import (
 //     quarter of 2884, 5880, 2885, 2892, 1590, 1216, 2912, 2412 and 6488, but
 //     for three that TradingView holds from other statements.
 //
-// A capital reduction is restated too, on TradingView, and so are the prices
-// of its chart. The site's default prices do not account for one, so neither
-// do these: a book value per old share next to a price per old share.
+// A capital reduction counts from the day its reduced shares trade, by the
+// shares that one share became, as in the prices (pine_capital_reductions.go).
+// A quarter that ends in the suspension before it is a quarter of old shares
+// here: TradingView takes the reduction off twice when the balance sheet has
+// the new ones already (2323 at the end of September 2022: 921,588,592 shares
+// for the 980,413,495 that the issue has become).
 //
 // The events are those known by the analysis date, as for the prices. Every
 // amount stays on the day it was on: a restatement moves no quarter earlier.
@@ -167,8 +170,9 @@ func pineRightsRatio(free, paid, issue, before float64) float64 {
 
 // pineShareRestatements are the shares that one share becomes on each day of a
 // share action, up to and including the analysis date, and the issue's par
-// value.
-func (s *Server) pineShareRestatements(ctx context.Context, code, end, exchange, kind string) (map[string]float64, pinePar, error) {
+// value and capital reductions.
+func (s *Server) pineShareRestatements(ctx context.Context, code, end, exchange, kind string) (map[string]float64, pineIssueTerms, error) {
+	var terms pineIssueTerms
 	symbol := exchange + ":" + code
 	registered := map[string]bool{}
 	retained := map[string]float64{}
@@ -182,7 +186,7 @@ func (s *Server) pineShareRestatements(ctx context.Context, code, end, exchange,
 	}
 	ratios, err := s.pineShareFactors(ctx, code, end, exchange, kind, pineShareRegisterStart(symbol))
 	if err != nil {
-		return nil, pinePar{}, err
+		return nil, terms, err
 	}
 	for day := range ratios {
 		if exact := retained[day]; exact > 0 {
@@ -190,25 +194,32 @@ func (s *Server) pineShareRestatements(ctx context.Context, code, end, exchange,
 		}
 	}
 	if kind != "stock" {
-		return ratios, pinePar{}, nil
+		return ratios, terms, nil
 	}
-	par, err := s.pineParValue(ctx, code, end, exchange, ratios)
-	if err != nil {
-		return nil, pinePar{}, err
+	if terms.par, err = s.pineParValue(ctx, code, end, exchange, ratios); err != nil {
+		return nil, terms, err
+	}
+	if terms.reductions, err = s.pineCapitalReductions(ctx, code, end, exchange, terms.par); err != nil {
+		return nil, terms, err
+	}
+	for _, reduction := range terms.reductions {
+		if !registered[reduction.Date] {
+			ratios[reduction.Date] = reduction.Retained
+		}
 	}
 	rows, err := s.S.DB.Query(ctx, pineRightsRows, code, end, pineCancelledActionDays(symbol, pineAnalysisCutoff(end)))
 	if err != nil {
-		return nil, pinePar{}, err
+		return nil, terms, err
 	}
 	defer rows.Close()
 	for rows.Next() {
 		var effective, day string
 		var free, rate, issue, before float64
 		if err := rows.Scan(&effective, &day, &free, &rate, &issue, &before); err != nil {
-			return nil, pinePar{}, err
+			return nil, terms, err
 		}
-		ratio := pineRightsRatio(free/par.before(day), rate/100, issue, before)
-		if split := par.splits[day]; split > 0 {
+		ratio := pineRightsRatio(free/terms.par.before(day), rate/100, issue, before)
+		if split := terms.par.splits[day]; split > 0 {
 			ratio *= split
 		}
 		// A registered action states the ratio of TradingView's own splits, cut
@@ -222,7 +233,7 @@ func (s *Server) pineShareRestatements(ctx context.Context, code, end, exchange,
 			ratios[effective] = ratio
 		}
 	}
-	return ratios, par, rows.Err()
+	return ratios, terms, rows.Err()
 }
 
 // pineRestatement is the shares that one share at the end of a period has
@@ -242,10 +253,13 @@ var pineParValues = []float64{10, 5, 2.5, 2, 1, .5, .4, .25, .2, .1}
 
 // pinePar is an issue's par value: the one before its first split, and the
 // splits that divided it since. An issue whose capital fits no par value, such
-// as one in another currency, has none.
+// as one in another currency, has none. It holds from the first quarter that
+// gives it: the site's records of splits begin in 2021, and 8070 divided its
+// NT$10 by ten in August 2020 (TradingView's 1.029 of 2013-07-29 is at NT$10).
 type pinePar struct {
 	first  float64
 	splits map[string]float64
+	since  string
 }
 
 // at is the par value at the end of a day.
@@ -262,7 +276,7 @@ func (p pinePar) at(day string) float64 {
 // before is the par value of a stock dividend with its ex-rights day on day:
 // NT$10 when the statements do not tell.
 func (p pinePar) before(day string) float64 {
-	if p.first <= 0 {
+	if p.first <= 0 || day < p.since {
 		return 10
 	}
 	return p.at(day)
@@ -276,7 +290,7 @@ func (p pinePar) before(day string) float64 {
 func pineParOf(capital, issued, splits map[string]float64) pinePar {
 	par := pinePar{splits: splits}
 	unsplit := pinePar{first: 1, splits: splits}
-	counts := map[float64]int{}
+	counts, since := map[float64]int{}, map[float64]string{}
 	quarters := 0
 	for date, amount := range capital {
 		if amount <= 0 || issued[date] <= 0 {
@@ -286,18 +300,22 @@ func pineParOf(capital, issued, splits map[string]float64) pinePar {
 		stated := amount / issued[date]
 		for _, candidate := range pineParValues {
 			if math.Abs(stated/candidate-1) < .02 {
-				counts[math.Round(candidate/unsplit.at(pinePeriodOfBar(date))*1e4)/1e4]++
+				first := math.Round(candidate/unsplit.at(pinePeriodOfBar(date))*1e4) / 1e4
+				counts[first]++
+				if since[first] == "" || date < since[first] {
+					since[first] = date
+				}
 			}
 		}
 	}
 	most := 0
 	for _, candidate := range slices.Sorted(maps.Keys(counts)) {
 		if counts[candidate] >= most {
-			par.first, most = candidate, counts[candidate]
+			par.first, par.since, most = candidate, since[candidate], counts[candidate]
 		}
 	}
 	if most*3 < quarters {
-		par.first = 0
+		par.first, par.since = 0, ""
 	}
 	return par
 }
@@ -343,7 +361,7 @@ func (s *Server) pineParValue(ctx context.Context, code, end, exchange string, r
 // pinePeriodShares is an issuer's own shares outstanding at the end of a
 // period, from its ordinary share capital and par value, the exchange's count
 // of its issued shares and the shares held by the issuer and its subsidiaries.
-// A balance sheet before the reduced shares trade may leave them out already;
+// A balance sheet before the reduced shares trade may have them already;
 // until then the prices are for the shares that the exchange still counts.
 func pinePeriodShares(capital, par, issued, held float64, thousands, reducing bool) float64 {
 	if issued <= 0 {
@@ -363,7 +381,7 @@ func pinePeriodShares(capital, par, issued, held float64, thousands, reducing bo
 
 // pineReportedShares is the issuer's own count at the end of each period,
 // keyed by the last trading day of the period.
-func (s *Server) pineReportedShares(ctx context.Context, code, end, exchange, period string, par pinePar) (map[string]float64, error) {
+func (s *Server) pineReportedShares(ctx context.Context, code, end, exchange, period string, terms pineIssueTerms) (map[string]float64, error) {
 	reductions, err := s.pineReductionDays(ctx, code, end)
 	if err != nil {
 		return nil, err
@@ -383,8 +401,26 @@ func (s *Server) pineReportedShares(ctx context.Context, code, end, exchange, pe
 	shares := map[string]float64{}
 	for date := range lines["equity"] {
 		quarter := pinePeriodOfBar(date)
-		reducing := slices.ContainsFunc(reductions, func(day string) bool { return day > quarter && day <= pineMonthsAfter(quarter, 9) })
-		if count := pinePeriodShares(lines["capital"][date], par.at(quarter), lines["issued"][date], lines["held"][date], thousands, reducing); count > 0 {
+		issued := lines["issued"][date]
+		for _, reduction := range terms.reductions {
+			// The exchange counts reduced shares some days before they trade.
+			if reduction.Counted != "" && reduction.Counted <= date && quarter < reduction.Date {
+				issued = math.Round(issued / reduction.Retained)
+			}
+		}
+		capital := lines["capital"][date]
+		reducing := slices.ContainsFunc(reductions, func(day string) bool {
+			if day <= quarter || day > pineMonthsAfter(quarter, 9) {
+				return false
+			}
+			for _, reduction := range terms.reductions {
+				if reduction.Date == day {
+					return capital < terms.par.at(quarter)*issued*(1+reduction.Retained)/2
+				}
+			}
+			return true
+		})
+		if count := pinePeriodShares(capital, terms.par.at(quarter), issued, lines["held"][date], thousands, reducing); count > 0 {
 			shares[date] = count
 		}
 	}
@@ -408,23 +444,22 @@ func pineMonthsAfter(day string, months int) string {
 
 // pineShareHistory is an issuer's own shares outstanding of each period, and
 // what one share has become on each day of a share action.
-func (s *Server) pineShareHistory(ctx context.Context, code, end, exchange, period string) (shares, ratios map[string]float64, err error) {
+func (s *Server) pineShareHistory(ctx context.Context, code, end, exchange, period string) (shares, ratios map[string]float64, terms pineIssueTerms, err error) {
 	var kind string
 	if err = s.S.DB.QueryRow(ctx, `SELECT COALESCE((SELECT kind FROM instruments WHERE symbol=$1),'')`, code).Scan(&kind); err != nil {
-		return nil, nil, err
+		return nil, nil, terms, err
 	}
-	ratios, par, err := s.pineShareRestatements(ctx, code, end, exchange, kind)
-	if err != nil {
-		return nil, nil, err
+	if ratios, terms, err = s.pineShareRestatements(ctx, code, end, exchange, kind); err != nil {
+		return nil, nil, terms, err
 	}
-	shares, err = s.pineReportedShares(ctx, code, end, exchange, period, par)
-	return shares, ratios, err
+	shares, err = s.pineReportedShares(ctx, code, end, exchange, period, terms)
+	return shares, ratios, terms, err
 }
 
 // pineOutstandingComponent is the shares outstanding of each period in shares
 // of the analysis date.
 func (s *Server) pineOutstandingComponent(ctx context.Context, code, end, exchange, period string) (map[string]float64, error) {
-	shares, ratios, err := s.pineShareHistory(ctx, code, end, exchange, period)
+	shares, ratios, _, err := s.pineShareHistory(ctx, code, end, exchange, period)
 	for date, count := range shares {
 		shares[date] = count * pineRestatement(ratios, pinePeriodOfBar(date))
 	}
@@ -437,8 +472,10 @@ func (s *Server) pineOutstandingComponent(ctx context.Context, code, end, exchan
 // reduction, 987 of 1,549 quarters since 2021 are the same to the last decimal
 // and 1,096 within 0.1%. The report's own amount has 2 decimals, and the provider's second to fourth quarters are differences of
 // year-to-date amounts, which mix share counts in a year with a share action
-// (2884 in 2019 Q2: 0.40, where its net income is 0.4675 a share). So the
-// quotient stands where it rounds to the reported amount and in such years;
+// (2884 in 2019 Q2: 0.40, where its net income is 0.4675 a share). A report
+// before a capital reduction can count its shares already (4806 in 2026 Q2:
+// -0.09, where a share lost 0.0595). So the quotient stands where it rounds to
+// the reported amount, in such years and before such a reduction;
 // elsewhere the reported amount does, which counts the shares of the quarter's
 // days and not of its last one.
 func (s *Server) pineEarningsComponent(ctx context.Context, code, end, exchange, period string) (map[string]float64, error) {
@@ -453,7 +490,7 @@ func (s *Server) pineEarningsComponent(ctx context.Context, code, end, exchange,
 	if err != nil {
 		return nil, err
 	}
-	shares, ratios, err := s.pineShareHistory(ctx, code, end, exchange, period)
+	shares, ratios, terms, err := s.pineShareHistory(ctx, code, end, exchange, period)
 	if err != nil {
 		return nil, err
 	}
@@ -466,7 +503,7 @@ func (s *Server) pineEarningsComponent(ctx context.Context, code, end, exchange,
 			if strings.HasSuffix(quarter, "-03-31") {
 				rounding = .005
 			}
-			if quotient := profit / count; math.Abs(quotient-amount) <= rounding+1e-9 || pineShareActionInReport(ratios, quarter) {
+			if quotient := profit / count; math.Abs(quotient-amount) <= rounding+1e-9 || pineShareActionInReport(ratios, quarter) || terms.reducing(quarter) {
 				amount = quotient
 			}
 		}

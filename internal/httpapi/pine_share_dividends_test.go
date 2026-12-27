@@ -189,7 +189,7 @@ func TestPineShareDividendFactorsAndRequests(t *testing.T) {
 	defer tx.Rollback(ctx)
 	stamp, _ := time.Parse(time.RFC3339, "2026-09-24T20:53:23+08:00")
 	for _, cutoff := range []int64{stamp.UnixMilli() - 1, stamp.UnixMilli()} {
-		factors, err := loadPineFactors(ctx, tx, "TPEX:8084", "8084", "TPEX", "stock", "splits", "2021-08-02", "2026-09-24", cutoff)
+		factors, err := loadPineFactors(ctx, tx, "TPEX:8084", "8084", "TPEX", "stock", "splits", "2021-08-02", "2026-09-24", cutoff, pineIssueTerms{})
 		if cutoff < stamp.UnixMilli() && err == nil || cutoff == stamp.UnixMilli() && (err != nil || len(factors) != 0) {
 			t.Fatalf("wrong cancellation boundary (%d): %v, %v", cutoff, factors, err)
 		}

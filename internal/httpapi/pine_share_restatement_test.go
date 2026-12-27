@@ -67,7 +67,9 @@ func seedRestatement(t *testing.T, f *recoveryFixture) {
 		('TaiwanStockDividendResult','2884','2025-07-22','','{"stock_or_cache_dividend":"息","stock_and_cache_dividend":1.2}',1),
 		('TaiwanStockDividendResult','2614','2026-10-06','','{"stock_or_cache_dividend":"權息","stock_and_cache_dividend":2.97}',1),
 		('TaiwanStockDividendResult','2603','2022-06-29','','{"stock_or_cache_dividend":"息","stock_and_cache_dividend":18}',1),
-		('TaiwanStockCapitalReductionReferencePrice','2603','2022-09-19','','{"PostReductionReferencePrice":187,"ClosingPriceonTheLastTradingDay":80.8}',1)`)
+		('TaiwanStockShareholding','2603','2022-09-19','','{"NumberOfSharesIssued":5291050204}',1),
+		('TaiwanStockShareholding','2603','2022-09-20','','{"NumberOfSharesIssued":2116420082}',1),
+		('TaiwanStockCapitalReductionReferencePrice','2603','2022-09-19','','{"PostReductionReferencePrice":187,"ClosingPriceonTheLastTradingDay":80.8,"ReasonforCapitalReduction":"Cash refund"}',1)`)
 }
 
 type restatedPoint struct {
@@ -191,8 +193,9 @@ func TestPineNetDividendsAreRestatedForRightsIssues(t *testing.T) {
 		"TWSE:2884": {{"2024-07-26", 1.1647665061}, {"2025-07-22", 1.1881008399}},
 		// A stock dividend and a rights issue of the payout's own day.
 		"TWSE:2614": {{"2026-10-06", .3478080088}},
-		// The site's prices are not restated for a capital reduction.
-		"TWSE:2603": {{"2022-06-29", none}},
+		// A capital reduction to 400 shares of a thousand, which pays 6 TWD
+		// for one.
+		"TWSE:2603": {{"2022-06-29", 45}, {"2022-09-19", 15}},
 	} {
 		checkRestated(t, symbol, readRestated(t, f, symbol, "function=dividends&field=net&end=2026-12-24"), want, 6e-11)
 	}
@@ -254,8 +257,8 @@ func TestPineParValueComesFromMostQuarters(t *testing.T) {
 	if par.first != 10 || par.at("2025-03-30") != 10 || par.at("2025-03-31") != .5 || par.before("2026-08-14") != .5 {
 		t.Errorf("a split of twenty: %+v", par)
 	}
-	// 8070: NT$1 from the start.
-	if par := pineParOf(series(9e8, 9e8, 9.5e8), series(9e8, 9e8, 9e8), nil); par.first != 1 || par.before("2020-01-01") != 1 {
+	// 8070: NT$1 as far back as its statements go, and NT$10 before.
+	if par := pineParOf(series(9e8, 9e8, 9.5e8), series(9e8, 9e8, 9e8), nil); par.first != 1 || par.before("2024-05-01") != 1 || par.before("2013-07-29") != 10 {
 		t.Errorf("a par value of 1: %+v", par)
 	}
 	// 4157: no par value fits, so its stock dividends count as of NT$10.

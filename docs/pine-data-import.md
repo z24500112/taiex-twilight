@@ -117,7 +117,7 @@ Pine Seeds 每筆使用 `time`、`available_at` 和 `open`、`high`、`low`、`c
 Quandl 的商品鍵保留供應商與資料集名稱，路徑中的斜線需 URL 編碼，例如 `GET /api/v1/pine-data/BCHAIN%2FHRATE?function=quandl&field=0&end=2020-02-10`。Pine Seeds 商品與 Quandl 欄位由本站管理者匯入；未登錄的精確鍵回傳 HTTP 404，已登錄但尚無可用觀測回傳 HTTP 200 與空序列。[Quandl 語法](https://www.tradingview.com/pine-script-docs/v5/concepts/other-timeframes-and-data/)
 ### 還原價與拆股比例
 
-`tickerid()`（v3 與 v4）、`ticker.new()` 及 `ticker.modify()` 可指定 `adjustment.none`、`adjustment.splits` 或 `adjustment.dividends`。預設行情套用截至分析日已確認的分割比例。指定 `adjustment.none` 可讀取原始行情。核對單一商品的調整因子可呼叫 `GET /api/v1/pine-adjustments/TWSE:0050?mode=splits&from=2025-06-10&end=2025-06-18`。每筆事件提供生效交易日、歷史價格乘數及歷史成交量乘數。交易所 0050 公告的換股比例為 4:1，6 月 18 日以前的 OHLC 乘以 0.25、成交量乘以 4。因子先套用在原始 K 棒，再計算週、月與 Heikin-Ashi。[臺灣證券交易所原公告](https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=E7448C2030A711F0AC832D9568472C08&response=json)
+`tickerid()`（v3 與 v4）、`ticker.new()` 及 `ticker.modify()` 可指定 `adjustment.none`、`adjustment.splits` 或 `adjustment.dividends`。預設行情套用截至分析日已確認的分割、配股、現金增資與減資比例。指定 `adjustment.none` 可讀取原始行情。核對單一商品的調整因子可呼叫 `GET /api/v1/pine-adjustments/TWSE:0050?mode=splits&from=2025-06-10&end=2025-06-18`。每筆事件提供生效交易日、歷史價格乘數及歷史成交量乘數。交易所 0050 公告的換股比例為 4:1，6 月 18 日以前的 OHLC 乘以 0.25、成交量乘以 4。因子先套用在原始 K 棒，再計算週、月與 Heikin-Ashi。[臺灣證券交易所原公告](https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=E7448C2030A711F0AC832D9568472C08&response=json)
 
 來源依商品登錄的拆股分子、分母及每股現金股利，並使用固定分析日當時已公開的修訂。未登錄拆股時，本站原始資料包含兩市場已保存的換發及 ETF 分割公告。精確股數與生效日記錄在 `internal/httpapi/pine_split_notices.json`，每筆附官方公告網址。原始涵蓋區間不足、只有經捨入的參考價、股利版本缺少可得時間、同日現金和權利條件無法拆分時，行情端點會回報 HTTP 422 與缺少的證據。
 

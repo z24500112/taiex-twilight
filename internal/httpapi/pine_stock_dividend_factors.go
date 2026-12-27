@@ -49,10 +49,9 @@ const pineStockDividendHistory = `EXISTS(SELECT 1 FROM dataset_records WHERE sym
 		AND COALESCE(NULLIF(payload->>'CashIncreaseSubscriptionpRrice','')::numeric,0)>0))`
 
 // pineStockDividendRows lists each ex-rights day after $2 and through $3 with
-// its new shares per thousand, at least one whole share for the day to count
-// as in pineStockDividendHistory, its subscription rate per hundred shares and
-// price, from the latest announcement visible by $3, and the last close
-// before the day.
+// its new shares per thousand at a par value of NT$10, its subscription rate
+// per hundred shares and price, from the latest announcement visible by $3, and
+// the last close before the day.
 const pineStockDividendRows = `SELECT date::text,free,rate,price,
 	COALESCE((SELECT p.close::float8 FROM prices p WHERE p.symbol=$1 AND p.date<latest.date AND p.close>0
 		ORDER BY p.date DESC LIMIT 1),0)
@@ -70,14 +69,16 @@ const pineStockDividendRows = `SELECT date::text,free,rate,price,
 		AND COALESCE(NULLIF(payload->>'AnnouncementDate',''),payload->>'StockExDividendTradingDate')<=to_char($3::date,'YYYY-MM-DD')
 	ORDER BY payload->>'StockExDividendTradingDate',payload->>'AnnouncementDate' DESC,
 		payload->>'AnnouncementTime' DESC NULLS LAST,revision DESC
-) latest WHERE free>=1 OR rate>0 AND price>0 ORDER BY date`
+) latest WHERE free>0 OR rate>0 AND price>0 ORDER BY date`
 
 // addStockDividendFactors adds the stock dividends and rights issues of the
 // default basis that no registered action already covers on the same day.
 // A rights issue's price factor is the one of the verified share actions
 // (pineShareAction); a stock dividend's is rounded where theirs is
-// truncated.
-func addStockDividendFactors(ctx context.Context, tx pgx.Tx, code, from, end string, cutoff int64, factors map[string]pineFactor) error {
+// truncated. The dividend is stated in TWD on the par value: 5314's
+// 1.5785146805 of 2026-08-14, at NT$0.5, makes 4.157 shares of one and
+// TradingView's 0.240556. A day needs one whole new share per thousand.
+func addStockDividendFactors(ctx context.Context, tx pgx.Tx, code, from, end string, cutoff int64, factors map[string]pineFactor, par pinePar) error {
 	rows, err := tx.Query(ctx, pineStockDividendRows, code, from, end)
 	if err != nil {
 		return err
@@ -93,6 +94,7 @@ func addStockDividendFactors(ctx context.Context, tx pgx.Tx, code, from, end str
 			continue
 		}
 		price := 1.0
+		free *= 10 / par.before(day)
 		if free >= 1 {
 			price = math.Round(1e6*1000/(1000+free)) / 1e6
 		}
