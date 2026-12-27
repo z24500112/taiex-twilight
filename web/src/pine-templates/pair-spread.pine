@@ -1,0 +1,28 @@
+//@version=6
+indicator("兩檔股票的價差配對", precision = 2)
+// 想法出自公開著作《151 Trading Strategies》第 3.8 節，腳本是本站自己寫的。
+partner = input.symbol("TWSE:0050", "要比較的另一檔")
+length = input.int(60, "平常差距看最近幾根", minval = 10)
+wide = input.float(2.0, "差距多大才算異常（倍標準差）", minval = 0.5, step = 0.5)
+other = request.security(partner, timeframe.period, close)
+// 用對數比較兩檔的相對價格，股價高低不同也能比。
+gap = math.log(close / other)
+usual = ta.sma(gap, length)
+spread = ta.stdev(gap, length)
+score = spread > 0 ? (gap - usual) / spread : na
+// 兩檔每根的漲跌有多同步；1 是完全同步，0 是沒有關係。
+together = ta.correlation(close / close[1] - 1, other / other[1] - 1, length)
+plot(score, "差距（倍標準差）", score >= wide ? color.red : score <= -wide ? color.green : color.orange, 2)
+top = hline(wide, "偏貴", color.red)
+bottom = hline(-wide, "偏便宜", color.green)
+hline(0, "平常差距", color.gray)
+fill(top, bottom, color.new(color.gray, 93))
+plotshape(ta.crossover(score, wide), "開始偏貴", shape.triangledown, location.top, color.red, size = size.tiny)
+plotshape(ta.crossunder(score, -wide), "開始偏便宜", shape.triangleup, location.bottom, color.green, size = size.tiny)
+plot(together, "同步程度", display = display.data_window)
+var table board = table.new(position.bottom_left, 2, 2, border_width = 1, border_color = #6b7688)
+if barstate.islast
+    table.cell(board, 0, 0, "同步程度", text_color = color.white, bgcolor = #1f3b5c, text_size = size.small)
+    table.cell(board, 1, 0, na(together) ? "－" : str.tostring(together, "0.00") + (together >= 0.5 ? "，適合配對" : "，不適合配對"), text_color = color.white, bgcolor = together >= 0.5 ? #2b3445 : #8a5a00, text_size = size.small)
+    table.cell(board, 0, 1, "目前", text_color = color.white, bgcolor = #1f3b5c, text_size = size.small)
+    table.cell(board, 1, 1, na(score) ? "資料不足" : score >= wide ? "這檔相對偏貴" : score <= -wide ? "這檔相對偏便宜" : "差距正常", text_color = color.white, bgcolor = na(score) ? #55606e : score >= wide ? #b3261e : score <= -wide ? #1b7a3d : #2b3445, text_size = size.small)

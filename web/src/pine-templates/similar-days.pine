@@ -1,0 +1,79 @@
+//@version=6
+indicator("相似歷史日統計", overlay = true, max_labels_count = 100)
+// 想法出自公開著作《151 Trading Strategies》第 3.17 節（最近鄰），腳本是本站自己寫的。
+ahead = input.int(5, "看之後幾根", minval = 1, maxval = 60)
+history = input.int(480, "往回找幾根", minval = 100, maxval = 1000)
+count = input.int(20, "挑最像的幾天", minval = 5, maxval = 50)
+marks = input.bool(true, "在圖上標出這些日子")
+corner = input.string("右上", "表格位置", options = ["右上", "右下", "左上", "左下"])
+// 用三個數字描述一天：和 10 均線的距離、和 30 均線的距離、近期成交量放大多少。
+near = close / ta.sma(close, 10) - 1
+far = close / ta.sma(close, 30) - 1
+crowd = ta.sma(volume, 10) / ta.sma(volume, 30)
+var nears = array.new<float>()
+var fars = array.new<float>()
+var crowds = array.new<float>()
+var results = array.new<float>()
+var places = array.new<int>()
+// 要等到之後幾根走完，才知道那一天的結果，這時才放進比對的名單，不會用到未來的資料。
+result = (close / close[ahead] - 1) * 100
+if not na(result + near[ahead] + far[ahead] + crowd[ahead])
+    nears.push(near[ahead])
+    fars.push(far[ahead])
+    crowds.push(crowd[ahead])
+    results.push(result)
+    places.push(bar_index - ahead)
+    if results.size() > history
+        nears.shift()
+        fars.shift()
+        crowds.shift()
+        results.shift()
+        places.shift()
+float guess = na
+float best = na
+float worst = na
+int rises = 0
+chosen = array.new<int>()
+if bar_index > last_bar_index - 240 and results.size() >= count * 3 and not na(near + far + crowd)
+    size1 = math.max(nears.range(), 1e-9)
+    size2 = math.max(fars.range(), 1e-9)
+    size3 = math.max(crowds.range(), 1e-9)
+    distances = array.new<float>()
+    for i = 0 to results.size() - 1
+        distances.push(math.pow((nears.get(i) - near) / size1, 2) + math.pow((fars.get(i) - far) / size2, 2) + math.pow((crowds.get(i) - crowd) / size3, 2))
+    ranks = distances.sort_indices()
+    total = 0.0
+    for i = 0 to count - 1
+        at = ranks.get(i)
+        value = results.get(at)
+        total += value
+        rises += value > 0 ? 1 : 0
+        best := na(best) ? value : math.max(best, value)
+        worst := na(worst) ? value : math.min(worst, value)
+        chosen.push(places.get(at))
+    guess := total / count
+// 用同樣的方法回頭考自己：過去每一天的預測，後來猜對了嗎？
+var int tested = 0
+var int right = 0
+var int rose = 0
+if not na(guess[ahead]) and not na(result)
+    tested += 1
+    right += guess[ahead] > 0 == result > 0 ? 1 : 0
+    rose += result > 0 ? 1 : 0
+plot(guess, "相似日之後的平均漲跌（%）", display = display.data_window)
+var table board = table.new(corner == "右上" ? position.top_right : corner == "右下" ? position.bottom_right : corner == "左上" ? position.top_left : position.bottom_left, 2, 6, border_width = 1, border_color = #6b7688)
+fact(int row, string name, string words, color shade) =>
+    table.cell(board, 0, row, name, text_color = color.white, bgcolor = #1f3b5c, text_size = size.small, text_halign = text.align_left)
+    table.cell(board, 1, row, words, text_color = color.white, bgcolor = shade, text_size = size.small)
+signed(float value) => na(value) ? "－" : (value > 0 ? "+" : "") + str.tostring(value, "0.0") + "%"
+better = tested >= 30 and right > rose and right * 2 > tested
+if barstate.islast
+    fact(0, "最像的 " + str.tostring(count) + " 天，之後 " + str.tostring(ahead) + " 根", na(guess) ? "資料不足" : "平均 " + signed(guess), not better or na(guess) ? #55606e : guess > 0 ? #b3261e : #1b7a3d)
+    fact(1, "其中上漲", na(guess) ? "－" : str.tostring(rises) + " 天", #2b3445)
+    fact(2, "最好／最差", signed(best) + "／" + signed(worst), #2b3445)
+    fact(3, "過去照這樣猜漲跌", tested > 0 ? "猜對 " + str.tostring(right * 100.0 / tested, "0") + "%（" + str.tostring(tested) + " 次）" : "－", #2b3445)
+    fact(4, "如果每次都猜會漲", tested > 0 ? "猜對 " + str.tostring(rose * 100.0 / tested, "0") + "%" : "－", #2b3445)
+    fact(5, "這個方法", tested < 30 ? "次數太少" : better ? "有比亂猜好一點" : "沒有比亂猜好", better ? #8a5a00 : #55606e)
+    if marks and chosen.size() > 0
+        for place in chosen
+            label.new(place, na, "", yloc = yloc.belowbar, style = label.style_circle, color = color.orange, size = size.tiny)

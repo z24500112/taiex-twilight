@@ -33,7 +33,7 @@ const faults = eval(text.slice(text.indexOf('const faults = ') + 15, text.indexO
     await dialog.waitFor()
     assert.equal(await dialog.getByRole('tab', exact('指標範本')).getAttribute('aria-selected'), 'true')
     const total = await items.count()
-    assert.equal(total, 75)
+    assert.equal(total, 89)
     assert.match(await items.first().innerText(), /新手推薦/, 'the ones to start with come first')
     for (const [width, height] of widths) {
       await page.setViewportSize({width, height}); await page.waitForTimeout(150)
@@ -62,12 +62,12 @@ const faults = eval(text.slice(text.indexOf('const faults = ') + 15, text.indexO
     await dialog.getByRole('tab', exact('指標範本')).click()
     // A group, and a word in it.
     await dialog.getByRole('group', exact('範本分類')).getByRole('button', {name: /^策略回測/}).click()
-    assert.equal(await items.count(), 8)
+    assert.equal(await items.count(), 13)
     await dialog.getByRole('group', exact('範本分類')).getByRole('button', {name: /^全部/}).click()
     await dialog.getByLabel('搜尋範本').fill('KD')
     assert.ok((await items.allInnerTexts()).some(t => t.startsWith('KD 指標')))
     await dialog.getByLabel('搜尋範本').fill('本站獨有')
-    assert.equal(await items.count(), 21)
+    assert.equal(await items.count(), 31)
     assert.ok((await items.locator('.pine-template-head').allInnerTexts()).every(t => t.includes('本站獨有')))
     await shot('templates-own')
     await dialog.getByLabel('搜尋範本').fill('沒有這個')

@@ -1,0 +1,18 @@
+//@version=6
+indicator("依波動調整持股比例", format = format.percent, precision = 0)
+// 想法出自公開著作《151 Trading Strategies》第 6.5 節與第 10.4 節，腳本是本站自己寫的。
+target = input.float(20.0, "希望整體一年波動多少（%）", minval = 1, step = 1)
+length = input.int(20, "波動看最近幾根", minval = 5)
+most = input.float(100.0, "最多持股比例（%）", minval = 10, step = 10)
+// 一年的根數：日線約 240 根、週線 52 根、月線 12 根。
+yearly = timeframe.isdaily ? 240.0 / timeframe.multiplier : timeframe.isweekly ? 52.0 / timeframe.multiplier : timeframe.ismonthly ? 12.0 / timeframe.multiplier : 240.0 * 270 / (timeframe.in_seconds() / 60)
+swing = ta.stdev(math.log(close / close[1]), length) * math.sqrt(yearly) * 100
+// 波動變成兩倍，部位就減半，讓每天的賺賠幅度差不多。
+part = swing > 0 ? math.min(target / swing * 100, most) : na
+plot(part, "建議持股比例", color.new(color.orange, 55), style = plot.style_area)
+plot(swing, "目前一年波動", color.blue, 2)
+hline(0, "空手", color.gray)
+hline(100, "全部投入", color.gray)
+var table board = table.new(position.bottom_left, 1, 1)
+if barstate.islast
+    table.cell(board, 0, 0, na(part) ? "資料不足" : "一年波動約 " + str.tostring(swing, "0") + "%，持股約 " + str.tostring(part, "0") + "%", text_color = color.white, bgcolor = #1f3b5c, text_size = size.small)

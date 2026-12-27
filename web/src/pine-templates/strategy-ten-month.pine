@@ -1,0 +1,13 @@
+//@version=6
+strategy("十個月均線策略", overlay = true, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, initial_capital = 1000000, commission_type = strategy.commission.percent, commission_value = 0.2925)
+// 手續費與證交稅合計約 0.585%，買賣各算一半。只做多，不放空。
+// 這是公開多年的長期擇時規則，腳本是本站自己寫的。
+months = input.int(10, "幾個月的均線", minval = 2)
+// 只看上一個已經走完的月份：月中不會變來變去，也沒有用到未來的資料。
+[monthClose, monthAverage] = request.security(syminfo.tickerid, "M", [close[1], ta.sma(close, months)[1]], lookahead = barmerge.lookahead_on)
+if monthClose > monthAverage
+    strategy.entry("買進", strategy.long)
+if monthClose < monthAverage
+    strategy.close("買進", comment = "跌破月均線")
+plot(monthAverage, "月均線", monthClose > monthAverage ? color.red : color.green, 2, plot.style_stepline)
+bgcolor(strategy.position_size > 0 ? color.new(color.red, 92) : na, title = "持有期間")

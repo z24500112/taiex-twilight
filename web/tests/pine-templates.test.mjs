@@ -26,10 +26,12 @@ test('every template has a script, a group and words of its own',()=>{
 
 test('the ones that are the site\'s own design say so',()=>{
   assert.deepEqual(pineTemplates.filter(t=>t.own).map(t=>t.name),[
-    '多空儀表板','本益比河流圖','股價淨值比河流圖','殖利率河流圖','除息與填息統計','和大盤比強弱',
-    '日週月趨勢一覽表','均線扣抵與未來方向','均線糾結後帶量突破','KD 鈍化追蹤',
-    '連漲連跌統計','停損與可買張數試算','從高點回檔幅度','漲跌停統計','近 6 日累積漲跌提醒','大量 K 棒關鍵價',
-    '我的持股損益線','缺口回補統計','布林加 RSI 雙重確認策略','三個條件都成立才買策略','定期定額回測'])
+    '多空儀表板','十八個公開公式一覽','本益比河流圖','股價淨值比河流圖','殖利率河流圖','除息與填息統計','和大盤比強弱',
+    '兩檔股票的價差配對','多檔動量與波動排行表','盈餘成長驚喜',
+    '日週月趨勢一覽表','均線扣抵與未來方向','均線糾結後帶量突破','漲跌速度變化','KD 鈍化追蹤',
+    '連漲連跌統計','和大盤比的短線超漲超跌','停損與可買張數試算','依波動調整持股比例','漲跌偏向（大漲還是大跌多）',
+    '從高點回檔幅度','漲跌停統計','近 6 日累積漲跌提醒','大量 K 棒關鍵價',
+    '我的持股損益線','缺口回補統計','相似歷史日統計','雙動量策略','布林加 RSI 雙重確認策略','三個條件都成立才買策略','定期定額回測'])
 })
 
 let bundle
@@ -72,7 +74,7 @@ function run(text,candles=bars,figures=quarters) {
 
 test('every template runs and draws something',async()=>{
   const wrong=[]
-  assert.equal(pineTemplates.length,75)
+  assert.equal(pineTemplates.length,89)
   const check=async t=>{
     try{
       const model=await run(source(t.id))

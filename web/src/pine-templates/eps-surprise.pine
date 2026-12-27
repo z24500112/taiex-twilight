@@ -1,0 +1,28 @@
+//@version=6
+indicator("盈餘成長驚喜", precision = 2)
+// 想法出自公開著作《151 Trading Strategies》第 3.2 節，腳本是本站自己寫的。
+update = request.financial(syminfo.tickerid, "EARNINGS_PER_SHARE_BASIC", "FQ", barmerge.gaps_on, ignore_invalid_symbol = true)
+var quarters = array.new<float>()
+var days = array.new<int>()
+var changes = array.new<float>()
+var float score = na
+var float change = na
+// 和去年同一季比多賺多少，再除以最近八季常見的變動幅度，不同公司才能互相比較。
+if not na(update)
+    quarters.push(update)
+    days.push(time)
+    count = quarters.size()
+    change := count >= 5 and days.get(count - 1) - days.get(math.max(count - 5, 0)) < 430 * 86400000 ? update - quarters.get(count - 5) : na
+    if not na(change)
+        changes.push(change)
+        if changes.size() > 8
+            changes.shift()
+    usual = changes.size() >= 6 ? changes.stdev() : na
+    score := usual > 0 ? change / usual : na
+plot(score, "驚喜程度", score >= 0 ? color.new(color.red, 40) : color.new(color.green, 40), style = plot.style_columns)
+plot(change, "比去年同季多賺（元）", display = display.data_window)
+hline(1, "明顯成長", color.red)
+hline(0, "和去年一樣", color.gray)
+hline(-1, "明顯衰退", color.green)
+if barstate.islast and na(score)
+    label.new(bar_index, 0, "每股盈餘的季數不夠，還不能計算", style = label.style_label_down, color = color.gray, textcolor = color.white)

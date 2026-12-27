@@ -1,0 +1,15 @@
+//@version=6
+indicator("漲跌偏向（大漲還是大跌多）", precision = 2)
+// 想法出自公開著作《151 Trading Strategies》第 9.5 節，腳本是本站自己寫的。
+length = input.int(240, "看最近幾根", minval = 30)
+move = (close / close[1] - 1) * 100
+// 統計上叫「偏態」：大於 0 表示偶爾出現大漲，小於 0 表示偶爾出現大跌。
+power1 = ta.sma(move, length)
+power2 = ta.sma(move * move, length)
+power3 = ta.sma(move * move * move, length)
+spread = math.sqrt(math.max(power2 - power1 * power1, 0))
+skew = spread > 0 ? (power3 - 3 * power1 * power2 + 2 * power1 * power1 * power1) / math.pow(spread, 3) : na
+plot(skew, "偏向", skew >= 0 ? color.new(color.red, 30) : color.new(color.green, 30), style = plot.style_columns)
+plot(ta.highest(move, length), "這段期間最大漲幅（%）", display = display.data_window)
+plot(ta.lowest(move, length), "這段期間最大跌幅（%）", display = display.data_window)
+hline(0, "平均", color.gray)

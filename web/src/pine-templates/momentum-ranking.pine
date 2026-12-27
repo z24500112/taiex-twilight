@@ -1,0 +1,48 @@
+//@version=6
+indicator("多檔動量與波動排行表", overlay = true)
+// 想法出自公開著作《151 Trading Strategies》第 3.1 節（動量）與第 3.4 節（低波動），腳本是本站自己寫的。
+names = input.text_area("2330,2317,2454,2308,2881,2882,2412,2603,3711,0050", "股票代號（最多 15 檔，用逗號分開；上櫃請寫 TPEX:代號）")
+sortBy = input.string("漲跌除以波動", "依哪一欄排序", options = ["漲跌除以波動", "近一年漲跌", "近一個月漲跌", "波動由小到大"])
+corner = input.string("右上", "表格位置", options = ["右上", "右下", "左上", "左下"])
+// 近一年的漲跌不算最近一個月：剛大漲的股票常常先回檔。
+reading() =>
+    [(close[20] / close[240] - 1) * 100, (close / close[20] - 1) * 100, ta.stdev((close / close[1] - 1) * 100, 120) * math.sqrt(240)]
+clean = str.replace_all(str.replace_all(str.replace_all(names, "，", ","), "\n", ","), " ", "")
+list = str.split(clean, ",")
+codes = array.new<string>()
+years = array.new<float>()
+recents = array.new<float>()
+swings = array.new<float>()
+scores = array.new<float>()
+for name in list
+    if str.length(name) > 0 and codes.size() < 15
+        full = str.contains(name, ":") ? name : "TWSE:" + name
+        [year1, recent, swing] = request.security(full, "D", reading(), ignore_invalid_symbol = true)
+        codes.push(str.contains(name, ":") ? array.get(str.split(name, ":"), 1) : name)
+        years.push(year1)
+        recents.push(recent)
+        swings.push(swing)
+        value = sortBy == "近一年漲跌" ? year1 : sortBy == "近一個月漲跌" ? recent : sortBy == "波動由小到大" ? -swing : year1 / swing
+        scores.push(nz(value, -1e9))
+var table board = table.new(corner == "右上" ? position.top_right : corner == "右下" ? position.bottom_right : corner == "左上" ? position.top_left : position.bottom_left, 5, 16, border_width = 1, border_color = #6b7688)
+cell(int column, int row, string words, color shade) =>
+    table.cell(board, column, row, words, text_color = color.white, bgcolor = shade, text_size = size.small)
+signed(float value) => na(value) ? "－" : (value > 0 ? "+" : "") + str.tostring(value, "0.0") + "%"
+tone(float value) => na(value) ? #55606e : value > 0 ? #b3261e : value < 0 ? #1b7a3d : #2b3445
+if barstate.islast
+    cell(0, 0, "代號", #1f3b5c)
+    cell(1, 0, "近一年", #1f3b5c)
+    cell(2, 0, "近一個月", #1f3b5c)
+    cell(3, 0, "一年波動", #1f3b5c)
+    cell(4, 0, "漲跌÷波動", #1f3b5c)
+    ranks = scores.sort_indices(order.descending)
+    if ranks.size() > 0
+        for i = 0 to ranks.size() - 1
+            at = ranks.get(i)
+            year1 = years.get(at)
+            swing = swings.get(at)
+            cell(0, i + 1, codes.get(at), codes.get(at) == syminfo.ticker ? #8a5a00 : #2b3445)
+            cell(1, i + 1, signed(year1), tone(year1))
+            cell(2, i + 1, signed(recents.get(at)), tone(recents.get(at)))
+            cell(3, i + 1, na(swing) ? "－" : str.tostring(swing, "0") + "%", #2b3445)
+            cell(4, i + 1, na(year1 / swing) ? "－" : str.tostring(year1 / swing, "0.00"), #2b3445)

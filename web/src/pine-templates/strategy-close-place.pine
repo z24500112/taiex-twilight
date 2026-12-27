@@ -1,0 +1,21 @@
+//@version=6
+strategy("收盤位置反轉策略", overlay = true, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, initial_capital = 1000000, commission_type = strategy.commission.percent, commission_value = 0.2925)
+// 手續費與證交稅合計約 0.585%，買賣各算一半。只做多，不放空。
+// 規則出自公開著作《151 Trading Strategies》第 4.4 節，腳本是本站自己寫的；均線與天數限制是本站加的。
+buyPlace = input.float(20.0, "收盤位置低於多少買進（%）", minval = 0, maxval = 100, step = 5)
+sellPlace = input.float(80.0, "收盤位置高於多少賣出（%）", minval = 0, maxval = 100, step = 5)
+limit = input.int(5, "最多持有幾根", minval = 1)
+onlyUp = input.bool(true, "只在股價高於 200 均線時買進")
+average = ta.sma(close, 200)
+// 收在當天最低價是 0%，收在當天最高價是 100%；整天只有一個價位就不判斷。
+place = high > low ? (close - low) / (high - low) * 100 : na
+if place < buyPlace and (not onlyUp or close > average) and strategy.position_size == 0
+    strategy.entry("買進", strategy.long)
+if strategy.position_size > 0
+    held = bar_index - strategy.opentrades.entry_bar_index(strategy.opentrades - 1) + 1
+    if place > sellPlace
+        strategy.close("買進", comment = "收在高點")
+    else if held >= limit
+        strategy.close("買進", comment = "天數到了")
+plot(onlyUp ? average : na, "200 均線", color.gray, 2)
+plot(place, "收盤位置", display = display.data_window)

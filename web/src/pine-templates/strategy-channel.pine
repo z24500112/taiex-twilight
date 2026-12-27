@@ -1,0 +1,18 @@
+//@version=6
+strategy("區間低買高賣策略", overlay = true, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, initial_capital = 1000000, commission_type = strategy.commission.percent, commission_value = 0.2925)
+// 手續費與證交稅合計約 0.585%，買賣各算一半。只做多，不放空。
+// 規則出自公開著作《151 Trading Strategies》第 3.15 節，腳本是本站自己寫的；停損是本站加的。
+length = input.int(20, "看最近幾根", minval = 2)
+stopPercent = input.float(10.0, "停損（%）", minval = 0.5, step = 0.5)
+top = ta.highest(close, length)
+bottom = ta.lowest(close, length)
+// 收盤價是這段時間最低就買，是這段時間最高就賣。
+if close <= bottom and top > bottom and strategy.position_size == 0
+    strategy.entry("買進", strategy.long)
+if close >= top
+    strategy.close("買進", comment = "到區間上緣")
+if strategy.position_size > 0
+    strategy.exit("停損", "買進", stop = strategy.position_avg_price * (1 - stopPercent / 100), comment = "停損")
+upper = plot(top, "最高收盤價", color.red)
+lower = plot(bottom, "最低收盤價", color.green)
+fill(upper, lower, color.new(color.gray, 92))

@@ -1,0 +1,19 @@
+//@version=6
+strategy("三均線順勢策略", overlay = true, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, initial_capital = 1000000, commission_type = strategy.commission.percent, commission_value = 0.2925)
+// 手續費與證交稅合計約 0.585%，買賣各算一半。只做多，不放空。
+// 規則出自公開著作《151 Trading Strategies》第 3.13 節，腳本是本站自己寫的。
+fastLength = input.int(3, "短均線", minval = 1)
+middleLength = input.int(10, "中均線", minval = 2)
+slowLength = input.int(21, "長均線", minval = 3)
+fast = ta.sma(close, fastLength)
+middle = ta.sma(close, middleLength)
+slow = ta.sma(close, slowLength)
+// 三條線由上到下排好才買；短均線一跌回中均線就賣，不等長均線。
+if fast > middle and middle > slow
+    strategy.entry("買進", strategy.long)
+if fast <= middle
+    strategy.close("買進", comment = "短線轉弱")
+plot(fast, "短均線", color.red)
+plot(middle, "中均線", color.orange)
+plot(slow, "長均線", color.gray, 2)
+bgcolor(strategy.position_size > 0 ? color.new(color.red, 92) : na, title = "持有期間")

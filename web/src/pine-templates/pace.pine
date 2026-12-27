@@ -1,0 +1,15 @@
+//@version=6
+indicator("漲跌速度變化", format = format.percent, precision = 2)
+// 想法出自公開論文《101 Formulaic Alphas》第 46、49、51 號公式，腳本是本站自己寫的，改用百分比計算。
+length = input.int(10, "每一段看幾根", minval = 2)
+recent = (close / close[length] - 1) * 100 / length
+earlier = (close[length] / close[length * 2] - 1) * 100 / length
+faster = recent > earlier
+state = na(recent + earlier) ? "資料不足" : recent >= 0 ? (faster ? "上漲加快" : "漲勢減緩") : faster ? "跌勢減緩" : "下跌加快"
+shade = recent >= 0 ? (faster ? color.red : color.orange) : faster ? color.teal : color.green
+plot(recent, "最近每根平均漲跌", color.new(shade, 20), style = plot.style_columns)
+plot(earlier, "前一段每根平均漲跌", color.gray, 2)
+hline(0, "沒有漲跌", color.gray)
+var table board = table.new(position.bottom_left, 1, 1)
+if barstate.islast
+    table.cell(board, 0, 0, "目前：" + state, text_color = color.white, bgcolor = na(recent + earlier) ? #55606e : recent >= 0 ? (faster ? #b3261e : #8a5a00) : faster ? #0f6674 : #1b7a3d, text_size = size.small)

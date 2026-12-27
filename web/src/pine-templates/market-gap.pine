@@ -1,0 +1,16 @@
+//@version=6
+indicator("和大盤比的短線超漲超跌", precision = 2)
+// 想法出自公開著作《151 Trading Strategies》第 3.9 節，腳本是本站自己寫的。
+market = input.symbol("TWSE:TAIEX", "比較對象")
+length = input.int(5, "比較最近幾根的漲跌", minval = 1)
+usualLength = input.int(120, "平常差多少看最近幾根", minval = 20)
+wide = input.float(2.0, "差多少才算超過（倍標準差）", minval = 0.5, step = 0.5)
+index = request.security(market, timeframe.period, close)
+difference = ((close / close[length] - 1) - (index / index[length] - 1)) * 100
+spread = ta.stdev(difference, usualLength)
+score = spread > 0 ? (difference - ta.sma(difference, usualLength)) / spread : na
+plot(score, "和平常比的差距", score >= wide ? color.red : score <= -wide ? color.green : color.new(color.gray, 40), style = plot.style_columns)
+plot(difference, "比大盤多漲（%）", display = display.data_window)
+hline(wide, "短線超漲", color.red)
+hline(0, "和平常一樣", color.gray)
+hline(-wide, "短線超跌", color.green)

@@ -1,0 +1,23 @@
+//@version=6
+strategy("雙動量策略", overlay = true, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, initial_capital = 1000000, commission_type = strategy.commission.percent, commission_value = 0.2925)
+// 手續費與證交稅合計約 0.585%，買賣各算一半。只做多，不放空。
+// 想法出自公開著作《151 Trading Strategies》第 4.1.2 節，腳本是本站自己寫的，改成一檔股票和大盤比。
+market = input.symbol("TWSE:TAIEX", "大盤")
+length = input.int(120, "比較最近幾根的漲跌", minval = 5)
+trendLength = input.int(200, "大盤的長期均線", minval = 5)
+index = request.security(market, timeframe.period, close)
+indexAverage = ta.sma(index, trendLength)
+stockMove = (close / close[length] - 1) * 100
+indexMove = (index / index[length] - 1) * 100
+// 一、大盤在長期均線之上；二、這檔股票自己有漲；三、漲得比大盤多。
+calm = index > indexAverage
+ready = calm and stockMove > 0 and stockMove > indexMove
+// 每個月第一根才檢查一次，隔天開盤買賣，所以交易次數很少。
+if timeframe.change("M")
+    if ready
+        strategy.entry("買進", strategy.long)
+    else
+        strategy.close("買進", comment = calm ? "輸給大盤" : "大盤轉弱")
+bgcolor(strategy.position_size > 0 ? color.new(color.red, 90) : not calm ? color.new(color.gray, 88) : na, title = "持有期間（紅）與大盤轉弱（灰）")
+plot(stockMove, "這檔股票的漲跌（%）", display = display.data_window)
+plot(indexMove, "大盤的漲跌（%）", display = display.data_window)

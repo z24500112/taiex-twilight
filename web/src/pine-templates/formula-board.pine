@@ -1,0 +1,115 @@
+//@version=6
+indicator("十八個公開公式一覽", overlay = true)
+// 公式出自公開論文《101 Formulaic Alphas》（Kakushadze，2015）中只看一檔股票就能算的 18 個，公式屬於 WorldQuant，腳本是本站自己寫的。
+// 論文用成交均價，日線沒有，改用（最高＋最低＋收盤）÷3；第 84 號改用漲跌百分比，不受股價高低影響。
+length = input.int(120, "和自己過去幾根比", minval = 30, maxval = 240)
+corner = input.string("右上", "表格位置", options = ["右上", "右下", "左上", "左下"])
+move = close - close[1]
+usual = ta.sma(volume, 20)
+// 在最近幾根裡排第幾，最大是 1。
+place(float value, int bars) => (ta.percentrank(value, bars - 1) / 100 * (bars - 1) + 1) / bars
+slow = (close[20] - close[10]) / 10 - (close[10] - close) / 10
+wave = ta.stdev(close, 8)
+average8 = ta.sma(close, 8)
+average2 = ta.sma(close, 2)
+week = close - close[7]
+weekPlace = place(math.abs(week), 60)
+hundred = ta.sma(close, 100)
+hundredLow = ta.lowest(close, 100)
+crowdLink = ta.highest(ta.correlation(place(volume, 5), place(high, 5), 5), 3)
+volumePlace = place(volume, 32)
+rangePlace = place(close + high - low, 16)
+movePlace = place(close / close[1] - 1, 32)
+busyPlace = place(volume / usual, 20)
+dropPlace = place(-week, 8)
+openLink = ta.correlation(open, volume, 10)
+low5 = ta.lowest(move, 5)
+high5 = ta.highest(move, 5)
+high20 = ta.sma(high, 20)
+inside = close > low ? ((close - low) - (high - close)) / (close - low) : na
+topPlace = place(hlc3 - ta.highest(hlc3, 15), 21)
+f6 = -openLink
+f7 = usual < volume ? -weekPlace * math.sign(week) : -1
+f9 = low5 > 0 or high5 < 0 ? move : -move
+f12 = -math.sign(volume - volume[1]) * move
+f21 = average8 + wave < average2 ? -1 : average2 < average8 - wave ? 1 : volume >= usual ? 1 : -1
+f23 = high20 < high ? high[2] - high : 0
+f24 = (hundred - hundred[100]) / close[100] <= 0.05 ? hundredLow - close : close[3] - close
+f26 = -crowdLink
+f35 = volumePlace * (1 - rangePlace) * (1 - movePlace)
+f41 = math.sqrt(high * low) - hlc3
+f43 = busyPlace * dropPlace
+f46 = slow > 0.25 ? -1 : slow < 0 ? 1 : -move
+f49 = slow < -0.1 ? 1 : -move
+f51 = slow < -0.05 ? 1 : -move
+f53 = inside[9] - inside
+f54 = high > low ? (low - close) * math.pow(open / close, 5) / (high - low) : na
+f84 = math.pow(topPlace, (close / close[5] - 1) * 100)
+f101 = (close - open) / (high - low + 0.001)
+// 每個公式的單位都不同，所以換成 0 到 100：今天的分數，比自己過去多少天高。一樣高的算一半。
+rate(float value) => (ta.percentrank(value, length) + 100 - ta.percentrank(-value, length)) / 2
+r6 = rate(f6)
+r7 = rate(f7)
+r9 = rate(f9)
+r12 = rate(f12)
+r21 = rate(f21)
+r23 = rate(f23)
+r24 = rate(f24)
+r26 = rate(f26)
+r35 = rate(f35)
+r41 = rate(f41)
+r43 = rate(f43)
+r46 = rate(f46)
+r49 = rate(f49)
+r51 = rate(f51)
+r53 = rate(f53)
+r54 = rate(f54)
+r84 = rate(f84)
+r101 = rate(f101)
+all = array.from(r6, r7, r9, r12, r21, r23, r24, r26, r35, r41, r43, r46, r49, r51, r53, r54, r84, r101)
+total = all.avg()
+plot(total, "平均分數", display = display.data_window)
+// 檢查平均分數有沒有用：分數高和分數低的日子，隔天平均各漲跌多少。
+var float highSum = 0
+var float lowSum = 0
+var int highDays = 0
+var int lowDays = 0
+next = (close / close[1] - 1) * 100
+if total[1] >= 55 and not na(next)
+    highSum += next
+    highDays += 1
+if total[1] <= 45 and not na(next)
+    lowSum += next
+    lowDays += 1
+var table board = table.new(corner == "右上" ? position.top_right : corner == "右下" ? position.bottom_right : corner == "左上" ? position.top_left : position.bottom_left, 4, 12, border_width = 1, border_color = #6b7688)
+show(int column, int row, string words, float value) =>
+    table.cell(board, column, row, words, text_color = color.white, bgcolor = #1f3b5c, text_size = size.small, text_halign = text.align_left)
+    table.cell(board, column + 1, row, na(value) ? "－" : str.tostring(value, "0"), text_color = color.white, bgcolor = na(value) ? #55606e : value >= 80 ? #b3261e : value <= 20 ? #1b7a3d : #2b3445, text_size = size.small)
+test(int row, string name, float sum, int days) =>
+    table.cell(board, 0, row, name, text_color = color.white, bgcolor = #1f3b5c, text_size = size.small, text_halign = text.align_left)
+    table.cell(board, 1, row, days > 0 ? (sum > 0 ? "+" : "") + str.tostring(sum / days, "0.00") + "%（" + str.tostring(days) + " 天）" : "－", text_color = color.white, bgcolor = #2b3445, text_size = size.small)
+    table.merge_cells(board, 1, row, 3, row)
+if barstate.islast
+    show(0, 0, "6 價量反向", r6)
+    show(2, 0, "7 放量反轉", r7)
+    show(0, 1, "9 連漲連跌順勢", r9)
+    show(2, 1, "12 量增反轉", r12)
+    show(0, 2, "21 離開區間反轉", r21)
+    show(2, 2, "23 創高反轉", r23)
+    show(0, 3, "24 長期低點距離", r24)
+    show(2, 3, "26 量價同步避開", r26)
+    show(0, 4, "35 量大價低", r35)
+    show(2, 4, "41 收盤偏低", r41)
+    show(0, 5, "43 量大又跌", r43)
+    show(2, 5, "46 急漲避開", r46)
+    show(0, 6, "49 漲勢減緩", r49)
+    show(2, 6, "51 漲勢略緩", r51)
+    show(0, 7, "53 收盤轉弱", r53)
+    show(2, 7, "54 收在低點", r54)
+    show(0, 8, "84 離高點遠近", r84)
+    show(2, 8, "101 收紅力道", r101)
+    table.cell(board, 0, 9, "平均分數", text_color = color.white, bgcolor = #1f3b5c, text_size = size.small, text_halign = text.align_left)
+    table.cell(board, 1, 9, na(total) ? "資料不足" : str.tostring(total, "0") + "／100", text_color = color.white, bgcolor = na(total) ? #55606e : total >= 55 ? #b3261e : total <= 45 ? #1b7a3d : #2b3445, text_size = size.small)
+    table.merge_cells(board, 1, 9, 3, 9)
+    test(10, "平均 55 以上，隔天", highSum, highDays)
+    test(11, "平均 45 以下，隔天", lowSum, lowDays)
