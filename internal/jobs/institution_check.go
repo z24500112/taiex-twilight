@@ -49,6 +49,9 @@ type institutionCheckResult struct {
 	// Empty stocks had no row and are sure to have had no institutional
 	// trading: a row of zeros was written for them.
 	Empty int
+	// Moved stocks are in neither report, yet the foreign holding of them
+	// changed that day or is not known: they keep no row.
+	Moved int
 	// Doubt is why nothing was said of the day's stocks without a row.
 	Doubt string
 	// Unverified rows have trading and are in neither report, of a stock
@@ -72,12 +75,11 @@ var institutionReports = func(ctx context.Context, o *provider.Official, day tim
 // scheduleInstitutionCheck queues the check of the whole history once, and
 // after each finished post-close the check of its last ten days, which also
 // takes in the provider's late corrections. The newest day alone is checked
-// before that, as soon as the provider's rows of it are in: the screenings of
-// the evening then tell a stock the institutions left alone from one whose
-// figures are missing (user, 2026-12-27).
+// before that, as soon as its foreign holdings are in (21:14): only they make
+// sure of the stocks the institutions left alone (institutionBlanks).
 func (w *Worker) scheduleInstitutionCheck(ctx context.Context) error {
 	var fresh string
-	err := w.S.DB.QueryRow(ctx, `SELECT r.target_date::text FROM dataset_schedule_runs r WHERE r.dataset='TaiwanStockInstitutionalInvestorsBuySell'
+	err := w.S.DB.QueryRow(ctx, `SELECT r.target_date::text FROM dataset_schedule_runs r WHERE r.dataset='TaiwanStockShareholding'
  AND r.state IN ('completed','completed_with_errors') AND r.target_date>=CURRENT_DATE-3 AND EXISTS(SELECT 1 FROM institutional n WHERE n.date=r.target_date)
  AND EXISTS(SELECT 1 FROM jobs WHERE kind='official' AND params->>'purpose'=$1)
  AND NOT EXISTS(SELECT 1 FROM jobs WHERE kind='official' AND params->>'purpose'=$1 AND (params->>'end')::date>=r.target_date)
@@ -172,6 +174,9 @@ func (r institutionCheckResult) message(twseOK, tpexOK bool) string {
 	msg := fmt.Sprintf("已依官方日報核對：修正 %d 筆、歸零 %d 筆、補上 %d 筆、補齊自營商 %d 筆", r.Fixed, r.Zeroed, r.Added, r.Filled)
 	if r.Empty > 0 {
 		msg += fmt.Sprintf("；當天沒有法人買賣的 %d 檔記為 0", r.Empty)
+	}
+	if r.Moved > 0 {
+		msg += fmt.Sprintf("；日報沒列、但外資持股有變動或還沒公布的 %d 檔維持空白", r.Moved)
 	}
 	if r.Doubt != "" {
 		msg += "；沒有資料的股票先不記為 0：" + r.Doubt
@@ -328,7 +333,7 @@ func (w *Worker) reconcileInstitutions(ctx context.Context, date string, twse ma
 			if day, err = institutionBlanks(ctx, tx, date, twse, tpex); err != nil {
 				return err
 			}
-			blanks, result.Doubt = day.Blanks, day.Doubt
+			blanks, result.Moved, result.Doubt = day.Blanks, day.Moved, day.Doubt
 		}
 		var symbols, sources []string
 		var cols [6][]int64
@@ -426,6 +431,9 @@ type institutionDay struct {
 	// but not known to have been on an exchange that day.
 	Blanks  []string `json:"blanks"`
 	Unknown int      `json:"unknown"`
+	// Moved are in neither report and were listed, but the foreign holding of
+	// them is not known to be the same as the day before.
+	Moved int `json:"moved"`
 	// Doubt is why the day says nothing of them; Blanks is empty then.
 	Doubt string `json:"doubt,omitempty"`
 }
@@ -437,15 +445,21 @@ type institutionDay struct {
 // in neither report. The reports have to be whole for that: each lists at
 // least half of its market's stocks that traded, nothing listed that the site
 // has trading of is missing from them, and the site had its own source's rows
-// of nine in ten of what they list to tell so.
+// of nine in ten of what they list to tell so. The foreign holding of the
+// stock has to be the same as the trading day before as well: it changed on
+// 2,639 of the 189,989 days of 2021-08 to 2026-12 that pass the rest
+// (2025-04-07: 72 stocks, all sold in whole lots), and what moved it, foreign
+// persons who are no institution or a transfer, cannot be told.
 func institutionBlanks(ctx context.Context, q interface {
 	Query(context.Context, string, ...any) (pgx.Rows, error)
 }, date string, twse, tpex map[string]provider.InstitutionFlow) (institutionDay, error) {
 	day := institutionDay{Date: date, TWSE: len(twse), TPEx: len(tpex), Blanks: []string{}}
 	rows, err := q.Query(ctx, `SELECT p.symbol,p.market,p.volume>0,n.symbol IS NOT NULL,
  COALESCE(n.foreign_buy,0)+COALESCE(n.foreign_sell,0)+COALESCE(n.trust_buy,0)+COALESCE(n.trust_sell,0)+COALESCE(n.dealer_buy,0)+COALESCE(n.dealer_sell,0)>0,
- l.since IS NOT NULL AND NOT EXISTS(SELECT 1 FROM instrument_events d WHERE d.symbol=p.symbol AND d.kind='delisting' AND d.start_date>l.since AND d.start_date<=p.date)
- FROM prices p JOIN instruments i ON i.symbol=p.symbol AND i.kind IN ('stock','etf') LEFT JOIN institutional n ON n.symbol=p.symbol AND n.date=p.date
+ l.since IS NOT NULL AND NOT EXISTS(SELECT 1 FROM instrument_events d WHERE d.symbol=p.symbol AND d.kind='delisting' AND d.start_date>l.since AND d.start_date<=p.date),
+ n.symbol IS NULL AND COALESCE((SELECT r.payload->0->>'ForeignInvestmentShares' FROM raw_data r WHERE r.source='finmind' AND r.dataset='shares' AND r.symbol=p.symbol AND r.date=p.date)
+  =(SELECT r.payload->0->>'ForeignInvestmentShares' FROM raw_data r WHERE r.source='finmind' AND r.dataset='shares' AND r.symbol=p.symbol AND r.date=b.date),false)
+ FROM (SELECT max(date) date FROM prices WHERE date<$1::date AND market IN ('twse','tpex')) b CROSS JOIN prices p JOIN instruments i ON i.symbol=p.symbol AND i.kind IN ('stock','etf') LEFT JOIN institutional n ON n.symbol=p.symbol AND n.date=p.date
  CROSS JOIN LATERAL(SELECT max(e.start_date) since FROM instrument_events e WHERE e.symbol=p.symbol AND e.kind='listing' AND e.source=ANY($2::text[]) AND e.start_date<=p.date) l
  WHERE p.date=$1::date AND p.market IN ('twse','tpex') ORDER BY p.symbol`, date, institutionListingSources)
 	if err != nil {
@@ -454,8 +468,8 @@ func institutionBlanks(ctx context.Context, q interface {
 	traded, reported := map[string]int{}, map[string]int{}
 	listed, stored, disagree := 0, 0, 0
 	var symbol, market string
-	var moved, has, trading, known bool
-	if _, err = pgx.ForEachRow(rows, []any{&symbol, &market, &moved, &has, &trading, &known}, func() error {
+	var moved, has, trading, known, still bool
+	if _, err = pgx.ForEachRow(rows, []any{&symbol, &market, &moved, &has, &trading, &known, &still}, func() error {
 		_, a := twse[symbol]
 		_, b := tpex[symbol]
 		if moved {
@@ -471,6 +485,8 @@ func institutionBlanks(ctx context.Context, q interface {
 		case trading && known:
 			disagree++
 		case has:
+		case known && !still:
+			day.Moved++
 		case known:
 			day.Blanks = append(day.Blanks, symbol)
 		default:

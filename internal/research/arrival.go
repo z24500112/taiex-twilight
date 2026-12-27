@@ -148,13 +148,6 @@ func SourceArrival(ctx context.Context, s *store.Store, id, day string, releases
 	if out.Done && strings.HasPrefix(id, "flow") {
 		out.Done, err = industryflow.Settled(ctx, s, day)
 	}
-	if out.Done && id == "institution" {
-		// The day is compared with the exchanges' reports right after its rows
-		// are in, and the stocks without any get their zeros then: wait for it,
-		// though not for long.
-		err = s.DB.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM coverage WHERE symbol='' AND dataset='institutions' AND source='official_check' AND start_date=$1::date AND end_date=$1::date)
- OR NOT EXISTS(SELECT 1 FROM dataset_schedule_runs WHERE dataset='TaiwanStockInstitutionalInvestorsBuySell' AND target_date=$1::date AND finished_at>now()-interval '15 minutes')`, day).Scan(&out.Done)
-	}
 	return out, err
 }
 

@@ -55,7 +55,9 @@ func flowSource(id, name string, part int, release string) readinessSource {
 
 var readinessSources = []readinessSource{
 	{ID: "price", Name: "日行情", count: `SELECT count(*) FROM prices p WHERE p.date=d.date`, release: "stock/TaiwanStockPrice", share: readinessShare},
-	{ID: "institution", Name: "三大法人買賣超", count: `SELECT count(*) FROM institutional p WHERE p.date=d.date`, release: "stock/TaiwanStockInstitutionalInvestorsBuySell", share: readinessShare},
+	// The zeros of the stocks they left alone come later in the evening, with
+	// the foreign holdings: the day has its figures without them.
+	{ID: "institution", Name: "三大法人買賣超", count: `SELECT count(*) FROM institutional p WHERE p.date=d.date AND p.source<>'official_check'`, release: "stock/TaiwanStockInstitutionalInvestorsBuySell", share: readinessShare},
 	{ID: "rank", Name: "外投本比與排名", count: `SELECT count(*) FROM foreign_trust_ranks p WHERE p.date=d.date`, release: "stock/TaiwanStockInstitutionalInvestorsBuySell", share: readinessShare},
 	flowSource("flow", "產業資金流向", 3, "stock/TaiwanStockPrice"),
 	flowSource("flow_institution", "產業資金流向的法人買賣超", 5, "stock/TaiwanStockInstitutionalInvestorsBuySell"),

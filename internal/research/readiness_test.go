@@ -47,10 +47,14 @@ func TestCheckReadiness(t *testing.T) {
 	}
 	// Forty stocks from Monday 12-07 to Tuesday 12-22; on the 22nd the day's
 	// prices and institutions are in, 主力 for ten stocks and margin for none.
+	// Six more had no institutional trading on the days before; whether they
+	// had any on the 22nd is told later in the evening.
 	exec(`INSERT INTO instruments(symbol,name,market,kind) SELECT (9000+n)::text,'示範'||n,'twse','stock' FROM generate_series(1,40) n;
 	INSERT INTO calendar(market,date,is_open,source) SELECT 'all',d,true,'test' FROM generate_series('2026-12-07'::date,'2026-12-22','1 day') d WHERE extract(isodow FROM d)<6;
 	INSERT INTO prices(symbol,date,open,high,low,close,volume,amount,change,market,source,revision) SELECT i.symbol,c.date,50,51,49,50,1000,50000,0,'twse','test',1 FROM instruments i,calendar c WHERE i.symbol BETWEEN '9001' AND '9040';
 	INSERT INTO institutional(symbol,date,foreign_buy,foreign_sell,trust_buy,trust_sell,source,revision) SELECT symbol,date,1,0,1,0,'test',1 FROM prices;
+	INSERT INTO instruments(symbol,name,market,kind) SELECT (9040+n)::text,'示範'||(40+n),'twse','stock' FROM generate_series(1,6) n;
+	INSERT INTO institutional(symbol,date,foreign_buy,foreign_sell,trust_buy,trust_sell,source,revision) SELECT i.symbol,c.date,0,0,0,0,'official_check',1 FROM instruments i,calendar c WHERE i.symbol>'9040' AND i.symbol<'9047' AND c.date<'2026-12-22';
 	INSERT INTO broker_daily(symbol,date,top_buy,top_sell,top_k,source,revision) SELECT symbol,date,1,0,15,'test',1 FROM prices WHERE date<'2026-12-22' OR symbol<='9010';
 	INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) SELECT 'TaiwanStockMarginPurchaseShortSale',symbol,date,'r','{}',1 FROM prices WHERE date<'2026-12-22';
 	INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) SELECT DISTINCT 'TaiwanStockHoldingSharesPer',symbol,'2026-12-18'::date,'r','{}'::jsonb,1 FROM prices;
