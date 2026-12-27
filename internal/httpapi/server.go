@@ -60,6 +60,8 @@ type Server struct {
 	// NotifyMessenger sends to Telegram and Discord; a default one when nil
 	// (tests point it at stand-in services).
 	NotifyMessenger *notify.Messenger
+	// webRead is the page's version as last read (web_version.go).
+	webRead webVersionRead
 	// AIDocuments reads the descriptions of AI software (ai_auth.go).
 	AIDocuments *aiauth.Documents
 	aiTidied    time.Time
@@ -397,6 +399,9 @@ func (s *Server) Handler() http.Handler {
 		}
 		if strings.HasPrefix(r.URL.Path, "/api/") {
 			w.Header().Set("Cache-Control", "no-store")
+			if v := s.webVersion(); v != "" {
+				w.Header().Set(webVersionHeader, v)
+			}
 			if r.Method != "GET" && r.Method != "HEAD" {
 				origin := r.Header.Get("Origin")
 				if origin != "" && origin != s.origin(r) {

@@ -1,4 +1,5 @@
 import { publicText } from './display'
+import { outdated, sawVersion } from './app-version'
 export type Row = Record<string, any>
 let csrf = ''
 export const setCSRF = (value: string) => { csrf = value }
@@ -6,7 +7,10 @@ export async function api<T = any>(path: string, options: RequestInit = {}): Pro
   const headers = new Headers(options.headers)
   if (options.body && !(options.body instanceof FormData)) headers.set('Content-Type', 'application/json')
   if (options.method && options.method !== 'GET' && !headers.has('X-CSRF-Token')) headers.set('X-CSRF-Token', csrf)
+  // An old page changes nothing more: it is about to be loaded again (UpdateGate).
+  if (options.method && options.method !== 'GET' && outdated()) throw new Error('暮盤已更新，請先重新整理頁面')
   const res = await fetch('/api/v1' + path, { ...options, headers, credentials: 'same-origin' })
+  sawVersion(res.headers.get('X-Web-Version'))
   const data = await res.json().catch(() => ({ error: '服務回應格式異常' }))
   if (!res.ok) {
     if (res.status === 401 && !path.startsWith('/auth/')) window.dispatchEvent(new Event('session-expired'))

@@ -59,3 +59,13 @@ docker compose exec -T api /app/twstock otp-rescue "管理者帳號" "已確認�
 詳見更新後的 `sponsor.openapi.json`。測試只使用獨立 schema 與測試帳戶，不代替正式帳戶的人工綁定。
 
 新註冊會員須先完成 [Email 驗證](email-verification.md)；未驗證時 `/auth/login` 回傳 `email_verification_required`，使用獨立的受限信箱挑戰，不能進入 OTP 或工作台。
+
+## 新版本提示
+
+使用者 2026-12-28 要求：網頁更新後要像 Netflix 一樣請使用者重新整理，不重新整理就不能操作。
+
+- 伺服器在每個介面回應附上 `X-Web-Version`：目前首頁開始載入的檔案名稱（`internal/httpapi/web_version.go`，首頁檔案改變時重讀）。檔名依內容命名，所以只有網頁真的改變才會不同；只更新伺服器不會跳出提示。
+- 網頁的 `api()` 每次收到回應就和自己載入的檔案比對（`web/src/app-version.ts`）。頁面平常就會定時更新資料，不必另外查詢，通常一分鐘內就會發現。
+- 不同時 `UpdateGate` 用整頁的對話框擋住操作，只能按「重新整理」；Esc、點外面、鍵盤都不能略過，也不再送出任何修改。退回舊版時提示會自己消失。
+- 更新後舊頁面要載入的檔案可能已經不在，`UpdateGate` 有自己的根節點，舊頁面壞掉時也看得到。
+- 測試：`internal/httpapi/web_version_test.go`、`web/tests/app-version.test.mjs`、`web/tests/browser/update-gate.cjs`（可帶建置資料夾，實際換掉首頁檔案）。
