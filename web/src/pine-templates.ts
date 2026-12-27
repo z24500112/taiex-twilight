@@ -8,6 +8,8 @@ export type PineTemplate={
   /** overlay: over the candles; pane: a pane of its own; strategy: a backtest. */
   place:'overlay'|'pane'|'strategy'
   starter?:boolean
+  /** 本站獨有: the site's own design, of which TradingView has none built in. */
+  own?:boolean
   /** What it is, and how it is usually read. */
   what:string; how:string
 }
@@ -19,16 +21,16 @@ export const pineTemplateGroups:{id:PineTemplateGroup;label:string}[]=[
 export const pineTemplatePlaces={overlay:'疊在 K 線上',pane:'另開一格',strategy:'附回測結果'} as const
 
 export const pineTemplates:PineTemplate[]=[
-  {id:'dashboard',name:'多空儀表板',group:'overview',place:'overlay',starter:true,
+  {id:'dashboard',name:'多空儀表板',group:'overview',place:'overlay',own:true,starter:true,
     what:'把均線、月線、季線、KD、RSI、MACD、成交量七項的結果，整理成圖表角落的一張小表。',
     how:'每一項直接寫偏多、偏空或中性，最下面是加總，範圍從 -7 到 7。分數高代表多數指標偏多，但指標都是看過去的價格，不能保證接下來會漲。'},
-  {id:'pe-river',name:'本益比河流圖',group:'overview',place:'overlay',starter:true,
+  {id:'pe-river',name:'本益比河流圖',group:'overview',place:'overlay',own:true,starter:true,
     what:'用近四季每股盈餘，乘上這檔股票過去約四年的本益比區間，畫成由便宜到昂貴的五條線。',
     how:'股價靠近綠線，代表和自己過去比算便宜；靠近紅線算貴。虧損的公司不適用。景氣循環股在獲利最好時本益比反而低，要特別小心。請看日線。'},
   {id:'eps',name:'每股盈餘',group:'overview',place:'pane',
     what:'把每一季的每股盈餘畫成柱狀圖，橘線是近四季的合計。',
     how:'橘線一路往上代表獲利成長。季報公布後才會更新。'},
-  {id:'relative-strength',name:'和大盤比強弱',group:'overview',place:'pane',starter:true,
+  {id:'relative-strength',name:'和大盤比強弱',group:'overview',place:'pane',own:true,starter:true,
     what:'比較最近 60 根，這檔股票的漲跌幅比加權指數多還是少。',
     how:'紅柱代表表現比大盤好，綠柱代表比大盤差。大盤下跌時還能維持紅柱，通常是比較強的股票。'},
   {id:'seasonality',name:'各月份漲跌統計',group:'overview',place:'overlay',
@@ -181,7 +183,7 @@ export const pineTemplates:PineTemplate[]=[
   {id:'strategy-supertrend',name:'超級趨勢策略',group:'strategy',place:'strategy',
     what:'超級趨勢轉多時買進，轉空時賣出。',
     how:'可以和「超級趨勢」範本一起看。調整倍數，會明顯改變交易次數。'},
-  {id:'strategy-bb-rsi',name:'布林加 RSI 雙重確認策略',group:'strategy',place:'strategy',
+  {id:'strategy-bb-rsi',name:'布林加 RSI 雙重確認策略',group:'strategy',place:'strategy',own:true,
     what:'股價先碰到布林下軌，RSI 再由低檔回升，兩個條件都成立才買進；突破上軌賣出，另設 8% 停損。',
     how:'兩個條件一起看，交易次數比較少，也比較不會在下跌途中太早買進。'},
 ]

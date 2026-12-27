@@ -118,7 +118,8 @@
 .pine-library-dialog h2 span { color:var(--muted); font-size:13px; font-weight:400; }
 .pine-library-tools { display:flex; gap:10px; padding:12px 20px; }
 .pine-library-tools input { flex:1; min-width:0; }
-.pine-library-list { min-height:0; margin:0; padding:0 20px 16px; border:0; overflow:auto; }
+.pine-library-scroll { min-height:0; overflow:auto; overscroll-behavior:contain; scrollbar-width:auto; scrollbar-color:#64809f #0b121c; }
+.pine-library-list { min-width:0; margin:0; padding:0 20px 16px; border:0; }
 .pine-library-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 .pine-library-list ul { display:grid; gap:8px; margin:0; padding:0; list-style:none; }
 .pine-library-list li { display:flex; align-items:center; gap:12px; padding:10px 12px; border:1px solid #2a3a4c; border-radius:8px; background:#0e1621; }
@@ -149,6 +150,7 @@
 .pine-template-head { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; }
 .pine-template-head b { font-size:15px; }
 .pine-template-head small { color:#8fa5bd; font-size:12px; }
+.badge.pine-template-own { border:1px solid currentColor; background:var(--tint-42-a23); color:var(--gold-81b); font-weight:600; }
 .pine-template-list p { margin:6px 0 0; color:inherit; font-size:13px; line-height:1.7; }
 .pine-template-list strong { font-weight:600; }
 .pine-template-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
@@ -191,6 +193,7 @@
 :root[data-theme="light"] .pine-library-dialog { border-color:var(--line); background:#fff; color:#1c1f24; box-shadow:0 24px 90px rgba(20,30,45,.25); }
 :root[data-theme="light"] .pine-library-dialog::backdrop { background:rgba(20,30,45,.35); }
 :root[data-theme="light"] .pine-library-dialog header, :root[data-theme="light"] .pine-library-status { border-color:var(--line); }
+:root[data-theme="light"] .pine-library-scroll { scrollbar-color:#7d8b9c #e8edf3; }
 :root[data-theme="light"] .pine-library-list li { border-color:var(--line); background:#f7f9fc; }
 :root[data-theme="light"] .pine-library-list li:hover { border-color:#b9c4d2; }
 :root[data-theme="light"] .pine-library-list li[aria-current] { border-color:var(--accent); background:#fbf7ee; }

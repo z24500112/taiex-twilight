@@ -15,10 +15,10 @@ export function PineTemplates({ query, busy, ready, onApply, onCopy }: {
   const [group, setGroup] = useState<PineTemplateGroup | ''>('')
   const [viewing, setViewing] = useState('')
   const words = query.trim().toLowerCase()
-  const found = useMemo(() => pineTemplates.filter(t => !words || (t.name + ' ' + t.what + ' ' + t.how).toLowerCase().includes(words)), [words])
+  const found = useMemo(() => pineTemplates.filter(t => !words || (t.name + (t.own ? ' 本站獨有 ' : ' ') + t.what + ' ' + t.how).toLowerCase().includes(words)), [words])
   const shown = found.filter(t => !group || t.group === group).sort((a, b) => Number(!!b.starter) - Number(!!a.starter))
   return <fieldset className="pine-library-list" aria-label="指標範本" disabled={busy}>
-    <p className="pine-library-note">不用會寫程式，選一個按「套用到圖表」就會畫在 K 線圖上，可以同時套用好幾個。期數等設定之後都能在圖表下方的「調整參數」修改。</p>
+    <p className="pine-library-note">不用會寫程式，選一個按「套用到圖表」就會畫在 K 線圖上，可以同時套用好幾個。期數等設定之後都能在圖表下方的「調整參數」修改。標「本站獨有」的是本站自己設計、TradingView 沒有內建的範本。</p>
     <div className="pine-template-groups" role="group" aria-label="範本分類">
       {[{ id: '' as const, label: '全部' }, ...pineTemplateGroups].map(g => <button key={g.id} type="button" aria-pressed={group === g.id}
         className={group === g.id ? 'active' : ''} onClick={() => setGroup(g.id)}>{g.label}<small>{g.id ? found.filter(t => t.group === g.id).length : found.length}</small></button>)}
@@ -27,7 +27,7 @@ export function PineTemplates({ query, busy, ready, onApply, onCopy }: {
     {shown.length > 0 && <ul className="pine-template-list">{shown.map(t => {
       const source = pineTemplateSource(t.id)
       return <li key={t.id} data-template={t.id}>
-        <div className="pine-template-head"><b>{t.name}</b>{t.starter && <span className="badge completed">新手推薦</span>}<small>{pineTemplatePlaces[t.place]}</small></div>
+        <div className="pine-template-head"><b>{t.name}</b>{t.own && <span className="badge pine-template-own">本站獨有</span>}{t.starter && <span className="badge completed">新手推薦</span>}<small>{pineTemplatePlaces[t.place]}</small></div>
         <p>{t.what}</p>
         <p><strong>怎麼看：</strong>{t.how}</p>
         <div className="pine-template-actions">

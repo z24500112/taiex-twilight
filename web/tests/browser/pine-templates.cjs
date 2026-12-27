@@ -16,7 +16,7 @@ const text = readFileSync(path.join(__dirname, 'strategy-modules-layout.cjs'), '
 const faults = eval(text.slice(text.indexOf('const faults = ') + 15, text.indexOf('\n;(async')).trim())
 
 ;(async () => {
-  const browser = await chromium.launch({headless: true, executablePath: process.env.CHART_QA_CHROME || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'})
+  const browser = await chromium.launch({headless: true, ignoreDefaultArgs: ['--hide-scrollbars'], executablePath: process.env.CHART_QA_CHROME || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'})
   const page = await (await browser.newContext({viewport: {width: 1440, height: 900}, reducedMotion: 'reduce'})).newPage(), wrong = []
   page.on('pageerror', e => wrong.push('an error: ' + e.message))
   const shot = async (name, target = page) => { if (out) { fs.mkdirSync(out, {recursive: true}); await target.screenshot({path: path.join(out, name + '.png')}) } }
@@ -41,12 +41,35 @@ const faults = eval(text.slice(text.indexOf('const faults = ') + 15, text.indexO
       await shot('templates-' + width)
     }
     await page.setViewportSize({width: 1440, height: 900})
+    // With the wheel down to the last one, in each of the three lists (user, 2026-12-27:
+    // 「指標範本燈箱 沒有卷軸 不能往下拉」); the two others have too few to scroll here.
+    for (const tab of ['指標範本', '我的腳本', '他人分享']) {
+      await dialog.getByRole('tab', exact(tab)).click(); await page.waitForTimeout(400)
+      await dialog.locator('.pine-library-list').evaluate(list => {
+        for (let i = 0; i < 40; i++) { const p = document.createElement('p'); p.className = 'pine-library-empty'; p.textContent = '第 ' + i + ' 行'; list.append(p) }
+      })
+      const box = await dialog.locator('.pine-library-scroll').boundingBox()
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+      for (let i = 0; i < 40; i++) await page.mouse.wheel(0, 900)
+      await page.waitForTimeout(300)
+      const last = await dialog.locator('.pine-library-list > :last-child').boundingBox()
+      if (!(last.y >= box.y && last.y + last.height <= box.y + box.height + 1)) wrong.push(tab + ': the wheel does not reach the end')
+      const bar = await dialog.locator('.pine-library-scroll').evaluate(e => e.offsetWidth - e.clientWidth)
+      if (!bar) wrong.push(tab + ': no scroll bar')
+      await shot('list-end-' + tab)
+      await dialog.locator('.pine-library-list').evaluate(list => { for (let i = 0; i < 40; i++) list.lastElementChild.remove() })
+    }
+    await dialog.getByRole('tab', exact('指標範本')).click()
     // A group, and a word in it.
     await dialog.getByRole('group', exact('範本分類')).getByRole('button', {name: /^策略回測/}).click()
     assert.equal(await items.count(), 6)
     await dialog.getByRole('group', exact('範本分類')).getByRole('button', {name: /^全部/}).click()
     await dialog.getByLabel('搜尋範本').fill('KD')
     assert.ok((await items.allInnerTexts()).some(t => t.startsWith('KD 指標')))
+    await dialog.getByLabel('搜尋範本').fill('本站獨有')
+    assert.equal(await items.count(), 4)
+    assert.ok((await items.locator('.pine-template-head').allInnerTexts()).every(t => t.includes('本站獨有')))
+    await shot('templates-own')
     await dialog.getByLabel('搜尋範本').fill('沒有這個')
     await dialog.getByText('沒有符合「沒有這個」的範本').waitFor()
     await dialog.getByLabel('搜尋範本').fill('')

@@ -24,6 +24,10 @@ test('every template has a script, a group and words of its own',()=>{
   }
 })
 
+test('the ones that are the site\'s own design say so',()=>{
+  assert.deepEqual(pineTemplates.filter(t=>t.own).map(t=>t.name),['多空儀表板','本益比河流圖','和大盤比強弱','布林加 RSI 雙重確認策略'])
+})
+
 let bundle
 before(async()=>{ bundle=new TextDecoder().decode(await workerBundle()) })
 const day=86_400_000, open=Date.UTC(2025,1,3,1)
