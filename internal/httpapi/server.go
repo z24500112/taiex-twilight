@@ -242,6 +242,8 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("PUT /api/v1/admin/pine-engine", s.admin(s.pineEngineSave))
 	mux.HandleFunc("GET /api/v1/admin/pine-chart-engine", s.admin(s.pineChartEngineGet))
 	mux.HandleFunc("PUT /api/v1/admin/pine-chart-engine", s.admin(s.pineChartEngineSave))
+	mux.HandleFunc("GET /api/v1/admin/share-actions", s.admin(s.shareActionChecks))
+	mux.HandleFunc("POST /api/v1/admin/share-actions/{symbol}/{date}/{action}", s.admin(s.shareActionDecide))
 	mux.HandleFunc("PUT /api/v1/admin/mail-settings", s.admin(s.mailSettingsSave))
 	mux.HandleFunc("POST /api/v1/admin/mail-settings/test", s.admin(s.mailSettingsTest))
 	mux.HandleFunc("POST /api/v1/auth/reset-password", s.resetPassword)
