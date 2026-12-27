@@ -31,7 +31,10 @@
 .pine-market nav button { background:transparent; border:1px solid transparent; padding:4px 9px; font-size:13px; }
 .pine-market nav button[aria-pressed=true] { background:var(--panel); border-color:var(--accent); color:var(--accent); }
 .pine-chart { position:relative; height:clamp(300px,67dvh,960px); }
-.pine-chart .vela-dw, .pine-chart .vela-ot { position:absolute; inset-block:0; inset-inline-end:0; width:min(280px,80%); z-index:2; }
+.pine-chart .vela-dw, .pine-chart .vela-ot { position:absolute; inset-block:0; inset-inline-end:0; width:min(280px,80%); z-index:7; }
+/* Vela keeps its styles in a layer, which the site's `button` goes ahead of: its padding left
+   no room for the icons of these small ones (user, 2026-12-27: 「是不是沒有上icon」). */
+.pine-chart button:is(.vela-pc-btn,.vela-panel-close,.vela-ot-btn,.vela-axis-btn,.vela-cc-btn) { all:revert-layer; }
 .pine-canvas { position:absolute; inset:0; }
 .pine-data-status { position:absolute; left:50%; top:40%; transform:translateX(-50%); background:var(--panel); border:1px solid var(--line); padding:8px 16px; pointer-events:none; }
 .pine-studies { display:flex; flex-wrap:wrap; gap:9px; padding:10px 12px; }
