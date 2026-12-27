@@ -184,3 +184,37 @@ fn a_failing_statement_keeps_what_it_reads() {
     assert!(s.functions.is_empty());
     assert_eq!(names(&s.slots), ["a", "x"]);
 }
+
+/// A slice for bars to come keeps the requests it leaves out (R46), and of the rest what
+/// it needs: a chart that goes on is calculated as fast as any.
+#[test]
+fn a_slice_that_goes_on_keeps_only_the_requests() {
+    let source = "//@version=6\nindicator(\"t\")\nf(s) => request.security(s, \"W\", ta.rsi(close, 14))\nu = ta.ema(close, 50)\nk = f(close > 0 ? \"A\" : \"B\")\nv = ta.sma(k, 3) + u\na = request.security(\"X\", \"60\", ta.wma(close, 3))\nplot(a)\nplot(v)\n";
+    let compiled = |goes_on: bool| {
+        let options = Options {
+            goes_on,
+            short: false,
+            ..Options::default()
+        };
+        compile_with(source, options, &pine_sema::NoLibraries).expect("a program")
+    };
+    let calls = |p: &Program| {
+        let (all, names) = (p.dump(), ["ta.ema", "ta.sma", "ta.rsi", "ta.wma"]);
+        names.map(|n| all.matches(n).count())
+    };
+    let history = compiled(false);
+    assert!(!pine_sema::goes_on_alike(&history));
+    let plain = slice(&history, 1);
+    assert_eq!(calls(plain), [0, 0, 0, 1]);
+    assert!(plain.functions.is_empty());
+    let going = compiled(true);
+    let kept = slice(&going, 1);
+    assert!(kept.forming.is_none());
+    assert_eq!(calls(kept), [0, 0, 0, 1], "{}", kept.dump());
+    assert_eq!(kept.functions.len(), 1);
+    assert!(
+        kept.dump().contains("request 0 not made"),
+        "{}",
+        kept.dump()
+    );
+}

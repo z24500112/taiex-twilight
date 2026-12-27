@@ -36,7 +36,7 @@ type KeptResult = {key:string; bars:string; model:KeptModel; warnings:KeptWarnin
 // The calculation behind a kept result. When its chart study is removed (the
 // script applied again in its place) its worker stays parked, with the
 // secondary contexts it kept, until a replayed result needs to calculate.
-type KeptOwner = {parked:boolean; adopt:(handlers:ExecutionHandlers,instanceId:string)=>ExecutionSession; release:()=>void}
+type KeptOwner = {parked:boolean; adopt:(handlers:ExecutionHandlers,instanceId:string,bars:()=>Bars)=>ExecutionSession; release:()=>void}
 // The last results of three scripts, for a quarter of an hour: requested
 // data the chart's bars do not show (a later import) is read again after it.
 const keptResultLimit = 3, keptResultTtl = 15*60_000, keptLogLimit = 10_000
@@ -132,8 +132,9 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
   // and goes on with them as it would have. What it says of the first the page has heard:
   // `behind` it come the bars.
   let behind:EventData|undefined
-  // It takes messages while it calculates: `mixed`, which of them a result is of nobody knows.
-  let running = false, mixed = false, last:Bars|undefined
+  // It takes messages while it calculates: which of them a result is of nobody knows
+  // (`mixed`), but where they were the same bars once more. `of`: the key of its bars.
+  let running = false, mixed = false, still = false, of = ''
   const asked = new Map<number,EventData>()
   // The limit counts the script's own work. While the worker waits for the
   // host to answer a data request (candles, symbols, events, libraries) the
@@ -185,12 +186,13 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
   }
   /** Gives the JavaScript engine what it calculates for. */
   function calculate(msg:EventData) {
-    if (running) mixed = true
-    running = true
+    if (msg.kind === 'execute') still = msg.request.mode === 'static'
+    const bars = msg.kind === 'execute' ? msg.request.bars : msg.bars, key = still && bars ? barsKey(bars) : of
+    if (running && (msg.kind !== 'bars' || key !== of)) mixed = true
+    running = true; of = key
     // New settings have all of the limit, whatever is under way took of it.
     if (msg.kind !== 'bars') settleTimer()
     arm()
-    last = msg.kind === 'execute' ? msg.request.bars : msg.kind === 'bars' ? msg.bars : last
     post(msg)
   }
   /** What the run becomes with a message. */
@@ -317,9 +319,10 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
     settleTimer(); run = before = ran = undefined; goesOn = false
     return true
   }
-  /** The bars of what it has shown last, unless more has come since. */
-  function shownBars():Bars|undefined {
-    return engine === 'js' ? running || mixed || behind ? undefined : last : busy || wanted ? undefined : run?.request.bars
+  /** The key of the bars of what it has shown last, unless more has come since. */
+  function shownBars():string|undefined {
+    if (engine === 'js') return running || mixed || behind ? undefined : of
+    return busy || wanted || !run ? undefined : barsKey(run.request.bars)
   }
   return {send,call,arm,stop,quiet,shownBars,memory:()=>memory,engine:()=>engine,alive:()=>alive}
 }
@@ -626,17 +629,22 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
   // reads change, or when a context it never answered is asked for.
   function replayKept(request:ExecutionRequest,handlers:ExecutionHandlers,kept:KeptResult): ExecutionSession {
     const {instanceId} = request.prepared.token as {source:string,instanceId:string}
-    let real:ExecutionSession|undefined, adopted=false, stopped=false, stockReplay=(request as ReplayedRequest).stockReplay
+    let real:ExecutionSession|undefined, stopped=false, stockReplay=(request as ReplayedRequest).stockReplay
     let inputs=request.inputs, props=request.props, range=request.visibleRange, styles=styleInputs(inputs)
     const ownInputs=JSON.stringify(scriptInputs(inputs)??{}), ownProps=JSON.stringify(props??{})
     const dress=(model:KeptModel)=>withLegendPricescale(withStyleSettings(structuredClone(model),styles,request.market.timeframe),
       Number(request.market.symbolInfo?.pricescale) || undefined)
-    const takeOver=()=>{
+    const barsNow=()=>request.getBars?.()??request.bars
+    const sameBars=()=>barsKey(barsNow())===kept.bars
+    // Older bars may have come that nobody was told of yet (`backfill`): a new calculation
+    // reads those of the chart, an adopted one has to hear about them.
+    const takeOver=(reason?:PineBarChangeReason)=>{
       if(real)return real
       if(kept.owner.parked){
-        real=kept.owner.adopt(handlers,instanceId);adopted=true
+        real=kept.owner.adopt(handlers,instanceId,barsNow)
         if(JSON.stringify(scriptInputs(inputs)??{})!==ownInputs||JSON.stringify(props??{})!==ownProps)real.update(inputs??{},props)
         if(range!==request.visibleRange&&range)real.setVisibleRange(range)
+        if(!sameBars())real.notifyBars(reason as Parameters<ExecutionSession['notifyBars']>[0])
         return real
       }
       return real=calculate({...request,inputs,props,visibleRange:range,stockReplay} as ReplayedRequest,handlers)
@@ -667,15 +675,12 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
         if(real)real.setVisibleRange(next)
         else if(request.prepared.reactsToViewport)takeOver()
       },
-      notifyBars:reason=>{
-        if(real)return real.notifyBars(reason)
-        if(reason==='backfill'||barsKey(request.getBars?.()??request.bars)===kept.bars)return
-        if((reason as PineBarChangeReason)==='stockReplay')stockReplay=true
-        if((reason as PineBarChangeReason)==='stockReset')stockReplay=false
-        // A new calculation reads the bars it starts with; an adopted one has
-        // to hear about them.
-        const session=takeOver()
-        if(adopted)session.notifyBars(reason)
+      notifyBars:(reason?:PineBarChangeReason)=>{
+        if(real)return real.notifyBars(reason as Parameters<ExecutionSession['notifyBars']>[0])
+        if(reason==='backfill'||sameBars())return
+        if(reason==='stockReplay')stockReplay=true
+        if(reason==='stockReset')stockReplay=false
+        takeOver(reason)
       },
     }
   }
@@ -684,6 +689,7 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
       const {source,instanceId} = request.prepared.token as {source:string,instanceId:string}
       let initialCalculation=Date.now()
       const {getBars,fetchSeries,prepared,stockReplay,...execution} = request as ReplayedRequest
+      let barsNow=()=>getBars?.()??request.bars
       // With no override, the worker takes precision and account currency
       // from the original declaration and the chart's instrument metadata.
       const precisionProperty=prepared.props?.find(prop=>prop.key==='precision')
@@ -698,7 +704,7 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
         if (reason==='backfill'||released)return
         worker.arm()
         const replay = reason==='stockReplay' || (reason==='stockReset' ? false : undefined)
-        worker.send({kind:'bars',bars:getBars?.()??request.bars,...replay===undefined ? {reason} : {reason:'stockReset',replay}})
+        worker.send({kind:'bars',bars:barsNow(),...replay===undefined ? {reason} : {reason:'stockReset',replay}})
       }
       const tracked = request.mode==='live'?watchSeries?.(request.market,()=>notifyBars('secondary')):undefined
       // The Style and Visibility settings apply to the model the script yields;
@@ -715,9 +721,9 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
       let target=handlers, logInstance=instanceId, parked=false, released=false
       const owner:KeptOwner={
         get parked(){return parked&&!released},
-        adopt:(next,instance)=>{
+        adopt:(next,instance,bars)=>{
           // The replayed session already shows this result.
-          parked=false;target=next;logInstance=instance
+          parked=false;target=next;logInstance=instance;barsNow=bars
           onLogs?.(logs.slice(),true,instance)
           return session
         },
@@ -732,7 +738,7 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
           // Of the bars it was calculated on: more may have come since.
           const bars=worker.shownBars()
           if(request.mode==='static'&&bars&&lastModel&&!readsClock)keepResult({key:resultKey(source,request,currentInputs,currentProps),
-            bars:barsKey(bars),model:structuredClone(lastModel),warnings:structuredClone(warnings),
+            bars,model:structuredClone(lastModel),warnings:structuredClone(warnings),
             logs:logs.slice(-keptLogLimit),contexts,at:Date.now(),owner})
           warnings=[]
           if(!parked)target.onDone?.()
@@ -740,7 +746,7 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
       const client:Client = {handlers:styled,fetchSeries:tracked?.fetch??seriesLookup??fetchSeries,
         forecastAsOf:()=>{readsClock=true;return initialCalculation},logInstance:()=>logInstance,
         tapLogs:(batch,replace)=>{logs=replace?batch.slice():logs.concat(batch)}}
-      const worker = request.mode==='live'&&engineNow()==='rust' ? relay(client,source,()=>getBars?.()??request.bars) : spawn(client,engineOf(request),source)
+      const worker = request.mode==='live'&&engineNow()==='rust' ? relay(client,source,()=>barsNow()) : spawn(client,engineOf(request),source)
       // The stock page opens a chart by its local code (e.g. 2330). Pine
       // identifies that same chart by the exchange ID returned by the feed.
       const {market}=execution
@@ -750,7 +756,7 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
       // The bars of a chart that is replayed go on, and those of a live one, where the script
       // reads what the chart shows of them.
       const grows=request.mode==='static'&&(stockReplay===true||(market as {live?:boolean}).live===true)
-      worker.send({kind:'execute',source,instanceId,request:{...execution,inputs:scriptInputs(execution.inputs),market:chartMarket,props:scriptProps(execution.props),requestLimit:getRequestLimit?.(),chartTheme:getTheme?.()??'dark',...grows&&{replay:true}}})
+      worker.send({kind:'execute',source,instanceId,request:{...execution,bars:barsNow(),inputs:scriptInputs(execution.inputs),market:chartMarket,props:scriptProps(execution.props),requestLimit:getRequestLimit?.(),chartTheme:getTheme?.()??'dark',...grows&&{replay:true}}})
       const session:ExecutionSession={
         stop:()=>{
           onLogs?.([],true,logInstance)
