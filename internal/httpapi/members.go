@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"net"
 	"net/http"
+	"net/netip"
 	"strings"
 	"time"
 	"twstock/internal/security"
@@ -24,13 +25,32 @@ func (s *Server) admin(next http.HandlerFunc) http.HandlerFunc {
 		next(w, r)
 	})
 }
-func (s *Server) authIPLimit(r *http.Request, action string, max int) bool {
-	ip, _, e := net.SplitHostPort(r.RemoteAddr)
-	if e != nil {
-		ip = r.RemoteAddr
+
+// visitor is where a request comes from. Behind the tunnel every visitor has
+// the tunnel's address and the tunnel names the visitor; nobody but this
+// computer comes in without it.
+func visitor(r *http.Request) string {
+	if at, err := netip.ParseAddr(r.Header.Get("CF-Connecting-IP")); err == nil {
+		if at = at.Unmap().WithZone(""); at.Is6() {
+			// Whoever has one address of version 6 has the 64 bits below it.
+			whole, _ := at.Prefix(64)
+			return whole.String()
+		}
+		return at.String()
 	}
-	return s.limited(r.Context(), "auth:ip:"+action+":"+security.Hash(ip), max, 10*time.Minute)
+	if ip, _, err := net.SplitHostPort(r.RemoteAddr); err == nil {
+		return ip
+	}
+	return r.RemoteAddr
 }
+
+// authIPLimit counts what is asked for before anybody is known, by where it
+// comes from: one who keeps asking must not use up the others' turns. All of
+// them together have twenty times as many.
+func (s *Server) authIPLimit(r *http.Request, action string, max int) bool {
+	return s.limited(r.Context(), "auth:ip:"+action+":"+security.Hash(visitor(r)), max, 10*time.Minute) || s.limited(r.Context(), "auth:all:"+action, 20*max, 10*time.Minute)
+}
+
 func (s *Server) register(w http.ResponseWriter, r *http.Request) {
 	if s.authIPLimit(r, "register", 10) {
 		fail(w, 429, "註冊嘗試過多，請稍後再試")
