@@ -887,10 +887,23 @@ func aiFindFields(c *aiCall) (any, error) {
 		}
 		return map[string]any{"分類": rows, "條件寫法": aiConditionHelp}, nil
 	}
+	// The fields that have every word; where none has, those with any of them:
+	// an AI asks for all it is after at once.
+	match := func(f research.Field, all bool) bool {
+		text := strings.ToLower(f.ID + " " + f.Name + " " + f.Group)
+		has := func(w string) bool { return strings.Contains(text, w) }
+		if !f.Implemented || group != "" && f.Group != group {
+			return false
+		}
+		if all {
+			return !slices.ContainsFunc(query, func(w string) bool { return !has(w) })
+		}
+		return slices.ContainsFunc(query, has)
+	}
+	all := slices.ContainsFunc(research.Fields, func(f research.Field) bool { return match(f, true) })
 	rows := []any{}
 	for _, f := range research.Fields {
-		text := strings.ToLower(f.ID + " " + f.Name + " " + f.Group)
-		if !f.Implemented || group != "" && f.Group != group || slices.ContainsFunc(query, func(w string) bool { return !strings.Contains(text, w) }) {
+		if !match(f, all) {
 			continue
 		}
 		where := "選股與策略"

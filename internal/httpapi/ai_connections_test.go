@@ -465,11 +465,14 @@ func TestAIPages(t *testing.T) {
 		t.Fatal(names)
 	}
 	f.answer(s, "find_fields", map[string]any{"query": "外資"})
+	if text, failed := f.use(s, "find_fields", map[string]any{"query": "外資 均線 收盤"}); failed || !strings.Contains(text, "foreign_capital5") || !strings.Contains(text, "sma") {
+		t.Fatal(text)
+	}
 	if text, failed := f.use(s, "my_items", map[string]any{"kind": "選股範本", "id": 12345}); !failed || !strings.Contains(text, "找不到") {
 		t.Fatal(text)
 	}
 	calls := f.call(amy, "GET", "/ai/calls", nil, 200)
-	if calls["total"] != 2.0 || calls["items"].([]any)[0].(map[string]any)["ok"] != false || calls["items"].([]any)[1].(map[string]any)["detail"] != "外資" {
+	if calls["total"] != 3.0 || calls["items"].([]any)[0].(map[string]any)["ok"] != false || calls["items"].([]any)[2].(map[string]any)["detail"] != "外資" {
 		t.Fatal(calls)
 	}
 	if got := f.call(bob, "GET", "/ai/calls", nil, 200); got["total"] != 0.0 {

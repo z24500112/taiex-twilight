@@ -430,6 +430,26 @@ func TestSitePreview(t *testing.T) {
 	f.sql(t, `INSERT INTO disposition_mail_log(user_id,date,symbols,sent_at,error,created_at) VALUES
 		($1,current_date-1,'{2330,2317}',now()-interval '20 hours',NULL,now()-interval '20 hours'),
 		($1,current_date-2,'{2317}',NULL,'連不上寄信主機：逾時',now()-interval '44 hours')`, peer)
+	// AI 連線 (user, 2026-12-28): connections in every state, the
+	// administrator's own and another member's, what they did, a site that
+	// waits, and software for the page of the agreement (ai_preview, ai_unknown).
+	f.sql(t, `INSERT INTO ai_clients(id,name,redirect_uris) VALUES('ai_preview','Claude','{https://claude.ai/api/mcp/auth_callback}'),('ai_local','Claude Code','{http://localhost:3118/callback}'),('ai_unknown','很會選股的助理 2026 豪華版','{https://helper.example/oauth/callback}')`)
+	f.sql(t, `INSERT INTO ai_sites(host,state,name,attempts,first_at,last_at,decided_by,decided_at) VALUES('muse.example','pending','Muse',3,now()-interval '2 days',now()-interval '1 hour',NULL,NULL),
+		('helper.example','allowed','很會選股的助理 2026 豪華版',1,now()-interval '9 days',now()-interval '9 days',$1,now()-interval '8 days'),('spam.example','blocked','Free Stock AI',12,now()-interval '9 days',now()-interval '3 days',$1,now()-interval '3 days')`, f.uid)
+	f.sql(t, `INSERT INTO ai_connections(user_id,client_id,kind,software,name,scopes,compact,auth_version,created_at,last_used_at,expires_at,revoked_at,revoked_by,revoke_reason)
+		SELECT x.*,NULL,'' FROM (SELECT u.id,v.client,v.kind,v.software,v.name,v.scopes,v.compact,u.auth_version-v.old,now()-v.made,now()-v.used,now()+v.until,now()-v.ended FROM users u,(VALUES
+			('ai_preview','login','claude','Claude','{read,run}'::text[],false,0,interval '6 days',interval '5 minutes',NULL::interval,NULL::interval),
+			('ai_local','login','claude-code','Claude Code','{read,run,manage,admin}',false,0,interval '20 days',interval '35 days',NULL,NULL),
+			(NULL,'key','local','書房電腦的 LM Studio（Qwen 小模型，每天早上自動整理）','{read}',true,0,interval '87 days',interval '2 hours',interval '3 days',NULL),
+			(NULL,'key','other','自己寫的程式','{read,run}',false,0,interval '100 days',interval '12 days',interval '-10 days',NULL),
+			('ai_preview','login','chatgpt','ChatGPT','{read,run}',false,1,interval '40 days',interval '9 days',NULL,NULL),
+			(NULL,'login','grok','Grok','{read}',false,0,interval '30 days',interval '4 days',NULL,interval '3 days')) v(client,kind,software,name,scopes,compact,old,made,used,until,ended) WHERE u.id IN ($1,$2)) x`, f.uid, peer)
+	f.sql(t, `UPDATE ai_connections SET revoke_reason='會員自行中斷',revoked_by=user_id WHERE revoked_at IS NOT NULL`)
+	f.sql(t, `INSERT INTO ai_tokens(hash,connection_id,kind,expires_at) SELECT 'preview-'||id,id,CASE kind WHEN 'key' THEN 'key' ELSE 'refresh' END,now()+interval '30 days' FROM ai_connections WHERE revoked_at IS NULL`)
+	f.sql(t, `INSERT INTO ai_calls(connection_id,user_id,at,tool,scope,detail,ok,error,took_ms)
+		SELECT c.id,c.user_id,now()-n*interval '41 minutes',(ARRAY['個股總覽','執行選股','執行回測','選股結果','刪除'])[1+n%5],(ARRAY['read','run','run','read','manage'])[1+n%5],
+			(ARRAY['2330 台積電','強股名單v2＋產業資金 #115','#74 版本 #71 2021-12-14～2026-12-13','#115 強股名單v2＋產業資金','選股範本 #12'])[1+n%5],n%7<>0,CASE WHEN n%7=0 THEN '已經有 3 個回測在排隊或執行，請等完成再試（用 task_status 查進度）' ELSE '' END,120
+		FROM ai_connections c,generate_series(1,34) n WHERE c.name='Claude'`)
 	mux := http.NewServeMux()
 	mux.Handle("/", f.app.Handler())
 	base, _ := url.Parse(f.srv.URL)

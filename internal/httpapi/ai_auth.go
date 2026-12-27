@@ -490,6 +490,10 @@ func (s *Server) aiTokenForCode(ctx context.Context, form url.Values) (out map[s
 		if _, err = tx.Exec(ctx, `UPDATE ai_codes SET used_at=now(),connection_id=$2 WHERE hash=$1`, hash, id); err != nil {
 			return err
 		}
+		// The software may ask again with the id it was given (aiTidy).
+		if _, err = tx.Exec(ctx, `UPDATE ai_clients SET fetched_at=now() WHERE id=$1 AND NOT document`, client); err != nil {
+			return err
+		}
 		if _, err = tx.Exec(ctx, `UPDATE ai_connections SET revoked_at=now(),revoked_by=user_id,revoke_reason='已由新的連線取代' WHERE user_id=$1 AND id=ANY($2) AND id<>$3 AND revoked_at IS NULL`, uid, replaces, id); err != nil {
 			return err
 		}
@@ -657,7 +661,9 @@ func (s *Server) aiTidy(ctx context.Context) {
 		`DELETE FROM ai_codes WHERE expires_at<now()-interval '1 day'`,
 		`DELETE FROM ai_tokens WHERE expires_at<now()-interval '1 day' OR replaced_at<now()-interval '7 days'`,
 		`DELETE FROM ai_connections WHERE revoked_at<now()-interval '30 days'`,
-		`DELETE FROM ai_clients c WHERE created_at<now()-interval '90 days' AND NOT EXISTS(SELECT 1 FROM ai_connections x WHERE x.client_id=c.id)`,
+		// One nobody ever agreed to goes after a week.
+		`DELETE FROM ai_clients c WHERE NOT EXISTS(SELECT 1 FROM ai_connections x WHERE x.client_id=c.id) AND NOT EXISTS(SELECT 1 FROM ai_codes x WHERE x.client_id=c.id)
+			AND fetched_at<now()-CASE WHEN fetched_at=created_at THEN interval '7 days' ELSE interval '90 days' END`,
 	} {
 		if _, err := s.S.DB.Exec(ctx, q); err != nil {
 			log.Printf("ai tidy: %v", err)

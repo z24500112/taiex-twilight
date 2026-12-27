@@ -111,6 +111,20 @@ const scenes = [
   {name: '通知管理', open: async page => { await openPage(page, '通知管理'); await page.locator('tr[data-member="peer_trader"]').getByRole('button', exact('查看')).click(); await settle(page) }},
   {name: '通知管理-通知紀錄', open: async page => { await openPage(page, '通知管理'); await tab(page, '通知紀錄'); await page.locator('tr[data-record]', {hasText: '急漲提醒'}).first().getByRole('button', exact('查看')).click(); await page.locator('.notify-detail').waitFor(); await settle(page) }},
   {name: '通知管理-網站機器人', open: async page => { await openPage(page, '通知管理'); await tab(page, '網站機器人') }},
+  {name: 'AI 連線', open: async page => { await openPage(page, 'AI 連線'); await page.locator('.ai-old summary').click(); await settle(page) }},
+  {name: 'AI 連線-改權限', open: async page => { await openPage(page, 'AI 連線'); await page.locator('.ai-card').first().getByRole('button', exact('改名稱與權限')).click(); await settle(page) }},
+  {name: 'AI 連線-操作紀錄', open: async page => { await openPage(page, 'AI 連線'); await tab(page, '操作紀錄') }},
+  {name: 'AI 連線-導覽', open: async page => { await openPage(page, 'AI 連線'); await page.getByRole('button', exact('接上新的 AI')).click(); await settle(page) }},
+  {name: 'AI 連線-導覽金鑰', open: async page => { await openPage(page, 'AI 連線'); await page.getByRole('button', exact('接上新的 AI')).click(); await page.locator('[data-guide="local"]').click(); await settle(page) }},
+  ...['claude', 'chatgpt', 'claude-code', 'grok', 'muse'].map(id => ({name: 'AI 連線-導覽步驟-' + id, open: async page => { await openPage(page, 'AI 連線'); await page.getByRole('button', exact('接上新的 AI')).click(); await page.locator(`[data-guide="${id}"]`).click(); await settle(page) }})),
+  {name: 'AI 連線-導覽等待', open: async page => { await openPage(page, 'AI 連線'); await page.getByRole('button', exact('接上新的 AI')).click(); await page.locator('[data-guide="claude"]').click(); await page.getByRole('button', {name: /^做完了/}).click(); await settle(page) }},
+  {name: 'AI 管理', open: async page => { await openPage(page, 'AI 管理'); await page.locator('tr[data-member="peer_trader"]').getByRole('button', exact('查看')).click(); await settle(page) }},
+  {name: 'AI 管理-操作紀錄', open: async page => { await openPage(page, 'AI 管理'); await tab(page, '操作紀錄') }},
+  {name: 'AI 管理-開放與核准', open: async page => { await openPage(page, 'AI 管理'); await page.getByRole('tab', {name: /^開放與核准/}).click(); await settle(page) }},
+  ...[['Claude', 'ai_preview', 'https://claude.ai/api/mcp/auth_callback'], ['不認得的', 'ai_unknown', 'https://helper.example/oauth/callback'], ['沒登記的', 'ai_nobody', 'https://evil.example/cb']].map(([name, id, back]) => ({name: '同意畫面-' + name, open: async page => {
+    await page.goto(base + '/oauth/authorize?' + new URLSearchParams({response_type: 'code', client_id: id, redirect_uri: back, state: 's', code_challenge: 'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM', code_challenge_method: 'S256'}))
+    await page.locator('.ai-consent').waitFor(); await settle(page)
+  }})),
   {name: '通知歷史', open: async page => { await openPage(page, '盤後總覽'); await page.locator('.topbar').getByRole('button', {name: /^通知歷史/}).click(); await page.getByRole('dialog', {name: '通知歷史'}).waitFor(); await settle(page) }},
   {name: '資料中心-使用者任務', open: async page => { await openPage(page, '資料中心'); await tab(page, '排程任務'); await page.getByRole('group', {name: '工作範圍'}).getByRole('button', {name: '使用者任務', exact: true}).click(); await page.locator('.job-line[data-kind="pine_notify"]').first().waitFor(); await settle(page) }},
   {name: '隔日當沖名單-做空', open: async page => { await openPage(page, '隔日當沖名單'); await tab(page, '做空') }},

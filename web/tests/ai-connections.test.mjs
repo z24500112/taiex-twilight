@@ -1,0 +1,48 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { callsPath, countText, isLive, noCalls, scopeName, scopes, stateReason, stateText } from '../src/ai-connections.ts'
+import { guides, guideOf, localConfig, siteName } from '../src/ai-guides.ts'
+
+test('every state of a connection has words, and what is wrong says what to do', () => {
+ const now = Date.parse('2026-12-28T00:00:00Z')
+ assert.deepEqual(stateText({ state: 'expiring', expires_at: '2026-12-30T12:00:00Z' }, now), ['3 天後到期', 'waiting'])
+ assert.deepEqual(stateText({ state: 'expiring', expires_at: '2026-12-28T00:00:01Z' }, now), ['1 天後到期', 'waiting'])
+ for (const [state, live] of Object.entries({ ok: true, waiting: true, idle: true, expiring: true, expired: false, changed: false, closed: false, revoked: false })) {
+  const c = { state, kind: 'key', expires_at: null, revoke_reason: '由管理員中斷' }
+  assert.equal(isLive(c), live)
+  assert.ok(stateText(c)[0])
+  assert.equal(!!stateReason(c), !live, state)
+ }
+ assert.match(stateReason({ state: 'expired', kind: 'login', revoke_reason: '' }), /重新登入/)
+ assert.equal(stateReason({ state: 'revoked', kind: 'login', revoke_reason: '由管理員中斷' }), '由管理員中斷')
+ assert.equal(countText(0), '還沒有 AI 接進暮盤')
+ assert.equal(countText(3), '目前有 3 個 AI 接進暮盤')
+ assert.deepEqual(scopes.map(s => s.id), ['read', 'run', 'manage', 'admin'])
+ assert.equal(scopeName('manage'), '刪除與分享')
+})
+
+test('a filter that is empty is left out of the address', () => {
+ assert.equal(callsPath('/ai/calls', noCalls, 2), '/ai/calls?page=2')
+ assert.equal(callsPath('/admin/ai/calls', { ...noCalls, user: '5', q: ' 台積電 ' }, 1), '/admin/ai/calls?page=1&user=5&q=' + encodeURIComponent('台積電'))
+})
+
+test('the guide has every AI, and no step leaves the address or the key out', () => {
+ assert.deepEqual(guides.map(g => g.id), ['claude', 'chatgpt', 'claude-code', 'grok', 'muse', 'local', 'other'])
+ const c = { url: 'https://stock.example/mcp', key: 'mpk_example' }
+ for (const g of guides) {
+  assert.equal(guideOf(g.id), g)
+  assert.ok(g.steps.length >= 3 && g.plan && g.phone && g.after, g.id)
+  const pasted = g.steps.flatMap(s => s.copy ?? []).map(x => x.value(c)).join('\n')
+  assert.ok(pasted.includes(c.url), g.id + ' never gives the address')
+  assert.equal(pasted.includes(c.key), g.by === 'key', g.id)
+  // Those that sign in end on this site's own page.
+  assert.equal(g.steps.some(s => s.text.includes('同意並接上')), g.by === 'login', g.id)
+  for (const s of g.steps) {
+   assert.doesNotMatch(s.text, /undefined|null/)
+   if (s.link) assert.match(s.link.url, /^https:\/\/(claude\.ai|chatgpt\.com|grok\.com)\//)
+   const picture = s.picture?.(c)
+   if (picture) assert.ok(picture.title && picture.rows.length && (picture.title === siteName || picture.rows.some(r => r.focus)), g.id)
+  }
+ }
+ assert.deepEqual(JSON.parse(localConfig(c)), { mcpServers: { mupan: { url: c.url, headers: { Authorization: 'Bearer mpk_example' } } } })
+})
