@@ -1,6 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {technicalSeries,defaultTechnical,minuteTechnicalBars,validTechnicalSettings,technicalAverage} from '../src/technical.ts'
+import {technicalSeries,dailyTechnicalBars,defaultTechnical,minuteTechnicalBars,validTechnicalSettings,technicalAverage} from '../src/technical.ts'
+import {candleAverages} from '../src/chart.ts'
 const rows=(values)=>values.map((close,i)=>({key:String(i),close,high:close+1,low:close-1}))
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,`${a} != ${b}`)
 test('Bollinger uses population deviation and nearest-rank including current width',()=>{
@@ -98,4 +99,29 @@ test('chart volume uses five periods including current, distinct from research v
  input[20].reset=true;assert.equal(technicalSeries(input).get('20').volumeRatio,null)
  const separate=input.slice(0,7).map((r,i)=>({...r,session:i===4?'afterhours':'regular',skip:i===2,volume:i===2?0:1000,close:i===2?0:r.close}))
  const split=technicalSeries(separate);assert.equal(split.get('4').volumeMean,null);close(split.get('5').volumeMean,800)
+})
+
+test('a day of odd lots only is passed over: the indicators of the other days are those without it', () => {
+  const rows = Array.from({length:200}, (_, i) => {
+    const close = 100 + 5 * Math.sin(i / 6)
+    return {date:new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10), open:close, high:close + 1, low:close - 1, close, volume:2e6, change:0}
+  })
+  const zero = {open:0, high:0, low:0, close:0}
+  const odd = rows.map((row, i) => i === 100 ? {...row, ...zero, volume:450} : row)
+  const without = rows.filter((_, i) => i !== 100)
+  const got = technicalSeries(dailyTechnicalBars(odd)), want = technicalSeries(dailyTechnicalBars(without))
+  for (const {date} of without) for (const key of ['middle','upper','lower','bandwidth','threshold','squeeze','rsv','k','d','dif','signal','osc','horn'])
+    assert.equal(got.get(date)[key], want.get(date)[key], `${date} ${key}`)
+  assert.equal(got.get(odd[100].date).middle, null)
+  for (const period of [5, 20, 60]) {
+    const averages = candleAverages(odd, period), expected = candleAverages(without, period)
+    for (const {date} of without) assert.equal(averages.get(date), expected.get(date))
+    assert.equal(averages.get(odd[100].date), null)
+  }
+  // A price of 0 without a volume that nothing confirms, or a missing price, is still a gap.
+  for (const day of [{...zero, volume:0}, {open:null, high:null, low:null, close:null, volume:450}]) {
+    const gap = rows.map((row, i) => i === 100 ? {...row, ...day} : row)
+    assert.equal(candleAverages(gap, 20).get(rows[119].date), null)
+    assert.equal(technicalSeries(dailyTechnicalBars(gap)).get(rows[119].date).middle, null)
+  }
 })

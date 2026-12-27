@@ -50,8 +50,9 @@ func ratio(a, b float64) any {
 	return a / b
 }
 
-// Compute once on the entire loaded history. Confirmed zero-trade dates do not
-// manufacture price bars, while unknown gaps reset all recursive price state.
+// Compute once on the entire loaded history. Confirmed zero-trade dates, and a
+// screening's days of odd lots only, do not manufacture price bars, while
+// unknown gaps reset all recursive price state.
 func Technical(bars []Bar, d Definition) {
 	TechnicalVersion(bars, d, EngineVersion)
 }
@@ -92,7 +93,7 @@ func applyP2Horns(bars []Bar, lookback int) {
 		if b.Gap || b.MissingPriceRow {
 			closes, widths = closes[:0], widths[:0]
 		}
-		if b.ConfirmedZero || b.Forming {
+		if b.ConfirmedZero || b.Untraded || b.Forming {
 			continue
 		}
 		if b.Low <= 0 || b.Close < b.Low || b.Close > b.High {
@@ -185,7 +186,7 @@ func computeTechnical(bars []Bar, d Definition, includeHorns bool) {
 		if b.Gap {
 			reset()
 		}
-		if b.ConfirmedZero {
+		if b.ConfirmedZero || b.Untraded {
 			continue
 		}
 		if b.Close <= 0 || b.Low <= 0 || b.High < b.Low || b.Close < b.Low || b.Close > b.High {

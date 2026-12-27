@@ -57,13 +57,17 @@ export interface PriceHistoryResponse {
   available_to: string | null
   total: number
 }
+/** A day without a price: no trade at all, or only odd lots or a block. It has no candle and breaks no indicator, as on TradingView. */
+export function untradedDay(row: Pick<CandleRow,'close'|'volume'|'confirmed_no_trades'>): boolean {
+  return !!row.confirmed_no_trades || (finiteNumber(row.close) === 0 && (finiteNumber(row.volume) ?? 0) > 0)
+}
 export function candleAverages(rows: CandleRow[], period = 20): Map<string, number | null> {
   const result = new Map<string, number | null>()
   let window: number[] = []
   for (const row of rows) {
     if (row.gap_before) window = []
     const close = finiteNumber(row.close)
-    if (row.confirmed_no_trades) { result.set(row.date, null); continue }
+    if (untradedDay(row)) { result.set(row.date, null); continue }
     if (close == null || close <= 0) window = []
     else window.push(close)
     if (window.length > period) window.shift()

@@ -1,5 +1,5 @@
 import {emptyVolume, volumeSeries, type VolumePoint} from './volume.ts'
-import { finiteNumber, type CandleRow } from './chart.ts'
+import { finiteNumber, untradedDay, type CandleRow } from './chart.ts'
 import type { MinuteBar } from './intraday'
 
 export interface TechnicalSettings {
@@ -102,7 +102,7 @@ export function technicalSeries(rows:TechnicalBar[],p:TechnicalSettings=defaultT
   for(const [key,value] of volumes){Object.assign(result.get(key)!,value)}
   return result
 }
-export function dailyTechnicalBars(rows:CandleRow[]):TechnicalBar[]{return rows.map(r=>({key:r.date,volume:finiteNumber(r.volume),close:finiteNumber(r.close),high:finiteNumber(r.high),low:finiteNumber(r.low),reset:r.gap_before,skip:r.confirmed_no_trades,forming:r.provisional,estimated:r.provisional}))}
+export function dailyTechnicalBars(rows:CandleRow[]):TechnicalBar[]{return rows.map(r=>({key:r.date,volume:finiteNumber(r.volume),close:finiteNumber(r.close),high:finiteNumber(r.high),low:finiteNumber(r.low),reset:r.gap_before,skip:untradedDay(r),forming:r.provisional,estimated:r.provisional}))}
 export function minuteTechnicalBars(rows:MinuteBar[]):TechnicalBar[]{
   const previous=new Map<string,MinuteBar>()
   return rows.map(r=>{const last=previous.get(r.session);previous.set(r.session,r);return {key:r.start,volume:r.missing?null:r.volume,close:r.missing?null:r.close,high:r.high,low:r.low,session:r.session,

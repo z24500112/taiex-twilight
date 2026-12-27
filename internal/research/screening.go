@@ -474,7 +474,7 @@ func screenEvaluate(d ScreenDefinition, input Input, date string, intraday bool)
 	if scripts := d.TextScripts(); len(scripts) > 0 {
 		// A stock the other conditions leave open waits for its scripts; one
 		// without the day's price has no candle of the day to write on.
-		if status == "unknown" && applicable && !input.Daily[i].Gap {
+		if status == "unknown" && applicable && !input.Daily[i].Gap && !input.Daily[i].Untraded {
 			if waits := input.lacks(scripts); len(waits) > 0 {
 				result["waits"] = waits
 			}
@@ -485,7 +485,7 @@ func screenEvaluate(d ScreenDefinition, input Input, date string, intraday bool)
 		if k < len(bars) && bars[k].Date != date {
 			result["daily_from"] = bars[k].Date
 		}
-		if input.Daily[i].Gap {
+		if input.Daily[i].Gap || input.Daily[i].Untraded {
 			// Today before its official day: the live price stands in.
 			live := input.Intraday[date]
 			result["close"], result["change_rate"], result["volume_lots"], result["amount"] = live["intraday_price@latest"], live["intraday_change@latest"], live["intraday_volume_lots@latest"], nil

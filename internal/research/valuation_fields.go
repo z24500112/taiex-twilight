@@ -93,7 +93,7 @@ func applyValuationFields(ctx context.Context, src loadSource, bars []Bar, d Def
 		}
 		left := valuationMissing
 		for i := len(bars) - 1; i >= max(0, len(bars)-valuationReach(d)) && left > 0; i-- {
-			if bars[i].Gap || rows[bars[i].Date] != nil {
+			if bars[i].Gap || bars[i].Untraded || rows[bars[i].Date] != nil {
 				continue
 			}
 			left--

@@ -7,13 +7,20 @@ import (
 	"time"
 )
 
-// EngineVersion is the current research engine. From research-v21 a strategy
+// EngineVersion is the current research engine. From research-v22 a screening
+// passes over a day on which a stock traded only odd lots or a block, which
+// has no price: its averages, KD, MACD and bands go on from the day before, as
+// on TradingView, where that day has no candle (user, 2026-12-27). A backtest
+// keeps treating it as a suspended day (research-v10).
+const EngineVersion = "research-v22-odd-lot-days"
+
+// From research-v21 a strategy
 // with a take-profit, stop-loss, hold or add condition reads the bars before
 // the purchase on that day and after it. From research-v14 on they were not
 // there on the day itself, which stopped a backtest whose condition reads
 // back, and came back empty the day after: without a volume of the day before
 // an order was turned down, a sale put off a day and an add dropped.
-const EngineVersion = "research-v21-recent-bars"
+const RecentBarsEngineVersion = "research-v21-recent-bars"
 
 // From research-v20 monthly
 // revenue and the statements' figures count from the day by which they must
@@ -609,6 +616,9 @@ type Bar struct {
 	Revision      int64                   `json:"revision"`
 	Gap           bool                    `json:"gap"`
 	ConfirmedZero bool                    `json:"confirmed_zero"`
+	// Untraded: a screening's day of odd lots or a block trade only. It has
+	// no price and is no gap (research-v22).
+	Untraded bool `json:"untraded,omitempty"`
 }
 type Explanation struct {
 	LeftInfo  *ChipFieldInfo `json:"left_info,omitempty"`

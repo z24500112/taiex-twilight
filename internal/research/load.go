@@ -133,6 +133,9 @@ func load(ctx context.Context, s *store.Store, src loadSource, d Definition, ins
 		b := Bar{Key: date, Date: date, Symbol: inst.Symbol, Market: market, Kind: inst.Kind, Open: number(r["open"]), High: number(r["high"]), Low: number(r["low"]), Close: number(r["close"]), Volume: number(r["volume"]), VolumeMissing: r["volume"] == nil, Amount: number(r["amount"]), Revision: int64(number(r["revision"])), Values: map[string]any{}, ConfirmedZero: r["confirmed_zero"] == true}
 		b.Gap = b.Close <= 0 && !b.ConfirmedZero
 		b.MissingPriceRow = r["has_price"] == false
+		if screen && oddLotDays(version) && r["close"] != nil && untraded(b) {
+			b.Gap, b.Untraded = false, true
+		}
 		m := b.Values
 		m["market"] = market
 		m["amount"] = r["amount"]
