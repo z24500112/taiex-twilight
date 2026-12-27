@@ -73,13 +73,15 @@ func TestPineTaiwanBookValue(t *testing.T) {
 	// capital. A conflicting ordinary-share record must invalidate that period.
 	f.sql(t, `UPDATE dataset_records SET payload=jsonb_set(payload,'{value}',to_jsonb((payload->>'value')::numeric+1))
 		WHERE symbol='2317' AND date='2025-12-31' AND dataset='TaiwanStockBalanceSheet' AND payload->>'type'='OrdinaryShare'`)
-	for _, field := range []string{"BOOK_VALUE_PER_SHARE", "COMMON_EQUITY_TOTAL"} {
+	// The equity of 2021, before the first filing, is the provider's
+	// (TradingView's 1,380,457,310,000); the fixture has no share count for it.
+	for field, years := range map[string]int{"BOOK_VALUE_PER_SHARE": 3, "COMMON_EQUITY_TOTAL": 4} {
 		status, body := read("TWSE_DLY:2317", field, "FY", cutoff)
 		if status != 200 {
 			t.Fatalf("%s: %d %+v", field, status, body)
 		}
 		rows := body["items"].([]any)
-		if len(rows) != 3 || rows[len(rows)-1].(map[string]any)["time"].(float64) >= 1767157200000 {
+		if len(rows) != years || rows[len(rows)-1].(map[string]any)["time"].(float64) >= 1767157200000 {
 			t.Fatalf("%s used a conflicting capital balance: %+v", field, rows)
 		}
 	}

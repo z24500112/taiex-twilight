@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"maps"
+	"math"
 	"slices"
 	"time"
 
@@ -75,34 +76,43 @@ func pineShareRegisterStart(symbol string) string {
 	return start
 }
 
+// pineActionDays are the days of share actions in order: a product in the
+// map's order differs in its last bit from one answer to the next, and a
+// script that adds the values up with it.
+func pineActionDays(ratios map[string]float64) []string { return slices.Sorted(maps.Keys(ratios)) }
+
 // TradingView's Taiwan dividends.net is the gross cash amount restated for
-// the share actions that follow it: the gross amount divided by the product of
-// every split and stock dividend effective on or after the ex-date. Without a
-// later share action the net series has no value. The archived 0050 and 2330
-// series match this rule: 0050's payouts before its 2025-06-18 4:1 split are a
-// quarter of gross and later payouts are na; 2330's 2004-2009 payouts are
-// divided by the stock dividends of their own and later years.
-func pineNetDividends(items []pineEventPoint, factors map[string]float64) {
-	// By date: a product in the map's order differs in its last bit from one
-	// answer to the next, and a script that adds the values up with it.
-	dates := slices.Sorted(maps.Keys(factors))
+// the share actions on and after its ex-date: stock dividends, rights issues,
+// splits (and capital reductions, which the site's prices do not account for;
+// see pine_share_restatement.go). Without one the net series has no value. The
+// inverse of each ratio is rounded to six decimals, as the price feed's, and
+// carried like the gross amounts, in single precision with nine digits; the
+// payout is multiplied by their product without rounding again. That gives
+// all ten decimals of every payout from 2018 of the issuers compared on
+// 2026-12-27: 2.0999999 of 8926 on 2025-07-01 is 2.0382893365 after
+// 0.970614016, 25.5 of 5904 on 2026-07-16 is 2.5500000255 after 0.100000001,
+// and 0.400000006 of 2614 on 2026-10-06 is 0.3478080088, its own day's stock
+// dividend and rights issue together. The archived 0050 and 2330 series match
+// it too.
+func pineNetDividends(items []pineEventPoint, ratios map[string]float64) {
+	dates := pineActionDays(ratios)
 	for i := range items {
 		if items[i].Value == nil {
 			continue
 		}
 		exDate := time.UnixMilli(items[i].Time).In(realtime.Taipei).Format(time.DateOnly)
-		product := 1.0
+		product, restated := 1.0, false
 		for _, date := range dates {
 			if date >= exDate {
-				product *= factors[date]
+				product *= pineCashDividend(math.Round(1e6/ratios[date]) / 1e6)
+				restated = true
 			}
 		}
-		if product == 1 {
+		if !restated {
 			items[i].Value = nil
 			continue
 		}
-		// The native series divides the rounded gross amount without rounding again.
-		net := *items[i].Value / product
+		net := *items[i].Value * product
 		items[i].Value = &net
 	}
 }
