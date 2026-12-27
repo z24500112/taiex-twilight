@@ -1,6 +1,6 @@
 {
   "runtime_sha256": "9b4d428cb0ed549d65a677e1a9bfc6f90a3a5c14eb3cf39b17cdeee3f7a13cc1",
-  "renderer_sha256": "6c051ddda3a8c20d6680e4b9035a7db9b1564b92ba2c2cb61addfaafdac7f3fa",
+  "renderer_sha256": "6756f90e27e06c27212a7f65f18c22dfe85a077ee1df685eac5c0ebfac5a0808",
   "fixture": "pine-tv-taiwan-range-boxes-20261129.json",
   "fixture_sha256": "e03eadda7a51dc03801ae151b5376bcfdb3b92cf4fcf1c7f3cb876e4538409c4",
   "id": "range-2330-1D",
