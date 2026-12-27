@@ -2,7 +2,9 @@ package jobs
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
+	"io"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -44,12 +46,19 @@ var institutionListingSources = []string{"twse-companies", "tpex-companies", "is
 
 type institutionCheckResult struct {
 	Fixed, Zeroed, Added, Filled int
+	// Empty stocks had no row and are sure to have had no institutional
+	// trading: a row of zeros was written for them.
+	Empty int
+	// Doubt is why nothing was said of the day's stocks without a row.
+	Doubt string
 	// Unverified rows have trading and are in neither report, of a stock
 	// not known to have been on an exchange that day, nor known not to.
 	Unverified int
 }
 
-func (r institutionCheckResult) changed() int { return r.Fixed + r.Zeroed + r.Added + r.Filled }
+func (r institutionCheckResult) changed() int {
+	return r.Fixed + r.Zeroed + r.Added + r.Filled + r.Empty
+}
 
 // institutionReports reads the two reports of a day; tests replace it.
 var institutionReports = func(ctx context.Context, o *provider.Official, day time.Time) (twse map[string]provider.InstitutionFlow, twseOK bool, tpex map[string]provider.InstitutionFlow, tpexOK bool, err error) {
@@ -62,13 +71,29 @@ var institutionReports = func(ctx context.Context, o *provider.Official, day tim
 
 // scheduleInstitutionCheck queues the check of the whole history once, and
 // after each finished post-close the check of its last ten days, which also
-// takes in the provider's late corrections.
+// takes in the provider's late corrections. The newest day alone is checked
+// before that, as soon as the provider's rows of it are in: the screenings of
+// the evening then tell a stock the institutions left alone from one whose
+// figures are missing (user, 2026-12-27).
 func (w *Worker) scheduleInstitutionCheck(ctx context.Context) error {
+	var fresh string
+	err := w.S.DB.QueryRow(ctx, `SELECT r.target_date::text FROM dataset_schedule_runs r WHERE r.dataset='TaiwanStockInstitutionalInvestorsBuySell'
+ AND r.state IN ('completed','completed_with_errors') AND r.target_date>=CURRENT_DATE-3 AND EXISTS(SELECT 1 FROM institutional n WHERE n.date=r.target_date)
+ AND EXISTS(SELECT 1 FROM jobs WHERE kind='official' AND params->>'purpose'=$1)
+ AND NOT EXISTS(SELECT 1 FROM jobs WHERE kind='official' AND params->>'purpose'=$1 AND (params->>'end')::date>=r.target_date)
+ ORDER BY r.target_date DESC LIMIT 1`, InstitutionCheckPurpose).Scan(&fresh)
+	if err == nil {
+		_, err = w.S.Queue(ctx, "official", Params{Purpose: InstitutionCheckPurpose, Start: fresh, End: fresh}, nil)
+		return err
+	}
+	if err != pgx.ErrNoRows {
+		return err
+	}
 	var last *time.Time
 	var queued, covered bool
 	if err := w.S.DB.QueryRow(ctx, `SELECT (SELECT max(day) FROM postclose_days WHERE finished_at IS NOT NULL),
  EXISTS(SELECT 1 FROM jobs WHERE kind='official' AND params->>'purpose'=$1),
- EXISTS(SELECT 1 FROM jobs WHERE kind='official' AND params->>'purpose'=$1 AND (params->>'end')::date>=(SELECT max(day) FROM postclose_days WHERE finished_at IS NOT NULL))`,
+ EXISTS(SELECT 1 FROM jobs WHERE kind='official' AND params->>'purpose'=$1 AND params->>'start'<params->>'end' AND (params->>'end')::date>=(SELECT max(day) FROM postclose_days WHERE finished_at IS NOT NULL))`,
 		InstitutionCheckPurpose).Scan(&last, &queued, &covered); err != nil || last == nil {
 		return err
 	}
@@ -79,7 +104,7 @@ func (w *Worker) scheduleInstitutionCheck(ctx context.Context) error {
 	} else if covered {
 		return nil
 	}
-	_, err := w.S.Queue(ctx, "official", Params{Purpose: InstitutionCheckPurpose, Start: start, End: end}, nil)
+	_, err = w.S.Queue(ctx, "official", Params{Purpose: InstitutionCheckPurpose, Start: start, End: end}, nil)
 	return err
 }
 
@@ -145,6 +170,12 @@ func (r institutionCheckResult) message(twseOK, tpexOK bool) string {
 		return "兩個交易所這一天都沒有法人日報，未核對"
 	}
 	msg := fmt.Sprintf("已依官方日報核對：修正 %d 筆、歸零 %d 筆、補上 %d 筆、補齊自營商 %d 筆", r.Fixed, r.Zeroed, r.Added, r.Filled)
+	if r.Empty > 0 {
+		msg += fmt.Sprintf("；當天沒有法人買賣的 %d 檔記為 0", r.Empty)
+	}
+	if r.Doubt != "" {
+		msg += "；沒有資料的股票先不記為 0：" + r.Doubt
+	}
 	if r.Unverified > 0 {
 		msg += fmt.Sprintf("；另有 %d 檔日報沒列、但無法確定當天是否已上市櫃，未修改", r.Unverified)
 	}
@@ -226,6 +257,8 @@ type institutionRow struct {
 // stored row differs or is missing, and zeroes a stored row with trading
 // that neither report lists, of a stock listed on an exchange that day (only
 // when both reports are in: an OTC stock is absent from the TWSE report).
+// Such a stock without a row gets one of zeros when that is sure
+// (institutionBlanks).
 // The days whose 外投本比 reads the day are computed again.
 func (w *Worker) reconcileInstitutions(ctx context.Context, date string, twse map[string]provider.InstitutionFlow, twseOK bool, tpex map[string]provider.InstitutionFlow, tpexOK bool, maxAbsent int) (institutionCheckResult, error) {
 	var result institutionCheckResult
@@ -287,6 +320,16 @@ func (w *Worker) reconcileInstitutions(ctx context.Context, date string, twse ma
 		if err = rows.Err(); err != nil {
 			return err
 		}
+		// Before the reports' rows are stored: what the site has now is another
+		// source's, against which the reports are held.
+		var blanks []string
+		if twseOK && tpexOK {
+			var day institutionDay
+			if day, err = institutionBlanks(ctx, tx, date, twse, tpex); err != nil {
+				return err
+			}
+			blanks, result.Doubt = day.Blanks, day.Doubt
+		}
 		var symbols, sources []string
 		var cols [6][]int64
 		put := func(symbol, source string, v [6]int64) {
@@ -339,33 +382,200 @@ func (w *Worker) reconcileInstitutions(ctx context.Context, date string, twse ma
 				evidence[s] = map[string]any{"absent_from": []string{"twse", "tpex"}, "replaced": stored[s].values, "replaced_source": stored[s].source}
 			}
 		}
-		if len(symbols) == 0 {
-			return nil
+		if len(symbols) > 0 {
+			if err = saveInstitutions(ctx, tx, date, rev, symbols, sources, cols); err != nil {
+				return err
+			}
+			for s, payload := range evidence {
+				if _, err = tx.Exec(ctx, `INSERT INTO raw_data(source,dataset,symbol,date,payload,revision) VALUES($1,'institutions',$2,$3,$4,$5)
+ ON CONFLICT(source,dataset,symbol,date) DO UPDATE SET payload=excluded.payload,revision=excluded.revision,fetched_at=now()`, institutionCheckSource, s, date, marshal(payload), rev); err != nil {
+					return err
+				}
+			}
+			if date >= foreigntrust.First {
+				// The 1-20 day periods ending on the day and the next nineteen
+				// open days read it; their next sync computes them again.
+				if _, err = tx.Exec(ctx, `DELETE FROM foreign_trust_rank_days WHERE date IN(
+ SELECT date FROM(SELECT DISTINCT date FROM calendar WHERE is_open AND date>=$1::date)d ORDER BY date LIMIT 20)`, date); err != nil {
+					return err
+				}
+			}
 		}
-		if _, err = tx.Exec(ctx, `INSERT INTO institutional(symbol,date,foreign_buy,foreign_sell,trust_buy,trust_sell,dealer_buy,dealer_sell,source,revision)
+		result.Empty, err = saveInstitutionZeros(ctx, tx, date, rev, blanks)
+		return err
+	})
+	return result, err
+}
+
+func saveInstitutions(ctx context.Context, tx pgx.Tx, date string, rev int64, symbols, sources []string, cols [6][]int64) error {
+	_, err := tx.Exec(ctx, `INSERT INTO institutional(symbol,date,foreign_buy,foreign_sell,trust_buy,trust_sell,dealer_buy,dealer_sell,source,revision)
  SELECT s,$1::date,fb,fs,tb,ts,db,ds,src,$2 FROM unnest($3::text[],$4::bigint[],$5::bigint[],$6::bigint[],$7::bigint[],$8::bigint[],$9::bigint[],$10::text[]) t(s,fb,fs,tb,ts,db,ds,src)
  ON CONFLICT(symbol,date) DO UPDATE SET foreign_buy=excluded.foreign_buy,foreign_sell=excluded.foreign_sell,trust_buy=excluded.trust_buy,trust_sell=excluded.trust_sell,
  dealer_buy=excluded.dealer_buy,dealer_sell=excluded.dealer_sell,source=excluded.source,revision=excluded.revision`,
-			date, rev, symbols, cols[0], cols[1], cols[2], cols[3], cols[4], cols[5], sources); err != nil {
-			return err
+		date, rev, symbols, cols[0], cols[1], cols[2], cols[3], cols[4], cols[5], sources)
+	return err
+}
+
+// institutionDay is what two whole reports say of a day's stocks without a row.
+type institutionDay struct {
+	Date string `json:"date"`
+	// TWSE and TPEx are how many securities each report lists.
+	TWSE int `json:"twse"`
+	TPEx int `json:"tpex"`
+	// Blanks had no institutional trading. Unknown are in neither report too,
+	// but not known to have been on an exchange that day.
+	Blanks  []string `json:"blanks"`
+	Unknown int      `json:"unknown"`
+	// Doubt is why the day says nothing of them; Blanks is empty then.
+	Doubt string `json:"doubt,omitempty"`
+}
+
+// institutionBlanks finds the stocks and ETFs of a day without a row that are
+// sure to have had no institutional trading (user, 2026-12-27: 要確定都沒有買賣
+// 才可以改成 0). The exchanges list every security the institutions traded, so
+// it is one with a price on an exchange that day, known to be listed by then,
+// in neither report. The reports have to be whole for that: each lists at
+// least half of its market's stocks that traded, nothing listed that the site
+// has trading of is missing from them, and the site had its own source's rows
+// of nine in ten of what they list to tell so.
+func institutionBlanks(ctx context.Context, q interface {
+	Query(context.Context, string, ...any) (pgx.Rows, error)
+}, date string, twse, tpex map[string]provider.InstitutionFlow) (institutionDay, error) {
+	day := institutionDay{Date: date, TWSE: len(twse), TPEx: len(tpex), Blanks: []string{}}
+	rows, err := q.Query(ctx, `SELECT p.symbol,p.market,p.volume>0,n.symbol IS NOT NULL,
+ COALESCE(n.foreign_buy,0)+COALESCE(n.foreign_sell,0)+COALESCE(n.trust_buy,0)+COALESCE(n.trust_sell,0)+COALESCE(n.dealer_buy,0)+COALESCE(n.dealer_sell,0)>0,
+ l.since IS NOT NULL AND NOT EXISTS(SELECT 1 FROM instrument_events d WHERE d.symbol=p.symbol AND d.kind='delisting' AND d.start_date>l.since AND d.start_date<=p.date)
+ FROM prices p JOIN instruments i ON i.symbol=p.symbol AND i.kind IN ('stock','etf') LEFT JOIN institutional n ON n.symbol=p.symbol AND n.date=p.date
+ CROSS JOIN LATERAL(SELECT max(e.start_date) since FROM instrument_events e WHERE e.symbol=p.symbol AND e.kind='listing' AND e.source=ANY($2::text[]) AND e.start_date<=p.date) l
+ WHERE p.date=$1::date AND p.market IN ('twse','tpex') ORDER BY p.symbol`, date, institutionListingSources)
+	if err != nil {
+		return day, err
+	}
+	traded, reported := map[string]int{}, map[string]int{}
+	listed, stored, disagree := 0, 0, 0
+	var symbol, market string
+	var moved, has, trading, known bool
+	if _, err = pgx.ForEachRow(rows, []any{&symbol, &market, &moved, &has, &trading, &known}, func() error {
+		_, a := twse[symbol]
+		_, b := tpex[symbol]
+		if moved {
+			traded[market]++
 		}
-		for s, payload := range evidence {
-			if _, err = tx.Exec(ctx, `INSERT INTO raw_data(source,dataset,symbol,date,payload,revision) VALUES($1,'institutions',$2,$3,$4,$5)
- ON CONFLICT(source,dataset,symbol,date) DO UPDATE SET payload=excluded.payload,revision=excluded.revision,fetched_at=now()`, institutionCheckSource, s, date, marshal(payload), rev); err != nil {
-				return err
+		switch {
+		case a || b:
+			reported[market]++
+			listed++
+			if trading {
+				stored++
 			}
-		}
-		if date >= foreigntrust.First {
-			// The 1-20 day periods ending on the day and the next nineteen
-			// open days read it; their next sync computes them again.
-			if _, err = tx.Exec(ctx, `DELETE FROM foreign_trust_rank_days WHERE date IN(
- SELECT date FROM(SELECT DISTINCT date FROM calendar WHERE is_open AND date>=$1::date)d ORDER BY date LIMIT 20)`, date); err != nil {
-				return err
-			}
+		case trading && known:
+			disagree++
+		case has:
+		case known:
+			day.Blanks = append(day.Blanks, symbol)
+		default:
+			day.Unknown++
 		}
 		return nil
+	}); err != nil {
+		return day, err
+	}
+	if len(day.Blanks) == 0 {
+		return day, nil
+	}
+	switch {
+	case reported["twse"]*2 < traded["twse"] || reported["tpex"]*2 < traded["tpex"]:
+		day.Doubt = fmt.Sprintf("日報列出的檔數太少（上市 %d／%d、上櫃 %d／%d），可能不完整", reported["twse"], traded["twse"], reported["tpex"], traded["tpex"])
+	case disagree > 0:
+		day.Doubt = fmt.Sprintf("有 %d 檔本站有法人買賣、日報卻沒列，兩個來源不一致", disagree)
+	case stored*10 < listed*9:
+		day.Doubt = fmt.Sprintf("本站的法人資料還沒到齊（%d／%d 檔），無法互相核對", stored, listed)
+	}
+	if day.Doubt != "" {
+		day.Blanks = []string{}
+	}
+	return day, nil
+}
+
+func saveInstitutionZeros(ctx context.Context, tx pgx.Tx, date string, rev int64, symbols []string) (int, error) {
+	if len(symbols) == 0 {
+		return 0, nil
+	}
+	added, err := tx.Exec(ctx, `INSERT INTO institutional(symbol,date,foreign_buy,foreign_sell,trust_buy,trust_sell,dealer_buy,dealer_sell,source,revision)
+ SELECT s,$1::date,0,0,0,0,0,0,$2,$3 FROM unnest($4::text[]) s ON CONFLICT DO NOTHING`, date, institutionCheckSource, rev, symbols)
+	return int(added.RowsAffected()), err
+}
+
+// VerifyInstitutionZeros reads the reports of the days from..to again, the
+// newest first, and writes what each says of the stocks without a row to out,
+// a line of JSON a day. It changes nothing. Days in done are left out.
+func VerifyInstitutionZeros(ctx context.Context, s *store.Store, from, to string, done map[string]bool, out io.Writer, reports func(context.Context, time.Time) (map[string]provider.InstitutionFlow, bool, map[string]provider.InstitutionFlow, bool, error)) error {
+	rows, err := s.DB.Query(ctx, `SELECT date::text FROM (SELECT DISTINCT p.date FROM prices p WHERE p.date BETWEEN $1::date AND $2::date AND p.date>=$3::date AND p.market IN ('twse','tpex')) d ORDER BY date DESC`, from, to, provider.TPExInstitutionsFirst)
+	if err != nil {
+		return err
+	}
+	dates, err := pgx.CollectRows(rows, pgx.RowTo[string])
+	if err != nil {
+		return err
+	}
+	for _, date := range dates {
+		if done[date] {
+			continue
+		}
+		at, _ := time.Parse(time.DateOnly, date)
+		twse, twseOK, tpex, tpexOK, err := reports(ctx, at)
+		for try := 0; err != nil && try < 4; try++ {
+			select {
+			case <-ctx.Done():
+				return ctx.Err()
+			case <-time.After(time.Duration(try+1) * 15 * time.Second):
+			}
+			twse, twseOK, tpex, tpexOK, err = reports(ctx, at)
+		}
+		if err != nil {
+			return fmt.Errorf("%s：%w", date, err)
+		}
+		day := institutionDay{Date: date, TWSE: len(twse), TPEx: len(tpex), Blanks: []string{}, Doubt: "沒有兩份日報"}
+		if twseOK && tpexOK {
+			if day, err = institutionBlanks(ctx, s.DB, date, twse, tpex); err != nil {
+				return fmt.Errorf("%s：%w", date, err)
+			}
+		}
+		if err = json.NewEncoder(out).Encode(day); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// ApplyInstitutionZeros writes the zeros of what VerifyInstitutionZeros wrote,
+// all at once: each stock's figures are then computed again once.
+func ApplyInstitutionZeros(ctx context.Context, s *store.Store, in io.Reader) (days, doubtful, filled int, err error) {
+	rev, err := s.Revision(ctx)
+	if err != nil {
+		return
+	}
+	err = pgx.BeginFunc(ctx, s.DB, func(tx pgx.Tx) error {
+		for d := json.NewDecoder(in); ; {
+			var day institutionDay
+			if e := d.Decode(&day); e == io.EOF {
+				return nil
+			} else if e != nil {
+				return e
+			}
+			if day.Doubt != "" {
+				doubtful++
+				continue
+			}
+			n, e := saveInstitutionZeros(ctx, tx, day.Date, rev, day.Blanks)
+			if e != nil {
+				return fmt.Errorf("%s：%w", day.Date, e)
+			}
+			days++
+			filled += n
+		}
 	})
-	return result, err
+	return
 }
 
 func same(have [6]*int64, want [6]int64) bool {

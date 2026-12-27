@@ -1,7 +1,10 @@
 package jobs
 
 import (
+	"bytes"
 	"context"
+	"slices"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -247,4 +250,166 @@ func TestScheduleInstitutionCheck(t *testing.T) {
 	if count != 2 || start != "2026-12-01" || end != "2026-12-11" {
 		t.Fatal(count, start, end)
 	}
+}
+
+// Neither the provider nor the reports have a row for a stock the institutions
+// left alone. It is one of zeros only when that is sure (user, 2026-12-27).
+func TestInstitutionZeros(t *testing.T) {
+	s := testStore(t)
+	ctx := context.Background()
+	w := Worker{S: s}
+	exec := func(sql string, args ...any) {
+		t.Helper()
+		if _, err := s.DB.Exec(ctx, sql, args...); err != nil {
+			t.Fatal(err)
+		}
+	}
+	// 1101..1110 trade with the institutions. Without them: 1203 with a few
+	// lots, 0099 an ETF, 1204 with a price row and no volume. 1205 has no price
+	// row, 6805 was emerging then, 2471's listing is unknown, 2303 was delisted
+	// before and 1260 is emerging.
+	exec(`INSERT INTO instruments(symbol,name,market,kind) SELECT s,s,CASE s WHEN '1260' THEN 'emerging' ELSE 'twse' END,CASE s WHEN '0099' THEN 'etf' ELSE 'stock' END FROM unnest(array['1101','1102','1103','1104','1105','1106','1107','1108','1109','1110','1203','0099','1204','1205','6805','2471','2303','1260']) s;
+ INSERT INTO instrument_events(symbol,kind,start_date,observed_on,source,source_key,reason) SELECT symbol,'listing',CASE symbol WHEN '6805' THEN '2026-07-01' ELSE '2000-01-04' END::date,'2026-11-05',CASE symbol WHEN '0099' THEN 'isin-etf-listing' ELSE 'twse-companies' END,symbol,'官方公司掛牌日期' FROM instruments WHERE symbol NOT IN ('2471','1260');
+ INSERT INTO instrument_events(symbol,kind,start_date,observed_on,source,source_key,reason) VALUES('2303','delisting','2015-01-05','2026-11-05','test','2303','測試下市');
+ INSERT INTO prices(symbol,date,volume,market,source,revision) SELECT symbol,d,CASE symbol WHEN '1204' THEN 0 ELSE 4000 END,market,'test',1 FROM instruments,unnest(array['2026-06-08','2026-06-09','2026-06-10','2026-06-11','2026-06-12']::date[]) d WHERE symbol<>'1205';
+ INSERT INTO institutional(symbol,date,foreign_buy,foreign_sell,trust_buy,trust_sell,dealer_buy,dealer_sell,source,revision) SELECT symbol,date,1000,0,0,0,0,0,'finmind',1 FROM prices WHERE symbol BETWEEN '1101' AND '1110';
+ INSERT INTO calendar(market,date,is_open,source) SELECT 'all',d::date,true,'test' FROM generate_series('2026-06-08'::date,'2026-06-12'::date,interval '1 day') d;
+ INSERT INTO foreign_trust_rank_days(date,signature,row_count,computed_at) SELECT date,'x',1,now() FROM calendar`)
+	list := func(without ...string) map[string]provider.InstitutionFlow {
+		out := map[string]provider.InstitutionFlow{}
+		for n := 1101; n <= 1110; n++ {
+			if symbol := strconv.Itoa(n); !slices.Contains(without, symbol) {
+				out[symbol] = provider.InstitutionFlow{ForeignBuy: 1000}
+			}
+		}
+		return out
+	}
+	other := map[string]provider.InstitutionFlow{"9999": {}}
+	zeros := func(date string) string {
+		t.Helper()
+		var list string
+		if err := s.DB.QueryRow(ctx, `SELECT COALESCE(string_agg(symbol,',' ORDER BY symbol),'') FROM institutional WHERE date=$1::date AND source='official_check' AND foreign_buy+foreign_sell+trust_buy+trust_sell+dealer_buy+dealer_sell=0`, date).Scan(&list); err != nil {
+			t.Fatal(err)
+		}
+		return list
+	}
+	check := func(date string, twse, tpex map[string]provider.InstitutionFlow, tpexOK bool) institutionCheckResult {
+		t.Helper()
+		r, err := w.reconcileInstitutions(ctx, date, twse, true, tpex, tpexOK, institutionCheckMaxAbsent)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return r
+	}
+	// One report alone does not tell which stocks had none.
+	if r := check("2026-06-10", list(), nil, false); r.changed() != 0 || zeros("2026-06-10") != "" {
+		t.Fatal(r, zeros("2026-06-10"))
+	}
+	r := check("2026-06-10", list(), other, true)
+	if r.Empty != 3 || r.changed() != 3 || r.Doubt != "" || zeros("2026-06-10") != "0099,1203,1204" {
+		t.Fatal(r, zeros("2026-06-10"))
+	}
+	if msg := r.message(true, true); msg != "已依官方日報核對：修正 0 筆、歸零 0 筆、補上 0 筆、補齊自營商 0 筆；當天沒有法人買賣的 3 檔記為 0" {
+		t.Fatal(msg)
+	}
+	// 外投本比 already counts such a day as zero: nothing to compute again.
+	var count int
+	s.DB.QueryRow(ctx, `SELECT count(*) FROM foreign_trust_rank_days`).Scan(&count)
+	if count != 5 {
+		t.Fatal("rank days were dropped", count)
+	}
+	if r = check("2026-06-10", list(), other, true); r.changed() != 0 {
+		t.Fatal("not settled", r)
+	}
+	// The exchange lists the stock after all.
+	late := list()
+	late["1203"] = provider.InstitutionFlow{TrustBuy: 2000}
+	if r = check("2026-06-10", late, other, true); r.Fixed != 1 || zeros("2026-06-10") != "0099,1204" {
+		t.Fatal(r, zeros("2026-06-10"))
+	}
+	// A report cut short: 7 of the 15 stocks that traded.
+	exec(`DELETE FROM institutional WHERE date='2026-06-11' AND symbol>'1107'`)
+	if r = check("2026-06-11", list("1108", "1109", "1110"), other, true); r.Empty != 0 || zeros("2026-06-11") != "" || !strings.Contains(r.message(true, true), "先不記為 0：日報列出的檔數太少") {
+		t.Fatal(r, zeros("2026-06-11"))
+	}
+	// A stock the site has trading of is missing from the reports: they are
+	// believed over the provider, but the day's blanks wait until the sources
+	// agree.
+	if r = check("2026-06-12", list("1110"), other, true); r.Zeroed != 1 || r.Empty != 0 || zeros("2026-06-12") != "1110" || !strings.Contains(r.Doubt, "兩個來源不一致") {
+		t.Fatal(r, zeros("2026-06-12"))
+	}
+	if r = check("2026-06-12", list("1110"), other, true); r.Empty != 3 || zeros("2026-06-12") != "0099,1110,1203,1204" {
+		t.Fatal(r, zeros("2026-06-12"))
+	}
+	// The provider's rows are still coming: only one source would speak.
+	exec(`DELETE FROM institutional WHERE date='2026-06-09' AND symbol>'1108'`)
+	if r = check("2026-06-09", list(), other, true); r.Added != 2 || r.Empty != 0 || zeros("2026-06-09") != "" || !strings.Contains(r.Doubt, "還沒到齊（8／10 檔）") {
+		t.Fatal(r, zeros("2026-06-09"))
+	}
+
+	// The days of the past: the reports are read again, nothing is changed,
+	// and what is sure is written from the file at once.
+	exec(`DELETE FROM institutional WHERE source='official_check' OR date='2026-06-08' AND symbol='1110'`)
+	var file bytes.Buffer
+	asked := []string{}
+	read := func(_ context.Context, day time.Time) (map[string]provider.InstitutionFlow, bool, map[string]provider.InstitutionFlow, bool, error) {
+		date := day.Format(time.DateOnly)
+		asked = append(asked, date)
+		return map[string]map[string]provider.InstitutionFlow{"2026-06-08": list(), "2026-06-09": list(), "2026-06-10": late, "2026-06-11": list("1108", "1109", "1110"), "2026-06-12": list("1110")}[date], true, other, date != "2026-06-09", nil
+	}
+	if err := VerifyInstitutionZeros(ctx, s, "2026-06-01", "2026-06-30", map[string]bool{"2026-06-12": true}, &file, read); err != nil {
+		t.Fatal(err)
+	}
+	if strings.Join(asked, ",") != "2026-06-11,2026-06-10,2026-06-09,2026-06-08" || zeros("2026-06-10") != "" || strings.Count(file.String(), "\n") != 4 ||
+		!strings.Contains(file.String(), `{"date":"2026-06-10","twse":11,"tpex":1,"blanks":["0099","1204"],"unknown":3}`) {
+		t.Fatal(asked, file.String())
+	}
+	days, doubtful, filled, err := ApplyInstitutionZeros(ctx, s, bytes.NewReader(file.Bytes()))
+	if err != nil || days != 2 || doubtful != 2 || filled != 5 || zeros("2026-06-10") != "0099,1204" || zeros("2026-06-08") != "0099,1203,1204" || zeros("2026-06-09") != "" || zeros("2026-06-11") != "" {
+		t.Fatal(days, doubtful, filled, err, zeros("2026-06-10"), zeros("2026-06-08"))
+	}
+}
+
+// The newest day is checked by itself as soon as its rows are in, and again
+// with the ten days once the post-close is over.
+func TestScheduleInstitutionCheckOfTheEvening(t *testing.T) {
+	s := testStore(t)
+	ctx := context.Background()
+	w := Worker{S: s}
+	exec := func(sql string) {
+		t.Helper()
+		if _, err := s.DB.Exec(ctx, sql); err != nil {
+			t.Fatal(err)
+		}
+	}
+	jobs := func() string {
+		t.Helper()
+		var list string
+		if err := s.DB.QueryRow(ctx, `SELECT COALESCE(string_agg((CURRENT_DATE-(params->>'start')::date)||'>'||(CURRENT_DATE-(params->>'end')::date),' ' ORDER BY id),'') FROM jobs WHERE kind='official' AND (params->>'end')::date>'2020-01-02'`).Scan(&list); err != nil {
+			t.Fatal(err)
+		}
+		return list
+	}
+	check := func(want string) {
+		t.Helper()
+		for range 2 {
+			if err := w.scheduleInstitutionCheck(ctx); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if got := jobs(); got != want {
+			t.Fatalf("%q, want %q", got, want)
+		}
+	}
+	exec(`INSERT INTO instruments(symbol,name,market) VALUES('2330','台積電','twse');
+ INSERT INTO jobs(kind,params,state) VALUES('official','{"purpose":"institution-check","start":"2012-05-02","end":"2020-01-02"}','completed');
+ INSERT INTO postclose_days(day,starts_at) VALUES(CURRENT_DATE,now());
+ INSERT INTO dataset_schedule_runs(dataset,target_date,due_at,state) VALUES('TaiwanStockInstitutionalInvestorsBuySell',CURRENT_DATE,now(),'running')`)
+	check("")
+	exec(`UPDATE dataset_schedule_runs SET state='completed',finished_at=now()`)
+	check("") // its rows are not there
+	exec(`INSERT INTO institutional(symbol,date,foreign_buy,source,revision) VALUES('2330',CURRENT_DATE,1,'finmind',1)`)
+	check("0>0")
+	exec(`UPDATE postclose_days SET finished_at=now()`)
+	check("0>0 10>0")
 }

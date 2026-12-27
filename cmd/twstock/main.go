@@ -270,6 +270,24 @@ func main() {
 		json.NewEncoder(os.Stdout).Encode(map[string]any{"date": os.Args[2], "message": msg})
 		return
 	}
+	if mode == "institution-zeros" {
+		// The rows of zeros of the days before the nightly check wrote them,
+		// from a file of what both reports say of each day, read again
+		// (jobs.VerifyInstitutionZeros).
+		if len(os.Args) != 3 {
+			log.Fatal("usage: twstock institution-zeros FILE")
+		}
+		f, err := os.Open(os.Args[2])
+		if err != nil {
+			log.Fatal(err)
+		}
+		days, doubtful, filled, err := jobs.ApplyInstitutionZeros(ctx, s, f)
+		if err != nil {
+			log.Fatal(err)
+		}
+		json.NewEncoder(os.Stdout).Encode(map[string]any{"days": days, "doubtful_days": doubtful, "rows": filled})
+		return
+	}
 	if mode == "disposition-check" {
 		// The dispositions the counting rules give over a range against the
 		// exchanges' announcements, with and without leaving out the days an
