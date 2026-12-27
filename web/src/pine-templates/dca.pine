@@ -1,0 +1,68 @@
+//@version=6
+indicator("定期定額回測", precision = 1)
+amount = input.float(10000, "每個月投入多少元", minval = 100, step = 1000)
+years = input.int(5, "回測最近幾年", minval = 1, maxval = 30)
+withCash = input.bool(true, "領到的現金股利再投入")
+discount = input.float(10, "手續費打幾折（10＝不打折）", minval = 0, maxval = 10, step = 0.5)
+corner = input.string("左下", "表格位置", options = ["左下", "右下", "左上", "右上"])
+// 除息日當天開盤就知道股利，用 lookahead_on 才會落在除息日那一根，沒有用到未來的資料。
+// net 是依之後的股票分割和配股還原過的金額；沒有分割或配股時是空的，就用 gross。
+gross = request.dividends(syminfo.tickerid, dividends.gross, barmerge.gaps_on, barmerge.lookahead_on, ignore_invalid_symbol = true)
+net = request.dividends(syminfo.tickerid, dividends.net, barmerge.gaps_on, barmerge.lookahead_on, ignore_invalid_symbol = true)
+cash = na(net) ? gross : net
+fee = 0.001425 * discount / 10
+from = last_bar_time - years * 31557600000
+var float wallet = 0
+var float shares = 0
+var float paid = 0
+var float dividend = 0
+var int times = 0
+var float first = na
+var float worst = 0
+inside = time >= from
+if inside
+    // 除息日拿到的股利先放在錢包，下一次扣款一起買。
+    if shares > 0 and nz(cash) > 0
+        dividend += shares * cash
+        wallet += withCash ? shares * cash : 0
+    // 每個月的第一根 K 線用開盤價買整股，剩下的零錢留到下個月。
+    if timeframe.change("1M")
+        first := na(first) ? open : first
+        wallet += amount
+        paid += amount
+        times += 1
+        bought = math.floor(wallet / (open * (1 + fee)))
+        shares += bought
+        wallet -= bought * open * (1 + fee)
+value = shares * close + wallet + (withCash ? 0 : dividend)
+gain = paid > 0 ? (value / paid - 1) * 100 : na
+worst := na(gain) ? worst : math.min(worst, gain)
+// 圖上的單位是萬元。
+own = plot(times > 0 ? value / 10000 : na, "目前價值（萬元）", value >= paid ? color.red : color.green, 2)
+put = plot(times > 0 ? paid / 10000 : na, "累積投入（萬元）", color.gray, 2, plot.style_stepline)
+fill(own, put, value >= paid ? color.new(color.red, 80) : color.new(color.green, 80))
+var table board = table.new(corner == "右下" ? position.bottom_right : corner == "左上" ? position.top_left : corner == "右上" ? position.top_right : position.bottom_left, 4, 4, border_width = 1, border_color = #6b7688)
+cell(int column, int row, string words, color shade) =>
+    table.cell(board, column, row, words, text_color = color.white, bgcolor = shade, text_size = size.small, text_halign = text.align_left)
+signed(float number) => (number > 0 ? "+" : "") + str.tostring(number, "0.0") + "%"
+shade(float number) => number >= 0 ? #b3261e : #1b7a3d
+if barstate.islast
+    if times == 0
+        cell(0, 0, "資料不足，請切換到日線或週線", #1f3b5c)
+    else
+        cell(0, 0, "扣款次數", #1f3b5c)
+        cell(1, 0, str.tostring(times) + " 次", #2b3445)
+        cell(2, 0, "累積投入", #1f3b5c)
+        cell(3, 0, str.tostring(paid, "#,##0") + " 元", #2b3445)
+        cell(0, 1, "目前價值", #1f3b5c)
+        cell(1, 1, str.tostring(value, "#,##0") + " 元", #2b3445)
+        cell(2, 1, "總報酬", #1f3b5c)
+        cell(3, 1, signed(gain), shade(gain))
+        cell(0, 2, "平均每股成本", #1f3b5c)
+        cell(1, 2, shares > 0 ? str.tostring((paid + (withCash ? dividend : 0) - wallet) / shares, "0.00") + " 元" : "還買不到 1 股", #2b3445)
+        cell(2, 2, "中途最慘", #1f3b5c)
+        cell(3, 2, signed(worst), shade(worst))
+        cell(0, 3, "領到股利", #1f3b5c)
+        cell(1, 3, str.tostring(dividend, "#,##0") + " 元", #2b3445)
+        cell(2, 3, "同期股價漲跌", #1f3b5c)
+        cell(3, 3, signed((close / first - 1) * 100), shade(close - first))

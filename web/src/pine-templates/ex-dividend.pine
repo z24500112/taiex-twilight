@@ -1,0 +1,64 @@
+//@version=6
+indicator("除息與填息統計", overlay = true, max_lines_count = 500)
+years = input.int(5, "統計最近幾年", minval = 1, maxval = 20)
+keep = input.int(5, "表格列出最近幾次", minval = 1, maxval = 20)
+corner = input.string("中上", "表格位置", options = ["中上", "右上", "左上", "左下", "右下"])
+// 除息日當天開盤就知道股利，用 lookahead_on 才會落在除息日那一根，沒有用到未來的資料。
+// net 是依之後的股票分割和配股還原過的金額；沒有分割或配股時是空的，就用 gross。
+gross = request.dividends(syminfo.tickerid, dividends.gross, barmerge.gaps_on, barmerge.lookahead_on, ignore_invalid_symbol = true)
+net = request.dividends(syminfo.tickerid, dividends.net, barmerge.gaps_on, barmerge.lookahead_on, ignore_invalid_symbol = true)
+cash = na(net) ? gross : net
+type Event
+    int day
+    float amount
+    float before
+    int start
+    int filled
+    line path
+var events = array.new<Event>()
+daily = timeframe.isdaily and timeframe.multiplier == 1
+before = close[1]
+// 除息前一天的收盤價畫成橫線，最高價回到這個價位就算填息，除息當天算第 1 天。
+if daily and not na(cash) and cash > 0 and not na(before)
+    events.push(Event.new(time, cash, before, bar_index, na, line.new(bar_index - 1, before, bar_index, before, color = color.green, width = 2)))
+while events.size() > 0 and events.first().day < time - years * 31557600000
+    events.shift().path.delete()
+for item in events
+    if na(item.filled)
+        item.path.set_x2(bar_index)
+        if high >= item.before
+            item.filled := bar_index - item.start + 1
+            item.path.set_color(color.red)
+plotshape(daily and cash > 0, "除息日", shape.labelup, location.belowbar, color.orange, text = "息", textcolor = color.white, size = size.tiny)
+var table board = table.new(corner == "右上" ? position.top_right : corner == "左上" ? position.top_left : corner == "左下" ? position.bottom_left : corner == "右下" ? position.bottom_right : position.top_center, 4, 23, border_width = 1, border_color = #6b7688)
+cell(int column, int row, string words, color shade) =>
+    table.cell(board, column, row, words, text_color = color.white, bgcolor = shade, text_size = size.small, text_halign = text.align_left)
+if barstate.islast
+    table.clear(board, 0, 0, 3, 22)
+    if not daily
+        cell(0, 0, "請切換到日線", #1f3b5c)
+    else if events.size() == 0
+        cell(0, 0, "沒有現金股利的除息紀錄", #1f3b5c)
+    else
+        cell(0, 0, "除息日", #1f3b5c)
+        cell(1, 0, "現金股利", #1f3b5c)
+        cell(2, 0, "除息前收盤", #1f3b5c)
+        cell(3, 0, "填息", #1f3b5c)
+        done = 0
+        sum = 0
+        for i = 0 to events.size() - 1
+            item = events.get(events.size() - 1 - i)
+            if not na(item.filled)
+                done += 1
+                sum += item.filled
+            if i >= keep
+                continue
+            cell(0, i + 1, str.format_time(item.day, "yyyy/MM/dd", syminfo.timezone), #2b3445)
+            cell(1, i + 1, str.tostring(item.amount, "0.00##") + " 元", #2b3445)
+            cell(2, i + 1, str.tostring(item.before, "0.00"), #2b3445)
+            cell(3, i + 1, na(item.filled) ? "還沒，已過 " + str.tostring(bar_index - item.start + 1) + " 天" : str.tostring(item.filled) + " 天填息", na(item.filled) ? #1b7a3d : #b3261e)
+        last = math.min(keep, events.size()) + 1
+        cell(0, last, "近 " + str.tostring(years) + " 年", #1f3b5c)
+        cell(1, last, str.tostring(events.size()) + " 次", #1f3b5c)
+        cell(2, last, "填息 " + str.tostring(done) + " 次", #1f3b5c)
+        cell(3, last, done > 0 ? "平均 " + str.tostring(sum / done, "0") + " 天" : "－", #1f3b5c)

@@ -1,0 +1,48 @@
+//@version=6
+indicator("大量 K 棒關鍵價", overlay = true, max_bars_back = 600)
+lookback = input.int(60, "從最近幾根裡找", minval = 5, maxval = 500)
+ratio = input.float(2.0, "成交量至少是 20 均量的幾倍", minval = 1, step = 0.5)
+average = ta.sma(volume, 20)[1]
+big = volume >= average * ratio
+plotshape(big, "大量", shape.circle, location.belowbar, color.orange, size = size.tiny)
+var line topLine = na
+var line middleLine = na
+var line bottomLine = na
+var box frame = na
+var label topNote = na
+var label middleNote = na
+var label bottomNote = na
+draw(int from, float price, color shade, string style) =>
+    line.new(from, price, bar_index + 6, price, color = shade, width = 2, style = style)
+note(int from, float price, string words, color shade) =>
+    label.new(from, price, words + " " + str.tostring(price, "0.00"), style = label.style_label_right, color = shade, textcolor = color.white, size = size.small)
+if barstate.islast
+    line.delete(topLine)
+    line.delete(middleLine)
+    line.delete(bottomLine)
+    box.delete(frame)
+    label.delete(topNote)
+    label.delete(middleNote)
+    label.delete(bottomNote)
+    // 在最近這段期間，找出成交量最大、而且達到倍數的那一根。
+    found = -1
+    most = 0.0
+    for i = 0 to math.min(lookback - 1, bar_index)
+        if big[i] and volume[i] > most
+            most := volume[i]
+            found := i
+    if found < 0
+        topNote := label.new(bar_index, high, "最近 " + str.tostring(lookback) + " 根沒有明顯的大量", style = label.style_label_down, color = #55606e, textcolor = color.white)
+    else
+        from = bar_index - found
+        top = high[found]
+        bottom = low[found]
+        middle = math.avg(top, bottom)
+        topLine := draw(from, top, color.red, line.style_solid)
+        middleLine := draw(from, middle, color.orange, line.style_dashed)
+        bottomLine := draw(from, bottom, color.green, line.style_solid)
+        frame := box.new(from, top, bar_index + 6, bottom, border_color = na, bgcolor = color.new(close > top ? color.red : close < bottom ? color.green : color.orange, 88))
+        topNote := note(from, top, close > top ? "已站上大量高點" : "大量高點", color.red)
+        middleNote := note(from, middle, "中間", color.orange)
+        bottomNote := note(from, bottom, close < bottom ? "已跌破大量低點" : "大量低點", color.green)
+alertcondition(big, "出現大量", "成交量達到 20 均量的設定倍數")

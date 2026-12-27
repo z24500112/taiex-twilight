@@ -1,0 +1,52 @@
+//@version=6
+indicator("均線扣抵與未來方向", overlay = true, max_bars_back = 1000, max_lines_count = 200)
+length1 = input.int(5, "短均線", minval = 2, maxval = 500)
+length2 = input.int(20, "中均線", minval = 2, maxval = 500)
+length3 = input.int(60, "長均線", minval = 2, maxval = 500)
+future = input.int(20, "往後推算幾根", minval = 5, maxval = 60)
+corner = input.string("右上", "表格位置", options = ["中上", "右上", "左上", "左下", "右下"])
+ma1 = ta.sma(close, length1)
+ma2 = ta.sma(close, length2)
+ma3 = ta.sma(close, length3)
+plot(ma1, "短均線", color.orange, 2)
+plot(ma2, "中均線", color.fuchsia, 2)
+plot(ma3, "長均線", color.blue, 2)
+var table board = table.new(corner == "右上" ? position.top_right : corner == "左上" ? position.top_left : corner == "左下" ? position.bottom_left : corner == "右下" ? position.bottom_right : position.top_center, 4, 5, border_width = 1, border_color = #6b7688)
+cell(int column, int row, string words, color shade) =>
+    table.cell(board, column, row, words, text_color = color.white, bgcolor = shade, text_size = size.small)
+var paths = array.new<line>()
+var notes = array.new<label>()
+// 下一根收盤後，均線會拿掉最舊的那個收盤價（扣抵價），換成新的收盤價。
+// 新的比扣抵價高，均線就上揚；比較低，均線就下彎。
+draw(int row, int length, float average, color shade) =>
+    if bar_index < length
+        cell(0, row, str.tostring(length) + " 均線", #1f3b5c)
+        cell(1, row, "資料不足", #55606e)
+    else
+        old = close[length - 1]
+        // 假設之後的收盤價都和現在一樣，把均線一根一根往後推。
+        value = average
+        for i = 1 to future
+            next = i <= length ? value + (close - close[length - i]) / length : value
+            paths.push(line.new(bar_index + i - 1, value, bar_index + i, next, color = shade, style = line.style_dotted, width = 2))
+            value := next
+        notes.push(label.new(bar_index - length + 1, low[length - 1], str.tostring(length) + " 扣抵", style = label.style_label_up, color = shade, textcolor = color.white, size = size.small))
+        change = value - average
+        cell(0, row, str.tostring(length) + " 均線", #1f3b5c)
+        cell(1, row, str.tostring(old, format.mintick), #2b3445)
+        cell(2, row, close > old ? "上揚" : close < old ? "下彎" : "走平", close > old ? #b3261e : close < old ? #1b7a3d : #55606e)
+        cell(3, row, (change > 0 ? "上揚到 " : change < 0 ? "下彎到 " : "走平在 ") + str.tostring(value, "0.00"), change > 0 ? #b3261e : change < 0 ? #1b7a3d : #55606e)
+if barstate.islast
+    while paths.size() > 0
+        line.delete(paths.pop())
+    while notes.size() > 0
+        label.delete(notes.pop())
+    cell(0, 0, "均線", #1f3b5c)
+    cell(1, 0, "扣抵價", #1f3b5c)
+    cell(2, 0, "下一根", #1f3b5c)
+    cell(3, 0, "再走 " + str.tostring(future) + " 根", #1f3b5c)
+    draw(1, length1, ma1, color.orange)
+    draw(2, length2, ma2, color.fuchsia)
+    draw(3, length3, ma3, color.blue)
+    cell(0, 4, "以上假設股價維持在 " + str.tostring(close, format.mintick), #2b3445)
+    table.merge_cells(board, 0, 4, 3, 4)

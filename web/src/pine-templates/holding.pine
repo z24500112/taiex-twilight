@@ -1,0 +1,54 @@
+//@version=6
+indicator("我的持股損益線", overlay = true)
+paid = input.float(0, "買進價（0＝先用最新收盤價試算）", minval = 0)
+lots = input.float(1, "買進張數（零股可填小數，0.1＝100 股）", minval = 0.001, step = 1)
+stopPercent = input.float(8.0, "停損（%）", minval = 0.5, maxval = 99, step = 0.5)
+targetPercent = input.float(20.0, "停利（%）", minval = 0.5, step = 0.5)
+discount = input.float(10, "手續費打幾折（10＝不打折）", minval = 0, maxval = 10, step = 0.5)
+corner = input.string("中上", "表格位置", options = ["中上", "右上", "左上", "左下", "右下"])
+fund = syminfo.type == "fund"
+// 買賣手續費各 0.1425%，賣出證交稅股票 0.3%、ETF 0.1%；不計每筆最低 20 元，也沒有算股利。
+fee = 0.001425 * discount / 10
+tax = fund ? 0.001 : 0.003
+buy = paid > 0 ? paid : close
+shares = math.round(lots * 1000)
+cost = buy * (1 + fee) * shares
+even = buy * (1 + fee) / (1 - fee - tax)
+// 停損與停利取到最近的升降單位，才是真的可以掛單的價位。
+tick(float price) =>
+    fund ? (price < 50 ? 0.01 : 0.05) : price < 10 ? 0.01 : price < 50 ? 0.05 : price < 100 ? 0.1 : price < 500 ? 0.5 : price < 1000 ? 1.0 : 5.0
+snap(float price) => math.round(math.round(price / tick(price)) * tick(price), 2)
+stop = snap(buy * (1 - stopPercent / 100))
+target = snap(buy * (1 + targetPercent / 100))
+// 賣在某個價位，扣掉手續費和證交稅之後，賺或賠多少。
+profit(float price) => price * (1 - fee - tax) * shares - cost
+money(float value) => (value > 0 ? "+" : "") + str.tostring(value, "#,##0") + " 元（" + (value > 0 ? "+" : "") + str.tostring(value / cost * 100, "0.0") + "%）"
+plot(even, "損益兩平", display = display.data_window)
+plot(profit(close), "目前損益", display = display.data_window)
+var table board = table.new(corner == "右上" ? position.top_right : corner == "左上" ? position.top_left : corner == "左下" ? position.bottom_left : corner == "右下" ? position.bottom_right : position.top_center, 2, 6, border_width = 1, border_color = #6b7688)
+cell(int row, string name, string words, color shade) =>
+    table.cell(board, 0, row, name, text_color = color.white, bgcolor = #1f3b5c, text_halign = text.align_left)
+    table.cell(board, 1, row, words, text_color = color.white, bgcolor = shade, text_halign = text.align_left)
+var lines = array.new<line>()
+var notes = array.new<label>()
+draw(float price, string words, color shade) =>
+    from = math.max(0, bar_index - 30)
+    lines.push(line.new(from, price, bar_index + 6, price, color = shade, width = 2))
+    notes.push(label.new(from, price, words + " " + str.tostring(price, "0.00"), style = label.style_label_right, color = shade, textcolor = color.white, size = size.small))
+if barstate.islast
+    while lines.size() > 0
+        line.delete(lines.pop())
+    while notes.size() > 0
+        label.delete(notes.pop())
+    draw(target, "停利", color.red)
+    draw(even, "損益兩平", color.orange)
+    draw(stop, "停損", color.green)
+    now = profit(close)
+    cell(0, paid > 0 ? "買進" : "試算買進", str.tostring(buy, "0.00") + " 元，" + str.tostring(shares, "#,##0") + " 股", #2b3445)
+    cell(1, "總成本", str.tostring(cost, "#,##0") + " 元", #2b3445)
+    cell(2, "現在賣掉", money(now), now >= 0 ? #b3261e : #1b7a3d)
+    cell(3, "損益兩平價", str.tostring(even, "0.00"), #b45309)
+    cell(4, "停損 " + str.tostring(stopPercent, "0.#") + "%", money(profit(stop)), #1b7a3d)
+    cell(5, "停利 " + str.tostring(targetPercent, "0.#") + "%", money(profit(target)), #b3261e)
+alertcondition(ta.crossunder(close, stop), "跌破停損價", "收盤價跌破停損價")
+alertcondition(ta.crossover(close, target), "達到停利價", "收盤價達到停利價")

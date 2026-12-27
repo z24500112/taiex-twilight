@@ -1,0 +1,53 @@
+//@version=6
+indicator("股價淨值比河流圖", overlay = true)
+length = input.int(1000, "用過去幾根日 K 算淨值比區間", minval = 60, maxval = 3000)
+corner = input.string("右上", "說明位置", options = ["中上", "右上", "左上", "左下", "右下"])
+update = request.financial(syminfo.tickerid, "BOOK_VALUE_PER_SHARE", "FQ", barmerge.gaps_on, ignore_invalid_symbol = true)
+// 每股淨值記在季底那天，但要等財報公布才知道：過了申報期限（5/15、8/14、11/14、隔年 3/31）才採用。
+// 最後一根例外，因為看得到就代表已經公布了。
+due(int day) =>
+    m = month(day, "Asia/Taipei")
+    y = year(day, "Asia/Taipei")
+    m == 3 ? timestamp("Asia/Taipei", y, 5, 16) : m == 6 ? timestamp("Asia/Taipei", y, 8, 15) : m == 9 ? timestamp("Asia/Taipei", y, 11, 15) : timestamp("Asia/Taipei", y + 1, 4, 1)
+var waiting = array.new<float>()
+var waitingDays = array.new<int>()
+var float book = na
+if not na(update)
+    waiting.push(update)
+    waitingDays.push(time)
+while waiting.size() > 0 and (barstate.islast or time >= due(waitingDays.first()))
+    book := waiting.shift()
+    waitingDays.shift()
+pb = book > 0 ? close / book : na
+// 只留有淨值的日子，由低排到高，找出五個位置，再乘回目前的每股淨值。
+var values = array.new<float>()
+if not na(pb)
+    values.push(pb)
+    if values.size() > length
+        values.shift()
+ordered = values.copy()
+ordered.sort()
+level(float percent) =>
+    place = (ordered.size() - 1) * percent / 100
+    under = int(place)
+    ordered.size() < 60 or na(pb) ? na : book * (ordered.get(under) + (ordered.get(math.min(under + 1, ordered.size() - 1)) - ordered.get(under)) * (place - under))
+p1 = plot(level(10), "便宜", color.green)
+p2 = plot(level(30), "偏低", color.lime)
+p3 = plot(level(50), "中間", color.yellow, 2)
+p4 = plot(level(70), "偏高", color.orange)
+p5 = plot(level(90), "昂貴", color.red)
+fill(p1, p2, color.new(color.green, 85))
+fill(p2, p3, color.new(color.lime, 88))
+fill(p3, p4, color.new(color.orange, 88))
+fill(p4, p5, color.new(color.red, 85))
+var table board = table.new(corner == "右上" ? position.top_right : corner == "左上" ? position.top_left : corner == "左下" ? position.bottom_left : corner == "右下" ? position.bottom_right : position.top_center, 1, 1)
+if barstate.islast
+    words = na(book) ? "沒有每股淨值資料" : book <= 0 ? "淨值是負的，股價淨值比不適用" : "目前股價淨值比 " + str.tostring(pb, "0.00") + " 倍\n每股淨值 " + str.tostring(book, "0.00") + " 元"
+    if values.size() >= 60 and not na(pb)
+        // 過去有多少比例的日子，淨值比比現在低。
+        lower = 0
+        for value in values
+            if value < pb
+                lower += 1
+        words += "\n過去 " + str.tostring(values.size()) + " 天有 " + str.tostring(100.0 * lower / values.size(), "0") + "% 比現在便宜"
+    table.cell(board, 0, 0, words, text_color = color.white, bgcolor = #1f3b5c, text_halign = text.align_left)

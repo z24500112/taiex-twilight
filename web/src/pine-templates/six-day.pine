@@ -1,0 +1,53 @@
+//@version=6
+indicator("近 6 日累積漲跌提醒", format = format.percent, precision = 2)
+corner = input.string("左下", "表格位置", options = ["左下", "右下", "左上", "右上"])
+// 除息日當天開盤就知道股利，用 lookahead_on 才會落在除息日那一根，沒有用到未來的資料。
+// net 是依之後的股票分割和配股還原過的金額；沒有分割或配股時是空的，就用 gross。
+gross = request.dividends(syminfo.tickerid, dividends.gross, barmerge.gaps_on, barmerge.lookahead_on, ignore_invalid_symbol = true)
+net = request.dividends(syminfo.tickerid, dividends.net, barmerge.gaps_on, barmerge.lookahead_on, ignore_invalid_symbol = true)
+cash = na(net) ? gross : net
+// 注意股第一款的估算：6 個交易日的漲跌幅加起來超過門檻，或是超過較低的門檻、而且頭尾價差夠大。
+// 上市是 32%，或 25% 加上價差 50 元；上櫃是 30%，或 23% 加上價差 40 元。
+otc = str.contains(syminfo.prefix, "TPEX")
+main = otc ? 30.0 : 32.0
+lower = otc ? 23.0 : 25.0
+spread = otc ? 40.0 : 50.0
+daily = timeframe.isdaily and timeframe.multiplier == 1
+base = close[1] - nz(cash)
+raw = (close - base) / base * 10000
+// 交易所把每天的漲跌幅取到小數第二位（後面直接捨去）再相加。
+change = (raw >= 0 ? math.floor(raw) : math.ceil(raw)) / 100
+total = daily ? math.sum(change, 6) : na
+five = math.sum(change, 5)
+hot = math.abs(total) > main or math.abs(total) > lower and math.abs(close - close[5]) >= spread
+plot(total, "近 6 日累積", hot ? color.orange : total >= 0 ? color.new(color.red, 30) : color.new(color.green, 30), style = plot.style_columns)
+plot(daily ? main : na, "漲幅門檻", color.red)
+plot(daily ? -main : na, "跌幅門檻", color.green)
+hline(0, "零軸", color.gray)
+// 下一個交易日收在多少會碰到門檻；超過漲跌停就代表下一天還碰不到。
+fund = syminfo.type == "fund"
+tick(float price) =>
+    fund ? (price < 50 ? 0.01 : 0.05) : price < 10 ? 0.01 : price < 50 ? 0.05 : price < 100 ? 0.1 : price < 500 ? 0.5 : price < 1000 ? 1.0 : 5.0
+rise = math.min(close * (1 + (main - five + 0.01) / 100), math.max(close * (1 + (lower - five + 0.01) / 100), close[4] + spread))
+fall = math.max(close * (1 - (main + five + 0.01) / 100), math.min(close * (1 - (lower + five + 0.01) / 100), close[4] - spread))
+roof = math.floor(close * 1.1 / tick(close * 1.1) + 0.000001) * tick(close * 1.1)
+floor1 = math.ceil(close * 0.9 / tick(close * 0.9) - 0.000001) * tick(close * 0.9)
+up = math.max(floor1, math.ceil(rise / tick(rise) - 0.000001) * tick(rise))
+down = math.min(roof, math.floor(fall / tick(fall) + 0.000001) * tick(fall))
+var table board = table.new(corner == "右下" ? position.bottom_right : corner == "左上" ? position.top_left : corner == "右上" ? position.top_right : position.bottom_left, 2, 4, border_width = 1, border_color = #6b7688)
+cell(int column, int row, string words, color shade) =>
+    table.cell(board, column, row, words, text_color = color.white, bgcolor = shade, text_size = size.small, text_halign = text.align_left)
+if barstate.islast
+    if not daily
+        cell(0, 0, "請切換到日線", #1f3b5c)
+    else if na(total)
+        cell(0, 0, "資料不足 6 天", #1f3b5c)
+    else
+        cell(0, 0, "近 6 日累積", #1f3b5c)
+        cell(1, 0, (total > 0 ? "+" : "") + str.tostring(total, "0.00") + "%" + (hot ? "，已超過門檻" : ""), hot ? #b45309 : total >= 0 ? #b3261e : #1b7a3d)
+        cell(0, 1, "下一天漲到", #1f3b5c)
+        cell(1, 1, up > roof ? "漲停也還碰不到門檻" : str.tostring(up, "0.00") + " 以上會碰到門檻", up > roof ? #55606e : #b3261e)
+        cell(0, 2, "下一天跌到", #1f3b5c)
+        cell(1, 2, down < floor1 ? "跌停也還碰不到門檻" : str.tostring(down, "0.00") + " 以下會碰到門檻", down < floor1 ? #55606e : #1b7a3d)
+        cell(0, 3, "只看漲跌幅的估算，交易所還會和大盤、同類股比較", #2b3445)
+        table.merge_cells(board, 0, 3, 1, 3)

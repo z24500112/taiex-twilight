@@ -1,0 +1,46 @@
+//@version=6
+indicator("日週月趨勢一覽表", overlay = true)
+length = input.int(20, "均線期數", minval = 2)
+corner = input.string("中上", "表格位置", options = ["中上", "右上", "左上", "左下", "右下"])
+// 日、週、月三種 K 線各算一次。這一週、這個月還沒走完，數字會跟著最新股價變動。
+look() =>
+    average = ta.sma(close, length)
+    rsv = ta.stoch(close, high, low, 9)
+    var float k = 50
+    var float d = 50
+    if not na(rsv)
+        k := (k * 2 + rsv) / 3
+        d := (d * 2 + k) / 3
+    [(close / average - 1) * 100, average - average[1], k, d, (close / close[10] - 1) * 100]
+[place1, slope1, k1, d1, gain1] = request.security(syminfo.tickerid, "1D", look())
+[place2, slope2, k2, d2, gain2] = request.security(syminfo.tickerid, "1W", look())
+[place3, slope3, k3, d3, gain3] = request.security(syminfo.tickerid, "1M", look())
+var table board = table.new(corner == "右上" ? position.top_right : corner == "左上" ? position.top_left : corner == "左下" ? position.bottom_left : corner == "右下" ? position.bottom_right : position.top_center, 6, 5, border_width = 1, border_color = #6b7688)
+cell(int column, int row, string words, color shade) =>
+    table.cell(board, column, row, words, text_color = color.white, bgcolor = shade, text_size = size.small)
+shade(float value) => na(value) or value == 0 ? #55606e : value > 0 ? #b3261e : #1b7a3d
+vote(float value) => na(value) or value == 0 ? 0 : value > 0 ? 1 : -1
+// 四項各給 1 或 -1，加起來就是這個週期的結論。
+write(int row, string name, float place, float slope, float k, float d, float gain) =>
+    score = vote(place) + vote(slope) + vote(k - d) + vote(gain)
+    cell(0, row, name, #1f3b5c)
+    cell(1, row, na(place) ? "資料不足" : (place >= 0 ? "上方 " : "下方 ") + str.tostring(math.abs(place), "0.0") + "%", shade(place))
+    cell(2, row, na(slope) ? "資料不足" : slope > 0 ? "上揚" : slope < 0 ? "下彎" : "走平", shade(slope))
+    cell(3, row, str.tostring(k, "0") + "／" + str.tostring(d, "0"), shade(k - d))
+    cell(4, row, na(gain) ? "資料不足" : (gain > 0 ? "+" : "") + str.tostring(gain, "0.0") + "%", shade(gain))
+    cell(5, row, score >= 3 ? "多頭" : score > 0 ? "稍偏多" : score <= -3 ? "空頭" : score < 0 ? "稍偏空" : "不明", shade(score))
+    score
+if barstate.islast
+    cell(0, 0, "週期", #1f3b5c)
+    cell(1, 0, str.tostring(length) + " 均線", #1f3b5c)
+    cell(2, 0, "方向", #1f3b5c)
+    cell(3, 0, "KD", #1f3b5c)
+    cell(4, 0, "近 10 根", #1f3b5c)
+    cell(5, 0, "結論", #1f3b5c)
+    s1 = write(1, "日 K", place1, slope1, k1, d1, gain1)
+    s2 = write(2, "週 K", place2, slope2, k2, d2, gain2)
+    s3 = write(3, "月 K", place3, slope3, k3, d3, gain3)
+    together = s1 > 0 and s2 > 0 and s3 > 0 ? 1.0 : s1 < 0 and s2 < 0 and s3 < 0 ? -1.0 : 0.0
+    cell(0, 4, "合起來", #1f3b5c)
+    cell(1, 4, together > 0 ? "三個週期都偏多" : together < 0 ? "三個週期都偏空" : "方向不一致，先看清楚大方向", shade(together))
+    table.merge_cells(board, 1, 4, 5, 4)

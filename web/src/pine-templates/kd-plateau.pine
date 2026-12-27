@@ -1,0 +1,61 @@
+//@version=6
+indicator("KD 鈍化追蹤", precision = 2)
+length = input.int(9, "RSV 期數", minval = 1)
+high1 = input.int(80, "高檔", minval = 50, maxval = 100)
+low1 = input.int(20, "低檔", minval = 0, maxval = 50)
+minimum = input.int(3, "連續幾根算鈍化", minval = 2)
+lookback = input.int(1000, "統計最近幾根", minval = 100, maxval = 5000)
+corner = input.string("左下", "表格位置", options = ["左下", "右下", "左上", "右上"])
+rsv = ta.stoch(close, high, low, length)
+var float k = 50
+var float d = 50
+if not na(rsv)
+    k := (k * 2 + rsv) / 3
+    d := (d * 2 + k) / 3
+var int above = 0
+var int below = 0
+above := k >= high1 ? above + 1 : 0
+below := k <= low1 ? below + 1 : 0
+// 記下確認鈍化那天的收盤價，到 K 值離開高檔（或低檔）那天結算漲跌幅。
+type Record
+    int times = 0
+    int bars = 0
+    float change = 0
+    float start
+var highs = Record.new()
+var lows = Record.new()
+follow(Record record, int streak) =>
+    if streak == minimum
+        record.start := close
+    if streak == 0 and not na(record.start)
+        record.times += 1
+        record.bars += streak[1]
+        record.change += (close / record.start - 1) * 100
+        record.start := na
+inside = last_bar_index - bar_index < lookback
+follow(highs, inside ? above : 0)
+follow(lows, inside ? below : 0)
+bgcolor(above >= minimum ? color.new(color.red, 80) : below >= minimum ? color.new(color.green, 80) : na, title = "鈍化區")
+plot(k, "K", color.orange, 2)
+plot(d, "D", color.blue)
+hline(high1, "高檔", color.red)
+hline(low1, "低檔", color.green)
+plot(above >= minimum ? above : below >= minimum ? -below : 0, "鈍化第幾根", display = display.data_window)
+var table board = table.new(corner == "右下" ? position.bottom_right : corner == "左上" ? position.top_left : corner == "右上" ? position.top_right : position.bottom_left, 4, 4, border_width = 1, border_color = #6b7688)
+cell(int column, int row, string words, color shade) =>
+    table.cell(board, column, row, words, text_color = color.white, bgcolor = shade, text_size = size.small)
+write(int row, string name, Record record, color shade) =>
+    average = record.times > 0 ? record.change / record.times : na
+    cell(0, row, name, shade)
+    cell(1, row, str.tostring(record.times) + " 次", #2b3445)
+    cell(2, row, record.times > 0 ? str.tostring(record.bars / record.times, "0.0") + " 根" : "－", #2b3445)
+    cell(3, row, na(average) ? "－" : (average > 0 ? "+" : "") + str.tostring(average, "0.0") + "%", na(average) ? #55606e : average >= 0 ? #b3261e : #1b7a3d)
+if barstate.islast
+    cell(0, 0, "最近 " + str.tostring(math.min(lookback, bar_index + 1)) + " 根", #1f3b5c)
+    cell(1, 0, "次數", #1f3b5c)
+    cell(2, 0, "平均多久", #1f3b5c)
+    cell(3, 0, "期間漲跌", #1f3b5c)
+    write(1, "高檔鈍化", highs, #b3261e)
+    write(2, "低檔鈍化", lows, #1b7a3d)
+    cell(0, 3, above >= minimum ? "現在：高檔鈍化第 " + str.tostring(above) + " 根" : below >= minimum ? "現在：低檔鈍化第 " + str.tostring(below) + " 根" : "現在：沒有鈍化", above >= minimum ? #b3261e : below >= minimum ? #1b7a3d : #55606e)
+    table.merge_cells(board, 0, 3, 3, 3)

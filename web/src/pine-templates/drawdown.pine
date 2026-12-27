@@ -1,0 +1,56 @@
+//@version=6
+indicator("從高點回檔幅度", format = format.percent, precision = 2)
+lookback = input.int(1200, "看最近幾根", minval = 100, maxval = 10000)
+corner = input.string("左下", "表格位置", options = ["左下", "右下", "左上", "右上"])
+inside = last_bar_index - bar_index < lookback
+// 目前收盤價，比這段期間到目前為止的最高收盤價低多少。
+var float peak = na
+var int peakBar = 0
+var float deepest = 0
+var int deepestTime = na
+var float current = 0
+var marks = array.from(10.0, 20.0, 30.0)
+var times = array.new<int>(3, 0)
+var healed = array.new<int>(3, 0)
+var waits = array.new<int>(3, 0)
+if inside
+    if na(peak) or close >= peak
+        // 漲回新高：這次回檔最深跌過 10%、20%、30% 的，各記下花了幾根。
+        for [i, mark] in marks
+            if current <= -mark
+                healed.set(i, healed.get(i) + 1)
+                waits.set(i, waits.get(i) + bar_index - peakBar)
+        peak := close
+        peakBar := bar_index
+        current := 0
+    else
+        fallen = (close / peak - 1) * 100
+        for [i, mark] in marks
+            if fallen <= -mark and current > -mark
+                times.set(i, times.get(i) + 1)
+        current := math.min(current, fallen)
+        if fallen < deepest
+            deepest := fallen
+            deepestTime := time
+now = inside ? (close / peak - 1) * 100 : na
+plot(now, "離最高收盤價", color.new(color.green, 55), 1, plot.style_area)
+plot(inside ? deepest : na, "最大回檔", color.red, 1, plot.style_stepline)
+hline(-10, "跌 10%", color.gray)
+hline(-20, "跌 20%", color.gray)
+hline(-30, "跌 30%", color.gray)
+var table board = table.new(corner == "右下" ? position.bottom_right : corner == "左上" ? position.top_left : corner == "右上" ? position.top_right : position.bottom_left, 4, 5, border_width = 1, border_color = #6b7688)
+cell(int column, int row, string words, color shade) =>
+    table.cell(board, column, row, words, text_color = color.white, bgcolor = shade, text_size = size.small)
+if barstate.islast
+    cell(0, 0, "現在 " + str.tostring(now, "0.0") + "%，最深 " + str.tostring(deepest, "0.0") + "%" + (na(deepestTime) ? "" : "（" + str.format_time(deepestTime, "yyyy/MM/dd", syminfo.timezone) + "）"), #1b7a3d)
+    table.merge_cells(board, 0, 0, 3, 0)
+    cell(0, 1, "回檔幅度", #1f3b5c)
+    cell(1, 1, "發生次數", #1f3b5c)
+    cell(2, 1, "漲回新高", #1f3b5c)
+    cell(3, 1, "平均花多久", #1f3b5c)
+    for [i, mark] in marks
+        n = healed.get(i)
+        cell(0, i + 2, "超過 " + str.tostring(mark, "0") + "%", #1f3b5c)
+        cell(1, i + 2, str.tostring(times.get(i)) + " 次", #2b3445)
+        cell(2, i + 2, str.tostring(n) + " 次", #2b3445)
+        cell(3, i + 2, n > 0 ? str.tostring(waits.get(i) / n, "0") + " 根" : "－", #2b3445)

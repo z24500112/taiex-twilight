@@ -1,0 +1,36 @@
+//@version=6
+indicator("均線糾結後帶量突破", overlay = true)
+length1 = input.int(5, "均線一", minval = 1)
+length2 = input.int(10, "均線二", minval = 1)
+length3 = input.int(20, "均線三", minval = 1)
+length4 = input.int(60, "均線四", minval = 1)
+range1 = input.float(4.0, "四條均線差距在幾 % 以內算糾結", minval = 0.1, step = 0.5)
+minimum = input.int(5, "至少糾結幾根", minval = 1)
+ratio = input.float(1.5, "成交量至少是 20 均量的幾倍", minval = 1, step = 0.1)
+ma1 = ta.sma(close, length1)
+ma2 = ta.sma(close, length2)
+ma3 = ta.sma(close, length3)
+ma4 = ta.sma(close, length4)
+top = math.max(ma1, ma2, ma3, ma4)
+bottom = math.min(ma1, ma2, ma3, ma4)
+tangled = not na(ma4) and (top - bottom) / bottom * 100 <= range1
+var int bars = 0
+bars := tangled ? bars + 1 : 0
+// 最近 5 根以內還糾結著，今天帶量收在四條均線的上面（或下面）。
+ready = ta.highest(bars, 5) >= minimum
+heavy = volume >= ta.sma(volume, 20)[1] * ratio
+up = ready and heavy and close > top and close > open and close > close[1]
+down = ready and heavy and close < bottom and close < open and close < close[1]
+// 同一方向 10 根以內只標第一次。
+upNew = up and not (ta.barssince(up)[1] < 10)
+downNew = down and not (ta.barssince(down)[1] < 10)
+plot(ma1, "均線一", color.orange)
+plot(ma2, "均線二", color.yellow)
+plot(ma3, "均線三", color.fuchsia)
+plot(ma4, "均線四", color.blue)
+bgcolor(tangled and bars >= minimum ? color.new(color.orange, 86) : na, title = "糾結區")
+plotshape(upNew, "帶量突破", shape.labelup, location.belowbar, color.red, text = "帶量突破", textcolor = color.white, size = size.small)
+plotshape(downNew, "帶量跌破", shape.labeldown, location.abovebar, color.green, text = "帶量跌破", textcolor = color.white, size = size.small)
+plot(bars, "已糾結幾根", display = display.data_window)
+alertcondition(upNew, "帶量突破", "均線糾結後帶量突破")
+alertcondition(downNew, "帶量跌破", "均線糾結後帶量跌破")

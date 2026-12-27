@@ -1,0 +1,60 @@
+//@version=6
+indicator("和 0050 比報酬", format = format.percent, precision = 2)
+fund = input.symbol("TWSE:0050", "比較對象")
+length = input.int(240, "線圖從幾根以前開始比", minval = 10, maxval = 2000)
+withCash = input.bool(true, "把現金股利算進報酬")
+corner = input.string("左下", "表格位置", options = ["左下", "右下", "左上", "右上"])
+other = request.security(fund, timeframe.period, close)
+// 除息日當天開盤就知道股利，用 lookahead_on 才會落在除息日那一根，沒有用到未來的資料。
+// net 是依之後的股票分割和配股還原過的金額；沒有分割或配股時是空的，就用 gross。
+gross1 = request.dividends(syminfo.tickerid, dividends.gross, barmerge.gaps_on, barmerge.lookahead_on, ignore_invalid_symbol = true)
+net1 = request.dividends(syminfo.tickerid, dividends.net, barmerge.gaps_on, barmerge.lookahead_on, ignore_invalid_symbol = true)
+gross2 = request.dividends(fund, dividends.gross, barmerge.gaps_on, barmerge.lookahead_on, ignore_invalid_symbol = true)
+net2 = request.dividends(fund, dividends.net, barmerge.gaps_on, barmerge.lookahead_on, ignore_invalid_symbol = true)
+cash1 = na(net1) ? gross1 : net1
+cash2 = na(net2) ? gross2 : net2
+// 報酬＝（現在股價＋這段期間領到的現金股利）÷ 一開始的股價 － 1。
+paid1 = ta.cum(withCash ? nz(cash1) : 0)
+paid2 = ta.cum(withCash ? nz(cash2) : 0)
+since(float price, float paid, int bars) => ((price + paid - paid[bars]) / price[bars] - 1) * 100
+var float start1 = na
+var float start2 = na
+var float base1 = na
+var float base2 = na
+if na(start1) and bar_index >= last_bar_index - length and not na(other)
+    start1 := close
+    start2 := other
+    base1 := paid1
+    base2 := paid2
+line1 = ((close + paid1 - base1) / start1 - 1) * 100
+line2 = ((other + paid2 - base2) / start2 - 1) * 100
+own = plot(line1, "這檔股票", color.orange, 2)
+rival = plot(line2, "比較對象", color.gray, 2)
+fill(own, rival, line1 >= line2 ? color.new(color.red, 75) : color.new(color.green, 75))
+hline(0, "起點", color.gray)
+a1 = since(close, paid1, 20)
+a2 = since(close, paid1, 60)
+a3 = since(close, paid1, 120)
+a4 = since(close, paid1, 240)
+b1 = since(other, paid2, 20)
+b2 = since(other, paid2, 60)
+b3 = since(other, paid2, 120)
+b4 = since(other, paid2, 240)
+var table board = table.new(corner == "右下" ? position.bottom_right : corner == "左上" ? position.top_left : corner == "右上" ? position.top_right : position.bottom_left, 4, 5, border_width = 1, border_color = #6b7688)
+cell(int column, int row, string words, color shade) =>
+    table.cell(board, column, row, words, text_color = color.white, bgcolor = shade, text_size = size.small)
+signed(float value) => na(value) ? "－" : (value > 0 ? "+" : "") + str.tostring(value, "0.0") + "%"
+compare(int row, int bars, float mine, float his) =>
+    cell(0, row, "近 " + str.tostring(bars) + (timeframe.isdaily ? " 天" : " 根"), #1f3b5c)
+    cell(1, row, signed(mine), #2b3445)
+    cell(2, row, signed(his), #2b3445)
+    cell(3, row, na(mine - his) ? "－" : math.abs(mine - his) < 0.05 ? "一樣" : (mine >= his ? "贏 " : "輸 ") + str.tostring(math.abs(mine - his), "0.0") + "%", na(mine - his) ? #55606e : mine >= his ? #b3261e : #1b7a3d)
+if barstate.islast
+    cell(0, 0, "期間", #1f3b5c)
+    cell(1, 0, syminfo.ticker, #1f3b5c)
+    cell(2, 0, str.replace(fund, syminfo.prefix(fund) + ":", ""), #1f3b5c)
+    cell(3, 0, "比較", #1f3b5c)
+    compare(1, 20, a1, b1)
+    compare(2, 60, a2, b2)
+    compare(3, 120, a3, b3)
+    compare(4, 240, a4, b4)
