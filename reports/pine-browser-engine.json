@@ -1,8 +1,14 @@
 {
- "engine_sha256": "0772b40f13b1aec8f715226893e93286e29bb012468a15d4d373a05b682069e1",
- "worker_sha256": "5b9768e541de7e22c277e26fa10f55de7f3d314a29ddfd415825f23ce8e59fcf",
+ "engine_sha256": "d7d030572523a2458c59ec40b385928f6e69eaa95b4abcce518d79e9ed713ccc",
+ "worker_sha256": "cf0b2e43d660ebbb1b61eb6ae74ecb0ae386e1abcbd2e6d951a7ed6c8047c909",
  "runtime_sha256": "c22d5b51e510a18af5581e6fa6791916287e269bceba9dc58066a9c068ab6c80",
  "chrome": "159.0.8154.113",
+ "witnesses": {
+  "lower-window": "the script with the price of request.security_lower_tf() written as an expression (close + 0)",
+  "kept-request": "each step of the replay at once from the first bars, or all its bars afresh",
+  "taken-over": "the script begun when the first update came, as the page begins it where the Rust engine leaves it",
+  "chart-asked-twice": "its line repaired that gives the bars of an update to the first alone that asks for them"
+ },
  "runs": [
   {
    "name": "1D, inputs changed and changed back",
@@ -238,14 +244,274 @@
    "name": "1D, going on",
    "scripts": 1292,
    "corpus_sha256": "00adac1f81cf9a15fcef3ea4ac0d9be7bfb90689270fb14759d80b5e55fecaee",
-   "same": 1277,
+   "same": 1247,
    "both_failed": 134,
    "fell_back": [
+    "pine-tv-taiwan-atr-windows-20261125-depth.pine",
+    "pine-tv-taiwan-atr-windows-20261125-windows.pine",
+    "pine-tv-taiwan-chart-types-20261127-direct-v6.pine",
     "pine-tv-taiwan-declaration-20261126-v6-week-default.pine",
     "pine-tv-taiwan-declaration-20261126-v6-week-off.pine",
     "pine-tv-taiwan-declaration-20261126-v6-week-on.pine",
     "pine-tv-taiwan-declared-main-period-20261127-false.pine",
-    "pine-tv-taiwan-declared-main-period-20261127-true.pine"
+    "pine-tv-taiwan-declared-main-period-20261127-true.pine",
+    "pine-tv-taiwan-footprint-rows-20261129-chart-v6.pine",
+    "pine-tv-taiwan-footprint-rows-20261129-grouped-v6.pine",
+    "pine-tv-taiwan-footprint-rows-20261129-levels-v6.pine",
+    "pine-tv-taiwan-footprint-rows-20261129-peer-v6.pine",
+    "pine-tv-taiwan-renko-20261125-grid.pine",
+    "pine-tv-taiwan-renko-20261125-replay.pine",
+    "pine-tv-taiwan-renko-20261125-source.pine",
+    "pine-tv-taiwan-renko-20261125-ticker-v6.pine",
+    "pine-tv-taiwan-synthetic-intrabars-20261125-clock-6.pine",
+    "pine-tv-taiwan-synthetic-intrabars-20261125-hour-6.pine",
+    "pine-tv-taiwan-synthetic-intrabars-20261125-wide-6.pine",
+    "pine-tv-taiwan-v6-missing-data-20261206.pine"
+   ],
+   "clock": [],
+   "once": [],
+   "different": [
+    {
+     "script": "pine-tv-btcusdt-fill-callback-v6-20261124.pine",
+     "kind": "taken-over",
+     "at": "/update 1/context all/own/childrenChanged: JavaScript true, Rust false"
+    },
+    {
+     "script": "pine-tv-taiwan-atr-windows-20261125-depth.pine",
+     "kind": "taken-over",
+     "at": "/update 1/logs/40/text: JavaScript \"[2026-02-10T09:00:00.000+08:00] ADEP|1770685200000,1770701100000,85.19,86.51,84.23,86.45,29001|1770685200000,1770701100000,85.19,86.51,84.23,86.45,29001,39,2.7, Rust \"[2026-02-10T09:00:00.000+08:00] ADEP|1770685200000,1770701100000,85.19,86.51,84.23,86.45,29001|1770685200000,1770701100000,85.19,86.51,84.23,86.45,29001,39,2.7"
+    },
+    {
+     "script": "pine-tv-taiwan-atr-windows-20261125-windows.pine",
+     "kind": "taken-over",
+     "at": "/update 1/logs/0/text: JavaScript \"[2025-12-17T09:00:00.000+08:00] AWIN|1765933200000,1765949100000,82.9,83.39,80.95,81.13,120356|1765933200000,1765949100000,82.9,83.39,80.95,81.13,120356,2.44,N, Rust \"[2025-12-17T09:00:00.000+08:00] AWIN|1765933200000,1765949100000,82.9,83.39,80.95,81.13,120356|1765933200000,1765949100000,82.9,83.39,80.95,81.13,120356,2.44,N"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-aliases-off.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-aliases.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-complement.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-pair-small.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-pairs-0.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-positive.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-0.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-1.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-2.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-3.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-4.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-5.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-6.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-display-20261128-truth-7.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-footprint-rows-20261129-grouped-v6.pine",
+     "kind": "taken-over",
+     "at": "/update 1/logs/35/text: JavaScript \"[2026-02-10T09:00:00.000+08:00] FPTAPE3|TWSE:2330|1D|1770685200000|1770701100000|85.19|86.51|84.23|86.45|29001|1|84,296,76;\", Rust \"[2026-02-10T09:00:00.000+08:00] FPTAPE3|TWSE:2330|1D|1770685200000|1770701100000|85.19|86.51|84.23|86.45|29001|1|84,296,76;87,315,642;\""
+    },
+    {
+     "script": "pine-tv-taiwan-footprint-rows-20261129-levels-v6.pine",
+     "kind": "taken-over",
+     "at": "/update 1/logs/35/text: JavaScript \"[2026-02-10T09:00:00.000+08:00] FPTAPE|TWSE:2330|1D|1770685200000|1770701100000|85.19|86.51|84.23|86.45|29001|1|84,394,648;85,175,441;86,350,443;\", Rust \"[2026-02-10T09:00:00.000+08:00] FPTAPE|TWSE:2330|1D|1770685200000|1770701100000|85.19|86.51|84.23|86.45|29001|1|84,394,648;85,175,441;86,350,443;87,279,711;88,"
+    },
+    {
+     "script": "pine-tv-taiwan-minute-bindings-20261128-chart-5.pine",
+     "kind": "lower-window",
+     "at": "/update 1/model/series/9/points/12/value: JavaScript 5, Rust 89"
+    },
+    {
+     "script": "pine-tv-taiwan-minute-bindings-20261128-delayed-5.pine",
+     "kind": "lower-window",
+     "at": "/update 1/model/series/9/points/12/value: JavaScript 5, Rust 89"
+    },
+    {
+     "script": "pine-tv-taiwan-minute-bindings-20261128-literal-37.pine",
+     "kind": "lower-window",
+     "at": "/update 1/model/series/9/points/12/value: JavaScript 37, Rust 121"
+    },
+    {
+     "script": "pine-tv-taiwan-minute-bindings-20261128-literal-5.pine",
+     "kind": "lower-window",
+     "at": "/update 1/model/series/9/points/12/value: JavaScript 5, Rust 89"
+    },
+    {
+     "script": "pine-tv-taiwan-minute-bindings-20261128-literal-i5.pine",
+     "kind": "lower-window",
+     "at": "/update 1/model/series/9/points/12/value: JavaScript 5, Rust 89"
+    },
+    {
+     "script": "pine-tv-taiwan-minute-bindings-20261128-peer-symbol.pine",
+     "kind": "lower-window",
+     "at": "/update 1/model/series/9/points/12/value: JavaScript 37, Rust 121"
+    },
+    {
+     "script": "pine-tv-taiwan-minute-bindings-20261128-string-5.pine",
+     "kind": "lower-window",
+     "at": "/update 1/model/series/9/points/12/value: JavaScript 5, Rust 89"
+    },
+    {
+     "script": "pine-tv-taiwan-minute-bindings-20261128-symbol-37.pine",
+     "kind": "lower-window",
+     "at": "/update 1/model/series/9/points/12/value: JavaScript 37, Rust 121"
+    },
+    {
+     "script": "pine-tv-taiwan-minute-bindings-20261128-symbol-5.pine",
+     "kind": "lower-window",
+     "at": "/update 1/model/series/9/points/12/value: JavaScript 5, Rust 89"
+    },
+    {
+     "script": "pine-tv-taiwan-minute-bindings-20261128-symbol-i5.pine",
+     "kind": "lower-window",
+     "at": "/update 1/model/series/9/points/12/value: JavaScript 5, Rust 89"
+    },
+    {
+     "script": "pine-tv-taiwan-minute-constituents-20261128-input.pine",
+     "kind": "lower-window",
+     "at": "/update 1/model/series/4/points/12/value: JavaScript 5, Rust 89"
+    },
+    {
+     "script": "pine-tv-taiwan-nested-arguments-20261126-v6-static.pine",
+     "kind": "chart-asked-twice",
+     "at": "/update 1/model/series/13/points/39/value: JavaScript 86.45, Rust 88.4"
+    },
+    {
+     "script": "pine-tv-taiwan-nested-expressions-20261125-bound-v6-static.pine",
+     "kind": "chart-asked-twice",
+     "at": "/update 1/model/series/9/points/39/value: JavaScript 172.14, Rust 174.09"
+    },
+    {
+     "script": "pine-tv-taiwan-nested-expressions-20261125-v6-static.pine",
+     "kind": "chart-asked-twice",
+     "at": "/update 1/model/series/11/points/39/value: JavaScript 86.45, Rust 88.4"
+    },
+    {
+     "script": "pine-tv-taiwan-nested-requests-20261125-v6-static-both-37.pine",
+     "kind": "chart-asked-twice",
+     "at": "/update 1/context all/own/a: JavaScript 86.45, Rust 88.4"
+    },
+    {
+     "script": "pine-tv-taiwan-nested-requests-20261125-v6-static-boundplot-38.pine",
+     "kind": "chart-asked-twice",
+     "at": "/update 1/context all/own/a: JavaScript 86.45, Rust 88.4"
+    },
+    {
+     "script": "pine-tv-taiwan-nested-requests-20261125-v6-static-inline-38.pine",
+     "kind": "chart-asked-twice",
+     "at": "/update 1/context all/own/a: JavaScript 86.45, Rust 88.4"
+    },
+    {
+     "script": "pine-tv-taiwan-nested-ticker-20261127-v6.pine",
+     "kind": "chart-asked-twice",
+     "at": "/update 1/model/series/3/points/39/value: JavaScript 86.45, Rust 88.4"
+    },
+    {
+     "script": "pine-tv-taiwan-oca-fills-20261203.pine",
+     "kind": "extra-variable"
+    },
+    {
+     "script": "pine-tv-taiwan-renko-20261125-grid.pine",
+     "kind": "taken-over",
+     "at": "/update 1/logs/0/text: JavaScript \"[2025-12-17T09:00:00.000+08:00] RGRID|1765933200000,1765949100000,82.9,83.39,80.95,81.13,120356|1765933200000,1765949100000,82.9,83.39,80.95,81.13,120356,2.44,, Rust \"[2025-12-17T09:00:00.000+08:00] RGRID|1765933200000,1765949100000,82.9,83.39,80.95,81.13,120356|1765933200000,1765949100000,82.9,83.39,80.95,81.13,120356,2.44,"
+    },
+    {
+     "script": "pine-tv-taiwan-renko-20261125-source.pine",
+     "kind": "taken-over",
+     "at": "/update 1/logs/40/text: JavaScript \"[2026-02-10T09:00:00.000+08:00] RSOURCE|1770701100000|1770685200000,1770701100000,85.19,86.51,84.23,86.45,29001,2.7080789733,2.761864855,2.7845443187|177068520, Rust \"[2026-02-10T09:00:00.000+08:00] RSOURCE|1770701100000|1770685200000,1770701100000,85.19,86.51,84.23,86.45,29001,2.7080789733,2.761864855,2.7845443187|177068520"
+    },
+    {
+     "script": "pine-tv-taiwan-renko-20261125-ticker-v6.pine",
+     "kind": "taken-over",
+     "at": "/update 1/logs/60/text: JavaScript \"[2026-02-10T09:00:00.000+08:00] RTAPE|1770685200000,1770701100000,85.19,86.51,84.23,86.45,29001,1770598800003,86.1,85.4\", Rust \"[2026-02-10T09:00:00.000+08:00] RTAPE|1770685200000,1770701100000,85.19,86.51,84.23,86.45,29001,1770685200002,87.5,88.2\""
+    },
+    {
+     "script": "pine-tv-taiwan-request-count-20261125-6-lower-one.pine",
+     "kind": "lower-window",
+     "at": "/update 1/model/series/0/points/39/value: JavaScript 1, Rust 2"
+    },
+    {
+     "script": "pine-tv-taiwan-synthetic-intrabars-20261125-clock-6.pine",
+     "kind": "taken-over",
+     "at": "/update 1/logs/260/text: JavaScript \"[2026-02-10T09:00:00.000+08:00] SJOIN|1770685200000|1770685200000;1770685200001;1770685200002;1770685200003|1770685200000;1770685200001;1770685200002;177068520, Rust \"[2026-02-10T09:00:00.000+08:00] SJOIN|1770685200000|1770685200000;1770685200001;1770685200002;1770685200003;1770688799999;1770692399999|1770685200000;177068520"
+    },
+    {
+     "script": "pine-tv-taiwan-synthetic-intrabars-20261125-hour-6.pine",
+     "kind": "taken-over",
+     "at": "/update 1/logs/40/text: JavaScript \"[2026-02-10T09:00:00.000+08:00] SHOUR|1770685200000,1770701100000,39,85.19,86.51,84.23,86.45,29001|1770685200000,1770688800000,470,84.1,84.47,81.99,82.04,25634, Rust \"[2026-02-10T09:00:00.000+08:00] SHOUR|1770685200000,1770701100000,39,85.19,86.51,84.23,86.45,29001|1770685200000,1770688800000,470,84.1,84.47,81.99,82.04,25634"
+    },
+    {
+     "script": "pine-tv-taiwan-synthetic-intrabars-20261125-wide-6.pine",
+     "kind": "taken-over",
+     "at": "/update 1/logs/40/text: JavaScript \"[2026-02-10T09:00:00.000+08:00] SLTF|1770685200000,1770701100000,39,85.19,86.51,84.23,86.45,29001|1770685200000,1770701100000,39,84.1,84.47,81.9,81.93,28385|17, Rust \"[2026-02-10T09:00:00.000+08:00] SLTF|1770685200000,1770701100000,39,85.19,86.51,84.23,86.45,29001|1770685200000,1770701100000,39,84.1,84.47,81.68,83.45,64654|1"
+    }
+   ]
+  },
+  {
+   "name": "60, replayed",
+   "scripts": 1292,
+   "corpus_sha256": "00adac1f81cf9a15fcef3ea4ac0d9be7bfb90689270fb14759d80b5e55fecaee",
+   "same": 1246,
+   "both_failed": 291,
+   "fell_back": [
+    "pine-tv-taiwan-atr-windows-20261125-depth.pine",
+    "pine-tv-taiwan-atr-windows-20261125-windows.pine",
+    "pine-tv-taiwan-chart-types-20261127-direct-v6.pine",
+    "pine-tv-taiwan-closing-executions-20261125-v6.pine",
+    "pine-tv-taiwan-declaration-20261126-v6-day-off.pine",
+    "pine-tv-taiwan-declaration-20261126-v6-day-on.pine",
+    "pine-tv-taiwan-declaration-20261126-v6-week-default.pine",
+    "pine-tv-taiwan-declaration-20261126-v6-week-off.pine",
+    "pine-tv-taiwan-declaration-20261126-v6-week-on.pine",
+    "pine-tv-taiwan-declared-main-period-20261127-false.pine",
+    "pine-tv-taiwan-declared-main-period-20261127-true.pine",
+    "pine-tv-taiwan-footprint-rows-20261129-chart-v6.pine",
+    "pine-tv-taiwan-footprint-rows-20261129-grouped-v6.pine",
+    "pine-tv-taiwan-footprint-rows-20261129-levels-v6.pine",
+    "pine-tv-taiwan-footprint-rows-20261129-peer-v6.pine",
+    "pine-tv-taiwan-renko-20261125-grid.pine",
+    "pine-tv-taiwan-renko-20261125-replay.pine",
+    "pine-tv-taiwan-renko-20261125-source.pine",
+    "pine-tv-taiwan-renko-20261125-ticker-v6.pine",
+    "pine-tv-taiwan-synthetic-intrabars-20261125-clock-6.pine",
+    "pine-tv-taiwan-synthetic-intrabars-20261125-hour-6.pine",
+    "pine-tv-taiwan-v6-missing-data-20261206.pine"
    ],
    "clock": [],
    "once": [],
@@ -307,8 +573,163 @@
      "kind": "extra-variable"
     },
     {
-     "script": "pine-tv-taiwan-oca-fills-20261203.pine",
-     "kind": "extra-variable"
+     "script": "pine-tv-taiwan-intrabar-objects-20261126-nested-static-v6.pine",
+     "kind": "kept-request",
+     "at": "/update 2/model/series/0/points/39/value: JavaScript 1, Rust 5"
+    },
+    {
+     "script": "pine-tv-taiwan-intrabar-objects-20261126-nested-v6.pine",
+     "kind": "kept-request",
+     "at": "/update 2/model/series/0/points/39/value: JavaScript 1, Rust 5"
+    },
+    {
+     "script": "pine-tv-taiwan-minute-bindings-20261128-chart-5.pine",
+     "kind": "lower-window",
+     "at": "/update 1/model/series/9/points/13/value: JavaScript 4, Rust 60"
+    },
+    {
+     "script": "pine-tv-taiwan-minute-bindings-20261128-delayed-5.pine",
+     "kind": "lower-window",
+     "at": "/update 1/model/series/9/points/13/value: JavaScript 4, Rust 60"
+    },
+    {
+     "script": "pine-tv-taiwan-minute-bindings-20261128-literal-37.pine",
+     "kind": "lower-window",
+     "at": "/update 1/model/series/9/points/13/value: JavaScript 36, Rust 60"
+    },
+    {
+     "script": "pine-tv-taiwan-minute-bindings-20261128-literal-5.pine",
+     "kind": "lower-window",
+     "at": "/update 1/model/series/9/points/13/value: JavaScript 4, Rust 60"
+    },
+    {
+     "script": "pine-tv-taiwan-minute-bindings-20261128-literal-i5.pine",
+     "kind": "lower-window",
+     "at": "/update 1/model/series/9/points/13/value: JavaScript 4, Rust 60"
+    },
+    {
+     "script": "pine-tv-taiwan-minute-bindings-20261128-peer-symbol.pine",
+     "kind": "lower-window",
+     "at": "/update 1/model/series/9/points/13/value: JavaScript 36, Rust 60"
+    },
+    {
+     "script": "pine-tv-taiwan-minute-bindings-20261128-string-5.pine",
+     "kind": "lower-window",
+     "at": "/update 1/model/series/9/points/13/value: JavaScript 4, Rust 60"
+    },
+    {
+     "script": "pine-tv-taiwan-minute-bindings-20261128-symbol-37.pine",
+     "kind": "lower-window",
+     "at": "/update 1/model/series/9/points/13/value: JavaScript 36, Rust 60"
+    },
+    {
+     "script": "pine-tv-taiwan-minute-bindings-20261128-symbol-5.pine",
+     "kind": "lower-window",
+     "at": "/update 1/model/series/9/points/13/value: JavaScript 4, Rust 60"
+    },
+    {
+     "script": "pine-tv-taiwan-minute-bindings-20261128-symbol-i5.pine",
+     "kind": "lower-window",
+     "at": "/update 1/model/series/9/points/13/value: JavaScript 4, Rust 60"
+    },
+    {
+     "script": "pine-tv-taiwan-minute-constituents-20261128-input.pine",
+     "kind": "lower-window",
+     "at": "/update 1/model/series/4/points/13/value: JavaScript 4, Rust 60"
+    },
+    {
+     "script": "pine-tv-taiwan-nested-history-20261128-actual.pine",
+     "kind": "kept-request",
+     "at": "/update 2/model/series/8/points/14/value: JavaScript 1, Rust 25"
+    },
+    {
+     "script": "pine-tv-taiwan-nested-history-20261128-child.pine",
+     "kind": "kept-request",
+     "at": "/update 2/model/series/8/points/14/value: JavaScript 1, Rust 25"
+    },
+    {
+     "script": "pine-tv-taiwan-nested-history-20261128-helper.pine",
+     "kind": "kept-request",
+     "at": "/update 2/model/series/8/points/14/value: JavaScript 1, Rust 25"
+    },
+    {
+     "script": "pine-tv-taiwan-nested-history-20261128-imported.pine",
+     "kind": "kept-request",
+     "at": "/update 2/model/series/8/points/14/value: JavaScript 0, Rust 7144"
+    },
+    {
+     "script": "pine-tv-taiwan-nested-history-20261128-inline.pine",
+     "kind": "kept-request",
+     "at": "/update 2/model/series/8/points/14/value: JavaScript 1, Rust 25"
+    },
+    {
+     "script": "pine-tv-taiwan-nested-history-20261128-large.pine",
+     "kind": "kept-request",
+     "at": "/update 2/model/series/9/points/14/value: JavaScript 1770699600000, Rust 1770701040000"
+    },
+    {
+     "script": "pine-tv-taiwan-nested-history-20261128-libdelta.pine",
+     "kind": "kept-request",
+     "at": "/update 2/model/series/9/points/14/value: JavaScript -5058, Rust -3472"
+    },
+    {
+     "script": "pine-tv-taiwan-nested-history-20261128-libinline.pine",
+     "kind": "kept-request",
+     "at": "/update 2/model/series/8/points/14/value: JavaScript 0, Rust 7144"
+    },
+    {
+     "script": "pine-tv-taiwan-nested-history-20261128-libinput.pine",
+     "kind": "kept-request",
+     "at": "/update 2/model/series/8/points/14/value: JavaScript 0, Rust 7144"
+    },
+    {
+     "script": "pine-tv-taiwan-nested-history-20261128-mixed.pine",
+     "kind": "kept-request",
+     "at": "/update 2/model/series/4/points/14/value: JavaScript 1770699600000, Rust 1770701040000"
+    },
+    {
+     "script": "pine-tv-taiwan-nested-history-20261128-scalar.pine",
+     "kind": "kept-request",
+     "at": "/update 2/model/series/9/points/14/value: JavaScript 1770699600000, Rust 1770701040000"
+    },
+    {
+     "script": "pine-tv-taiwan-nested-history-20261128-stateful.pine",
+     "kind": "kept-request",
+     "at": "/update 2/model/series/9/points/14/value: JavaScript 1770699600000, Rust 1770701040000"
+    },
+    {
+     "script": "pine-tv-taiwan-rights-terms-20261124-v6.pine",
+     "kind": "kept-request",
+     "at": "/update 2/logs/0/text: JavaScript \"[2026-02-10T13:00:00.000+08:00] TWRG~1770699600000,1770701100000,87.89,88.49,87.57,88.37,11443~^^NaN,NaN,NaN~^^NaN,NaN,NaN~^^NaN,NaN,NaN~^^NaN,NaN,NaN~^^NaN,Na, Rust \"[2026-02-10T13:00:00.000+08:00] TWRG~1770699600000,1770701100000,87.89,88.49,87.57,88.37,11443~1770699600000,1770701100000,82.61,82.78,81.87,82.72,12702^177069"
+    },
+    {
+     "script": "pine-tv-taiwan-self-actions-20261124-history-v6.pine",
+     "kind": "kept-request",
+     "at": "/update 2/logs/0/text: JavaScript \"[2026-02-10T13:00:00.000+08:00] TWSELF~1770699600000,1770701100000,87.89,88.49,87.57,88.37,11443~~~~1770685200000,1770701100000,85.19,88.71,84.23,88.37,120477~, Rust \"[2026-02-10T13:00:00.000+08:00] TWSELF~1770699600000,1770701100000,87.89,88.49,87.57,88.37,11443~1770699600000,1770701100000,87.89,88.49,87.57,88.37,11443~1770"
+    },
+    {
+     "script": "pine-tv-taiwan-self-actions-20261124-v6.pine",
+     "kind": "kept-request",
+     "at": "/update 2/logs/0/text: JavaScript \"[2026-02-10T13:00:00.000+08:00] TWSELF~1770699600000,1770701100000,87.89,88.49,87.57,88.37,11443~~~~1770685200000,1770701100000,85.19,88.71,84.23,88.37,120477~, Rust \"[2026-02-10T13:00:00.000+08:00] TWSELF~1770699600000,1770701100000,87.89,88.49,87.57,88.37,11443~1770699600000,1770701100000,87.89,88.49,87.57,88.37,11443~1770"
+    },
+    {
+     "script": "pine-tv-taiwan-share-actions-20261124-v6.pine",
+     "kind": "kept-request",
+     "at": "/update 2/logs/0/text: JavaScript \"[2026-02-10T13:00:00.000+08:00] TWACT~1770699600000,1770701100000,87.89,88.49,87.57,88.37,11443~^^^NaN,NaN,NaN~^^^NaN,NaN,NaN~^^^NaN,NaN,NaN~^^^NaN,NaN,NaN~^^^, Rust \"[2026-02-10T13:00:00.000+08:00] TWACT~1770699600000,1770701100000,87.89,88.49,87.57,88.37,11443~1770699600000,1770701100000,82.61,82.78,81.87,82.72,12702^17706"
+    },
+    {
+     "script": "pine-tv-taiwan-signed-volume-20261128-peer.pine",
+     "kind": "kept-request",
+     "at": "/update 2/model/series/7/points/39/value: JavaScript 0, Rust 7144"
+    },
+    {
+     "script": "pine-tv-taiwan-v6-lower-depth-nested-all-20261220.pine",
+     "kind": "kept-request",
+     "at": "/update 1/logs/3/text: JavaScript \"[2026-02-10T12:00:00.000+08:00] 60m inner 38 bars from 2026-01-30 09:00\", Rust \"[2026-02-10T12:00:00.000+08:00] 60m inner 39 bars from 2026-01-30 09:00\""
+    },
+    {
+     "script": "pine-tv-taiwan-v6-screener-session-20261207.pine",
+     "kind": "loop-limit"
     }
    ]
   }
