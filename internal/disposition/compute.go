@@ -56,6 +56,9 @@ type Row struct {
 	Situation, Level     string
 	Thresholds           Thresholds
 	Evidence             Evidence
+	// What the thresholds were computed from, for a version with other rules;
+	// nil when the day has no price.
+	input *Input
 }
 
 func ptr(v float64) *float64 {
@@ -416,7 +419,7 @@ UNION ALL SELECT market,industry,avg(s)::float8 FROM d WHERE industry<>'' GROUP 
 			cf = v
 		}
 		in := Input{Market: row.Market, ETF: f.etf, Closes: s.closes, Changes: s.changes, Volumes: s.volumes, Issued: f.issued,
-			MarketFive: mf, CategoryFive: cf, NeedsFirst: row.NeedsFirst,
+			MarketFive: mf, CategoryFive: cf, PE: floatsOrNaN(f.pe), NeedsFirst: row.NeedsFirst,
 			ShortMargin: math.NaN(), MarginUse: math.NaN(), ShortUse: math.NaN(), ShortMarginMin: math.NaN()}
 		if f.marginToday != nil && f.short != nil && *f.marginToday > 0 {
 			in.ShortMargin = *f.short / *f.marginToday * 100
@@ -478,7 +481,7 @@ UNION ALL SELECT market,industry,avg(s)::float8 FROM d WHERE industry<>'' GROUP 
 		}
 		ev.PE, ev.PB = f.pe, f.pb
 		ev.Aligned = aligned(th, ev)
-		row.Thresholds, row.Evidence = th, ev
+		row.Thresholds, row.Evidence, row.input = th, ev, &in
 	}
 	return nil
 }
@@ -530,7 +533,7 @@ func Refresh(ctx context.Context, s *store.Store, day string) (bool, error) {
 	for _, alg := range Algorithms {
 		graded := make([]Row, len(rows))
 		for i, r := range rows {
-			r.Thresholds, r.Evidence, r.Level = alg.Apply(r.Thresholds, r.Evidence)
+			r.Thresholds, r.Evidence, r.Level = alg.Apply(alg.read(r, day))
 			graded[i] = r
 		}
 		sig := signature(alg, graded)

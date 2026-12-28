@@ -15,6 +15,8 @@ type Input struct {
 	// stock's category over the five days the next day's window shares:
 	// the next day itself is unknown and taken as flat. NaN unknown.
 	MarketFive, CategoryFive float64
+	// PE is D's, 0 when it is negative; NaN unknown.
+	PE float64
 	// 第七款 reads the previous day's (D's) 券資比 and 融資／融券使用率 (in
 	// percent) and the lowest 券資比 of the six days. NaN unknown.
 	ShortMargin, MarginUse, ShortUse, ShortMarginMin float64
@@ -63,9 +65,12 @@ func lastN(v []float64, n int) []float64 {
 	return v[len(v)-n:]
 }
 
-// Compute works out the options. It needs at least six closes.
-func Compute(in Input) Thresholds {
-	r := Markets[in.Market]
+// Compute works out the options by the rules v1 and v2 were released with. It
+// needs at least six closes.
+func Compute(in Input) Thresholds { return ComputeBy(in, Markets[in.Market]) }
+
+// ComputeBy works them out by the rules given.
+func ComputeBy(in Input, r Rules) Thresholds {
 	n := len(in.Closes)
 	t := Thresholds{Distance: math.NaN()}
 	if n < 6 || in.Closes[n-1] <= 0 {
@@ -88,16 +93,21 @@ func Compute(in Input) Thresholds {
 	if len(in.Volumes) > 0 {
 		t.Lots = math.Round(in.Volumes[len(in.Volumes)-1] / 1000)
 	}
-	gapUp, gapDown := math.Inf(-1), math.Inf(1)
-	for _, avg := range []float64{in.MarketFive, in.CategoryFive} {
-		if !math.IsNaN(avg) {
-			gapUp = math.Max(gapUp, avg+r.Gap)
-			gapDown = math.Min(gapDown, avg-r.Gap)
-		}
-	}
 	// need is the next day's cut percent past which the six-day change is
-	// past threshold (up) or below its negative (down).
-	need := func(threshold float64, up bool) float64 {
+	// past threshold (up) or below its negative (down), and gap away from the
+	// averages.
+	category := in.CategoryFive
+	if r.CategoryByPE && (in.PE <= 0 || in.PE >= 60) {
+		category = math.NaN()
+	}
+	need := func(threshold, gap float64, up bool) float64 {
+		gapUp, gapDown := math.Inf(-1), math.Inf(1)
+		for _, avg := range []float64{in.MarketFive, category} {
+			if !math.IsNaN(avg) {
+				gapUp = math.Max(gapUp, avg+gap)
+				gapDown = math.Min(gapDown, avg-gap)
+			}
+		}
 		if up {
 			return math.Max(threshold, gapUp) - t.Five
 		}
@@ -113,12 +123,18 @@ func Compute(in Input) Thresholds {
 	}
 	price := func(pct float64, up bool) (float64, bool) { return PriceFor(ref, pct, up, in.ETF) }
 	start := in.Closes[n-5] // the window's first day: D-4
+	firstGap := r.Gap
+	if r.FirstGap > 0 {
+		firstGap = r.FirstGap
+	}
 	for _, up := range []bool{true, false} {
 		// 第一款.
 		if r.FirstMinClose == 0 || ref >= r.FirstMinClose {
-			p, ok := price(need(r.First, up), up)
-			low, lowOK := price(need(r.FirstLow, up), up)
-			if up {
+			p, ok := price(need(r.First, firstGap, up), up)
+			low, lowOK := price(need(r.FirstLow, firstGap, up), up)
+			if r.FirstLow == 0 {
+				low, lowOK = p, false
+			} else if up {
 				if s := start + r.FirstSpread; low < s {
 					low, lowOK = s, s <= t.LimitUp
 				}
@@ -136,13 +152,13 @@ func Compute(in Input) Thresholds {
 			add(Option{Clause: 1, Up: up, Price: p, Reachable: ok})
 		}
 		// 第三、四、七款 share the six-day change.
-		p, ok := price(need(r.Six, up), up)
+		p, ok := price(need(r.Six, r.Gap, up), up)
 		if len(in.Volumes) >= 60 {
 			avg := 0.0
 			for _, v := range lastN(in.Volumes, 60) {
 				avg += v
 			}
-			add(Option{Clause: 3, Up: up, Price: p, Reachable: ok, Lots: math.Ceil(avg / 60 * 5 / 1000)})
+			add(Option{Clause: 3, Up: up, Price: p, Reachable: ok, Lots: math.Max(r.ThirdLots, math.Ceil(avg/60*5/1000))})
 		}
 		if in.Issued > 0 {
 			add(Option{Clause: 4, Up: up, Price: p, Reachable: ok, Lots: math.Ceil(in.Issued * r.Turnover / 100 / 1000)})

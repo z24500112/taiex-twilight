@@ -104,6 +104,13 @@ type Rules struct {
 	// 第一款: six-day cumulative change, or the lower change with the
 	// six-day 起迄 spread in TWD; and the gap over the market and the category.
 	First, FirstLow, FirstSpread, Gap float64
+	// FirstGap is the gap 第一款 needs where it is not that of the others.
+	FirstGap float64
+	// ThirdLots is the volume in lots under which 第三款 does not apply.
+	ThirdLots float64
+	// CategoryByPE: the gap over the category is not asked of a stock whose
+	// P/E is negative or 60 and more.
+	CategoryByPE bool
 	// The six-day change 第三、四、七款 need, with the turnover of 第四款.
 	Six, Turnover float64
 	// 第七款: the previous day's 券資比 and the 融資／融券 use.
@@ -117,6 +124,34 @@ type Rules struct {
 var Markets = map[string]Rules{
 	"twse": {First: 32, FirstLow: 25, FirstSpread: 50, Gap: 20, Six: 25, Turnover: 10, ShortMargin: 20, MarginUse: 25, ShortUse: 15, Long: [3]float64{100, 130, 160}, FirstMinClose: 5},
 	"tpex": {First: 30, FirstLow: 23, FirstSpread: 40, Gap: 20, Six: 27, Turnover: 5, ShortMargin: 10, MarginUse: 20, ShortUse: 10, Long: [3]float64{100, 140, 160}},
+}
+
+// Rules2026From is the last business day whose next one is judged by the rules
+// of 115/12/18. 第一款 needs 35 % and 30 % over the market and the category (it
+// was 32 or 30 %, and 20), and the lower change with a 起迄 spread is gone
+// (TWSE's 詳細數據及除外情形 of 115/12/17). TPEx amended all of its own to agree
+// with the TWSE's: its news names 第一款 alone, and its lists show the rest. From
+// 12-18 to 12-28 the lowest turnover of a 第四款 was 10.43 % (5.02 before), the
+// lowest six-day change of a 第三 or 第四款 25.84 % (27.03) and the lowest 60-day
+// change of a 第二款 135.65 % (140.41).
+const Rules2026From = "2026-12-17"
+
+// RulesAfter are a market's rules on the business day after day, with what the
+// lists showed all along and v1 and v2 do not have: a P/E below 0 or of 60 and
+// more needs no gap over the category, and 第三款 needs 500 lots (300 on the TPEx
+// until 115/12/18).
+func RulesAfter(market, day string) Rules {
+	r := Markets[market]
+	r.ThirdLots = 500
+	if day >= Rules2026From {
+		r = Markets["twse"]
+		r.First, r.FirstLow, r.FirstSpread, r.FirstGap = 35, 0, 0, 30
+		r.ThirdLots = 500
+	} else if market == "tpex" {
+		r.ThirdLots = 300
+	}
+	r.CategoryByPE = true
+	return r
 }
 
 // LongDays are the 第二款 windows.
