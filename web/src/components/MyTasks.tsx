@@ -67,7 +67,7 @@ export function MyTasks({ jobsData, page, pageSize, state, kind, search, onPage,
     {job && <><div className="job-title"><strong>{labels[job.kind]}</strong><span className={'badge ' + job.state}>{jobStateText(job)}</span></div><p className="my-task-message">{publicText(job.message || '等待執行')}</p><Progress job={job}/>
      <JobRetrySchedule state={job.state} nextRun={job.next_run} serverTime={job.server_time} fill={job.fill}/>
      <dl className="my-task-meta"><div><dt>建立時間（台北）</dt><dd>{timeText(job.created_at)}</dd></div><div><dt>最後更新（台北）</dt><dd>{timeText(job.updated_at)}</dd></div></dl>
-     {job.params?.run_id > 0 && (job.kind === 'screening' ? <a className="button" href={`/?screen_run=${job.params.run_id}`}>查看選股結果</a> : <button onClick={() => onBacktest(job.params.run_id)}>查看回測結果</button>)}
+     {job.params?.run_id > 0 && (job.kind === 'screening' ? <a className="button-link" href={`/?screen_run=${job.params.run_id}`}>查看選股結果</a> : <button onClick={() => onBacktest(job.params.run_id)}>查看回測結果</button>)}
     </>}
    </div>
   </section>}</div>

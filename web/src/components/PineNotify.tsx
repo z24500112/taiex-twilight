@@ -263,7 +263,7 @@ export default function PineNotify({notify,openStock,openRun}:{notify:(text:stri
               <td>{runActive(run)&&<span className="spinner tiny"/>} {runState(run)}{run.state==='failed'&&run.error&&<small className="notify-warn"> {run.error}</small>}</td>
               <td>{mailState(run)}</td><td>{timeText(run.completed_at??run.started_at??run.created_at)}</td>
               <td className="notify-run-tools"><button disabled={busy} onClick={()=>void show(run.id)}>查看</button>
-                {run.state==='completed'&&<a href={'/api/v1/pine-notify/runs/'+run.id+'/export'} download>下載 Excel</a>}
+                {run.state==='completed'&&<a className="button-link" href={'/api/v1/pine-notify/runs/'+run.id+'/export'} download>下載 Excel</a>}
                 {run.state==='completed'&&!run.sample&&run.mail_state!=='pending'&&<button disabled={busy||!email?.verified} onClick={()=>void act(async()=>{await post('/pine-notify/runs/'+run.id+'/mail');await refresh(selected)})}>{run.mail_state==='sent'?'重寄':'寄信'}</button>}
                 {runActive(run)&&<button disabled={busy} onClick={()=>void act(async()=>{await post('/pine-notify/runs/'+run.id+'/cancel');await refresh(selected)})}>取消</button>}</td>
             </tr>)}</tbody></table></div> : <p className="small-note">還沒有執行紀錄。</p>}
