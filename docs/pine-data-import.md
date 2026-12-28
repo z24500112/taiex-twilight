@@ -119,7 +119,9 @@ Quandl 的商品鍵保留供應商與資料集名稱，路徑中的斜線需 URL
 
 `tickerid()`（v3 與 v4）、`ticker.new()` 及 `ticker.modify()` 可指定 `adjustment.none`、`adjustment.splits` 或 `adjustment.dividends`。預設行情套用截至分析日已確認的分割、配股、現金增資與減資比例。指定 `adjustment.none` 可讀取原始行情。核對單一商品的調整因子可呼叫 `GET /api/v1/pine-adjustments/TWSE:0050?mode=splits&from=2025-06-10&end=2025-06-18`。每筆事件提供生效交易日、歷史價格乘數及歷史成交量乘數。交易所 0050 公告的換股比例為 4:1，6 月 18 日以前的 OHLC 乘以 0.25、成交量乘以 4。因子先套用在原始 K 棒，再計算週、月與 Heikin-Ashi。[臺灣證券交易所原公告](https://www.twse.com.tw/rwd/zh/announcement/announcement_detail?id=E7448C2030A711F0AC832D9568472C08&response=json)
 
-來源依商品登錄的拆股分子、分母及每股現金股利，並使用固定分析日當時已公開的修訂。未登錄拆股時，本站原始資料包含兩市場已保存的換發及 ETF 分割公告。精確股數與生效日記錄在 `internal/httpapi/pine_split_notices.json`，每筆附官方公告網址。原始涵蓋區間不足、只有經捨入的參考價、股利版本缺少可得時間、同日現金和權利條件無法拆分時，行情端點會回報 HTTP 422 與缺少的證據。
+來源依商品登錄的拆股分子、分母及每股現金股利，並使用固定分析日當時已公開的修訂。未登錄拆股時，本站原始資料包含兩市場已保存的換發及 ETF 分割公告。精確股數與生效日記錄在 `internal/httpapi/pine_split_notices.json`，每筆附官方公告網址。沒有登錄公告的分割與面額變更，由交易所公布的前後價格推算比例：分割後價格等於分割前價格除以比例（誤差一分以內），而且只有一個簡單比例符合時才採用（`pineSplitRatio`；2021 年 10 月至 2026 年 12 月的 35 次都符合）。原始涵蓋區間不足、參考價推算不出唯一比例、股利版本缺少可得時間、同日現金和權利條件無法拆分時，行情端點會回報 HTTP 422 與缺少的證據。
+
+指定還原時，每一天都要有來源的答覆（`actionCoverage`）。來源回覆「沒有資料」的日子，要和行情一致才算沒有事件：個股開盤價超出漲跌幅、ETF 超出三成五（ETF 可能沒有漲跌幅限制，分割至少一變二），當天就必須有企業行動紀錄。ETF 的除息另外和股利公告逐日核對。當天的企業行動要晚上才會匯入，最後一次答覆之後一週內的日子，只要沒有已公告的除權息就先視為沒有事件；有公告的那一檔會說明還沒有參考價。
 
 上市 ETF 的分割日期以證交所自 2021 年 6 月 30 日開放分割後至 2026 年 11 月 24 日的 TWTCAU 名單核對。顯式分割調整使用該名單確認事件，比例取個別公告的原新單位數。查詢已確認無任何分割事件的上市 ETF 時，資料端點回傳空序列。00662 的歷史跨股請求在 2026 年 11 月 11 日停牌首日出現 1 拆 5，價格調整從 11 月 17 日換發生效日起套用。[證交所 ETF 分割資料](https://www.twse.com.tw/zh/announcement/split/twtcau.html) · [證交所 2021 年報](https://www.twse.com.tw/downloads/en/about/company/annual/2021/ebook/files/basic-html/page28.html) · [富邦 00662 公告](https://www.twse.com.tw/zh/ETFortune/announcement?company=A00010&date=20260910&fund=00662&seq=1&type=other)
 

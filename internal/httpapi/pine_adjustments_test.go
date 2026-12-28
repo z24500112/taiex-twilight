@@ -259,6 +259,49 @@ func TestPineExplicitAdjustmentsReadEmptyAnswers(t *testing.T) {
 	if status, out := get("TPEX:7799"); status != 422 {
 		t.Fatalf("emerging stock: %d %#v", status, out)
 	}
+	// The actions of the last days are not read yet: they count until one of
+	// them was announced as an ex-date, and for a week at most.
+	upTo := func(symbol, mode, from, end string, want int, says string) []any {
+		t.Helper()
+		status, out := otpHTTP(t, f.client, f.srv.URL, "GET", "/pine-adjustments/"+symbol+"?mode="+mode+"&from="+from+"&end="+end, nil)
+		if status != want || !strings.Contains(fmt.Sprint(out["error"]), says) {
+			t.Fatalf("%s %s to %s: %d %#v", symbol, mode, end, status, out)
+		}
+		items, _ := out["items"].([]any)
+		return items
+	}
+	for _, mode := range []string{"splits", "dividends"} {
+		upTo("TWSE:2330", mode, "2022-02-15", "2022-04-01", 200, "")
+		upTo("TWSE:2330", mode, "2022-04-01", "2022-04-04", 200, "")
+		upTo("TWSE:2330", mode, "2022-02-15", "2022-04-08", 422, "涵蓋證據")
+		upTo("TPEX:7799", mode, "2022-02-15", "2022-04-01", 422, "涵蓋證據")
+	}
+	f.sql(t, `INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) VALUES
+		('TaiwanStockDividend','2330','2022-04-05','r','{"CashExDividendTradingDate":"2022-04-05","CashEarningsDistribution":2.75,"CashStatutorySurplus":0,"StockExDividendTradingDate":"","StockEarningsDistribution":0}',1),
+		('TaiwanStockDividend','2330','2022-04-04','z','{"CashExDividendTradingDate":"","CashEarningsDistribution":0,"StockExDividendTradingDate":"2022-04-04","StockEarningsDistribution":0}',1)`)
+	upTo("TWSE:2330", "dividends", "2022-02-15", "2022-04-04", 200, "")
+	upTo("TWSE:2330", "dividends", "2022-02-15", "2022-04-05", 422, "已公告 2022-04-05 除權息")
+
+	// A fund can be without a daily limit; its distributions are in both lists.
+	f.sql(t, `INSERT INTO instruments(symbol,name,market,kind) VALUES('0056','高股息','twse','etf');
+		INSERT INTO prices(symbol,date,open,high,low,close,market,source,revision)
+		SELECT '0056',d::date,CASE WHEN d='2022-01-20' THEN 118 ELSE 100 END,120,99,100,'twse','test',1 FROM generate_series(date '2021-08-02',date '2022-04-08',interval '1 day') d;
+		INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision,fetched_at) VALUES
+		('TaiwanStockDividend','0056','2022-01-18','r','{"CashExDividendTradingDate":"2022-01-18","CashEarningsDistribution":2,"CashStatutorySurplus":0}',1,'2022-01-10')`)
+	upTo("TWSE:0056", "splits", "2021-08-02", "2022-04-01", 200, "")
+	upTo("TWSE:0056", "dividends", "2021-08-02", "2022-04-01", 422, "已公告 2022-01-18 除權息")
+	f.sql(t, `INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision,fetched_at) VALUES
+		('TaiwanStockDividendResult','0056','2022-01-18','','{"stock_or_cache_dividend":"息","stock_and_cache_dividend":2,"before_price":100}',1,'2022-01-18')`)
+	if got := upTo("TWSE:0056", "dividends", "2021-08-02", "2022-04-01", 200, ""); len(got) != 1 || got[0].(map[string]any)["price"] != .98 || got[0].(map[string]any)["date"] != "2022-01-18" {
+		t.Fatal(got)
+	}
+	// The exchange lists every split of its own funds; TPEx has no such list.
+	f.sql(t, `INSERT INTO instruments(symbol,name,market,kind) VALUES('00720B','債券','tpex','etf');
+		INSERT INTO prices(symbol,date,open,high,low,close,market,source,revision)
+		SELECT '00720B',date,open,high,low,close,'tpex','test',1 FROM prices WHERE symbol='0056'`)
+	upTo("TPEX:00720B", "splits", "2021-08-02", "2022-04-01", 200, "")
+	f.sql(t, `UPDATE prices SET open=20,high=20,low=20,close=20 WHERE symbol='00720B' AND date>='2022-02-14'`)
+	upTo("TPEX:00720B", "splits", "2021-08-02", "2022-04-01", 422, "2022-02-14")
 }
 
 // The exchange's prices of every split and change of par value through

@@ -340,38 +340,73 @@ func (s *Server) pineAdjustments(w http.ResponseWriter, r *http.Request) {
 // An imported series has explicit provenance, including when its items are empty.
 // Native fallback requires a fetch spanning the requested dates. A range the
 // provider answered without rows ("no_data") counts as a range without actions
-// only for a listed or OTC stock under the daily price limit, and only when
-// its prices agree: every opening gap beyond the limit (12%) must fall on a
-// recorded ex-rights, split, par value or capital reduction date, since a
-// split or a par value change moves the price far more.
+// only when its prices agree: every opening gap beyond the daily limit (12%)
+// of a listed or OTC stock must fall on a recorded ex-rights, split, par value
+// or capital reduction date, since a split or a par value change moves the
+// price far more. A fund can be without a limit, and its splits are two for
+// one at least: there it is a gap beyond 35%.
+//
+// The actions of a day are read in the evening. Until then the days after the
+// last answer, a week at most, count as answered when no ex-date was
+// announced for them. All but one of the 3,659 distributions of funds from
+// 2021-11-05 to 2026-12-24 are in both lists, so for a fund it holds for every
+// day; companies move and cancel the days they announced.
 func actionCoverage(ctx context.Context, tx pgx.Tx, code, dataset, from, end string) error {
-	var fetched, answered, limited bool
-	err := tx.QueryRow(ctx, `SELECT
-		COALESCE(range_agg(daterange(start_date,end_date,'[]')) FILTER (WHERE status IN ('fetched','verified'))
-		  @> daterange($3::date,$4::date,'(]'),false),
-		COALESCE(range_agg(daterange(start_date,end_date,'[]')) @> daterange($3::date,$4::date,'(]'),false),
-		EXISTS(SELECT 1 FROM instruments WHERE symbol=$1 AND kind='stock' AND market IN ('twse','tpex'))
-		FROM coverage WHERE symbol IN ('',$1) AND dataset=$2 AND status IN ('fetched','verified','no_data')`,
-		code, dataset, from, end).Scan(&fetched, &answered, &limited)
+	var fetched, answered, limited, fund bool
+	var until *string
+	err := tx.QueryRow(ctx, `WITH answers AS (
+		  SELECT range_agg(daterange(start_date,end_date,'[]')) FILTER (WHERE status IN ('fetched','verified')) AS fetched,
+			range_agg(daterange(start_date,end_date,'[]')) AS answered
+		  FROM coverage WHERE symbol IN ('',$1) AND dataset=$2 AND status IN ('fetched','verified','no_data'))
+		SELECT COALESCE(fetched @> daterange($3::date,$4::date,'(]'),false),COALESCE(answered @> daterange($3::date,$4::date,'(]'),false),
+		EXISTS(SELECT 1 FROM instruments WHERE symbol=$1 AND kind='stock' AND market IN ('twse','tpex')),
+		EXISTS(SELECT 1 FROM instruments WHERE symbol=$1 AND kind='etf' AND market IN ('twse','tpex')),
+		(SELECT (upper(answered)-1)::text WHERE upper(answered)-1 BETWEEN $4::date-7 AND $4::date-1
+			AND answered @> daterange($3::date,GREATEST($3::date,upper(answered)-1),'(]'))
+		FROM answers`,
+		code, dataset, from, end).Scan(&fetched, &answered, &limited, &fund, &until)
 	if err != nil || fetched {
 		return err
 	}
-	if !answered || !limited {
+	if !answered && until == nil || !limited && !fund {
 		return adjustmentError("缺少 " + dataset + " 於 " + from + " 至 " + end + " 的企業行動涵蓋證據")
+	}
+	most, least := 1.12, .88
+	if fund {
+		most, least = 1.35, .65
 	}
 	var gap *string
 	if err = tx.QueryRow(ctx, `WITH bars AS (
 		  SELECT date,open,lag(close) OVER (ORDER BY date) AS previous FROM prices
 		  WHERE symbol=$1 AND date BETWEEN $2::date-interval '30 days' AND $3::date)
 		SELECT min(b.date)::text FROM bars b WHERE b.date>$2::date AND b.previous>0 AND b.open>0
-		  AND (b.open/b.previous>1.12 OR b.open/b.previous<0.88)
+		  AND (b.open/b.previous>$4::float8 OR b.open/b.previous<$5::float8)
 		  AND NOT EXISTS(SELECT 1 FROM dataset_records d WHERE d.symbol=$1 AND d.date=b.date AND d.dataset IN
 		    ('TaiwanStockDividendResult','TaiwanStockSplitPrice','TaiwanStockParValueChange','TaiwanStockCapitalReductionReferencePrice'))`,
-		code, from, end).Scan(&gap); err != nil {
+		code, from, end, most, least).Scan(&gap); err != nil {
 		return err
 	}
 	if gap != nil {
 		return adjustmentError(dataset + " 在 " + from + " 至 " + end + " 回報無資料，但 " + *gap + " 的開盤價超出漲跌幅且沒有企業行動紀錄")
+	}
+	since := from
+	if until != nil && !fund {
+		since = *until
+	}
+	if dataset != "TaiwanStockDividendResult" || until == nil && !fund {
+		return nil
+	}
+	if err = tx.QueryRow(ctx, `SELECT min(ex.day) FROM dataset_records r CROSS JOIN LATERAL (VALUES
+		  (r.payload->>'CashExDividendTradingDate',r.payload->'CashEarningsDistribution',r.payload->'CashStatutorySurplus'),
+		  (r.payload->>'StockExDividendTradingDate',r.payload->'StockEarningsDistribution',r.payload->'StockStatutorySurplus')) ex(day,earnings,surplus)
+		WHERE r.symbol=$1 AND r.dataset='TaiwanStockDividend' AND ex.day>$2 AND ex.day<=$3
+		  AND (jsonb_typeof(ex.earnings)='number' AND ex.earnings::float8>0 OR jsonb_typeof(ex.surplus)='number' AND ex.surplus::float8>0)
+		  AND NOT EXISTS(SELECT 1 FROM dataset_records d WHERE d.symbol=$1 AND d.dataset=$4 AND d.date::text=ex.day)`,
+		code, since, end, dataset).Scan(&gap); err != nil {
+		return err
+	}
+	if gap != nil {
+		return adjustmentError("已公告 " + *gap + " 除權息，但還沒有當天的除權息參考價")
 	}
 	return nil
 }

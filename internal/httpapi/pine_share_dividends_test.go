@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"math"
 	"os"
+	"reflect"
 	"strings"
 	"testing"
 	"time"
@@ -66,7 +67,7 @@ func TestPineShareDividendFactorsAndRequests(t *testing.T) {
 	audit := make(map[string]*results, len(targets))
 	for _, symbol := range targets {
 		outside := func(mode string) string {
-			return strings.Replace(adjustment(symbol, mode, site.Cutoff), from, "2024-05-31", 1)
+			return strings.Replace(adjustment(symbol, mode, site.Cutoff), from, "2024-05-30", 1) // the answers begin on 06-01
 		}
 		audit[symbol] = &results{
 			Defaults:         call(adjustment(symbol, "default", site.Cutoff), 200)["items"],
@@ -78,6 +79,15 @@ func TestPineShareDividendFactorsAndRequests(t *testing.T) {
 		c := audit[symbol]
 		c.Splits = call(adjustment(symbol, "splits", site.Cutoff), 200)["items"]
 		c.Dividends = call(adjustment(symbol, "dividends", site.Cutoff), 200)["items"]
+		// A day earlier the register does not reach, and the answers of all days
+		// but the last tell the same.
+		if symbol == "TPEX:5904" {
+			for mode, want := range map[string]any{"splits": c.Splits, "dividends": c.Dividends} {
+				if got := call(strings.Replace(adjustment(symbol, mode, site.Cutoff), from, "2024-05-31", 1), 200)["items"]; !reflect.DeepEqual(got, want) {
+					t.Fatalf("%s from the answers: %v, from the register: %v", mode, got, want)
+				}
+			}
+		}
 		base := "/pine-data/" + symbol + "?end=" + site.Cutoff
 		if symbol != "TWSE:2882" {
 			c.Numerator = call(base+"&function=splits&field=numerator", 200)["items"]
