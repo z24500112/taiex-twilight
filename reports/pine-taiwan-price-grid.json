@@ -1,5 +1,5 @@
 {
-  "runtime_sha256": "9b4d428cb0ed549d65a677e1a9bfc6f90a3a5c14eb3cf39b17cdeee3f7a13cc1",
+  "runtime_sha256": "16db01e893cf621babb74451ec2b40b0f1b9a88fb03b443966942b7134f4dee3",
   "cutoff": "2026-11-24",
   "manifest": "pine-tv-taiwan-price-grid-20261124.json",
   "manifest_sha256": "f7e81bde935493b043786ca47240cad03e3fd764860033d39dbeeff3a9c254b4",
@@ -2657,7 +2657,7 @@
         "status": "model",
         "omitted": {
           "chartInputs": 19,
-          "secondaryInputs": 10,
+          "secondaryInputs": 7,
           "noSecondaryPayload": 1
         },
         "checks": {
@@ -2668,146 +2668,146 @@
             "firstValid": 1795395600000
           },
           "requestedSymbol": {
-            "compared": 1110,
+            "compared": 1113,
             "missing": 0,
             "differences": 0,
             "firstValid": "1759194000000/self"
           },
           "time": {
-            "compared": 1110,
+            "compared": 1113,
             "missing": 0,
             "differences": 0,
             "firstValid": "1759194000000/self"
           },
           "closeTime": {
-            "compared": 1110,
+            "compared": 1113,
             "missing": 0,
             "differences": 0,
             "firstValid": "1759194000000/self"
           },
           "open": {
-            "compared": 1110,
+            "compared": 1113,
             "missing": 0,
             "differences": 0,
             "firstValid": "1759194000000/self"
           },
           "high": {
-            "compared": 1110,
+            "compared": 1113,
             "missing": 0,
             "differences": 0,
             "firstValid": "1759194000000/self"
           },
           "low": {
-            "compared": 1110,
+            "compared": 1113,
             "missing": 0,
             "differences": 0,
             "firstValid": "1759194000000/self"
           },
           "close": {
-            "compared": 1110,
+            "compared": 1113,
             "missing": 0,
             "differences": 0,
             "firstValid": "1759194000000/self"
           },
           "volume": {
-            "compared": 1110,
+            "compared": 1113,
             "missing": 0,
             "differences": 0,
             "firstValid": "1759194000000/self"
           },
           "mintick": {
-            "compared": 1110,
+            "compared": 1113,
             "missing": 0,
             "differences": 0,
             "firstValid": "1759194000000/self"
           },
           "minmove": {
-            "compared": 1110,
+            "compared": 1113,
             "missing": 0,
             "differences": 0,
             "firstValid": "1759194000000/self"
           },
           "pricescale": {
-            "compared": 1110,
+            "compared": 1113,
             "missing": 0,
             "differences": 0,
             "firstValid": "1759194000000/self"
           },
           "pointvalue": {
-            "compared": 1110,
+            "compared": 1113,
             "missing": 0,
             "differences": 0,
             "firstValid": "1759194000000/self"
           },
           "mincontract": {
-            "compared": 1110,
+            "compared": 1113,
             "missing": 0,
             "differences": 0,
             "firstValid": "1759194000000/self"
           },
           "pricePlus": {
-            "compared": 1110,
+            "compared": 1113,
             "missing": 0,
             "differences": 0,
             "firstValid": "1759194000000/self"
           },
           "priceMinus": {
-            "compared": 1110,
+            "compared": 1113,
             "missing": 0,
             "differences": 0,
             "firstValid": "1759194000000/self"
           },
           "halfPlus": {
-            "compared": 1110,
+            "compared": 1113,
             "missing": 0,
             "differences": 0,
             "firstValid": "1759194000000/self"
           },
           "halfMinus": {
-            "compared": 1110,
+            "compared": 1113,
             "missing": 0,
             "differences": 0,
             "firstValid": "1759194000000/self"
           },
           "belowPlus": {
-            "compared": 1110,
+            "compared": 1113,
             "missing": 0,
             "differences": 0,
             "firstValid": "1759194000000/self"
           },
           "belowMinus": {
-            "compared": 1110,
+            "compared": 1113,
             "missing": 0,
             "differences": 0,
             "firstValid": "1759194000000/self"
           },
           "abovePlus": {
-            "compared": 1110,
+            "compared": 1113,
             "missing": 0,
             "differences": 0,
             "firstValid": "1759194000000/self"
           },
           "aboveMinus": {
-            "compared": 1110,
+            "compared": 1113,
             "missing": 0,
             "differences": 0,
             "firstValid": "1759194000000/self"
           },
           "formatPlus": {
-            "compared": 1110,
+            "compared": 1113,
             "missing": 0,
             "differences": 0,
             "firstValid": "1759194000000/self"
           },
           "formatMinus": {
-            "compared": 1110,
+            "compared": 1113,
             "missing": 0,
             "differences": 0,
             "firstValid": "1759194000000/self"
           }
         },
         "totals": {
-          "compared": 25531,
+          "compared": 25600,
           "missing": 0,
           "differences": 0
         },
@@ -5354,7 +5354,7 @@
       "differences": 0
     },
     "independent": {
-      "compared": 98023,
+      "compared": 98092,
       "missing": 100,
       "differences": 21
     }

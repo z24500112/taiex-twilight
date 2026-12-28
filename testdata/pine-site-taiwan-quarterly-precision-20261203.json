@@ -66,15 +66,15 @@
   ],
   "replay": {
     "file": "pine-taiwan-quarterly-precision.json",
-    "observation_sha256": "8ca937ed673891427b015dde9766fdba6c64537903ca9078a329852494eec36e"
+    "observation_sha256": "a8eafdc685e2881a07ad917f25c6b19f8b067ac90e348505c8862a14658b210a"
   },
   "workspace": {
     "file": "pine-taiwan-quarterly-precision-workspace.json",
-    "observation_sha256": "32f11e16ede30721443b7e01bedb1f4a367b877895d5d43f47e8fb1bc4975276"
+    "observation_sha256": "c802897b3cf091dfb0ee89805008df4578463ad6bfdcc376e06bf991517089cb"
   },
   "rebound": {
     "previous_renderer_sha256": "1256cb60bc4de0f27fd0505e8dcdc6e63364a4ab15c2d247b4b3c56a37293cea",
-    "renderer_sha256": "1e7a908568d722aa3ce3c10da3f44903dba7dfd004b4f6a89f1ab5c9d3d7c761",
+    "renderer_sha256": "4dd54a2756cfcf8be9ba8a10b9766cb574dbab5b38175a80480cfa54e7b0cf74",
     "replay_body_sha256": "5f7ce2f890b9cf8c5e9265e7481f4677b15bb18f1ff48b30327f06ed157eefc5",
     "workspace_body_sha256": "c3bddeca9738b7ea7471a76f25d480aef326a95f7440293288d4f9db8d87a3bc"
   }

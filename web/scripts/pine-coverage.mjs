@@ -5583,7 +5583,7 @@ function verifiedTaiwanReplayInput(name,digest) {
 // display.pine_screener, as TradingView listed them, and the output shown only
 // in the screener reads the same on every stock (two decimals with grouping).
 function taiwanScreenerEvidence(hash) {
-  const site=verifiedTaiwanReplayInput('pine-site-taiwan-v6-screener-20261204-runs.json','cdde9bd99a1ab082d517cbc1332fd1008357083807d3d869480fb74a97467cf7')
+  const site=verifiedTaiwanReplayInput('pine-site-taiwan-v6-screener-20261204-runs.json','15361122b55f0cab2cfb95cc89bb7f5a440bd7bbefe2d9670f05a7d080cde498')
   const scan=verifiedTaiwanReplayInput('pine-tv-taiwan-v6-screener-20261206-tw50-1d.json','ba8405805b48e23ab0da0af438324caa1aec37add56c11c49c7d3e54544f0cb2')
   if(!hash||!site||!scan)return false
   const runs=JSON.parse(site).runs, tradingView=JSON.parse(scan)
@@ -5910,7 +5910,7 @@ export function taiwanRegularMinuteEvidence(report,hash,rendererHash) {
   const digest = '8e6d06612363bb03a8de57af5fcbed8b864df9dfd209d49fe63a3c588a8ad829'
   if (report?.fixture !== fixture || report.fixture_sha256 !== digest ||
       hash && report.runtime_sha256 !== hash || rendererHash && report.renderer_sha256 !== rendererHash ||
-      sha256(JSON.stringify(report)) !== '75ad8d196c76ea6a3de448b94189aaf041e15ad559d93d6603da5bc5ca5ed03c') return
+      sha256(JSON.stringify(report)) !== '1cd388df74df12bdc09a625eb4571759bb371b62a12d35321f136432fae7dafe') return
   const read = ref => verifiedTaiwanReplayInput(ref.file,ref.sha256)
   const originals = verifiedTaiwanReplayInput(fixture,digest), warmup = read(report.lookback)
   const market = read(report.market), minutes = read(report.minutes)
@@ -5951,7 +5951,7 @@ export function taiwanMinuteVolumeEvidence(report,hash,rendererHash) {
   const digest='7a469b92ba299e65cb4e778864f7d5fd4e597cbab837e86beb18878a0eaf2165'
   if (report?.fixture!==fixture || report.fixture_sha256!==digest ||
       hash && hash!==report.runtime_sha256 || rendererHash && rendererHash!==report.renderer_sha256 ||
-      sha256(JSON.stringify(report))!=='d7dfb5b2635f733de5d2cd37c73131aae850a5bec472d2106e7741b1d6aa3514' ||
+      sha256(JSON.stringify(report))!=='3be2bd344085bac5777b946c83a256c0edfcdb1c8028f0544dd35ef9d607daf6' ||
       !report.backend.every(financialSourceAtRecordedScope)) return
   const read=ref=>verifiedTaiwanReplayInput(ref.file,ref.sha256)
   const raw=verifiedTaiwanReplayInput(fixture,digest)
@@ -6005,7 +6005,7 @@ export function taiwanMomentumEvidence(report,hash,rendererHash) {
   const digest='752bbdc623274081a56924e6a0f70cb0818ff8b496b872c48b510b4c819bbd5a'
   if(report?.fixture!==fixture||report.fixture_sha256!==digest||
     (hash&&report.runtime_sha256!==hash)||(rendererHash&&report.renderer_sha256!==rendererHash)||
-    sha256(JSON.stringify(report))!=='4da2d32b519a80dffb6e55238c5b2dc1c90315dd167efe6f7484179399aabdbc')return
+    sha256(JSON.stringify(report))!=='e091ef1cfd51969381593816019d0eb1fb507c12ff01b11a1d00c87a77c51329')return
   const bytes=verifiedTaiwanReplayInput(fixture,digest)
   if(!bytes)return
   const spec=JSON.parse(bytes),read=ref=>verifiedTaiwanReplayInput(ref.file,ref.sha256)
@@ -6069,7 +6069,7 @@ export function taiwanHistoryBufferEvidence(report, hash, rendererHash) {
   const digest = '58681105268c494e4d01226d664b6eba6213b8ebe41297439b90cf012f24c5aa'
   if (report?.fixture !== fixture || report.fixture_sha256 !== digest ||
       (hash && report.runtime_sha256 !== hash) || (rendererHash && report.renderer_sha256 !== rendererHash) ||
-      sha256(JSON.stringify(report)) !== '00cda4de338b8e59151c61f9a9af84aba7d147a99565e7e8f731157fbff9f231') return
+      sha256(JSON.stringify(report)) !== '43e85c600f70f290c900b4303a23f4f0743485e77f643c422ca80e80cd09638e') return
   const manifest = verifiedTaiwanReplayInput(fixture, digest)
   const baseline = verifiedTaiwanReplayInput('pine-site-taiwan-history-buffers-20261129-before.json.gz',
     'de48821a73d3583b3c4aca910b264aef028b3c2cbc58cd7e4527264b919d0d79')
@@ -6567,7 +6567,7 @@ export function taiwanProfileCapitalEvidence(report, legend, hash, rendererHash)
     (rendererHash && legend.renderer_sha256!==rendererHash))return false
   // Includes the actual peer opens, closes and reasons for excluding unequal
   // inputs, along with both earlier and later executions of the originals.
-  if(sha256(JSON.stringify(report))!=='79a9c02630a208bdd701806298fa02fd199ada9da9749f090679417b19a733d4')return false
+  if(sha256(JSON.stringify(report))!=='a2a9d5750e7d908874e8bff0364af8e3cb0d763c868f528a9d1b08d394c75bf9')return false
   const raw=verifiedTaiwanReplayInput(fixture,digest)
   if(!raw)return false
   const spec=JSON.parse(raw), checked=ref=>verifiedTaiwanReplayInput(ref.file,ref.sha256)
@@ -6639,7 +6639,7 @@ export function taiwanEquityTickerOptionEvidence(report,hash) {
   const fixture='pine-tv-taiwan-equity-ticker-options-20261128.json'
   const digest='7ecbf30465f47c5d7bcc8716e10d239dfb53f6293413442d05c9eb99e1ec36ee'
   if(report?.fixture!==fixture || report.fixture_sha256!==digest || (hash&&report.runtime_sha256!==hash) ||
-     sha256(JSON.stringify(report))!=='be7eb2274f8db2ca24246926aed702f44760b651931e339ea276ee6274e819f4')return false
+     sha256(JSON.stringify(report))!=='0901d9cf95618f962c81b35a280a9ce1db2fe6533f550f9d59d70e28149fa8e1')return false
   const raw=verifiedTaiwanReplayInput(fixture,digest)
   if(!raw)return false
   const spec=JSON.parse(raw)
@@ -6697,7 +6697,7 @@ export function taiwanChartEndpointEvidence(report,hash) {
   const fixture='pine-tv-taiwan-chart-endpoints-20261128.json'
   const digest='eca0267951f7b0dac500f704d542242eb88946b4cb6b75128e895b3fa6ca3426'
   if(report?.fixture!==fixture || report.fixture_sha256!==digest || (hash && report.runtime_sha256!==hash) ||
-     sha256(JSON.stringify(report))!=='4e5b14c97f92b594da3e83acb539c847b6ead01c6d1acfd975246ee6419b8335')return false
+     sha256(JSON.stringify(report))!=='c1efb29a80ade886f2316349d9618fffd4fda1b56534a1dba1cb7e08f9e4358c')return false
   const bytes=verifiedTaiwanReplayInput(fixture,digest)
   if(!bytes)return false
   const spec=JSON.parse(bytes), read=ref=>verifiedTaiwanReplayInput(ref.file,ref.sha256)
@@ -6728,7 +6728,7 @@ export function taiwanTimestampEvidence(report,hash) {
   const fixture='pine-tv-taiwan-timestamps-20261128.json'
   const digest='d22b49c1169f3bd7862b689f96533385ec965b76c1347b0de93a986ffd320c80'
   if(report?.fixture!==fixture || report.fixture_sha256!==digest || (hash&&hash!==report.runtime_sha256) ||
-    sha256(JSON.stringify(report))!=='59f953d2a4b6040caf8cf65895979bf7ef0c2817e311600e41fec96f51d72fc1')return false
+    sha256(JSON.stringify(report))!=='fe7c2c43e5859224119b36f6556d738397ca3badedf659776d78e1359ba2bc90')return false
   const bytes=verifiedTaiwanReplayInput(fixture,digest)
   if(!bytes)return false
   const spec=JSON.parse(bytes)
@@ -6784,7 +6784,7 @@ export function taiwanPolylineEvidence(report,hash) {
   const fixture='pine-tv-taiwan-polylines-20261128.json'
   const digest='bacd1e32e88df18442257e829dcbe609bf9f963c98a913641f4026d93465790d'
   if(report?.fixture!==fixture || report.fixture_sha256!==digest || (hash&&hash!==report.runtime_sha256) ||
-     sha256(JSON.stringify(report))!=='0b089426266e866c3ad8838fd78fee9b80695ac95162d0ed4a2a69234121cca6')return false
+     sha256(JSON.stringify(report))!=='7b273f2b2d081038ffb4e9e0987a792f54bf0ab3406d1c12ee078265662f6c0b')return false
   const bytes=verifiedTaiwanReplayInput(fixture,digest)
   if(!bytes)return false
   const spec=JSON.parse(bytes)
@@ -6804,8 +6804,8 @@ export function taiwanPolylineEvidence(report,hash) {
 }
 
 const polylineDailyBatches=new Map([
-  ['collection',['8787e4f3fa3ce1afedbe27875e804e2b5fdb8d222ca515c3780f924663263b31','a37c7e3856d4cae86ea9b6b464d03375e6bd10b0c12dd0b57223f964501e9236']],
-  ['allocation',['1f696ba2abdf5d97237c105ee44a1f6099e4c4bea21a27196efd03f6d4e1f96e','58e5f48274c7851687f373cc7bcc0bfbb5978618b6425f7f7534ab382868dbe4']],
+  ['collection',['8787e4f3fa3ce1afedbe27875e804e2b5fdb8d222ca515c3780f924663263b31','f82af5cead4b5bbc985cffc4b9b341fce556364441582beb085e9c11fec97111']],
+  ['allocation',['1f696ba2abdf5d97237c105ee44a1f6099e4c4bea21a27196efd03f6d4e1f96e','bc7ebcb4facdfbeed0ee2664024d1766c0a4ca997da2d24dd64031dd979da74b']],
 ])
 export function taiwanPolylineCollectionEvidence(report,hash,batch='collection') {
   if(!polylineDailyBatches.has(batch))return false
@@ -6888,7 +6888,7 @@ const minuteBindingFixture='pine-tv-taiwan-minute-bindings-20261128.json'
 const decemberVolumeTimings={file:'pine-site-taiwan-volume-watchdog-20261203.json',sha256:'5f242059d26982fffd12cf5a189db6875613b9ea38b07b410c72d3c0159b162d'}
 const stockHistoryFixtures={
   'pine-tv-taiwan-signed-volume-20261128.json':{
-    fixture:'dfa244f4d19a93827af1111952fb9a100bdc13693589c84699cfeeaa9a36a4fd',receipt:'3e2ad19ab757bf1a91994009c17b2f8f64f11a394f11a619dd07b8d0d9a65b92',
+    fixture:'dfa244f4d19a93827af1111952fb9a100bdc13693589c84699cfeeaa9a36a4fd',receipt:'c2770011115a3aa13a9a9f9952993c266456576a8b7a373ebf88b858c00c480d',
     archives:[
       {file:'pine-site-taiwan-signed-volume-20261128-before.json.gz',sha256:'cff3304595b38748664f9bbed0c6f47ca251ddffb51114f0f89adb1d9fed7030'},
       {file:'pine-site-taiwan-signed-volume-20261129-before.json.gz',sha256:'6f031bba969b5eb0e9f085a8cc1f9d7cd80c840f39966d0c406eef224b319245'},
@@ -6896,7 +6896,7 @@ const stockHistoryFixtures={
       decemberVolumeTimings,
     ]},
   'pine-tv-taiwan-nested-history-20261128.json':{
-    fixture:'e8f27620828d26e6dee6e66e76f768efd6f639b4b2fabb89428198232a7b2327',receipt:'5a0904051e92e61f5a2ac659d7efa0af00acee79c5a29c6df573a15d34e9abe7',
+    fixture:'e8f27620828d26e6dee6e66e76f768efd6f639b4b2fabb89428198232a7b2327',receipt:'75304eff51b72e46a35efea95e4a5697b04dfb6450583370560ef2bdcc67fcd3',
     archives:[
       {file:'pine-site-taiwan-nested-history-20261128-before.json.gz',sha256:'13ebf8eaca03a22fcff59bdc682b153a9fc34a9d7a470cbda20f032a471185b4'},
       {file:'pine-site-taiwan-nested-history-20261129-before.json.gz',sha256:'f2bab886bbd5ce148d550634c9ea3ae25f55fc02ceff8f1fb74c96b340028078'},
@@ -6905,9 +6905,9 @@ const stockHistoryFixtures={
     ]},
   'pine-tv-taiwan-signed-volume-repeat-20261129.json':{
     archives:[decemberVolumeTimings],
-    fixture:'0f0226425c4fe1dd32251b64f60b33c62d3612a1c6b347be47aa9cdd47f1744f',receipt:'1471b75f5b6eeb4ad2a9e4406fe373a4b4637de343830861524045bb6bdb7f30'},
+    fixture:'0f0226425c4fe1dd32251b64f60b33c62d3612a1c6b347be47aa9cdd47f1744f',receipt:'e026274500aeda016f6cc91ef03cccd8f1585a150016f3f72896c7407c122053'},
   'pine-tv-taiwan-tuple-controls-20261129.json':{
-    fixture:'3f27075156e0256be26584d7370d071157a54cf16668490f7c7aace3f63ddc77',receipt:'0b15cd14d715a9b92c2fa79a14ce59e22b0fd2701760f1ad8bca6de9e9e98382',
+    fixture:'3f27075156e0256be26584d7370d071157a54cf16668490f7c7aace3f63ddc77',receipt:'f8539f02ca18017242083004ff23b052e0580c6103a04731b0f555f82e579ff3',
     archives:[{file:'pine-site-taiwan-tuple-controls-20261129-before.json.gz',sha256:'0d9e393dcaab05fd222def12c40f248d332cb837af38e4c1c0b7e056e22ae995'}]},
 }
 
@@ -6983,7 +6983,7 @@ export function taiwanStockHistoryEvidence(report,hash){
 export function taiwanMinuteConstituentEvidence(report,hash) {
   if(report?.fixture!==minuteConstituentFixture||report.bindingFixture!==minuteBindingFixture||
     !/^[a-f0-9]{64}$/.test(report.runtime_sha256)||(hash&&report.runtime_sha256!==hash)||
-    sha256(JSON.stringify(report))!=='e31555613725e6aea914165f2bf1c5c8d601861109ef946c5e982a4a0908e602')return false
+    sha256(JSON.stringify(report))!=='62844125ed22f8ac4ed4675d545fe0c27605b7d0a75a60e4ab7f4d5d0655d438')return false
   const fixture=verifiedTaiwanReplayInput(minuteConstituentFixture,'76873836b5927b4c140ae9e02260e647256db66b085daedc02b4683e564eeee1')
   const binding=verifiedTaiwanReplayInput(minuteBindingFixture,'0127cebdca81f31346eafee5205cffc715828b2e5febb14a3de85e774597091c')
   if(!fixture||!binding||sha256(fixture)!==report.fixture_sha256||sha256(binding)!==report.binding_sha256)return false
@@ -7026,7 +7026,7 @@ const displayFixture='pine-tv-taiwan-display-20261128.json'
 const displayDigest='29b38986dfa9c84b6a4d847ae6bbc3d55d1740226eb6ca231237c212acdbe021'
 export function taiwanDisplayEvidence(report,hash) {
   if(report?.fixture!==displayFixture||report.fixture_sha256!==displayDigest||(hash&&report.runtime_sha256!==hash)||
-    sha256(JSON.stringify(report))!=='ed95b6f6466399afeef654b3cd36b90d163b8a05a74b5e47238b8edbc1a00be5')return false
+    sha256(JSON.stringify(report))!=='aa17485e758a1cd4654482440d3f150bfdbbdffe088f4b938d868c03f4beb714')return false
   const raw=verifiedTaiwanReplayInput(displayFixture,displayDigest)
   if(!raw)return false
   const spec=JSON.parse(raw)
@@ -7057,7 +7057,7 @@ export function taiwanDisplayChartEvidence(report,chart,hash,rendererHash) {
   if(!chart||chart.fixture!==displayFixture||chart.fixture_sha256!==displayDigest||chart.runtime_sha256!==report?.runtime_sha256||
     (hash&&chart.runtime_sha256!==hash)||!/^[a-f0-9]{64}$/.test(chart.renderer_sha256)||
     (rendererHash&&rendererHash!==chart.renderer_sha256)||chart.cases?.length!==8||
-    sha256(JSON.stringify(chart))!=='6673b4134f2f85c0f336269168b2d730a5aa2d2f29b63815425c6e8230c2438b')return false
+    sha256(JSON.stringify(chart))!=='0f5c66f2f9ae8fa1cbe08683d754fa552a870ff1534c061bca1766ee56c932d3')return false
   const bytes=verifiedTaiwanReplayInput(displayFixture,displayDigest)
   if(!bytes)return false
   const spec=JSON.parse(bytes)
@@ -7161,7 +7161,7 @@ export function taiwanCalculationModeEvidence(report,hash) {
   const fixture='pine-tv-taiwan-calculation-modes-20261128.json'
   const digest='6c472881cf05db1a0a8759a1eed1375a9a59cc8cb32a0aeed596b6c18a465609'
   if(report?.fixture!==fixture||report.fixture_sha256!==digest||(hash&&report.runtime_sha256!==hash)||
-    sha256(JSON.stringify(report))!=='af4a9a3ebcb96a4790b4a177538d2e85ee8d8d06fd84145864522a741db3c039')return
+    sha256(JSON.stringify(report))!=='31ff9712c73e04e1918dcaf8a19ca8917074f3d4a9b684ff5f7c015576621838')return
   const raw=verifiedTaiwanReplayInput(fixture,digest)
   if(!raw)return
   const spec=JSON.parse(raw)
@@ -7236,7 +7236,7 @@ export function taiwanVolumeIndicatorEvidence(report,hash) {
   if(report?.fixture!==manifest || report.fixture_sha256!==digest ||
     !/^[0-9a-f]{64}$/.test(report.runtime_sha256) || (hash && hash!==report.runtime_sha256))return
   // Bind the audited site history and the exact worker that produced these results.
-  if(sha256(JSON.stringify(report))!=='71daa80802a21c0167c9203dde9d23db94eb70aebe6244d647ed2189c9ca2685')return
+  if(sha256(JSON.stringify(report))!=='0dedf8e16927326eb8b1a497c3c76215a85498307aa3398b0c43d41b2bba7f19')return
   const bytes=verifiedTaiwanReplayInput(manifest,digest)
   if(!bytes)return
   const spec=JSON.parse(bytes)
@@ -7283,7 +7283,7 @@ export function taiwanDrawingArrayEvidence(report,hash) {
   const manifest='pine-tv-taiwan-drawing-arrays-20261128.json'
   const digest='374dce756b2e8d09f42efe6576018b91f31f8dbc6a3eb7a47151697fde680679'
   if(report?.fixture!==manifest || report.fixture_sha256!==digest || (hash && hash!==report.runtime_sha256) ||
-    sha256(JSON.stringify(report))!=='95c9dc9bc3de2de204a6f7b6d4cd4f33da9d64c904be9b06864e7504bd8c3af6')return
+    sha256(JSON.stringify(report))!=='59303362afd2aef82163fba38e74600dd724689577bd10a141e1aaa3ae447d36')return
   const bytes=verifiedTaiwanReplayInput(manifest,digest)
   if(!bytes)return
   const spec=JSON.parse(bytes)
@@ -12398,7 +12398,7 @@ export function coverageRows(hash,{taiwanStocks=false,rendererHash=undefined,all
     const equityTickerOptions=existsSync(tickerOptionFile)&&taiwanEquityTickerOptionEvidence(JSON.parse(readFileSync(tickerOptionFile)),hash)
     const filedFile=new URL('pine-taiwan-filed-sources.json',parityDirectory)
     const filedReport=existsSync(filedFile)&&JSON.parse(readFileSync(filedFile))
-    const filedSources=filedReport && sha256(JSON.stringify(filedReport))==='b5744323af07baeb1c1ce19af8a5f55ccc5649b743d4da634800dda64b4d7660'
+    const filedSources=filedReport && sha256(JSON.stringify(filedReport))==='29950b1a9aeae13e9a3d536b2b6b7e2b98d264cff028f73c928f74649475a252'
     const quarterlyFile=new URL('pine-taiwan-quarterly-sources.json',parityDirectory)
     const quarterlyReport=existsSync(quarterlyFile) && JSON.parse(readFileSync(quarterlyFile))
     const quarterlySources=quarterlyReport && sha256(JSON.stringify(quarterlyReport))==='5f8463188a0e99ca89bb3e7280de6cc7dbf06050675a4594aab84671e896af51' &&

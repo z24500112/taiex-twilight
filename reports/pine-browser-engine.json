@@ -1,7 +1,7 @@
 {
- "engine_sha256": "d7d030572523a2458c59ec40b385928f6e69eaa95b4abcce518d79e9ed713ccc",
- "worker_sha256": "cf0b2e43d660ebbb1b61eb6ae74ecb0ae386e1abcbd2e6d951a7ed6c8047c909",
- "runtime_sha256": "9b4d428cb0ed549d65a677e1a9bfc6f90a3a5c14eb3cf39b17cdeee3f7a13cc1",
+ "engine_sha256": "802b375d615b1a44e70faa53e5abafe718414df5a36d624e432f30fc005527f5",
+ "worker_sha256": "ec934fc547f17393cea98deb689c12cf50b78a8e444d2b7e409b2d51c34238a1",
+ "runtime_sha256": "16db01e893cf621babb74451ec2b40b0f1b9a88fb03b443966942b7134f4dee3",
  "chrome": "159.0.8154.113",
  "witnesses": {
   "taken-over": "the script begun when the first update came, as the page begins it where the Rust engine leaves it"
@@ -9,10 +9,10 @@
  "runs": [
   {
    "name": "1D, inputs changed and changed back",
-   "scripts": 1292,
-   "corpus_sha256": "00adac1f81cf9a15fcef3ea4ac0d9be7bfb90689270fb14759d80b5e55fecaee",
-   "same": 1276,
-   "both_failed": 279,
+   "scripts": 1326,
+   "corpus_sha256": "3da7fe2549c77356744015810f7f0775e0badc7bebf5ca2e9835252471b1f023",
+   "same": 1310,
+   "both_failed": 281,
    "fell_back": [
     "pine-tv-taiwan-closing-executions-20261125-v6.pine"
    ],
@@ -87,10 +87,10 @@
   },
   {
    "name": "1D, last bar forming",
-   "scripts": 1292,
-   "corpus_sha256": "00adac1f81cf9a15fcef3ea4ac0d9be7bfb90689270fb14759d80b5e55fecaee",
-   "same": 1276,
-   "both_failed": 280,
+   "scripts": 1326,
+   "corpus_sha256": "3da7fe2549c77356744015810f7f0775e0badc7bebf5ca2e9835252471b1f023",
+   "same": 1310,
+   "both_failed": 282,
    "fell_back": [
     "pine-tv-taiwan-closing-executions-20261125-v6.pine"
    ],
@@ -165,10 +165,10 @@
   },
   {
    "name": "60, last bar forming",
-   "scripts": 1292,
-   "corpus_sha256": "00adac1f81cf9a15fcef3ea4ac0d9be7bfb90689270fb14759d80b5e55fecaee",
-   "same": 1277,
-   "both_failed": 292,
+   "scripts": 1326,
+   "corpus_sha256": "3da7fe2549c77356744015810f7f0775e0badc7bebf5ca2e9835252471b1f023",
+   "same": 1311,
+   "both_failed": 294,
    "fell_back": [
     "pine-tv-taiwan-closing-executions-20261125-v6.pine"
    ],
@@ -239,9 +239,9 @@
   },
   {
    "name": "1D, going on",
-   "scripts": 1292,
-   "corpus_sha256": "00adac1f81cf9a15fcef3ea4ac0d9be7bfb90689270fb14759d80b5e55fecaee",
-   "same": 1266,
+   "scripts": 1326,
+   "corpus_sha256": "3da7fe2549c77356744015810f7f0775e0badc7bebf5ca2e9835252471b1f023",
+   "same": 1301,
    "both_failed": 134,
    "fell_back": [
     "pine-tv-taiwan-atr-windows-20261125-depth.pine",
@@ -268,11 +268,6 @@
    "clock": [],
    "once": [],
    "different": [
-    {
-     "script": "pine-tv-btcusdt-fill-callback-v6-20261124.pine",
-     "kind": "taken-over",
-     "at": "/update 1/context all/own/childrenChanged: JavaScript true, Rust false"
-    },
     {
      "script": "pine-tv-taiwan-atr-windows-20261125-depth.pine",
      "kind": "taken-over",
@@ -387,10 +382,10 @@
   },
   {
    "name": "60, replayed",
-   "scripts": 1292,
-   "corpus_sha256": "00adac1f81cf9a15fcef3ea4ac0d9be7bfb90689270fb14759d80b5e55fecaee",
-   "same": 1277,
-   "both_failed": 291,
+   "scripts": 1326,
+   "corpus_sha256": "3da7fe2549c77356744015810f7f0775e0badc7bebf5ca2e9835252471b1f023",
+   "same": 1311,
+   "both_failed": 293,
    "fell_back": [
     "pine-tv-taiwan-atr-windows-20261125-depth.pine",
     "pine-tv-taiwan-atr-windows-20261125-windows.pine",
