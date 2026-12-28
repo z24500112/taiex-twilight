@@ -32,7 +32,7 @@ export const guides:Guide[]=[
       agree,
       {text:'回到 Claude，在對話框按「+」→「Connectors」，確認「暮盤」是打開的。'},
     ],after:'開一個新對話，直接問就可以。'},
-  {id:'chatgpt',name:'ChatGPT',summary:'網頁版',by:'login',plan:'官方目前只寫明 Business、Enterprise 與 Edu 可以加入，Business 要由管理員建立。個人的 Plus、Pro 沒有寫明，可以先試試看。',phone:'只能在網頁版使用。',
+  {id:'chatgpt',name:'ChatGPT',summary:'網頁版、應用程式',by:'login',plan:'官方目前只寫明 Business、Enterprise 與 Edu 可以加入，Business 要由管理員建立。個人的 Plus、Pro 沒有寫明，可以先試試看。',phone:'在網頁版加入一次，應用程式用同一個帳號也能用。',
     steps:[
       {text:'打開 ChatGPT 的外掛頁面，按加號，選「Add custom MCP server」。',link:{label:'開啟 ChatGPT 外掛頁面',url:'https://chatgpt.com/plugins'},picture:()=>({title:'ChatGPT › Plugins',rows:[{kind:'button',label:'+',focus:true},{kind:'item',label:'Add custom MCP server',focus:true}]})},
       {text:'名稱填「暮盤」，在「Server URL」貼上連線網址，驗證方式選「OAuth」。',copy:address(),picture:c=>({title:'Add custom MCP server',rows:[{kind:'field',label:'Name',value:siteName},{kind:'field',label:'Server URL',value:c.url,focus:true},{kind:'field',label:'Authentication',value:'OAuth',focus:true}]})},

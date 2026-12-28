@@ -50,3 +50,4 @@
 - `internal/aiauth/aiauth_test.go`；`internal/httpapi/ai_connections_test.go`（授權的正反情況、頁面、對照表、長度）；`ai_tools_test.go`（用官方用戶端走完查股票 → 選股 → 策略 → 回測，兩位會員互相隔離，沒有信箱與金鑰）。
 - `web/tests/ai-connections.test.mjs`、`web/tests/browser/ai-connections.cjs`；版面檢查的場景在 `layout-audit.cjs`。
 - 2026-12-28 用這台電腦的 Claude Code 對預覽站實測：讀取它的公開說明檔、登入同意、顯示已連線，並自己完成查股票、建範本、選股。
+- 2026-12-28 使用者用 ChatGPT 接上：網頁版與應用程式都能用。之前連不上，是因為 Cloudflare 的規則只放行台灣，而 AI 公司的伺服器在國外；規則要放行 `/mcp`、`/.well-known/oauth-*`、`/oauth/register`、`/oauth/token`、`/oauth/revoke`。還沒連上的軟體讀了什麼，看 `api` 紀錄裡 `ai:` 開頭的行。
