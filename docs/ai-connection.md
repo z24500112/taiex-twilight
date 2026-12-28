@@ -12,6 +12,17 @@
 - **接上與中斷的通知**（使用者 2026-12-28）：不管是誰做的（會員、管理員、AI 軟體、安全中斷、停用網站），都會寄信，並送到會員在「通知設定」啟用的所有方式；沒有開關。內容和異動寫在同一筆交易（`ai_notices`，`internal/httpapi/ai_notice.go`），信件走帳號信件佇列（會重試），其他由通知服務每 5 秒處理（`internal/notify/ai.go`）。被新連線取代時只通知新的那個；改密碼、重設密碼、重新綁定或重設兩步驟驗證、換信箱、管理員更新帳號時，原本能用的 AI 合成一則通知（`aiAccountChanged`，由 `revokeOTPAccess` 呼叫）；停權的會員不通知；金鑰到期不通知。
 - 各 AI 的導覽步驟集中在 `web/src/ai-guides.ts`，對方改版時只改這裡。
 
+## 外掛程式
+
+會員可以自己選「外掛程式」或「MCP」（使用者 2026-12-29）。外掛程式是同一條 MCP 連線，再附四份操作手冊：個股健檢、盤後重點、用說的選股與回測、Pine 腳本與通知。登入同意、權限、紀錄完全相同，所以本站分不出一條連線是用哪一種接上的。
+
+- 使用者決定只從本站提供，不公開到 GitHub，也不送官方目錄。`/plugins/marketplace.json` 給 Claude Code，`/plugins/mupan-<claude|chatgpt|antigravity>-<版本>.zip` 給其他；不用登入就能下載（安裝指令無法登入），裡面只有網址與手冊。
+- 程式在 `internal/aiplugin/`：手冊是 `manuals/<代號>/SKILL.md`，加上共同規則 `common.md`；三家的包法不同（Claude `.claude-plugin/plugin.json` 與 `.mcp.json`；ChatGPT `plugin.json` 與 `mcp.json`，登入方式宣告為 `cimd`；Antigravity `plugin.json` 與 `mcp_config.json`）。
+- **改了手冊或包法，要把 `Version` 與 `Updated` 一起往上加**，否則已經安裝的人不會更新；`TestPinned` 會擋下忘記改版本的情況。`TestAIManuals` 核對手冊提到的每個工具、參數與選項都還存在，改工具時要一起改手冊。
+- Claude 網頁版與 ChatGPT 有新版時要重新下載、上傳；Claude Code 用 `claude plugin marketplace update mupan` 與 `claude plugin update mupan@mupan`。
+- 口語說明與對照表在 `web/src/ai-guides.ts` 的 `wayWords`、`wayRows`，「AI 連線」頁和安裝導覽共用。
+- 2026-12-29 用 Claude Code 對預覽站實測：四份手冊都照步驟完成，只有「查詢」權限時會請會員到「AI 連線」勾選。`claude plugin validate` 通過。
+
 ## 怎麼連進來
 
 - 網址是 `<網站>/mcp`（Streamable HTTP、不保留工作階段），用官方 Go 套件，同時支援 2026-07-28 與較早的規格。

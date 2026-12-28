@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { callsPath, countText, isLive, noCalls, scopeName, scopes, stateReason, stateText } from '../src/ai-connections.ts'
-import { guides, guideOf, localConfig, siteName } from '../src/ai-guides.ts'
+import { guides, guideOf, localConfig, siteName, wayRows, wayWords } from '../src/ai-guides.ts'
 
 test('every state of a connection has words, and what is wrong says what to do', () => {
  const now = Date.parse('2026-12-28T00:00:00Z')
@@ -45,4 +45,28 @@ test('the guide has every AI, and no step leaves the address or the key out', ()
   }
  }
  assert.deepEqual(JSON.parse(localConfig(c)), { mcpServers: { mupan: { url: c.url, headers: { Authorization: 'Bearer mpk_example' } } } })
+})
+
+// 外掛程式 or MCP (user, 2026-12-29).
+test('the AIs that take a plugin have its steps, and the page tells both ways apart', () => {
+  const plugin = {name: 'mupan', version: '1.0.0', updated: '2026-12-29', marketplace: 'https://x.test/plugins/marketplace.json', files: {claude: '/a', chatgpt: '/b', antigravity: '/c'}, manuals: []}
+  const c = {url: 'https://x.test/mcp', key: '', plugin}
+  assert.deepEqual(guides.filter(g => g.plugin).map(g => g.id), ['claude', 'chatgpt', 'antigravity', 'claude-code'])
+  for (const g of guides.filter(g => g.plugin)) {
+    const p = g.plugin
+    assert.equal(g.by, 'login', g.id)
+    assert.ok(p.plan && p.phone && p.after && p.renew && p.twice, g.id)
+    // Each gets the plugin one way: a file, or the marketplace. All sign in on the site.
+    const files = p.steps.map(s => s.download).filter(Boolean), lines = p.steps.flatMap(s => s.copy ?? []).map(x => x.value(c))
+    assert.ok(files.length === 1 && plugin.files[files[0]] || lines.some(l => l.includes(plugin.marketplace)), g.id)
+    assert.ok(p.steps.some(s => s.text.includes('同意並接上')), g.id)
+    // The bare address is the other way's.
+    assert.ok(!lines.includes(c.url), g.id)
+    for (const line of [...lines, ...p.renewCopy ?? []]) assert.ok(!line.includes('&&') && !line.includes('\n'), line)
+  }
+  assert.ok(wayWords.mcp && wayWords.plugin && wayWords.choose)
+  assert.equal(new Set(wayRows.map(r => r.name)).size, wayRows.length)
+  const row = wayRows.find(r => r.name === '哪些 AI 能用')
+  for (const g of guides.filter(g => g.plugin)) assert.ok(row.plugin.includes(g.name), g.name)
+  for (const g of guides.filter(g => !g.plugin && g.id !== 'other')) assert.ok(row.mcp.includes(g.name), g.name)
 })
