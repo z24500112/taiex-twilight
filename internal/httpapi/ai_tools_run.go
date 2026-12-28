@@ -67,7 +67,7 @@ var aiRunTools = []aiTool{
 		Params: []aiParam{{Name: "strategy", Type: "integer", Text: "策略編號"}, {Name: "version", Type: "integer", Text: "版本編號（不是第幾版），不填用最新的"},
 			{Name: "start", Type: "string", Text: "開始日期 YYYY-MM-DD", Required: true}, {Name: "end", Type: "string", Text: "結束日期 YYYY-MM-DD", Required: true}}, Run: aiRunBacktest},
 	{Name: "save_rule", Title: "存策略規則", Scope: aiauth.ScopeRun,
-		Text: "建立或修改可重複使用的規則：entry 進場、exit 出場、stop 停損停利、hold 續抱、add 加碼。rule 例如 {\"condition\":{…}}、{\"stop_loss\":0.1,\"take_profit\":0.2,\"hold_days\":20}。",
+		Text: "建立或修改可重複使用的規則：entry 進場：{\"condition\":{…}}；exit 出場：condition 必填，可加 hold_days、take_profit；stop 停損：{\"stop_loss\":0.1} 或 condition；hold 續抱：condition；add 加碼：condition，可加 add_ratio、max_adds。停利與持有天數只能放在 exit。",
 		Params: []aiParam{{Name: "id", Type: "integer", Text: "要修改的規則編號"}, {Name: "kind", Type: "string", Text: "種類", Required: true, Enum: []string{"entry", "exit", "stop", "hold", "add"}}, {Name: "name", Type: "string", Text: "名稱", Required: true},
 			{Name: "rule", Type: "object", Text: "規則內容", Required: true}}, Run: aiSaveRule},
 	{Name: "save_combo", Title: "存規則組合", Scope: aiauth.ScopeRun,
@@ -598,7 +598,8 @@ func aiRunBacktest(c *aiCall) (any, error) {
 		if err != nil {
 			return nil, err
 		}
-		rows := aiRows(m["items"])
+		// run_combos publishes a version for each combination: not the strategy's own.
+		rows := slices.DeleteFunc(aiRows(m["items"]), func(v any) bool { return aiMap(aiMap(v)["definition"])["combo"] != nil })
 		if len(rows) == 0 {
 			return nil, aiProblem{"這個策略還沒有發布過版本，請先用 save_strategy 加 publish=true"}
 		}
@@ -703,7 +704,7 @@ func aiRunCombos(c *aiCall) (any, error) {
 	if err != nil {
 		return nil, err
 	}
-	return map[string]any{"組合比較編號": m["id"], "下一步": "用 backtest_result 看列表中的進度，或到網站的回測結果查看"}, nil
+	return map[string]any{"組合比較編號": m["id"], "下一步": "用 backtest_result 加上 batch（組合比較編號）看每一組的成績；一組接一組跑，不用一直查"}, nil
 }
 
 func aiSaveScript(c *aiCall) (any, error) {

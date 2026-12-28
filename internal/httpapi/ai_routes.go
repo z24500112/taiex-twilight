@@ -74,7 +74,7 @@ var aiRoutes = map[string]string{
 	"DELETE /api/v1/strategy-combos/{id}":                       "delete_item",
 	"POST /api/v1/strategies/{id}/combo-check":                  "不提供：只供網頁編輯時使用，工具有其他做法",
 	"POST /api/v1/strategies/{id}/combo-backtests":              "run_combos",
-	"GET /api/v1/backtest-batches/{id}":                         "不提供：只供網頁編輯時使用，工具有其他做法",
+	"GET /api/v1/backtest-batches/{id}":                         "backtest_result",
 	"DELETE /api/v1/backtest-batches/{id}":                      "cancel_task",
 	"PUT /api/v1/backtest-batches/{id}/sharing":                 "share_item",
 	"POST /api/v1/strategies/preview":                           "preview_strategy",

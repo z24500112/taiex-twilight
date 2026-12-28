@@ -129,7 +129,7 @@ func must(b []byte, err error) []byte {
 }
 
 func TestManuals(t *testing.T) {
-	if len(Manuals) != 4 {
+	if len(Manuals) != 7 {
 		t.Error(len(Manuals))
 	}
 	for _, m := range Manuals {
@@ -182,7 +182,7 @@ func TestPinned(t *testing.T) {
 			io.WriteString(h, kind+" "+name+"\n"+files[name])
 		}
 	}
-	const version, digest = "1.0.0", "5f861d17045eb3cf"
+	const version, digest = "1.1.0", "ca965730e2004325"
 	if got := hex.EncodeToString(h.Sum(nil))[:16]; Version != version || got != digest {
 		t.Errorf("the plugin is another: version %s, digest %s", Version, got)
 	}

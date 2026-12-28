@@ -1,8 +1,9 @@
 import {useEffect,useRef,useState} from 'react'
 import {api,post,dateText} from '../api'
 import {isLive,type AIConnection,type AIConnections,type AIScope} from '../ai-connections'
-import {guides,tries,troubles,type Guide,type Way} from '../ai-guides'
-import {AIMark,CopyText,Manuals,Picture,Problem,ScopeChoices,WaysCompared} from './AIParts'
+import {firstExamples} from '../ai-examples'
+import {guides,troubles,type Guide,type Way} from '../ai-guides'
+import {AIMark,CopyText,Examples,Manuals,Picture,Problem,ScopeChoices,WaysCompared} from './AIParts'
 
 type Made = {id:number;key:string;expires_at:string}
 const names=['選 AI','選接法','照著做','確認接上']
@@ -56,7 +57,7 @@ function Choose({onPick}:{onPick:(g:Guide)=>void}) {
 function ChooseWay({guide,data,onPick,onBack}:{guide:Guide;data:AIConnections;onPick:(w:Way)=>void;onBack:()=>void}) {
   const about=(x:{plan:string;phone:string})=><><small>方案：{x.plan}</small><small>手機：{x.phone}</small></>
   return <><div className="ai-way-choices">
-    <section aria-label="外掛程式"><h3>外掛程式 <span className="badge completed">建議</span></h3><p>連線再附四份操作手冊，說一句話它就知道整件事怎麼做。</p>
+    <section aria-label="外掛程式"><h3>外掛程式 <span className="badge completed">建議</span></h3><p>連線再附一套操作手冊，說一句話它就知道整件事怎麼做。</p>
       <Manuals plugin={data.plugin}/>{about(guide.plugin!)}<button type="button" className="primary" onClick={()=>onPick('plugin')}>用外掛程式</button></section>
     <section aria-label="MCP"><h3>MCP</h3><p>只有連線。最快接好，之後也不用更新；該查什麼、怎麼整理，由你自己交代。</p>
       {about(guide)}<button type="button" onClick={()=>onPick('mcp')}>用 MCP</button></section></div>
@@ -103,7 +104,7 @@ function Wait({guide,way,data,before,keyID,onChange,onBack,onDone}:{guide:Guide;
     return ()=>{over=true;clearInterval(timer);clearTimeout(late)}
   },[done])
   if (found) return <div className="ai-wait" role="status"><p className="ai-state"><AIMark software={found.software}/>已接上「{found.name}」</p>
-    <p>{(way==='plugin'?guide.plugin!:guide).after}可以先試這幾句：</p><ul>{(way==='plugin'?data.plugin.manuals.map(m=>m.try):tries).map(t=><li key={t}>{t}</li>)}</ul>
+    <p>{(way==='plugin'?guide.plugin!:guide).after}接下來可以先試這幾句，按「複製」貼過去就好：</p><Examples only={firstExamples}/><p className="small-note">更多範例在「AI 連線」頁，按「完成」就看得到。</p>
     <button className="primary" onClick={onDone}>完成</button></div>
   return <div className="ai-wait"><p className="ai-state" role="status"><span className="spinner" aria-hidden/>等 {guide.name} 連進來…</p>
     <p className="small-note">{guide.by==='key'?'在軟體裡問一句，例如「幫我看台積電最近的法人買賣」，這裡就會自動顯示已接上。':'在 AI 軟體完成登入同意後，這裡會自動顯示已接上，不用重新整理。'}</p>

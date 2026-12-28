@@ -30,11 +30,11 @@ const address=(label='連線網址')=>[{label,value:(c:GuideContext)=>c.url}]
 /** 外掛程式 and MCP in plain words, and side by side (user, 2026-12-29). */
 export const wayWords={
   mcp:'MCP 就像一條線，把 AI 接到暮盤。接上以後，它查得到資料、也能幫你動手，只是該查什麼、怎麼整理，要你自己交代。',
-  plugin:'外掛程式是同一條線，再多附四份操作手冊。你只要說「幫我健檢 2330」，它就知道要查哪些東西、怎麼整理給你看。',
+  plugin:'外掛程式是同一條線，再多附一套操作手冊。你只要說「幫我健檢 2330」，它就知道要查哪些東西、怎麼整理給你看。',
   choose:'不知道選哪個，就選外掛程式。你的 AI 不支援，或想最快接好，就選 MCP。之後想換，隨時都可以換。',
 }
 export const wayRows:{name:string;plugin:string;mcp:string}[]=[
-  {name:'簡單說',plugin:'連線＋四份操作手冊',mcp:'只有連線'},
+  {name:'簡單說',plugin:'連線＋一套操作手冊',mcp:'只有連線'},
   {name:'你要怎麼講',plugin:'「幫我健檢 2330」一句就夠',mcp:'要講細一點：「查 2330 的法人、主力和融資，整理成表格」'},
   {name:'回答的樣子',plugin:'每次格式都一樣',mcp:'看 AI 當下怎麼整理'},
   {name:'能做的事',plugin:'一樣，看你勾了哪些權限',mcp:'一樣，看你勾了哪些權限'},
@@ -141,9 +141,6 @@ export const guides:Guide[]=[
 ]
 
 export const guideOf=(id:string)=>guides.find(g=>g.id===id)
-
-/** Things to try first, each within 查詢. */
-export const tries=['幫我看台積電最近的法人買賣','今天錢往哪些產業流？','列出我的選股範本，並說明每個在選什麼','有哪些股票明天可能被處置？']
 
 /** Why nothing has come in yet. */
 export const troubles:Record<'login'|'key'|'plugin',string[]>={

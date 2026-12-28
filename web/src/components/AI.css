@@ -109,6 +109,20 @@
 .ai-renew .small-note{margin:0}
 .ai-renew+.small-note{margin-top:16px}
 .ai-guide .notice p{margin:0}
+.ai-example-panel{padding:20px 22px;margin-bottom:18px}
+.ai-example-panel h2{margin:0;font-size:18px}
+.ai-example-panel>.small-note{margin:8px 0 0}
+.ai-example-group{margin-top:22px}
+.ai-example-group h3{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:0 0 10px;font-size:15px}
+.ai-example-group h3 small{font-size:12px;font-weight:400;color:var(--muted)}
+.ai-examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;width:100%;margin:0;padding:0;list-style:none}
+.ai-wait ul.ai-examples{padding:0;line-height:inherit}
+.ai-example{display:flex;flex-direction:column;gap:9px;min-width:0;padding:14px 16px;border:1px solid var(--line);border-radius:11px;background:var(--panel)}
+.ai-example h4{margin:0;font-size:14px;font-weight:650}
+.ai-example blockquote{margin:0;padding:10px 12px;border-radius:8px;background:var(--n-20b);font-size:14px;line-height:1.65;overflow-wrap:anywhere}
+.ai-example p{margin:0;font-size:12.5px;line-height:1.6;color:var(--muted)}
+.ai-example>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:auto}
+.ai-example>div small{font-size:12px;color:var(--muted)}
 
 /* 同意畫面, a page of its own. */
 .ai-consent-page{min-height:100vh;display:grid;place-items:center;align-content:center;gap:20px;padding:28px 16px}
@@ -121,7 +135,7 @@
 .ai-check input{flex:none;width:17px;height:17px;margin:2px 0 0}
 
 @media(max-width:900px){
-  .ai-guide,.ai-summary,.ai-plugin{padding:16px}
+  .ai-guide,.ai-summary,.ai-plugin,.ai-example-panel{padding:16px}
   .ai-plugin,.ai-way-choices{grid-template-columns:minmax(0,1fr)}
   .ai-steps-bar li{font-size:12px}
   .ai-calls,.ai-calls>tbody{display:block;min-width:0;width:100%}

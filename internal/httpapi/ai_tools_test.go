@@ -194,6 +194,21 @@ func TestAITools(t *testing.T) {
 	combo := f.answer(s, "save_combo", map[string]any{"strategy": strategy["策略編號"], "name": "組合一", "rules": map[string]any{"stop": rule["規則版本編號"],
 		"entry": f.answer(s, "save_rule", map[string]any{"kind": "entry", "name": "進場", "rule": map[string]any{"condition": condition}})["規則版本編號"],
 		"exit":  f.answer(s, "save_rule", map[string]any{"kind": "exit", "name": "出場", "rule": map[string]any{"condition": map[string]any{"op": "lt", "left": map[string]any{"field": "close"}, "right": map[string]any{"value": 1}}}})["規則版本編號"]}})
+	// What a comparison came to, a row for each combination (user, 2026-12-29: 優化策略).
+	compared := f.answer(s, "run_combos", map[string]any{"strategy": strategy["策略編號"], "combos": combo["組合編號"], "start": "2026-09-01", "end": "2026-10-30"})
+	f.sql(t, `UPDATE backtest_batches SET completed_at=now() WHERE id=$1`, compared["組合比較編號"])
+	beside := f.answer(s, "backtest_result", map[string]any{"batch": compared["組合比較編號"]})
+	sets, _ := beside["組合"].([]any)
+	if len(sets) != 1 || beside["共"] != 1.0 || sets[0].(map[string]any)["組合"] != "組合一" || !strings.Contains(sets[0].(map[string]any)["規則"].(string), "停損一成") || sets[0].(map[string]any)["狀態"] != "還沒開始" {
+		t.Fatal(beside)
+	}
+	// The strategy's newest version is still its own.
+	f.sql(t, `UPDATE jobs SET state='cancelled' WHERE kind='backtest' AND state IN ('queued','running','waiting','paused')`)
+	own := f.answer(s, "run_backtest", map[string]any{"strategy": strategy["策略編號"], "start": "2026-09-05", "end": "2026-10-30"})
+	if got := f.call(amy, "GET", fmt.Sprintf("/backtests/%.0f", own["回測編號"]), nil, 200); got["version_id"] != strategy["版本編號"] {
+		t.Fatal(got["version_id"], strategy["版本編號"])
+	}
+	refused(f.use(other, "backtest_result", map[string]any{"batch": compared["組合比較編號"]}))("找不到")
 	for _, kind := range []string{"選股範本", "策略", "Pine腳本", "自選股", "個股提醒", "通知規則", "腳本通知", "規則組合", "任務通知", "通知紀錄"} {
 		f.answer(s, "my_items", map[string]any{"kind": kind})
 	}

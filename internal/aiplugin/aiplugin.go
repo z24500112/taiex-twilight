@@ -28,7 +28,7 @@ const (
 	Title = "暮盤"
 	// Version goes up with every change of what is in a plugin; an installed one
 	// is not renewed otherwise. TestPinned holds both together.
-	Version = "1.0.0"
+	Version = "1.1.0"
 	// Updated is the day of this version.
 	Updated = "2026-12-29"
 )
@@ -43,8 +43,8 @@ const (
 var Kinds = []string{Claude, ChatGPT, Antigravity}
 
 const (
-	about  = "台股盤後研究網站「暮盤」：用說的查股票、建選股、跑回測，附四份操作手冊。"
-	detail = "接上你自己的暮盤帳號後，AI 可以查行情、籌碼、公司與估值，建立選股範本、策略與 Pine 腳本，執行選股與回測，並整理盤後重點。要先有暮盤的會員帳號，安裝後登入並勾選權限才能使用。內容是研究資料，不是投資建議。"
+	about  = "台股盤後研究網站「暮盤」：用說的查股票、挑股票、跑回測、優化策略，附一套操作手冊。"
+	detail = "接上你自己的暮盤帳號後，AI 可以查行情、籌碼、公司與估值，建立選股範本、策略與 Pine 腳本，執行選股與回測，並整理盤後重點、優化策略。要先有暮盤的會員帳號，安裝後登入並勾選權限才能使用。內容是研究資料，不是投資建議。"
 )
 
 // Manual is one of the manuals, as the page lists them.
@@ -57,6 +57,9 @@ type Manual struct {
 }
 
 var Manuals = []Manual{
+	{"strategy-tuning", "策略優化", "看懂一份回測哪裡賠錢，一次改一個地方，再用沒看過的時間驗證，比較新舊成績。", "幫我優化這個策略，讓回測報酬率更高"},
+	{"screen-tuning", "選股條件優化", "看範本每天選出幾檔、哪一條太嚴或太鬆，改完再用回測比較新舊條件，選到之後有沒有比較會漲。", "幫我優化選股範本的條件，讓它選得更準"},
+	{"pick-stocks", "幫我挑股票", "你沒有想好條件時，從趨勢、籌碼、基本面三個角度選股再交叉比對，寫清楚理由與風險。", "從趨勢、籌碼、基本面幫我挑幾檔值得研究的股票"},
 	{"stock-checkup", "個股健檢", "整理一檔股票的走勢、法人、主力、大戶、融資、估值與處置風險，最後列出要注意的地方。", "幫我健檢 2330"},
 	{"daily-review", "盤後重點", "整理大盤、資金流向、處置股、隔日當沖、新聞，以及你的自選股有什麼變化。", "今天盤後重點"},
 	{"screen-and-backtest", "用說的選股與回測", "把一句話變成選股條件，執行、看結果、存成範本，再接著做策略與回測。", "找外資連買 3 天又站上月線的股票"},

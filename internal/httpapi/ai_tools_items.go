@@ -70,7 +70,11 @@ func aiMyItems(c *aiCall) (any, error) {
 			published := []any{}
 			for _, row := range versions {
 				r := aiMap(row)
-				published = append(published, map[string]any{"版本": r["version"], "版本編號": r["id"], "發布": aiMinute(r["created_at"])})
+				line := map[string]any{"版本": r["version"], "版本編號": r["id"], "發布": aiMinute(r["created_at"])}
+				if combo := aiMap(aiMap(r["definition"])["combo"]); combo != nil {
+					line["規則組合"] = combo["name"]
+				}
+				published = append(published, line)
 			}
 			return map[string]any{"編號": m["id"], "名稱": m["name"], "草稿": aiPlain(m["draft"]), "欄位說明": aiFieldNames(m["draft"]), "已發布的版本": published, "說明": "回測要用「版本編號」。已發布的版本不會再變。"}, nil
 		}
@@ -179,7 +183,7 @@ func aiMyItems(c *aiCall) (any, error) {
 			line["內容"] = aiPlain(r["rule"])
 			out = append(out, line)
 		}
-		return map[string]any{"規則": out, "說明": "id 填策略編號可以看那個策略的組合。種類：entry 進場、exit 出場、stop 停損停利、hold 續抱、add 加碼。"}, nil
+		return map[string]any{"規則": out, "說明": "id 填策略編號可以看那個策略的組合。種類：entry 進場、exit 出場、stop 停損、hold 續抱、add 加碼。"}, nil
 	case "任務通知":
 		m, err := c.get("/notify/tasks")
 		if err != nil {
@@ -393,7 +397,48 @@ func aiExplained(v any) any {
 	return out
 }
 
+// aiComboResults are the combinations of one comparison beside each other.
+func aiComboResults(c *aiCall, id int) (any, error) {
+	c.detail = "組合比較 #" + strconv.Itoa(id)
+	run, err := c.waitFor(func() (map[string]any, any, error) {
+		m, err := c.get("/backtest-batches/" + strconv.Itoa(id))
+		if m["completed"] == true || m["cancelled"] == true {
+			return m, "completed", err
+		}
+		return m, "running", err
+	})
+	if err != nil {
+		return nil, err
+	}
+	c.detail += " " + aiString(run["name"])
+	rows := []any{}
+	for _, row := range aiRows(run["items"]) {
+		r := aiMap(row)
+		rules := []string{}
+		for _, x := range aiRows(aiMap(r["combo"])["rules"]) {
+			rules = append(rules, aiString(aiMap(x)["name"]))
+		}
+		line := map[string]any{"組合": r["name"], "規則": strings.Join(rules, "、"), "狀態": "還沒開始"}
+		if r["run"] != nil {
+			line["回測編號"], line["狀態"] = r["run"], aiJobState(r["state"])
+		}
+		for k, v := range aiPerformance(aiMap(r["performance"]), true) {
+			line[k] = v
+		}
+		rows = append(rows, line)
+	}
+	out := map[string]any{"組合比較編號": id, "策略": run["name"], "期間": aiString(run["start"]) + "～" + aiString(run["end"]), "完成": run["completed"], "已跑完": run["ended"], "共": run["total"], "組合": rows,
+		"說明": "用回測編號可以再看某一組的細節。這是回測研究，不是個人化的投資建議，本站也不是持牌的投資顧問。"}
+	if run["mine"] == false {
+		out["分享者"], out["注意"] = run["owner"], aiOutside
+	}
+	return out, nil
+}
+
 func aiBacktestResult(c *aiCall) (any, error) {
+	if batch := c.number("batch", 0, 0, 1<<31-1); batch > 0 {
+		return aiComboResults(c, batch)
+	}
 	id := c.number("id", 0, 0, 1<<31-1)
 	if id == 0 {
 		m, err := c.get("/backtests", "page", strconv.Itoa(c.number("page", 1, 1, 1000)))

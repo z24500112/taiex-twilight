@@ -60,7 +60,7 @@ func TestAINotices(t *testing.T) {
 	got := f.connect(c, "read", "run")
 	subject, text := mail()
 	has(subject, "暮盤｜Claude 已接上你的暮盤帳號")
-	has(text, "連線方式：登入同意", "權限：查詢、建立、修改與執行\n", "如果不是你本人操作", "wang，你好")
+	has(text, "連線方式：登入同意", "權限：查詢、建立、修改與執行\n", "可以先跟它說：「幫我優化最近一次回測的策略」", "如果不是你本人操作", "wang，你好")
 	d := tell()
 	if d.UserID != id || d.Title != "Claude 已接上你的暮盤帳號" || !slices.Equal(d.Kinds, []string{"telegram"}) || d.Task == nil || d.Task.Kind != "ai" || d.Task.Stage != "connected" || d.Task.Run == 0 {
 		t.Fatalf("%+v %+v", d, d.Task)

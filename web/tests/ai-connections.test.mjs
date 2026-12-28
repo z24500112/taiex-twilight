@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { callsPath, countText, isLive, noCalls, scopeName, scopes, stateReason, stateText } from '../src/ai-connections.ts'
+import { exampleGroups, firstExamples, needText } from '../src/ai-examples.ts'
 import { guides, guideOf, localConfig, siteName, wayRows, wayWords } from '../src/ai-guides.ts'
 
 test('every state of a connection has words, and what is wrong says what to do', () => {
@@ -69,4 +70,21 @@ test('the AIs that take a plugin have its steps, and the page tells both ways ap
   const row = wayRows.find(r => r.name === '哪些 AI 能用')
   for (const g of guides.filter(g => g.plugin)) assert.ok(row.plugin.includes(g.name), g.name)
   for (const g of guides.filter(g => !g.plugin && g.id !== 'other')) assert.ok(row.mcp.includes(g.name), g.name)
+})
+
+// 可以請 AI 做什麼 (user, 2026-12-29).
+test('the examples say what to ask, the most wanted first', () => {
+  assert.deepEqual(exampleGroups.slice(0, 2).map(g => g.name), ['優化策略', '優化選股條件'])
+  const all = exampleGroups.flatMap(g => g.items)
+  assert.equal(new Set(all.map(x => x.name)).size, all.length)
+  assert.equal(new Set(all.map(x => x.say)).size, all.length)
+  for (const x of all) {
+    assert.ok(x.say.length >= 12 && x.say.length <= 110 && x.get && needText[x.needs], x.name)
+    // What makes, changes or runs something needs the second permission; no promise of a gain.
+    assert.ok(x.needs === 'run' || !/存成|回測看|各跑|設定|寫一個|自動選股/.test(x.say), x.name)
+    assert.doesNotMatch(x.say + x.get, /保證|穩賺|必漲|一定會賺/, x.name)
+  }
+  assert.deepEqual(firstExamples, exampleGroups.slice(0, 4).map(g => g.items[0]))
+  // Better figures of the past are proved on days nobody tuned for.
+  assert.match(firstExamples[0].say, /驗證/)
 })

@@ -78,7 +78,9 @@ func aiTell(ctx context.Context, tx pgx.Tx, member, version int64, connection *i
 }
 
 const (
-	aiStamp    = "2006/01/02 15:04"
+	aiStamp = "2006/01/02 15:04"
+	// aiTryFirst: a member who has just connected one may not know what for (user, 2026-12-29).
+	aiTryFirst = "可以先跟它說：「幫我優化最近一次回測的策略」、「幫我優化選股範本的條件」或「今天盤後重點」。更多範例在網站的「AI 連線」。"
 	aiCutAfter = "要再使用，請到網站的「AI 連線」重新接上。如果不是你本人操作，請更改密碼。"
 )
 
@@ -117,7 +119,7 @@ func aiNoticeText(event, kind, software, name string, scopes []string, expires *
 		if replaced > 0 {
 			lines = append(lines, fmt.Sprintf("原本的 %d 個連線已由這個取代。", replaced))
 		}
-		return title, strings.Join(append(lines, "", "如果不是你本人操作，請立刻到網站的「AI 連線」中斷它，並更改密碼。"), "\n")
+		return title, strings.Join(append(lines, "", aiTryFirst, "", "如果不是你本人操作，請立刻到網站的「AI 連線」中斷它，並更改密碼。"), "\n")
 	}
 	title = who + " 已中斷，不能再使用你的暮盤帳號"
 	if said := aiReasons[reason]; said != "" {

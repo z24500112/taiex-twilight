@@ -14,14 +14,23 @@
 
 ## 外掛程式
 
-會員可以自己選「外掛程式」或「MCP」（使用者 2026-12-29）。外掛程式是同一條 MCP 連線，再附四份操作手冊：個股健檢、盤後重點、用說的選股與回測、Pine 腳本與通知。登入同意、權限、紀錄完全相同，所以本站分不出一條連線是用哪一種接上的。
+會員可以自己選「外掛程式」或「MCP」（使用者 2026-12-29）。外掛程式是同一條 MCP 連線，再附一套操作手冊：策略優化、選股條件優化、幫我挑股票、個股健檢、盤後重點、用說的選股與回測、Pine 腳本與通知。登入同意、權限、紀錄完全相同，所以本站分不出一條連線是用哪一種接上的。
 
 - 使用者決定只從本站提供，不公開到 GitHub，也不送官方目錄。`/plugins/marketplace.json` 給 Claude Code，`/plugins/mupan-<claude|chatgpt|antigravity>-<版本>.zip` 給其他；不用登入就能下載（安裝指令無法登入），裡面只有網址與手冊。
 - 程式在 `internal/aiplugin/`：手冊是 `manuals/<代號>/SKILL.md`，加上共同規則 `common.md`；三家的包法不同（Claude `.claude-plugin/plugin.json` 與 `.mcp.json`；ChatGPT `plugin.json` 與 `mcp.json`，登入方式宣告為 `cimd`；Antigravity `plugin.json` 與 `mcp_config.json`）。
 - **改了手冊或包法，要把 `Version` 與 `Updated` 一起往上加**，否則已經安裝的人不會更新；`TestPinned` 會擋下忘記改版本的情況。`TestAIManuals` 核對手冊提到的每個工具、參數與選項都還存在，改工具時要一起改手冊。
 - Claude 網頁版與 ChatGPT 有新版時要重新下載、上傳；Claude Code 用 `claude plugin marketplace update mupan` 與 `claude plugin update mupan@mupan`。
 - 口語說明與對照表在 `web/src/ai-guides.ts` 的 `wayWords`、`wayRows`，「AI 連線」頁和安裝導覽共用。
-- 2026-12-29 用 Claude Code 對預覽站實測：四份手冊都照步驟完成，只有「查詢」權限時會請會員到「AI 連線」勾選。`claude plugin validate` 通過。
+- 2026-12-29 用 Claude Code 對預覽站實測：手冊都照步驟完成，只有「查詢」權限時會請會員到「AI 連線」勾選。`claude plugin validate` 通過。
+
+## 可以請 AI 做什麼
+
+使用者 2026-12-29：「怕使用者不知道接入後要幹嘛」、「使用者可能最常做的事 請AI優化回測策略 還有優化選股條件之類的」。
+
+- 範例在 `web/src/ai-examples.ts`，每一句都可以直接複製；優化策略、優化選股條件排最前面。「AI 連線」頁列出全部，導覽的「已接上」列出前四類各一句。
+- 接上的通知（`aiTryFirst`）與伺服器給 AI 的說明（`aiInstructions`）也會舉例，所以問 AI「暮盤可以幫我做什麼」時答得出來。
+- 新增範例前，先用外掛程式對預覽站照原句實跑一次；範例不能承諾獲利，優化類的一定要包含驗證。
+- 規則組合跑完後，`backtest_result` 加上 `batch` 可以讀每一組的成績；`run_backtest` 只取策略自己的版本，不會誤用組合發布的版本。
 
 ## 怎麼連進來
 
