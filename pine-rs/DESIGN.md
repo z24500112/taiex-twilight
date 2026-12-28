@@ -1798,8 +1798,8 @@ host, which reports only the error.
 
 ### 2.11 Room left for realtime
 
-Taken up in §2.14. A strategy on ticks (`calc_on_every_tick`, the orders of a bar that is still
-forming; `pine-realtime-build.ts`) is still the JavaScript engine's.
+Taken up in §2.14, a strategy on ticks too (`calc_on_every_tick`, the orders of a bar that is still
+forming; `pine-realtime-build.ts`).
 
 ### 2.12 Speed (M8)
 
