@@ -153,7 +153,8 @@ func (s *Server) ProcessAccountMail(ctx context.Context) (bool, error) {
 			return true, err
 		}
 	}
-	if currentVersion != version || !verified || email == "" || (status != "active" && status != "pending") || previous >= 3 {
+	// Whoever let an AI in may have changed the password behind it: that is told all the same.
+	if currentVersion != version && kind != "ai_notice" || !verified || email == "" || (status != "active" && status != "pending") || previous >= 3 {
 		terminal, reason := "cancelled", "account_changed"
 		if previous >= 3 {
 			terminal, reason = "failed", "interrupted"
@@ -187,7 +188,13 @@ func (s *Server) ProcessAccountMail(ctx context.Context) (bool, error) {
 	if loadErr != nil || !ready {
 		code = "mail_not_configured"
 	}
-	data := mailer.TemplateData{Template: "notification", To: email, Name: name, Title: "你的密碼已更新", Body: "你的暮盤帳號密碼已完成重設，所有裝置已登出。下次登入請使用新密碼及原本的驗證器。若非本人操作，請立即聯絡管理者。"}
+	data := mailer.TemplateData{Template: "notification", To: email, Name: name, Title: "你的密碼已更新", Body: "你的暮盤帳號密碼已完成重設，所有裝置已登出，接上的 AI 也要重新連線。下次登入請使用新密碼及原本的驗證器。若非本人操作，請立即聯絡管理者。"}
+	if kind == "ai_notice" {
+		data = mailer.TemplateData{Template: "ai_connection", To: email, Name: name}
+		if noticeErr := s.S.DB.QueryRow(ctx, `SELECT n.title,n.body FROM account_mail_queue q JOIN ai_notices n ON n.id=q.notice_id WHERE q.id=$1`, id).Scan(&data.Title, &data.Body); noticeErr != nil {
+			code = "template_failed"
+		}
+	}
 	if kind == "password_reset" {
 		origin, _, originErr := configuredOrigin(s.PublicOrigin)
 		if originErr != nil || !strings.HasPrefix(origin, "https://") {
@@ -234,7 +241,7 @@ func (s *Server) finishAccountMail(ctx context.Context, id, uid, version int64, 
 	if state != "sending" || attempt != currentAttempt {
 		return nil
 	}
-	if currentVersion != version {
+	if currentVersion != version && kind != "ai_notice" {
 		if hash != "" {
 			if _, err = tx.Exec(ctx, `UPDATE password_resets SET used_at=coalesce(used_at,now()) WHERE token_hash=$1`, hash); err != nil {
 				return err

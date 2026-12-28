@@ -159,6 +159,9 @@ func (w *Worker) watchTasks(ctx context.Context) {
 		if err := Tasks(ctx, w.S, deliver); err != nil && ctx.Err() == nil {
 			log.Printf("notify: tasks: %v", err)
 		}
+		if err := AINotices(ctx, w.S, deliver); err != nil && ctx.Err() == nil {
+			log.Printf("notify: AI 連線: %v", err)
+		}
 		if time.Since(screened) > 30*time.Second {
 			screened = time.Now()
 			if err := w.AutoScreens(ctx, w.now(), deliver); err != nil && ctx.Err() == nil {

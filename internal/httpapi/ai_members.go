@@ -198,6 +198,9 @@ func (s *Server) aiKeyMake(w http.ResponseWriter, r *http.Request) {
 		if _, err := tx.Exec(r.Context(), `INSERT INTO ai_tokens(hash,connection_id,kind,expires_at) VALUES($1,$2,'key',$3)`, security.Hash(key), id, expires); err != nil {
 			return err
 		}
+		if err := aiNotice(r.Context(), tx, id, aiConnected, "", 0); err != nil {
+			return err
+		}
 		_, err := tx.Exec(r.Context(), `INSERT INTO member_audit(actor_id,user_id,action,reason) VALUES($1,$1,'ai_key',$2)`, user(r).ID, name)
 		return err
 	})

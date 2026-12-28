@@ -19,7 +19,8 @@ export default function AIConnections({notify,onCount}:{notify:(text:string)=>vo
   const live=list.data.items.filter(isLive),over=list.data.items.filter(c=>!isLive(c)),names=list.data.names
   return <>
     <section className="panel ai-summary" aria-label="總覽"><div><h2>{countText(live.length)}</h2>
-      <p>AI 只看得到你自己的資料，能做什麼由你勾選，隨時可以改或中斷。它查到的內容會傳到該 AI 公司（地端 AI 除外）。</p></div>
+      <p>AI 只看得到你自己的資料，能做什麼由你勾選，隨時可以改或中斷。它查到的內容會傳到該 AI 公司（地端 AI 除外）。</p>
+      <p>有 AI 接上或中斷時，會寄信給你，也會送到你在「通知設定」設好的通知方式。</p></div>
       {!guiding&&!!list.data.items.length&&<button className="primary" onClick={()=>{setGuiding(true);setTab('ai')}}>接上新的 AI</button>}</section>
     {(guiding||!list.data.items.length)&&<AIGuide data={list.data} admin={admin} onChange={reload} onClose={guiding?()=>setGuiding(false):undefined}/>}
     {!!list.data.items.length&&<>

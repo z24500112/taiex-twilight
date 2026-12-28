@@ -135,6 +135,7 @@ test('Telegram and Discord: what a member pastes, and the kinds a rule picks', (
 
 test('a delivery says what it is about', () => {
   const from = d => deliverySource({ rule_id: null, rule_name: '', ...d })
+  assert.deepEqual(['connected', 'removed'].map(stage => from({ task: { kind: 'ai', run: 3, stage } })), ['AI 接上', 'AI 中斷連線'])
   assert.equal(from({ rule_id: 3, rule_name: '急漲' }), '規則「急漲」')
   assert.equal(from({}), '測試通知')
   assert.equal(from({ rule_name: '管理員測試通知' }), '管理員測試通知')

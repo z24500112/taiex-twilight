@@ -534,7 +534,11 @@ func (s *Server) aiTokenForCode(ctx context.Context, form url.Values) (out map[s
 		if _, err = tx.Exec(ctx, `UPDATE ai_clients SET fetched_at=now() WHERE id=$1 AND NOT document`, client); err != nil {
 			return err
 		}
-		if _, err = tx.Exec(ctx, `UPDATE ai_connections SET revoked_at=now(),revoked_by=user_id,revoke_reason='已由新的連線取代' WHERE user_id=$1 AND id=ANY($2) AND id<>$3 AND revoked_at IS NULL`, uid, replaces, id); err != nil {
+		replaced, err := tx.Exec(ctx, `UPDATE ai_connections SET revoked_at=now(),revoked_by=user_id,revoke_reason='已由新的連線取代' WHERE user_id=$1 AND id=ANY($2) AND id<>$3 AND revoked_at IS NULL`, uid, replaces, id)
+		if err != nil {
+			return err
+		}
+		if err = aiNotice(ctx, tx, id, aiConnected, "", replaced.RowsAffected()); err != nil {
 			return err
 		}
 		if _, err = tx.Exec(ctx, `INSERT INTO member_audit(actor_id,user_id,action,reason) VALUES($1,$1,'ai_connect',$2)`, uid, name); err != nil {
@@ -602,10 +606,16 @@ func aiIssue(ctx context.Context, tx pgx.Tx, id int64, scopes []string) (map[str
 
 // aiRevoke ends a connection and everything that opens it.
 func aiRevoke(ctx context.Context, tx pgx.Tx, id int64, by *int64, reason string) error {
-	if _, err := tx.Exec(ctx, `UPDATE ai_connections SET revoked_at=now(),revoked_by=$2,revoke_reason=$3 WHERE id=$1 AND revoked_at IS NULL`, id, by, reason); err != nil {
+	ended, err := tx.Exec(ctx, `UPDATE ai_connections SET revoked_at=now(),revoked_by=$2,revoke_reason=$3 WHERE id=$1 AND revoked_at IS NULL`, id, by, reason)
+	if err != nil {
 		return err
 	}
-	_, err := tx.Exec(ctx, `DELETE FROM ai_tokens WHERE connection_id=$1`, id)
+	if ended.RowsAffected() > 0 {
+		if err = aiNotice(ctx, tx, id, aiRemoved, reason, 0); err != nil {
+			return err
+		}
+	}
+	_, err = tx.Exec(ctx, `DELETE FROM ai_tokens WHERE connection_id=$1`, id)
 	return err
 }
 

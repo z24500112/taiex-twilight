@@ -10,6 +10,7 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/xuri/excelize/v2"
 	"twstock/internal/screenexport"
@@ -175,6 +176,33 @@ SELECT avg(c),stddev_pop(c),(SELECT c FROM w ORDER BY date DESC LIMIT 1) FROM w`
 	f.sql(t, `UPDATE prices SET revision=revision+100 WHERE symbol='L1' AND date='2026-11-06'`)
 	if _, again := otpHTTP(t, f.client, f.srv.URL, "GET", "/daytrade", nil); again["generated_at"] == built {
 		t.Fatal("kept after the day's prices changed")
+	}
+	// A list that is half an hour old is shown at once and built anew behind it, once.
+	f.app.daytradeLists.mu.Lock()
+	old := time.Now().Add(-time.Hour)
+	for key, list := range f.app.daytradeLists.lists {
+		list.GeneratedAt = old
+		f.app.daytradeLists.lists[key] = list
+	}
+	f.app.daytradeLists.mu.Unlock()
+	for range 2 {
+		list, _, _, err := f.app.daytradeList(context.Background(), "")
+		if err != nil || len(list.Long) != 2 {
+			t.Fatal(err, list)
+		}
+		if f.app.daytradeLists.count() > 1 {
+			t.Fatal("built more than once at a time")
+		}
+	}
+	for i := 0; ; i++ {
+		list, _, _, err := f.app.daytradeList(context.Background(), "")
+		if err != nil || i > 200 {
+			t.Fatal("the old list stays", err)
+		}
+		if list.GeneratedAt.After(old.Add(30 * time.Minute)) {
+			break
+		}
+		time.Sleep(50 * time.Millisecond)
 	}
 	// A holiday has no list.
 	if code, out = otpHTTP(t, f.client, f.srv.URL, "GET", "/daytrade?date=2026-11-07", nil); code != 404 {

@@ -730,6 +730,7 @@ func main() {
 		log.Fatal(err)
 	}
 	go app.RunAccountMail(ctx)
+	go app.KeepDaytrade(ctx)
 	server := http.Server{Addr: env("LISTEN_ADDR", ":8080"), Handler: app.Handler(), ReadHeaderTimeout: 10 * time.Second, ReadTimeout: 60 * time.Second, WriteTimeout: 3 * time.Minute, IdleTimeout: 60 * time.Second}
 	go func() {
 		<-ctx.Done()

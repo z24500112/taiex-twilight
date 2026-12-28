@@ -187,7 +187,11 @@ const adminRecords = `(SELECT 'd'||d.id key,d.id,d.user_id,d.created_at at,d.tit
 		cardinality(m.symbols)||' 檔','',NULL,'disposition',ARRAY['mail'],
 		CASE WHEN m.sent_at IS NOT NULL THEN 'ok' WHEN COALESCE(m.error,'')<>'' THEN 'failed' ELSE 'pending' END,(m.sent_at IS NOT NULL)::int,
 		(m.sent_at IS NULL AND COALESCE(m.error,'')<>'')::int,cardinality(m.symbols),COALESCE(m.error,'')
-	FROM disposition_mail_log m WHERE NOT m.dry_run AND m.created_at>now()-interval '30 days')`
+	FROM disposition_mail_log m WHERE NOT m.dry_run AND m.created_at>now()-interval '30 days'
+	UNION ALL SELECT 'a'||q.id,0,q.user_id,q.updated_at,n.title,n.body,'',NULL,'ai',ARRAY['mail'],
+		CASE q.state WHEN 'sent' THEN 'ok' WHEN 'failed' THEN 'failed' WHEN 'cancelled' THEN 'failed' ELSE 'pending' END,(q.state='sent')::int,(q.state IN ('failed','cancelled'))::int,0,
+		CASE q.error_code WHEN 'send_failed' THEN '寄信服務沒有接受' WHEN 'mail_not_configured' THEN '寄信服務還沒設定' WHEN 'account_changed' THEN '帳號或信箱已變更，沒有寄出' ELSE q.error_code END
+	FROM account_mail_queue q JOIN ai_notices n ON n.id=q.notice_id WHERE q.created_at>now()-interval '30 days')`
 
 func (s *Server) adminNotifyRecords(w http.ResponseWriter, r *http.Request) {
 	ctx, query := r.Context(), r.URL.Query()

@@ -496,6 +496,8 @@ type Text struct {
 	Task bool
 	// Note is a line under the body: why the file is not here.
 	Note string
+	// Account: it is about who gets into the account.
+	Account bool
 }
 
 // grouped writes v with thousands separators and no trailing zeros.
@@ -542,7 +544,7 @@ func publicLink(origin string, id int64) string {
 
 // TextOf is what a delivery says on Telegram and Discord.
 func TextOf(d Delivery, origin string) Text {
-	t := Text{Title: d.Title, Body: d.Body, Link: publicLink(origin, d.ID), At: d.DataAt, Task: d.Task != nil}
+	t := Text{Title: d.Title, Body: d.Body, Link: publicLink(origin, d.ID), At: d.DataAt, Task: d.Task != nil, Account: d.Task != nil && d.Task.Kind == KindAI}
 	for i, h := range d.Hits {
 		if i == ListMax {
 			t.More = len(d.Hits) - ListMax
@@ -591,6 +593,9 @@ func TelegramText(t Text) string {
 			if t.Task {
 				label = "在網站查看結果"
 			}
+			if t.Account {
+				label = "在網站查看"
+			}
 			b.WriteString("\n\n<a href=\"" + html.EscapeString(t.Link) + "\">" + label + "</a>")
 		}
 		return b.String()
@@ -636,6 +641,9 @@ func DiscordMessage(t Text) map[string]any {
 	footer := "暮盤・盤中通知"
 	if t.Task {
 		footer = "暮盤・任務通知"
+	}
+	if t.Account {
+		footer = "暮盤・帳號通知"
 	}
 	embed := map[string]any{"title": cut(t.Title, 250), "description": description, "color": 0xC9A227,
 		"footer": map[string]any{"text": footer}}
