@@ -173,11 +173,28 @@ func TestPineSplitNoticesAndCashFactorsAsOfCutoff(t *testing.T) {
 	if len(divs) != 2 || divs[1].(map[string]any)["price"] != 0.99300292 || divs[1].(map[string]any)["volume"] != 1.0 {
 		t.Fatal(divs)
 	}
+	// A split without a notice is read off the exchange's prices, for the
+	// adjusted prices as for request.splits, also after the notices of the issue.
 	f.sql(t, `INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) VALUES
-		('TaiwanStockSplitPrice','0050','2025-07-25','','{"before_price":100,"after_price":25}',3)`)
-	get(url+"splits&end=2025-07-25", 422)
-	get(url+"default&end=2025-07-25", 422)
-	get("/pine-data/TWSE:0050?function=splits&field=denominator&end=2025-07-25", 422)
+		('TaiwanStockSplitPrice','0050','2025-07-25','','{"before_price":214.75,"after_price":26.84}',3)`)
+	for _, mode := range []string{"splits", "default"} {
+		got := get(url+mode+"&end=2025-07-25", 200)
+		if len(got) != 2 || got[1].(map[string]any)["price"] != .125 || got[1].(map[string]any)["volume"] != 8.0 {
+			t.Fatal(mode, got)
+		}
+	}
+	if got := get("/pine-data/TWSE:0050?function=splits&field=numerator&end=2025-07-25", 200); len(got) != 2 || got[1].(map[string]any)["value"] != 8.0 {
+		t.Fatal(got)
+	}
+	if got := get(url+"splits&end=2025-07-24", 200); len(got) != 1 {
+		t.Fatal("applied before its day", got)
+	}
+	// Prices that give no ratio of small numbers still tell nothing.
+	f.sql(t, `INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) VALUES
+		('TaiwanStockSplitPrice','0050','2025-07-28','','{"before_price":100,"after_price":30}',4)`)
+	get(url+"splits&end=2025-07-28", 422)
+	get(url+"default&end=2025-07-28", 422)
+	get("/pine-data/TWSE:0050?function=splits&field=denominator&end=2025-07-28", 422)
 	get(url+"dividends&end=2025-08-07", 422)
 }
 
@@ -241,5 +258,65 @@ func TestPineExplicitAdjustmentsReadEmptyAnswers(t *testing.T) {
 	}
 	if status, out := get("TPEX:7799"); status != 422 {
 		t.Fatalf("emerging stock: %d %#v", status, out)
+	}
+}
+
+// The exchange's prices of every split and change of par value through
+// 2026-12-08 give the ratio of its notice.
+func TestPineSplitRatiosAgreeWithNotices(t *testing.T) {
+	want := map[string][2]int{"6531 2021-10-18": {2, 1}, "0053 2026-12-08": {8, 1}} // the two without a notice
+	for _, n := range pineSplitNotices {
+		_, code, _ := strings.Cut(n.Symbol, ":")
+		want[code+" "+n.Date] = [2]int{n.Numerator, n.Denominator}
+	}
+	for _, tc := range []struct {
+		code, date    string
+		before, after float64
+	}{
+		{"6531", "2021-10-18", 750, 375},
+		{"6415", "2022-07-13", 2485, 621.25},
+		{"6613", "2022-08-29", 169, 84.5},
+		{"6548", "2022-09-05", 90.6, 36.24},
+		{"5536", "2022-09-19", 206, 103},
+		{"3093", "2022-12-12", 109.5, 27.38},
+		{"6763", "2024-09-09", 491, 49.1},
+		{"8932", "2024-09-09", 169.5, 84.75},
+		{"8476", "2024-11-11", 58.8, 29.4},
+		{"5278", "2024-12-09", 319.5, 31.95},
+		{"00632R", "2024-12-11", 3.28, 22.96},
+		{"00676R", "2025-02-19", 2.04, 12.23},
+		{"5314", "2025-03-31", 1390, 69.5},
+		{"00663L", "2025-06-11", 170.15, 24.3},
+		{"0050", "2025-06-18", 188.65, 47.16},
+		{"4763", "2025-06-30", 885, 88.5},
+		{"6919", "2025-07-21", 1215, 121.5},
+		{"2327", "2025-08-25", 546, 136.5},
+		{"00673R", "2025-10-22", 7.02, 28.08},
+		{"00706L", "2025-10-22", 5.54, 22.16},
+		{"8422", "2025-11-17", 250, 25},
+		{"0052", "2025-11-26", 245.3, 35.04},
+		{"00715L", "2025-12-10", 10.43, 20.86},
+		{"7780", "2026-01-19", 185, 18.5},
+		{"8932", "2026-03-09", 199.5, 99.75},
+		{"00631L", "2026-03-31", 443.15, 20.14},
+		{"8937", "2026-04-13", 145.5, 36.38},
+		{"3086", "2026-04-20", 325, 32.5},
+		{"00674R", "2026-04-22", 5.18, 25.9},
+		{"00685L", "2026-07-07", 306, 12.75},
+		{"5904", "2026-08-10", 720, 72},
+		{"4747", "2026-08-31", 56.5, 28.25},
+		{"6949", "2026-09-07", 1490, 74.5},
+		{"00662", "2026-11-17", 117.8, 23.56},
+		{"0053", "2026-12-08", 214.75, 26.84},
+	} {
+		n, d := pineSplitRatio(tc.before, tc.after)
+		if got := [2]int{n, d}; got != want[tc.code+" "+tc.date] {
+			t.Errorf("%s on %s: %v, not %v", tc.code, tc.date, got, want[tc.code+" "+tc.date])
+		}
+	}
+	for _, prices := range [][2]float64{{100, 100}, {100, 97.5}, {100, 30}, {100, 0}, {0, 10}, {.05, .02}} {
+		if n, d := pineSplitRatio(prices[0], prices[1]); n != 0 || d != 0 {
+			t.Errorf("%v is %d for %d", prices, n, d)
+		}
 	}
 }

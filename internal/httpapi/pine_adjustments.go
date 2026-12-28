@@ -131,6 +131,38 @@ func init() {
 	}
 }
 
+// pineSplitRatio is the share ratio of a split or a change of par value that no
+// notice is registered for, read off the exchange's prices before and after
+// it: 0050's 188.65 and 47.16 of 2025-06-18 are 4 for 1. The price after is
+// the one before over the ratio, to a cent, and exactly one ratio of small
+// numbers must give it, as for all 35 events of 2021-10-18 to 2026-12-08;
+// 6531 on the first of these days and 0053 on the last had no notice. It is 0
+// when the prices do not tell.
+func pineSplitRatio(before, after float64) (numerator, denominator int) {
+	if !(before > 0 && after > 0) {
+		return 0, 0
+	}
+	const cent, most = .0101, 2000
+	try := func(n, d int) bool {
+		if math.Abs(before*float64(d)/float64(n)-after) > cent {
+			return true
+		}
+		if numerator > 0 {
+			return false
+		}
+		numerator, denominator = n, d
+		return true
+	}
+	for _, small := range []int{1, 2} {
+		for large := small + 1; large <= most; large += small {
+			if !try(large, small) || !try(small, large) {
+				return 0, 0
+			}
+		}
+	}
+	return numerator, denominator
+}
+
 func hasSplitNotices(symbol string) bool {
 	return pinePayoutSplitSymbols[symbol] || slices.ContainsFunc(pineSplitNotices, func(n pineSplitNotice) bool { return n.Symbol == symbol }) ||
 		slices.ContainsFunc(pineShareActions, func(n pineShareAction) bool { return n.Symbol == symbol })
@@ -185,6 +217,7 @@ const pineSplitRows = `
 	), exchange_splits AS (
 		-- The exchange's split and par-value notices give the reference price
 		-- before and after the event. A whole-number price ratio is the share ratio.
+		-- One of halves is a par value of NT$4 (6548 on 2022-09-05).
 		SELECT date,(payload->>'before_price')::numeric/NULLIF((payload->>'after_price')::numeric,0) AS ratio
 		FROM dataset_records WHERE symbol=$1 AND date<=$2::date AND dataset='TaiwanStockSplitPrice'
 		UNION ALL
@@ -205,24 +238,27 @@ const pineSplitRows = `
 			AND COALESCE(NULLIF(payload->>'AnnouncementDate',''),payload->>'StockExDividendTradingDate')<=to_char($2::date,'YYYY-MM-DD')
 		ORDER BY payload->>'StockExDividendTradingDate',payload->>'AnnouncementDate' DESC,payload->>'AnnouncementTime' DESC NULLS LAST,revision DESC
 	), derived AS (
-		SELECT date,date AS observed,
+		SELECT date,date AS observed,true AS exchange,
 			CASE WHEN ratio>=1 AND abs(ratio-round(ratio))<=0.02*ratio THEN round(ratio)::int
+			     WHEN ratio>=1 AND abs(2*ratio-round(2*ratio))<=0.002*ratio THEN round(2*ratio)::int
 			     WHEN ratio<1 AND abs(1/ratio-round(1/ratio))<=0.02/ratio THEN 1 END AS numerator,
 			CASE WHEN ratio>=1 AND abs(ratio-round(ratio))<=0.02*ratio THEN 1
+			     WHEN ratio>=1 AND abs(2*ratio-round(2*ratio))<=0.002*ratio THEN 2
 			     WHEN ratio<1 AND abs(1/ratio-round(1/ratio))<=0.02/ratio THEN round(1/ratio)::int END AS denominator
 		FROM exchange_splits WHERE ratio>0
 		UNION ALL
-		SELECT date,date,((1000+free)/gcd(1000,free))::int,(1000/gcd(1000,free))::int
+		SELECT date,date,false,((1000+free)/gcd(1000,free))::int,(1000/gcd(1000,free))::int
 		FROM stock_dividends WHERE free>0
 	), notices AS (
 		SELECT date,observed,numerator,denominator FROM registered
 		UNION ALL
-		-- The provider's records apply only before the issue's registers begin:
-		-- a register states the exchange's ratios, which can differ from the
-		-- nominal stock distribution, and its later publications.
+		-- The provider's stock dividends apply only before the issue's registers
+		-- begin: a register states the exchange's ratios, which can differ from
+		-- the nominal stock distribution, and its later publications. A split of
+		-- the exchange's own list counts whenever it is not registered.
 		SELECT * FROM (
 			SELECT DISTINCT ON (d.date) d.date,d.observed,d.numerator,d.denominator FROM derived d
-			WHERE d.date<$10::date AND NOT EXISTS(SELECT 1 FROM registered r WHERE r.date=d.date)
+			WHERE (d.exchange OR d.date<$10::date) AND NOT EXISTS(SELECT 1 FROM registered r WHERE r.date=d.date)
 			ORDER BY d.date,d.numerator IS NULL
 		) provider
 	), event_days AS (
@@ -381,6 +417,49 @@ func priceActionSeries(ctx context.Context, tx pgx.Tx, symbol, fn, field, from s
 	return &out, rows.Err()
 }
 
+// addExchangeSplits adds the factors of the exchange's splits and changes of
+// par value in the window that are not registered and whose prices tell the
+// ratio. The two lists have the same event; one that tells is enough, and two
+// that differ tell nothing.
+func addExchangeSplits(ctx context.Context, tx pgx.Tx, code, from, end, venue string, cutoff int64, factors map[string]pineFactor) error {
+	rows, err := tx.Query(ctx, `SELECT DISTINCT r.date::text,
+			(CASE dataset WHEN 'TaiwanStockSplitPrice' THEN payload->>'before_price' ELSE payload->>'before_close' END)::float8,
+			(CASE dataset WHEN 'TaiwanStockSplitPrice' THEN payload->>'after_price' ELSE payload->>'after_ref_close' END)::float8
+		FROM dataset_records r WHERE symbol=$1 AND date>$2::date AND date<=$3::date AND dataset IN ('TaiwanStockSplitPrice','TaiwanStockParValueChange')
+			AND CASE `+actionVenue+` WHEN 'twse' THEN 'TWSE' WHEN 'tpex' THEN 'TPEX' WHEN 'emerging' THEN 'TPEX' END=$4
+			AND (r.date + time '09:00') AT TIME ZONE 'Asia/Taipei' <= to_timestamp($5::double precision/1000)`, code, from, end, venue, cutoff)
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+	found, differ := map[string]pineFactor{}, map[string]bool{}
+	for rows.Next() {
+		var day string
+		var before, after *float64
+		if err = rows.Scan(&day, &before, &after); err != nil {
+			return err
+		}
+		if _, registered := factors[day]; registered || before == nil || after == nil {
+			continue
+		}
+		numerator, denominator := pineSplitRatio(*before, *after)
+		if numerator == 0 {
+			continue
+		}
+		factor := pineFactor{Date: day, Price: float64(denominator) / float64(numerator), Volume: float64(numerator) / float64(denominator)}
+		if other, seen := found[day]; seen && other != factor {
+			differ[day] = true
+		}
+		found[day] = factor
+	}
+	for day, factor := range found {
+		if !differ[day] {
+			factors[day] = factor
+		}
+	}
+	return rows.Err()
+}
+
 func loadPineFactors(ctx context.Context, tx pgx.Tx, symbol, code, venue, kind, mode, from, end string, cutoff int64, terms pineIssueTerms) ([]pineFactor, error) {
 	factors := map[string]pineFactor{}
 	shareDividends := map[string]float64{}
@@ -471,6 +550,9 @@ func loadPineFactors(ctx context.Context, tx pgx.Tx, symbol, code, venue, kind, 
 				return nil, adjustmentError("同日配股與換股缺少股份基準 · " + n.Date)
 			}
 			factors[n.Date] = pineFactor{Date: n.Date, Price: float64(n.Denominator) / float64(n.Numerator), Volume: float64(n.Numerator) / float64(n.Denominator)}
+		}
+		if err = addExchangeSplits(ctx, tx, code, from, end, venue, cutoff, factors); err != nil {
+			return nil, err
 		}
 		if twseETF {
 			for _, day := range twseETFSplits.dates[code] {
