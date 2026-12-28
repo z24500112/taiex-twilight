@@ -19,14 +19,6 @@ import (
 // A manual that names a tool, an argument or a choice the site no longer has
 // leads an AI astray: whoever changes a tool changes the manuals too.
 func TestAIManuals(t *testing.T) {
-	body, err := aiplugin.Zip(aiplugin.Claude, "https://example.com")
-	if err != nil {
-		t.Fatal(err)
-	}
-	z, err := zip.NewReader(bytes.NewReader(body), int64(len(body)))
-	if err != nil {
-		t.Fatal(err)
-	}
 	tools := map[string]aiTool{}
 	for _, tool := range aiTools {
 		tools[tool.Name] = tool
@@ -39,6 +31,23 @@ func TestAIManuals(t *testing.T) {
 	}
 	quoted, word, with := regexp.MustCompile("`([^`]+)`"), regexp.MustCompile(`^[a-z]+(_[a-z]+)*$`), regexp.MustCompile(`(?:加上|填) ([a-z_]+)\b`)
 	pine, named := []string{"plotshape"}, 0
+	texts := map[string]string{}
+	for _, m := range aiplugin.Manuals {
+		_, body, err := aiplugin.Read(m.ID)
+		if err != nil {
+			t.Fatal(err)
+		}
+		texts[m.ID] = body
+	}
+	// What is installed names tools as well.
+	body, err := aiplugin.Zip(aiplugin.Claude, "https://example.com")
+	if err != nil {
+		t.Fatal(err)
+	}
+	z, err := zip.NewReader(bytes.NewReader(body), int64(len(body)))
+	if err != nil {
+		t.Fatal(err)
+	}
 	for _, f := range z.File {
 		if !strings.HasPrefix(f.Name, "skills/") {
 			continue
@@ -49,7 +58,10 @@ func TestAIManuals(t *testing.T) {
 		}
 		text, _ := io.ReadAll(r)
 		r.Close()
-		for n, line := range strings.Split(string(text), "\n") {
+		texts[f.Name] = string(text)
+	}
+	for name, text := range texts {
+		for n, line := range strings.Split(text, "\n") {
 			here := []aiTool{}
 			for _, m := range quoted.FindAllStringSubmatch(line, -1) {
 				words := strings.Fields(m[1])
@@ -58,7 +70,7 @@ func TestAIManuals(t *testing.T) {
 				}
 				tool, ok := tools[words[0]]
 				if !ok {
-					t.Errorf("%s:%d: no tool %s", f.Name, n+1, words[0])
+					t.Errorf("%s:%d: no tool %s", name, n+1, words[0])
 					continue
 				}
 				named++
@@ -67,19 +79,50 @@ func TestAIManuals(t *testing.T) {
 					k, v, _ := strings.Cut(pair, "=")
 					p := param(tool, k)
 					if p == nil || v == "" || len(p.Enum) > 0 && !slices.Contains(p.Enum, v) {
-						t.Errorf("%s:%d: %s does not take %s", f.Name, n+1, words[0], pair)
+						t.Errorf("%s:%d: %s does not take %s", name, n+1, words[0], pair)
 					}
 				}
 			}
 			for _, m := range with.FindAllStringSubmatch(line, -1) {
 				if len(here) > 0 && !slices.ContainsFunc(here, func(tool aiTool) bool { return param(tool, m[1]) != nil }) {
-					t.Errorf("%s:%d: none of its tools takes %s", f.Name, n+1, m[1])
+					t.Errorf("%s:%d: none of its tools takes %s", name, n+1, m[1])
 				}
 			}
 		}
 	}
 	if named < 40 {
 		t.Error("the manuals name", named, "tools")
+	}
+}
+
+// A manual reaches the AI as it is on the site now, plugin or not (user,
+// 2026-12-29: 「如何可以讓外掛程式自動更新？」).
+func TestAIReadManual(t *testing.T) {
+	c := &aiCall{args: map[string]any{}}
+	out, err := aiReadManual(c)
+	if list := aiRows(aiMap(out)["手冊"]); err != nil || len(list) != len(aiplugin.Manuals) || aiMap(list[0])["使用時機"] == "" {
+		t.Fatal(out, err)
+	}
+	for _, m := range aiplugin.Manuals {
+		for _, name := range []string{m.ID, m.Name} {
+			c.args["name"] = name
+			out, err := aiReadManual(c)
+			text, ok := out.(string)
+			if err != nil || !ok || !strings.HasPrefix(text, "# "+m.Name) || !strings.Contains(text, "## 共同規則") || strings.Contains(text, "description:") || c.detail != m.Name {
+				t.Error(name, err, text[:min(80, len(text))])
+			}
+			// It fits an AI of 精簡模式 whole.
+			if n := len([]rune(text)); n > aiAnswerCompact {
+				t.Error(name, n)
+			}
+		}
+	}
+	c.args["name"] = "沒有這份"
+	if out, err := aiReadManual(c); err != nil || !strings.Contains(aiString(aiMap(out)["說明"]), "沒有「沒有這份」") {
+		t.Error(out, err)
+	}
+	if !strings.Contains(aiInstructions(aiCaller{}), "read_manual") {
+		t.Error("an AI without the plugin is not told of the manuals")
 	}
 }
 

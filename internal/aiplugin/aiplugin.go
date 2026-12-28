@@ -2,9 +2,12 @@
 // the bare connection (user, 2026-12-29): the address of /mcp, and manuals
 // that say how a whole task is done with the site's tools.
 //
-// The manuals are the same for every AI; each service wants files of its own
-// around them. Nothing of a member is in a plugin: they still sign in and
-// agree on the site before it can do anything.
+// The manuals stay on the site (user, 2026-12-29: 「如何可以讓外掛程式自動更新？」): a
+// plugin holds only what each is for and has the AI read it with read_manual,
+// so everybody works by today's, whoever installed when. AIs without a plugin
+// read the same ones. Each service wants files of its own around them. Nothing
+// of a member is in a plugin: they still sign in and agree on the site before
+// it can do anything.
 package aiplugin
 
 import (
@@ -26,9 +29,10 @@ const (
 	Name = "mupan"
 	// Title is what a member sees.
 	Title = "暮盤"
-	// Version goes up with every change of what is in a plugin; an installed one
-	// is not renewed otherwise. TestPinned holds both together.
-	Version = "1.1.0"
+	// Version goes up with every change of what is in a plugin, which its members
+	// have to install again: what each manual is for, how it is read, the files
+	// around. TestPinned holds both together. A manual's own text is none of it.
+	Version = "1.2.0"
 	// Updated is the day of this version.
 	Updated = "2026-12-29"
 )
@@ -74,17 +78,39 @@ type file struct {
 	body []byte
 }
 
-// skill is a manual with what holds for all of them behind it.
-func skill(id string) ([]byte, error) {
+// Read gives a manual, with what holds for all of them behind it, and when it
+// is for.
+func Read(id string) (when, body string, err error) {
 	own, err := manuals.ReadFile("manuals/" + id + "/SKILL.md")
 	if err != nil {
-		return nil, err
+		return "", "", err
 	}
 	common, err := manuals.ReadFile("manuals/common.md")
 	if err != nil {
+		return "", "", err
+	}
+	parts := strings.SplitN(string(own), "---\n", 3)
+	if len(parts) != 3 {
+		return "", "", fmt.Errorf("manual %s has no head", id)
+	}
+	_, when, _ = strings.Cut(parts[1], "\ndescription: ")
+	return strings.TrimSpace(when), strings.TrimLeft(parts[2], "\n") + "\n" + string(common), nil
+}
+
+// Guide is the skill beside the manuals' own: it asks which there are by now.
+const Guide = "more-manuals"
+
+// skill is what a plugin has of a manual.
+func skill(m Manual) ([]byte, error) {
+	when, _, err := Read(m.ID)
+	if err != nil {
 		return nil, err
 	}
-	return bytes.Join([][]byte{own, common}, []byte("\n")), nil
+	thin, err := manuals.ReadFile("manuals/plugin.md")
+	if err != nil {
+		return nil, err
+	}
+	return []byte("---\nname: " + m.ID + "\ndescription: " + when + "\n---\n\n" + strings.NewReplacer("{{名稱}}", m.Name, "{{代號}}", m.ID).Replace(string(thin))), nil
 }
 
 type object = map[string]any
@@ -165,12 +191,17 @@ func Zip(kind, origin string) ([]byte, error) {
 		return nil, err
 	}
 	for _, m := range Manuals {
-		body, err := skill(m.ID)
+		body, err := skill(m)
 		if err != nil {
 			return nil, err
 		}
 		files = append(files, file{"skills/" + m.ID + "/SKILL.md", body})
 	}
+	guide, err := manuals.ReadFile("manuals/" + Guide + ".md")
+	if err != nil {
+		return nil, err
+	}
+	files = append(files, file{"skills/" + Guide + "/SKILL.md", guide})
 	day, err := time.Parse(time.DateOnly, Updated)
 	if err != nil {
 		return nil, err

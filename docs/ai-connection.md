@@ -18,8 +18,10 @@
 
 - 使用者決定只從本站提供，不公開到 GitHub，也不送官方目錄。`/plugins/marketplace.json` 給 Claude Code，`/plugins/mupan-<claude|chatgpt|antigravity>-<版本>.zip` 給其他；不用登入就能下載（安裝指令無法登入），裡面只有網址與手冊。
 - 程式在 `internal/aiplugin/`：手冊是 `manuals/<代號>/SKILL.md`，加上共同規則 `common.md`；三家的包法不同（Claude `.claude-plugin/plugin.json` 與 `.mcp.json`；ChatGPT `plugin.json` 與 `mcp.json`，登入方式宣告為 `cimd`；Antigravity `plugin.json` 與 `mcp_config.json`）。
-- **改了手冊或包法，要把 `Version` 與 `Updated` 一起往上加**，否則已經安裝的人不會更新；`TestPinned` 會擋下忘記改版本的情況。`TestAIManuals` 核對手冊提到的每個工具、參數與選項都還存在，改工具時要一起改手冊。
-- Claude 網頁版與 ChatGPT 有新版時要重新下載、上傳；Claude Code 用 `claude plugin marketplace update mupan` 與 `claude plugin update mupan@mupan`。
+- **手冊會自動更新**（使用者 2026-12-29 核准）：外掛裡只有每份手冊的名稱、使用時機，以及「先用 `read_manual` 讀手冊」；內容由網站提供，所以改 `SKILL.md` 的內文上線後，所有人下一次使用就是新版。只用 MCP 的 AI 也讀得到，伺服器給 AI 的說明會提醒它先讀。
+- 外掛另有一份 `more-manuals`：先問網站目前有哪些手冊，所以之後新增的手冊，已經安裝的人也用得到。
+- **只有改到外掛本身（手冊的 `description`、`plugin.md`、`more-manuals.md`、各家的設定檔）才要把 `Version` 與 `Updated` 往上加**，會員也才需要重裝；`TestPinned` 會擋下忘記改版本的情況。1.1.0 以前的外掛把內容包在裡面，要重裝最後一次。`TestAIManuals` 核對手冊提到的每個工具、參數與選項都還存在，改工具時要一起改手冊。
+- 外掛本身要換版時，Claude 網頁版與 ChatGPT 要重新下載、上傳；Claude Code 用 `claude plugin marketplace update mupan` 與 `claude plugin update mupan@mupan`。
 - 口語說明與對照表在 `web/src/ai-guides.ts` 的 `wayWords`、`wayRows`，「AI 連線」頁和安裝導覽共用。
 - 2026-12-29 用 Claude Code 對預覽站實測：手冊都照步驟完成，只有「查詢」權限時會請會員到「AI 連線」勾選。`claude plugin validate` 通過。
 

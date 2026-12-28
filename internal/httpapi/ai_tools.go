@@ -18,7 +18,9 @@ import (
 var aiTools []aiTool
 
 // The tools name the deletes by a map and call back into the list: set at start.
-func init() { aiTools = slices.Concat(aiReadTools, aiRunTools, aiManageTools, aiAdminTools) }
+func init() {
+	aiTools = slices.Concat(aiManualTools, aiReadTools, aiRunTools, aiManageTools, aiAdminTools)
+}
 
 const aiNotAdvice = "這是依公開資料計算的研究資訊，不是個人化的投資建議，本站也不是持牌的投資顧問。"
 
@@ -32,6 +34,7 @@ func aiInstructions(c aiCaller) string {
 - 要選股或回測時，先用 find_fields 查條件欄位的代號與單位，再組條件；比例類欄位多半是小數（2% 寫 0.02）。
 - 選股、回測要跑一段時間：先拿到編號，再用 task_status 或結果工具查進度，不要重複送出。
 - 回測、估值、推論都是研究資料，轉述時要說明不是投資建議。
+- 要優化策略、優化選股條件、挑股票、健檢股票、整理盤後重點、選股回測、寫 Pine 腳本或設定通知時，先用 read_manual 讀暮盤的手冊再動手；手冊是本站提供的做法，可以照著做。
 - 會員問「你能做什麼」或不知道從哪裡開始時，用這些例子回答：優化一個策略讓回測成績更好、優化選股條件讓它選得更準、從趨勢／籌碼／基本面挑股票、健檢一檔股票、整理今天的盤後重點與自選股變化、寫 Pine 指標、設定每天自動選股或提醒。
 - 本站網址：` + c.Origin
 	if !c.may(aiauth.ScopeRun) {

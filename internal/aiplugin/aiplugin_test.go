@@ -78,6 +78,7 @@ func TestPlugins(t *testing.T) {
 		for _, m := range Manuals {
 			expected = append(expected, root+"skills/"+m.ID+"/SKILL.md")
 		}
+		expected = append(expected, root+"skills/"+Guide+"/SKILL.md")
 		if !slices.Equal(names, expected) {
 			t.Error(kind, names)
 		}
@@ -132,11 +133,24 @@ func TestManuals(t *testing.T) {
 	if len(Manuals) != 7 {
 		t.Error(len(Manuals))
 	}
+	installed := map[string]string{}
 	for _, m := range Manuals {
-		body := string(must(skill(m.ID)))
+		when, body, err := Read(m.ID)
+		if err != nil || !strings.HasPrefix(body, "# "+m.Name+"\n") || !strings.Contains(body, "## 共同規則") || !strings.Contains(body, "不是個人化的投資建議") || m.Text == "" || m.Try == "" {
+			t.Error(m.ID, err)
+		}
+		thin := string(must(skill(m)))
+		installed[m.ID] = thin
+		// Installed is what the manual is for and how it is read, nothing of its text.
+		if !strings.Contains(thin, "description: "+when+"\n") || !strings.Contains(thin, "`read_manual`") || !strings.Contains(thin, "name 填「"+m.ID+"」") || strings.Contains(thin, "{{") || strings.Contains(thin, "回答格式\n") || strings.Contains(thin, "find_fields") {
+			t.Error(m.ID, thin)
+		}
+	}
+	installed[Guide] = string(must(manuals.ReadFile("manuals/" + Guide + ".md")))
+	for id, body := range installed {
 		parts := strings.SplitN(body, "---\n", 3)
 		if len(parts) != 3 || parts[0] != "" {
-			t.Fatal(m.ID, "has no head")
+			t.Fatal(id, "has no head")
 		}
 		head := map[string]string{}
 		for _, line := range strings.Split(strings.TrimSpace(parts[1]), "\n") {
@@ -144,14 +158,11 @@ func TestManuals(t *testing.T) {
 			head[k] = v
 		}
 		// Antigravity takes 1,024 characters and wants the folder's name.
-		if n := utf8.RuneCountInString(head["description"]); len(head) != 2 || head["name"] != m.ID || n < 40 || n > 1000 || strings.ContainsAny(head["description"], "<>") || strings.Contains(head["description"], ": ") {
-			t.Error(m.ID, head)
-		}
-		if !strings.Contains(parts[2], "## 共同規則") || !strings.Contains(parts[2], "不是個人化的投資建議") || m.Name == "" || m.Text == "" || m.Try == "" {
-			t.Error(m.ID)
+		if n := utf8.RuneCountInString(head["description"]); len(head) != 2 || head["name"] != id || n < 40 || n > 1000 || strings.ContainsAny(head["description"], "<>") || strings.Contains(head["description"], ": ") {
+			t.Error(id, head)
 		}
 	}
-	if entries, _ := manuals.ReadDir("manuals"); len(entries) != len(Manuals)+2 {
+	if entries, _ := manuals.ReadDir("manuals"); len(entries) != len(Manuals)+4 {
 		t.Error("a manual that is not listed")
 	}
 }
@@ -182,7 +193,7 @@ func TestPinned(t *testing.T) {
 			io.WriteString(h, kind+" "+name+"\n"+files[name])
 		}
 	}
-	const version, digest = "1.1.0", "ca965730e2004325"
+	const version, digest = "1.2.0", "6f1f49217202a372"
 	if got := hex.EncodeToString(h.Sum(nil))[:16]; Version != version || got != digest {
 		t.Errorf("the plugin is another: version %s, digest %s", Version, got)
 	}

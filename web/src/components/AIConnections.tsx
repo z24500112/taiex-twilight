@@ -35,7 +35,7 @@ export default function AIConnections({notify,onCount}:{notify:(text:string)=>vo
       {tab==='ai'&&!guiding&&<Examples/>}
       {tab==='ai'&&!guiding&&<section className="panel ai-plugin" aria-label="外掛程式">
         <WaysCompared/>
-        <div className="ai-plugin-now"><h3>外掛程式附的操作手冊</h3><p className="small-note">目前是 {list.data.plugin.version} 版，{dateText(list.data.plugin.updated)} 更新。已經裝過的，有新版時照導覽再裝一次就好。</p>
+        <div className="ai-plugin-now"><h3>暮盤給 AI 的操作手冊</h3><p className="small-note">手冊放在暮盤網站，AI 每次使用時才來讀，所以會自動更新，不用重裝。外掛本身目前是 {list.data.plugin.version} 版；裝的是 1.1.0 或更早的版本，請再裝最後一次。</p>
           <Manuals plugin={list.data.plugin}/><button onClick={()=>{setGuiding(true);scrollTo({top:0})}}>安裝或更新外掛程式</button></div></section>}
       {tab==='calls'&&<section className="panel notify-history notify-admin" aria-label="操作紀錄">
         <Calls base="/ai/calls" filter={filter} onFilter={setFilter} connections={list.data.items}/></section>}</>}

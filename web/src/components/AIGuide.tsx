@@ -57,9 +57,9 @@ function Choose({onPick}:{onPick:(g:Guide)=>void}) {
 function ChooseWay({guide,data,onPick,onBack}:{guide:Guide;data:AIConnections;onPick:(w:Way)=>void;onBack:()=>void}) {
   const about=(x:{plan:string;phone:string})=><><small>方案：{x.plan}</small><small>手機：{x.phone}</small></>
   return <><div className="ai-way-choices">
-    <section aria-label="外掛程式"><h3>外掛程式 <span className="badge completed">建議</span></h3><p>連線再附一套操作手冊，說一句話它就知道整件事怎麼做。</p>
+    <section aria-label="外掛程式"><h3>外掛程式 <span className="badge completed">建議</span></h3><p>連線以外，它還會自己翻暮盤的操作手冊，說一句話就知道整件事怎麼做。手冊會自動更新。</p>
       <Manuals plugin={data.plugin}/>{about(guide.plugin!)}<button type="button" className="primary" onClick={()=>onPick('plugin')}>用外掛程式</button></section>
-    <section aria-label="MCP"><h3>MCP</h3><p>只有連線。最快接好，之後也不用更新；該查什麼、怎麼整理，由你自己交代。</p>
+    <section aria-label="MCP"><h3>MCP</h3><p>只有連線，最快接好。手冊也讀得到，但有時要提醒它「照暮盤的手冊做」。</p>
       {about(guide)}<button type="button" onClick={()=>onPick('mcp')}>用 MCP</button></section></div>
     <WaysCompared level={3}/>
     <div className="ai-foot"><button type="button" onClick={onBack}>上一步</button></div></>

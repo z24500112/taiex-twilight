@@ -759,7 +759,8 @@ func TestAIRoutes(t *testing.T) {
 		}
 	}
 	for name := range tools {
-		if !used[name] {
+		// read_manual reads what the program itself has (internal/aiplugin).
+		if !used[name] && name != "read_manual" {
 			t.Errorf("no route names the tool %s", name)
 		}
 	}

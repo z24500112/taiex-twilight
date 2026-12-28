@@ -29,17 +29,17 @@ const address=(label='連線網址')=>[{label,value:(c:GuideContext)=>c.url}]
 
 /** 外掛程式 and MCP in plain words, and side by side (user, 2026-12-29). */
 export const wayWords={
-  mcp:'MCP 就像一條線，把 AI 接到暮盤。接上以後，它查得到資料、也能幫你動手，只是該查什麼、怎麼整理，要你自己交代。',
-  plugin:'外掛程式是同一條線，再多附一套操作手冊。你只要說「幫我健檢 2330」，它就知道要查哪些東西、怎麼整理給你看。',
+  mcp:'MCP 就像一條線，把 AI 接到暮盤。接上以後，它查得到資料、也能幫你動手。它也讀得到暮盤的操作手冊，只是不一定會主動去翻，有時要你提醒一句「照暮盤的手冊做」。',
+  plugin:'外掛程式是同一條線，再幫 AI 記住什麼時候該翻哪一份手冊。你只要說「幫我健檢 2330」，它就會自己去讀手冊，照著查、照著整理。手冊放在暮盤，隨時都是最新的。',
   choose:'不知道選哪個，就選外掛程式。你的 AI 不支援，或想最快接好，就選 MCP。之後想換，隨時都可以換。',
 }
 export const wayRows:{name:string;plugin:string;mcp:string}[]=[
-  {name:'簡單說',plugin:'連線＋一套操作手冊',mcp:'只有連線'},
-  {name:'你要怎麼講',plugin:'「幫我健檢 2330」一句就夠',mcp:'要講細一點：「查 2330 的法人、主力和融資，整理成表格」'},
-  {name:'回答的樣子',plugin:'每次格式都一樣',mcp:'看 AI 當下怎麼整理'},
+  {name:'簡單說',plugin:'連線＋會自己翻手冊',mcp:'只有連線，手冊要提醒它看'},
+  {name:'你要怎麼講',plugin:'「幫我健檢 2330」一句就夠',mcp:'多講一句：「照暮盤的手冊，幫我健檢 2330」'},
+  {name:'回答的樣子',plugin:'照手冊，每次格式都差不多',mcp:'有讀手冊就一樣，沒讀就看它當下怎麼整理'},
   {name:'能做的事',plugin:'一樣，看你勾了哪些權限',mcp:'一樣，看你勾了哪些權限'},
   {name:'怎麼裝',plugin:'下載一個檔案再放進 AI，或貼兩行指令',mcp:'貼上一個網址'},
-  {name:'要不要更新',plugin:'手冊有新版時，要再裝一次',mcp:'不用'},
+  {name:'要不要更新',plugin:'手冊會自動更新，平常不用管',mcp:'不用'},
   {name:'哪些 AI 能用',plugin:'Claude、Claude Code、ChatGPT、Antigravity',mcp:'左邊這些，再加 Gemini、Grok、Muse、地端 AI'},
   {name:'帳號安全',plugin:'要登入暮盤並按同意，AI 拿不到你的密碼',mcp:'一樣要登入並按同意；地端 AI 改用金鑰'},
 ]
@@ -63,7 +63,7 @@ export const guides:Guide[]=[
         {text:'打開 Claude 的外掛頁面，按「Add」，選「Upload plugin」，再選剛剛下載的檔案。',link:{label:'開啟 Claude 外掛頁面',url:'https://claude.ai/customize/plugins'},picture:()=>({title:'Claude › Plugins',rows:[{kind:'button',label:'Add',focus:true},{kind:'item',label:'Add marketplace'},{kind:'item',label:'Upload plugin',focus:true}]})},
         {text:'點開「暮盤」，在「Connectors」按「Connect」。',picture:()=>({title:'暮盤',rows:[{kind:'item',label:'Skills　4'},{kind:'item',label:'Connectors　mupan',focus:true},{kind:'button',label:'Connect',focus:true}]})},
         agree,
-      ],after:'開一個新對話，直接說就可以。',renew:'有新版時，重新下載，再到同一個頁面上傳一次。',twice:'先到 Claude 的連接器頁面移除原本的「暮盤」，免得同一組工具出現兩次。'}},
+      ],after:'開一個新對話，直接說就可以。',renew:'手冊會自動更新，不用重裝。只有「AI 連線」頁寫著要重裝時，才需要重新下載、上傳一次。',twice:'先到 Claude 的連接器頁面移除原本的「暮盤」，免得同一組工具出現兩次。'}},
   {id:'chatgpt',name:'ChatGPT',summary:'網頁版、應用程式',by:'login',plan:'官方目前只寫明 Business、Enterprise 與 Edu 可以加入，Business 要由管理員建立。個人的 Plus、Pro 沒有寫明，可以先試試看。',phone:'在網頁版加入一次，應用程式用同一個帳號也能用。',
     steps:[
       {text:'打開 ChatGPT 的外掛頁面，按加號，選「Add custom MCP server」。',link:{label:'開啟 ChatGPT 外掛頁面',url:'https://chatgpt.com/plugins'},picture:()=>({title:'ChatGPT › Plugins',rows:[{kind:'button',label:'+',focus:true},{kind:'item',label:'Add custom MCP server',focus:true}]})},
@@ -77,7 +77,7 @@ export const guides:Guide[]=[
         {text:'打開 ChatGPT 的外掛頁面，選「Add ZIP file」，再選剛剛下載的檔案。',link:{label:'開啟 ChatGPT 外掛頁面',url:'https://chatgpt.com/plugins'},picture:()=>({title:'ChatGPT › Plugins',rows:[{kind:'button',label:'+',focus:true},{kind:'item',label:'Add custom MCP server'},{kind:'item',label:'Add ZIP file',focus:true}]})},
         {text:'點開「暮盤」安裝，出現連線的畫面時按下去。'},
         agree,
-      ],after:'在對話框輸入 @，選「暮盤」後再說。',renew:'有新版時，重新下載，再上傳一次。',twice:'先移除原本加入的「暮盤」，免得同一組工具出現兩次。'}},
+      ],after:'在對話框輸入 @，選「暮盤」後再說。',renew:'手冊會自動更新，不用重裝。只有「AI 連線」頁寫著要重裝時，才需要重新下載、上傳一次。',twice:'先移除原本加入的「暮盤」，免得同一組工具出現兩次。'}},
   {id:'gemini',name:'Gemini',summary:'Google 的網頁版，加入後手機也能用',by:'login',plan:'Google 官方寫明的條件：滿 18 歲、人在美國、個人 Google 帳號、介面用英文，並打開「History」。其他地區的帳號不一定看得到加入的地方。',phone:'只能在網頁版加入，之後手機版也能用。',
     steps:[
       {text:'打開 Gemini 的設定，進入「Connected Apps」。',link:{label:'開啟 Gemini 的設定',url:'https://gemini.google.com/apps'},detail:'沒看到「Connected Apps」時，先點「Personal Intelligence」，再點「Connected Apps」。',picture:()=>({title:'Gemini › Settings',rows:[{kind:'item',label:'Personal Intelligence'},{kind:'item',label:'Connected Apps',focus:true}]})},
@@ -100,7 +100,7 @@ export const guides:Guide[]=[
         {text:'輸入 agy 打開它，再輸入 /mcp，選「mupan」，按 Enter，選「Authenticate」。',picture:()=>({title:'Antigravity › /mcp',rows:[{kind:'item',label:'mupan　[Auth Needed]',focus:true},{kind:'button',label:'Authenticate',focus:true}]})},
         agree,
         {text:'瀏覽器會顯示一段授權碼，複製後貼回終端機，按 Enter。'},
-      ],after:'在 Antigravity 裡直接說。',renew:'有新版時，重新下載、解壓縮，再執行一次安裝的指令。',twice:'先在 Antigravity 移除原本加入的「mupan」，免得同一組工具出現兩次。'}},
+      ],after:'在 Antigravity 裡直接說。',renew:'手冊會自動更新，不用重裝。只有「AI 連線」頁寫著要重裝時，才需要重新下載，再執行一次安裝的指令。',twice:'先在 Antigravity 移除原本加入的「mupan」，免得同一組工具出現兩次。'}},
   {id:'claude-code',name:'Claude Code',summary:'電腦的命令列',by:'login',plan:'能使用 Claude Code 的方案都可以。',phone:'只能在電腦使用。',
     steps:[
       {text:'在終端機執行這一行，把暮盤加進去。',copy:[{label:'指令',value:c=>`claude mcp add --transport http --scope user ${serverName} ${c.url}`,block:true}]},
@@ -113,7 +113,7 @@ export const guides:Guide[]=[
         {text:'在終端機執行這兩行，一次一行。',copy:[{label:'第一行',value:c=>'claude plugin marketplace add '+c.plugin.marketplace,block:true},{label:'第二行',value:c=>`claude plugin install ${c.plugin.name}@${c.plugin.name}`,block:true}]},
         {text:'打開 Claude Code，輸入 /mcp，選「plugin:mupan:mupan」登入。',picture:()=>({title:'Claude Code › /mcp',rows:[{kind:'item',label:'plugin:mupan:mupan',focus:true},{kind:'button',label:'Authenticate',focus:true}]})},
         agree,
-      ],after:'在 Claude Code 裡直接說，也可以輸入 /mupan 挑一份手冊。',renew:'有新版時，在終端機執行這兩行，再重新打開 Claude Code。',renewCopy:['claude plugin marketplace update mupan','claude plugin update mupan@mupan'],twice:'先執行 claude mcp remove mupan，免得同一組工具出現兩次。'}},
+      ],after:'在 Claude Code 裡直接說，也可以輸入 /mupan 挑一份手冊。',renew:'手冊會自動更新，不用重裝。只有「AI 連線」頁寫著要重裝時，才需要在終端機執行這兩行，再重新打開 Claude Code。',renewCopy:['claude plugin marketplace update mupan','claude plugin update mupan@mupan'],twice:'先執行 claude mcp remove mupan，免得同一組工具出現兩次。'}},
   {id:'grok',name:'Grok',summary:'網頁版',by:'login',plan:'官方寫所有使用者都能用；企業版要由管理員先開通。',phone:'官方沒有說明，建議先在網頁加入。',
     steps:[
       {text:'打開 Grok 的連接器頁面，按「New Connector」，選「Custom」。',link:{label:'開啟 Grok 連接器',url:'https://grok.com/connectors'},picture:()=>({title:'Grok › Connectors',rows:[{kind:'button',label:'New Connector',focus:true},{kind:'item',label:'Custom',focus:true}]})},
