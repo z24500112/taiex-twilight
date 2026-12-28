@@ -28,6 +28,7 @@ import (
 )
 
 type Server struct {
+	aiNotes    aiNotes
 	OTPNow     func() time.Time
 	MailSender func(context.Context, mailer.Config, mailer.Message) error
 	S          *store.Store
@@ -284,13 +285,18 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("PUT /api/v1/admin/ai/settings", s.admin(s.aiAdminOpen))
 	mux.HandleFunc("PUT /api/v1/admin/ai/sites/{host}", s.admin(s.aiAdminSite))
 	// What an AI assistant itself calls (docs/ai-connection.md).
-	mux.HandleFunc("/.well-known/oauth-protected-resource", s.aiResourceMetadata)
-	mux.HandleFunc("/.well-known/oauth-protected-resource"+aiPath, s.aiResourceMetadata)
-	mux.HandleFunc("GET /.well-known/oauth-authorization-server", s.aiServerMetadata)
-	mux.HandleFunc("POST /oauth/register", s.aiRegister)
-	mux.HandleFunc("POST /oauth/token", s.aiToken)
+	mux.Handle("/.well-known/oauth-protected-resource", s.aiNoted(http.HandlerFunc(s.aiResourceMetadata)))
+	mux.Handle("/.well-known/oauth-protected-resource"+aiPath, s.aiNoted(http.HandlerFunc(s.aiResourceMetadata)))
+	mux.Handle("GET /.well-known/oauth-authorization-server", s.aiNoted(http.HandlerFunc(s.aiServerMetadata)))
+	// ChatGPT asks for the document of the server's own address.
+	mux.Handle("GET /.well-known/oauth-authorization-server"+aiPath, s.aiNoted(http.HandlerFunc(s.aiServerMetadata)))
+	// What software looks for in vain is no page of the site, which it would take for it.
+	mux.Handle("/.well-known/", s.aiNoted(http.HandlerFunc(http.NotFound)))
+	mux.Handle(aiPath+"/", s.aiNoted(http.HandlerFunc(http.NotFound)))
+	mux.Handle("POST /oauth/register", s.aiNoted(http.HandlerFunc(s.aiRegister)))
+	mux.Handle("POST /oauth/token", s.aiNoted(http.HandlerFunc(s.aiToken)))
 	mux.HandleFunc("POST /oauth/revoke", s.aiRevocation)
-	mux.Handle(aiPath, s.aiEndpoint())
+	mux.Handle(aiPath, s.aiNoted(s.aiEndpoint()))
 	mux.HandleFunc("GET /api/v1/admin/users", s.admin(s.adminUsers))
 	mux.HandleFunc("PUT /api/v1/admin/users/{id}", s.admin(s.adminUserUpdate))
 	mux.HandleFunc("GET /api/v1/admin/users/{id}/audit", s.admin(s.adminUserAudit))

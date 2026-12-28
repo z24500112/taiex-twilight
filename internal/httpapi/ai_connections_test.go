@@ -232,6 +232,22 @@ func TestAIConnect(t *testing.T) {
 		}
 	}
 
+	// ChatGPT reads the document of the server's own address; what is not there is no page
+	// of the site, which it would take for the document.
+	for path, want := range map[string]int{"/.well-known/oauth-authorization-server/mcp": 200, "/.well-known/openid-configuration": 404,
+		"/.well-known/openid-configuration/mcp": 404, "/mcp/.well-known/openid-configuration": 404} {
+		r, err := http.Get(f.srv.URL + path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		got := map[string]any{}
+		json.NewDecoder(r.Body).Decode(&got)
+		r.Body.Close()
+		if r.StatusCode != want || want == 200 && got["issuer"] != f.srv.URL {
+			t.Fatal(path, r.StatusCode, got)
+		}
+	}
+
 	// Software of a site nobody let in waits for an administrator.
 	status, out := f.register("新的 AI", "https://new-ai.example/callback")
 	if status != 400 || out["error"] != "invalid_redirect_uri" || !strings.Contains(out["error_description"].(string), "還沒有核准") {

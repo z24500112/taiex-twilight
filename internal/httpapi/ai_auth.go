@@ -12,6 +12,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -69,6 +70,45 @@ func aiFail(w http.ResponseWriter, status int, code, message string) {
 
 // aiMetadata tells software where to sign in: the server of /mcp (RFC 9728)
 // and the site as its own authorization server (RFC 8414).
+// aiNotes counts what is written down in a minute.
+type aiNotes struct {
+	mu     sync.Mutex
+	minute time.Time
+	count  int
+}
+
+type aiStatus struct {
+	http.ResponseWriter
+	code int
+}
+
+func (w *aiStatus) WriteHeader(code int) {
+	w.code = code
+	w.ResponseWriter.WriteHeader(code)
+}
+
+// aiNoted writes down what software asks for ahead of its connection, and what it got:
+// where one gives up nobody else can tell. The query, which may hold a code, is left out;
+// what a connection calls is in ai_calls.
+func (s *Server) aiNoted(h http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("Authorization") != "" {
+			h.ServeHTTP(w, r)
+			return
+		}
+		status := &aiStatus{ResponseWriter: w, code: http.StatusOK}
+		h.ServeHTTP(status, r)
+		s.aiNotes.mu.Lock()
+		defer s.aiNotes.mu.Unlock()
+		if now := time.Now().Truncate(time.Minute); !now.Equal(s.aiNotes.minute) {
+			s.aiNotes.minute, s.aiNotes.count = now, 0
+		}
+		if s.aiNotes.count++; s.aiNotes.count <= 60 {
+			log.Printf("ai: %s %.120q %d %.80q", r.Method, r.URL.Path, status.code, r.UserAgent())
+		}
+	})
+}
+
 func (s *Server) aiResourceMetadata(w http.ResponseWriter, r *http.Request) {
 	origin := s.origin(r)
 	auth.ProtectedResourceMetadataHandler(&oauthex.ProtectedResourceMetadata{Resource: origin + aiPath, AuthorizationServers: []string{origin},
