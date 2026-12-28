@@ -32,7 +32,7 @@ export function AIGuide({data,admin,onChange,onClose}:{data:AIConnections;admin:
           {s.copy?.map(x=><CopyText key={x.label} label={x.label} value={x.value(c)} block={x.block}/>)}
           {s.picture&&<Picture {...s.picture(c)}/>}</div></li>})}</ol>
       {guide.notes?.map(n=><p key={n} className="small-note">{n}</p>)}
-      <p className="small-note">示意圖只標出要按的地方；{guide.tested?'':'這個 AI 還沒有人在本站實測過，'}畫面可能和你看到的略有不同。</p>
+      <p className="small-note">示意圖只標出要按的地方；畫面可能和你看到的略有不同。</p>
       <div className="ai-foot"><button onClick={()=>go(guide.by==='key'?1:0)}>上一步</button><button className="primary" onClick={()=>go(3)}>做完了，確認有沒有接上</button></div></>}
     {step===3&&guide&&<Wait guide={guide} data={data} before={before.current} keyID={made?.id} onChange={onChange} onBack={()=>go(2)} onDone={()=>{setGuide(null);setMade(null);go(0);onClose?.()}}/>}
   </section>
@@ -42,8 +42,7 @@ function Choose({onPick}:{onPick:(g:Guide)=>void}) {
   return <><p className="small-note">選你平常用的 AI。接上之後，直接用說的就能查股票、建選股、跑回測。</p>
     <div className="ai-choices">{guides.map(g=><button key={g.id} type="button" className="ai-choice" data-guide={g.id} onClick={()=>onPick(g)}>
       <AIMark software={g.id}/><span><b>{g.name}</b><small>{g.summary}</small></span>
-      <small className="ai-choice-note">方案：{g.plan}</small><small className="ai-choice-note">手機：{g.phone}</small>
-      {!g.tested&&<small className="ai-choice-note">本站還沒有實測過</small>}</button>)}</div></>
+      <small className="ai-choice-note">方案：{g.plan}</small><small className="ai-choice-note">手機：{g.phone}</small></button>)}</div></>
 }
 
 const keptDays=[30,90,365]
