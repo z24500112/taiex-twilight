@@ -3,9 +3,10 @@
 // the worker, the module): the version 6 scripts of testdata and the templates,
 // on daily bars, with the last bar still forming, on hours, and with the inputs
 // changed and changed back; and on a chart that goes on, a live one and one that is
-// replayed, where the other engine takes over a strategy with the first bar that
-// changes. The models, logs, warnings, alerts and contexts have to be the same. What
-// comes of its taking over then and not with the chart, it has to say itself when it is
+// replayed, where the other engine takes over what this one has no live chart for yet
+// (a declared timeframe, charts of prices, footprints) with the first bar that changes.
+// The models, logs, warnings, alerts and contexts have to be the same. What comes of
+// its taking over then and not with the chart, it has to say itself when it is
 // begun then (`witnessed` of the page): the report has the place and what each said.
 //
 //   node tests/browser/pine-browser-engine.cjs DIST REPORT [--pages <n>] [--only <regex>]
