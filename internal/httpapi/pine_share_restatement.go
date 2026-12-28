@@ -9,6 +9,8 @@ import (
 	"slices"
 	"strings"
 	"time"
+
+	"github.com/jackc/pgx/v5"
 )
 
 // TradingView restates a Taiwan issuer's share count and per-share amounts of
@@ -130,17 +132,17 @@ func pineFirstBalanceStating(filings string, lines ...string) string {
 }
 
 // The ex-rights days of the dividend policies known by $2, the stock dividend
-// in TWD a share, the subscription rate per hundred shares and price, and
-// the last close before the day. Before the site's prices begin the close is
+// in TWD a share, the subscription rate per hundred shares and price, the last
+// close before the day, its cash dividend and the exchange's prices. Before the site's prices begin the close is
 // the exchange's own on its ex-rights results. A day without trading, such as
-// a typhoon day, takes effect on the next one (2884 on 2024-07-25).
-const pineRightsRows = `
+// a typhoon day, takes effect on the next one (2884 on 2024-07-25). A rights
+// issue that was announced again counts once (pineRepeatedRights).
+var pineRightsRows = `
 	SELECT COALESCE((SELECT min(p.date) FROM prices p WHERE p.symbol=$1 AND p.date>=latest.date AND p.date<latest.date+14),latest.date)::text,
 		latest.date::text,free,rate,price,
-		COALESCE((SELECT p.close::float8 FROM prices p WHERE p.symbol=$1 AND p.date<latest.date AND p.close>0 ORDER BY p.date DESC LIMIT 1),
-			(SELECT (r.payload->>'before_price')::float8 FROM dataset_records r WHERE r.symbol=$1 AND r.dataset='TaiwanStockDividendResult'
-				AND r.date=latest.date AND jsonb_typeof(r.payload->'before_price')='number' ORDER BY r.record_key LIMIT 1),0)
-	FROM (
+		COALESCE((SELECT p.close::float8 FROM prices p WHERE p.symbol=$1 AND p.date<latest.date AND p.close>0 ORDER BY p.date DESC LIMIT 1),exchange.before,0),
+		` + pineSameDayCash("$2") + `,exchange.before,exchange.taken
+	FROM (SELECT stated.date,stated.free,CASE WHEN ` + pineRepeatedRights("$2") + ` THEN 0 ELSE stated.rate END AS rate,stated.price FROM (
 	SELECT DISTINCT ON (payload->>'StockExDividendTradingDate')
 		(payload->>'StockExDividendTradingDate')::date AS date,
 		(COALESCE((payload->>'StockEarningsDistribution')::numeric,0)
@@ -154,7 +156,23 @@ const pineRightsRows = `
 		AND NOT (payload->>'StockExDividendTradingDate'=ANY($3::text[]))
 	ORDER BY payload->>'StockExDividendTradingDate',payload->>'AnnouncementDate' DESC,
 		payload->>'AnnouncementTime' DESC NULLS LAST,revision DESC
-) latest WHERE free>0 OR rate>0 AND price>0 ORDER BY latest.date`
+) stated) latest ` + pineExchangeRights + ` WHERE free>0 OR rate>0 ORDER BY latest.date`
+
+// pineRightsDay is a row of pineRightsRows; Exchange and Taken are the
+// exchange's own close before the day and what it took off it.
+type pineRightsDay struct {
+	Effective, Day                  string
+	Free, Rate, Issue, Before, Cash float64
+	Exchange, Taken                 *float64
+}
+
+func (s *Server) pineRightsDays(ctx context.Context, code, end, symbol string) ([]pineRightsDay, error) {
+	rows, err := s.S.DB.Query(ctx, pineRightsRows, code, end, pineCancelledActionDays(symbol, pineAnalysisCutoff(end)))
+	if err != nil {
+		return nil, err
+	}
+	return pgx.CollectRows(rows, pgx.RowToStructByPos[pineRightsDay])
+}
 
 // pineRightsRatio is the shares that one share becomes by free new shares and
 // paid ones at issue TWD, both per share, when it last closed at before.
@@ -207,18 +225,15 @@ func (s *Server) pineShareRestatements(ctx context.Context, code, end, exchange,
 			ratios[reduction.Date] = reduction.Retained
 		}
 	}
-	rows, err := s.S.DB.Query(ctx, pineRightsRows, code, end, pineCancelledActionDays(symbol, pineAnalysisCutoff(end)))
+	days, err := s.pineRightsDays(ctx, code, end, symbol)
 	if err != nil {
 		return nil, terms, err
 	}
-	defer rows.Close()
-	for rows.Next() {
-		var effective, day string
-		var free, rate, issue, before float64
-		if err := rows.Scan(&effective, &day, &free, &rate, &issue, &before); err != nil {
-			return nil, terms, err
-		}
-		ratio := pineRightsRatio(free/terms.par.before(day), rate/100, issue, before)
+	for _, right := range days {
+		day := right.Day
+		free := right.Free / terms.par.before(day)
+		issue := pineShareTerms{Free: free, Paid: right.Rate / 100, Issue: right.Issue, Cash: right.Cash}.subscriptionPrice(right.Exchange, right.Taken)
+		ratio := pineRightsRatio(free, right.Rate/100, issue, right.Before)
 		if split := terms.par.splits[day]; split > 0 {
 			ratio *= split
 		}
@@ -230,10 +245,10 @@ func (s *Server) pineShareRestatements(ctx context.Context, code, end, exchange,
 		}
 		delete(ratios, day)
 		if ratio != 1 {
-			ratios[effective] = ratio
+			ratios[right.Effective] = ratio
 		}
 	}
-	return ratios, terms, rows.Err()
+	return ratios, terms, nil
 }
 
 // pineRestatement is the shares that one share at the end of a period has

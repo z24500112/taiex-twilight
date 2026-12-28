@@ -259,6 +259,27 @@ func TestPineExplicitAdjustmentsReadEmptyAnswers(t *testing.T) {
 	if status, out := get("TPEX:7799"); status != 422 {
 		t.Fatalf("emerging stock: %d %#v", status, out)
 	}
+	// A fifth less at the opening is no split. It can be a dividend, unless the
+	// stock was listed that day or went ex-dividend on the closed day before.
+	f.sql(t, `UPDATE prices SET open=20 WHERE symbol='2330' AND date='2022-03-01'`)
+	if status, out := get("TWSE:2330"); status != 422 || !strings.Contains(fmt.Sprint(out["error"]), "TaiwanStockDividendResult 在") || !strings.Contains(fmt.Sprint(out["error"]), "2022-03-01") {
+		t.Fatalf("unexplained dividend: %d %#v", status, out)
+	}
+	f.sql(t, `INSERT INTO market_periods(symbol,market,from_date,to_date,source) VALUES
+		('2330','emerging','1900-01-01','2022-02-28','test'),('2330','twse','2022-03-01',NULL,'test')`)
+	if status, out := get("TWSE:2330"); status != 200 {
+		t.Fatalf("first day of a listing: %d %#v", status, out)
+	}
+	f.sql(t, `DELETE FROM market_periods; DELETE FROM prices WHERE symbol='2330' AND date='2022-02-28'`)
+	if status, out := get("TWSE:2330"); status != 422 {
+		t.Fatalf("unexplained dividend after a closed day: %d %#v", status, out)
+	}
+	f.sql(t, `INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
+		VALUES('TaiwanStockDividendResult','2330','2022-02-28','r','{"stock_id":"2330","stock_or_cache_dividend":"除息"}',1)`)
+	if status, out := get("TWSE:2330"); status != 200 {
+		t.Fatalf("dividend of a closed day: %d %#v", status, out)
+	}
+	f.sql(t, `DELETE FROM dataset_records WHERE date='2022-02-28'; UPDATE prices SET open=25 WHERE symbol='2330' AND date='2022-03-01'`)
 	// The actions of the last days are not read yet: they count until one of
 	// them was announced as an ex-date, and for a week at most.
 	upTo := func(symbol, mode, from, end string, want int, says string) []any {

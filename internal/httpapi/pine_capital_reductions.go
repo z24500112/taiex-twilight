@@ -375,24 +375,15 @@ func (s *Server) pineDerivedActions(ctx context.Context, code, end, exchange str
 		add(reduction.Date, reduction.Observed, numerator, denominator)
 	}
 	if terms.par.first > 0 {
-		rows, err := s.S.DB.Query(ctx, pineRightsRows, code, end, pineCancelledActionDays(symbol, pineAnalysisCutoff(end)))
+		days, err := s.pineRightsDays(ctx, code, end, symbol)
 		if err != nil {
 			return "", err
 		}
-		defer rows.Close()
-		for rows.Next() {
-			var effective, day string
-			var free, rate, issue, before float64
-			if err = rows.Scan(&effective, &day, &free, &rate, &issue, &before); err != nil {
-				return "", err
+		for _, right := range days {
+			if par := terms.par.before(right.Day); par != 10 && right.Free > 0 {
+				numerator, denominator := pineThousandths(1 + right.Free/par)
+				add(right.Day, right.Day, numerator, denominator)
 			}
-			if par := terms.par.before(day); par != 10 && free > 0 {
-				numerator, denominator := pineThousandths(1 + free/par)
-				add(day, day, numerator, denominator)
-			}
-		}
-		if err = rows.Err(); err != nil {
-			return "", err
 		}
 	}
 	if len(derived) == 0 {

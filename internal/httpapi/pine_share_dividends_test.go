@@ -165,10 +165,16 @@ func TestPineShareDividendFactorsAndRequests(t *testing.T) {
 	events(call("/pine-data/TWSE:3321?end=2025-09-07&function=splits&field=numerator", 200)["items"], 1043, 43, 1089)
 	events(call("/pine-data/TWSE:3321?end=2025-09-08&function=splits&field=numerator", 200)["items"], 1043, 43, 1089, 273)
 	events(call(adjustment("TWSE:3321", "splits", "2025-09-08"), 200)["items"])
+	// 1529 has no registered share action: its days take the terms of the
+	// dividend policy, which give the exchange's values.
 	rights["TWSE:1529"] = &results{
-		SplitCoverage:    call(adjustment("TWSE:1529", "splits", site.Cutoff), 422)["error"],
-		DividendCoverage: call(adjustment("TWSE:1529", "dividends", site.Cutoff), 422)["error"],
+		Splits:    call(adjustment("TWSE:1529", "splits", site.Cutoff), 200)["items"],
+		Dividends: call(adjustment("TWSE:1529", "dividends", site.Cutoff), 200)["items"],
 	}
+	wen := rights["TWSE:1529"]
+	check(wen.Splits, 0, "2024-07-25", 0.970874, 1/0.970874, 0)
+	check(wen.Splits, 1, "2026-07-21", 0.952381*0.957097, 1/(0.952381*0.957097), 0)
+	check(wen.Dividends, 2, "2026-07-21", 0.952381*0.957097*0.9754902, 1/(0.952381*0.957097), 0.9754902)
 	record, err := json.Marshal(audit)
 	if err != nil {
 		t.Fatal(err)

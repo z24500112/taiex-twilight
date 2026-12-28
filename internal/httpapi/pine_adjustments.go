@@ -342,9 +342,11 @@ func (s *Server) pineAdjustments(w http.ResponseWriter, r *http.Request) {
 // provider answered without rows ("no_data") counts as a range without actions
 // only when its prices agree: every opening gap beyond the daily limit (12%)
 // of a listed or OTC stock must fall on a recorded ex-rights, split, par value
-// or capital reduction date, since a split or a par value change moves the
-// price far more. A fund can be without a limit, and its splits are two for
-// one at least: there it is a gap beyond 35%.
+// or capital reduction date, or the day a stock came from the emerging board,
+// which has no limit. An action of a day without trading, such as a typhoon
+// day, opens the next one. A split or a change of par value is two for one at
+// least, so for those lists, and for a fund, which can be without a limit, it
+// is a gap beyond 35%.
 //
 // The actions of a day are read in the evening. Until then the days after the
 // last answer, a week at most, count as answered when no ex-date was
@@ -372,17 +374,19 @@ func actionCoverage(ctx context.Context, tx pgx.Tx, code, dataset, from, end str
 		return adjustmentError("缺少 " + dataset + " 於 " + from + " 至 " + end + " 的企業行動涵蓋證據")
 	}
 	most, least := 1.12, .88
-	if fund {
+	if fund || dataset != "TaiwanStockDividendResult" {
 		most, least = 1.35, .65
 	}
 	var gap *string
 	if err = tx.QueryRow(ctx, `WITH bars AS (
-		  SELECT date,open,lag(close) OVER (ORDER BY date) AS previous FROM prices
+		  SELECT date,open,lag(close) OVER (ORDER BY date) AS previous,lag(date) OVER (ORDER BY date) AS since FROM prices
 		  WHERE symbol=$1 AND date BETWEEN $2::date-interval '30 days' AND $3::date)
 		SELECT min(b.date)::text FROM bars b WHERE b.date>$2::date AND b.previous>0 AND b.open>0
 		  AND (b.open/b.previous>$4::float8 OR b.open/b.previous<$5::float8)
-		  AND NOT EXISTS(SELECT 1 FROM dataset_records d WHERE d.symbol=$1 AND d.date=b.date AND d.dataset IN
-		    ('TaiwanStockDividendResult','TaiwanStockSplitPrice','TaiwanStockParValueChange','TaiwanStockCapitalReductionReferencePrice'))`,
+		  AND NOT EXISTS(SELECT 1 FROM dataset_records d WHERE d.symbol=$1 AND d.date>b.since AND d.date<=b.date AND d.dataset IN
+		    ('TaiwanStockDividendResult','TaiwanStockSplitPrice','TaiwanStockParValueChange','TaiwanStockCapitalReductionReferencePrice'))
+		  AND NOT EXISTS(SELECT 1 FROM market_periods e JOIN market_periods l ON l.symbol=e.symbol AND l.from_date>e.from_date
+		    WHERE e.symbol=$1 AND e.market='emerging' AND l.market<>'emerging' AND l.from_date>b.since AND l.from_date<=b.date)`,
 		code, from, end, most, least).Scan(&gap); err != nil {
 		return err
 	}
@@ -495,9 +499,50 @@ func addExchangeSplits(ctx context.Context, tx pgx.Tx, code, from, end, venue st
 	return rows.Err()
 }
 
+// confirmShareTerms checks that every ex-rights day of the exchange in the
+// window has a registered share action or terms of the dividend policy that
+// give the exchange's own value, and adds the latter's cash dividends to
+// shareDividends.
+func confirmShareTerms(ctx context.Context, tx pgx.Tx, symbol, code, venue, from, end string, cutoff int64, stated map[string]pineShareTerms, shareDividends map[string]float64) error {
+	rows, err := tx.Query(ctx, `SELECT r.date::text,
+			CASE WHEN jsonb_typeof(payload->'before_price')='number' THEN (payload->>'before_price')::float8 ELSE 0 END,
+			CASE WHEN jsonb_typeof(payload->'stock_and_cache_dividend')='number' THEN (payload->>'stock_and_cache_dividend')::float8 ELSE 0 END
+		FROM dataset_records r WHERE symbol=$1 AND date>$2::date AND date<=$3::date
+		AND dataset='TaiwanStockDividendResult' AND COALESCE(payload->>'stock_or_cache_dividend','') NOT IN ('息','除息')
+		AND CASE `+actionVenue+` WHEN 'twse' THEN 'TWSE' WHEN 'tpex' THEN 'TPEX' WHEN 'emerging' THEN 'TPEX' END=$4
+		AND (r.date + time '09:00') AT TIME ZONE 'Asia/Taipei' <= to_timestamp($5::double precision/1000)
+		AND NOT (r.date::text=ANY($6::text[]) AND payload->>'stock_or_cache_dividend' IN ('權','除權')) ORDER BY r.date`,
+		code, from, end, venue, cutoff, pineCancelledActionDays(symbol, cutoff))
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+	confirmed := map[string]float64{}
+	for rows.Next() {
+		var day string
+		var before, value float64
+		if err = rows.Scan(&day, &before, &value); err != nil {
+			return err
+		}
+		if _, registered := shareDividends[day]; registered {
+			continue
+		}
+		terms, known := stated[day]
+		if !known || !terms.exchangeAgrees(before, value) {
+			return adjustmentError("除權事件缺少可核對的股份與認購條件 · " + day)
+		}
+		confirmed[day] = terms.Cash
+	}
+	for day, cash := range confirmed {
+		shareDividends[day] = cash
+	}
+	return rows.Err()
+}
+
 func loadPineFactors(ctx context.Context, tx pgx.Tx, symbol, code, venue, kind, mode, from, end string, cutoff int64, terms pineIssueTerms) ([]pineFactor, error) {
 	factors := map[string]pineFactor{}
 	shareDividends := map[string]float64{}
+	repeated := map[string]bool{}
 	if from == end {
 		return []pineFactor{}, nil
 	}
@@ -552,29 +597,9 @@ func loadPineFactors(ctx context.Context, tx pgx.Tx, symbol, code, venue, kind, 
 				}
 			}
 		}
-		if mode == "splits" && kind != "etf" {
-			if !archivedWindow {
-				if err = actionCoverage(ctx, tx, code, "TaiwanStockDividendResult", from, end); err != nil {
-					return nil, err
-				}
-			}
-			known := make([]string, 0, len(shareDividends))
-			for day := range shareDividends {
-				known = append(known, day)
-			}
-			var unresolved bool
-			err = tx.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM dataset_records r WHERE symbol=$1 AND date>$2::date AND date<=$3::date
-				AND dataset='TaiwanStockDividendResult' AND COALESCE(payload->>'stock_or_cache_dividend','') NOT IN ('息','除息')
-				AND CASE `+actionVenue+` WHEN 'twse' THEN 'TWSE' WHEN 'tpex' THEN 'TPEX' WHEN 'emerging' THEN 'TPEX' END=$4
-				AND (r.date + time '09:00') AT TIME ZONE 'Asia/Taipei' <= to_timestamp($5::double precision/1000)
-				AND NOT (r.date::text=ANY($6::text[]))
-				AND NOT (r.date::text=ANY($7::text[]) AND payload->>'stock_or_cache_dividend' IN ('權','除權')))`,
-				code, from, end, venue, cutoff, known, pineCancelledActionDays(symbol, cutoff)).Scan(&unresolved)
-			if err != nil {
+		if mode == "splits" && kind != "etf" && !archivedWindow {
+			if err = actionCoverage(ctx, tx, code, "TaiwanStockDividendResult", from, end); err != nil {
 				return nil, err
-			}
-			if unresolved {
-				return nil, adjustmentError("除權事件缺少可核對的股份與認購條件")
 			}
 		}
 		for _, n := range pineSplitNotices {
@@ -621,15 +646,24 @@ func loadPineFactors(ctx context.Context, tx pgx.Tx, symbol, code, venue, kind, 
 		if err != nil {
 			return nil, err
 		}
-		if mode == "default" && kind == "stock" {
-			if err = addStockDividendFactors(ctx, tx, code, from, end, cutoff, factors, terms.par); err != nil {
+		if kind == "stock" {
+			stated, err := addStockDividendFactors(ctx, tx, code, from, end, cutoff, factors, terms.par)
+			if err != nil {
 				return nil, err
+			}
+			if mode != "default" {
+				if err = confirmShareTerms(ctx, tx, symbol, code, venue, from, end, cutoff, stated, shareDividends); err != nil {
+					return nil, err
+				}
+			}
+			for day, terms := range stated {
+				repeated[day] = terms.Repeated
 			}
 		}
 	}
 	for _, event := range archived {
 		if event.Kind != "cash" {
-			if _, exists := factors[event.Date]; !exists {
+			if _, exists := factors[event.Date]; !exists && !repeated[event.Date] {
 				return nil, adjustmentError("證交所或櫃買中心公告的企業行動缺少可核對的股份與認購條件 · " + event.Date)
 			}
 		}
