@@ -37,6 +37,16 @@ func (s *Store) DailyBranchCounts(ctx context.Context, symbol, start, end string
 	return counts, rows.Err()
 }
 
+// BranchRevisions names the branch days of a range by their dates, revisions and
+// sources, without reading a branch: a day's branches never change within one
+// revision, and a day that is withdrawn leaves the text.
+func (s *Store) BranchRevisions(ctx context.Context, symbol, start, end string) (string, error) {
+	var out string
+	err := s.DB.QueryRow(ctx, `SELECT COALESCE(string_agg(concat_ws(':',date,revision,row_count,source),'|' ORDER BY date),'')
+ FROM effective_broker_branch_days WHERE symbol=$1 AND date BETWEEN $2::date AND $3::date`, symbol, start, end).Scan(&out)
+	return out, err
+}
+
 func (s *Store) BranchDays(ctx context.Context, symbol, start, end string) (map[string]analysis.BranchDay, error) {
 	return BranchDays(ctx, s.DB, symbol, start, end)
 }

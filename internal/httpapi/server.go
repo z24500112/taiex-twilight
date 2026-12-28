@@ -625,7 +625,12 @@ func (s *Server) cached(w http.ResponseWriter, r *http.Request, key string, fn f
 			gen = v
 		}
 	}
-	key = "query:" + gen + ":" + key
+	s.cachedAs(w, r, "query:"+gen+":"+key, 30*time.Second, fn)
+}
+
+// cachedAs keeps an answer under a key that names everything it is made of, so
+// other data changing does not drop it.
+func (s *Server) cachedAs(w http.ResponseWriter, r *http.Request, key string, keep time.Duration, fn func() (any, error)) {
 	if s.Redis != nil {
 		if b, e := s.Redis.Get(r.Context(), key).Bytes(); e == nil {
 			w.Header().Set("Content-Type", "application/json")
@@ -644,7 +649,7 @@ func (s *Server) cached(w http.ResponseWriter, r *http.Request, key string, fn f
 		return
 	}
 	if s.Redis != nil {
-		s.Redis.Set(r.Context(), key, b, 30*time.Second)
+		s.Redis.Set(r.Context(), key, b, keep)
 	}
 	w.Header().Set("Content-Type", "application/json")
 	w.Write(b)

@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"slices"
 	"strconv"
+	"time"
 	"twstock/internal/analysis"
 	"twstock/internal/store"
 )
@@ -15,7 +16,9 @@ var chartChipPeriods = []int{1, 5, 10, 20, 30}
 
 // chipDaysSQL reads each market session up to $2 with the stock's price,
 // institutional and top-15 broker totals and the shares in effect, with
-// twenty-nine earlier sessions for warm-up, missing rows included.
+// twenty-nine earlier sessions for warm-up, missing rows included. The broker
+// days are asked for by $1 itself: by the price's symbol, every day without
+// trades of the market was read (1.3 s for 8926, now 0.03 s).
 const chipDaysSQL = store.ChipCalendarSQL + `
 	SELECT to_jsonb(t) FROM (SELECT d.date,p.date IS NOT NULL has_price,p.volume,
 	(i.foreign_buy-i.foreign_sell) foreign_net,(i.trust_buy-i.trust_sell) trust_net,(b.top_buy-b.top_sell) broker_net,
@@ -24,8 +27,8 @@ const chipDaysSQL = store.ChipCalendarSQL + `
 	COALESCE(b.confirmed_no_trades,false) confirmed_no_trades,
 	greatest(COALESCE(p.revision,0),COALESCE(i.revision,0),COALESCE(b.revision,0),COALESCE(sh.revision,0)) revision
 	FROM dates d LEFT JOIN prices p ON p.symbol=$1 AND p.date=d.date
-	LEFT JOIN institutional i ON i.symbol=p.symbol AND i.date=d.date
-	LEFT JOIN effective_broker_daily b ON b.symbol=p.symbol AND b.date=d.date
+	LEFT JOIN institutional i ON i.symbol=$1 AND i.date=p.date
+	LEFT JOIN effective_broker_daily b ON b.symbol=$1 AND b.date=p.date
 	LEFT JOIN LATERAL(SELECT * FROM shares WHERE symbol=$1 AND date<=d.date ORDER BY date DESC LIMIT 1) sh ON true
 	ORDER BY d.date)t`
 
@@ -103,26 +106,38 @@ func (s *Server) chipHistory(w http.ResponseWriter, r *http.Request) {
 		s.dbError(w, err)
 		return
 	}
-	branches := map[string]analysis.BranchDay{}
-	var counts map[string]*analysis.BrokerBranchCounts
+	first := 0
+	if detailRequest {
+		first = max(0, len(days)-n)
+	}
 	if len(days) > 0 {
-		if method == "interval" {
-			branches, err = s.S.BranchDays(r.Context(), symbol, days[0].Date, end)
-		} else {
-			counts, err = s.S.DailyBranchCounts(r.Context(), symbol, days[0].Date, end)
-		}
+		revisions, err := s.S.BranchRevisions(r.Context(), symbol, days[first].Date, end)
 		if err != nil {
 			s.dbError(w, err)
 			return
 		}
+		encoded = append(encoded, revisions...)
 	}
-	extra, _ := json.Marshal([]any{branches, counts})
-	encoded = append(encoded, extra...)
 	kind, listed := info[0]["kind"].(string), info[0]["listed_on"].(string)
 	// Complete aligned inputs detect deletions, withdrawn zero-trade evidence and
-	// calendar changes even when max(revision) happens to stay unchanged.
+	// calendar changes even when max(revision) happens to stay unchanged. The
+	// branches count by their days' revisions and are read only when the answer
+	// has to be made: five years of them take seconds.
 	fingerprint := fmt.Sprintf("%x", sha256.Sum256(append(encoded, []byte(kind+listed)...)))
-	s.cached(w, r, "chip-history-v4:"+analysis.ChipHistoryVersion+":"+analysis.InstitutionLotVersion+":"+analysis.BrokerIntervalLotVersion+":"+foreignRounding+":"+trustRounding+":"+brokerRounding+":"+method+":"+strconv.Itoa(n)+":"+strconv.FormatBool(detailRequest)+":"+symbol+":"+end+":"+fingerprint, func() (any, error) {
+	s.cachedAs(w, r, "chip-history-v5:"+analysis.ChipHistoryVersion+":"+analysis.InstitutionLotVersion+":"+analysis.BrokerIntervalLotVersion+":"+foreignRounding+":"+trustRounding+":"+brokerRounding+":"+method+":"+strconv.Itoa(n)+":"+strconv.FormatBool(detailRequest)+":"+symbol+":"+end+":"+fingerprint, 10*time.Minute, func() (any, error) {
+		branches := map[string]analysis.BranchDay{}
+		var counts map[string]*analysis.BrokerBranchCounts
+		if len(days) > 0 {
+			var err error
+			if method == "interval" {
+				branches, err = s.S.BranchDays(r.Context(), symbol, days[first].Date, end)
+			} else {
+				counts, err = s.S.DailyBranchCounts(r.Context(), symbol, days[0].Date, end)
+			}
+			if err != nil {
+				return nil, err
+			}
+		}
 		if detailRequest {
 			i := len(days) - 1
 			if i < 0 || days[i].Date != end {

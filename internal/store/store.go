@@ -27,6 +27,9 @@ func Open(ctx context.Context, url string) (*Store, error) {
 		c.MaxConns = int32(n)
 	}
 	c.ConnConfig.RuntimeParams["timezone"] = "Asia/Taipei"
+	// Compiling a query took longer than running it: 0.6 s of the 0.85 s of the
+	// job progress every open page asks for, half of each stock a screening loads.
+	c.ConnConfig.RuntimeParams["jit"] = "off"
 	db, e := pgxpool.NewWithConfig(ctx, c)
 	if e != nil {
 		return nil, e
