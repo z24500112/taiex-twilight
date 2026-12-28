@@ -127,9 +127,15 @@ func Classify(s *Snapshot) {
 	}
 }
 
-const snapshotSQL = `WITH dates AS (
+// The last twenty priced dates are stepped through one by one, and the symbols
+// are given to the broker days as well: a batch of four stocks read every price
+// and every day without trades of the whole market for each date.
+const snapshotSQL = `WITH RECURSIVE priced(date,n) AS (
+ (SELECT date,1 FROM prices WHERE date<=$1 ORDER BY date DESC LIMIT 1)
+ UNION ALL SELECT (SELECT p.date FROM prices p WHERE p.date<priced.date ORDER BY p.date DESC LIMIT 1),n+1 FROM priced WHERE n<20 AND date IS NOT NULL
+), dates AS (
  SELECT date,row_number() OVER(ORDER BY date DESC) n FROM (SELECT date FROM calendar WHERE is_open AND date<=$1
- UNION SELECT DISTINCT date FROM prices WHERE date<=$1) d ORDER BY date DESC LIMIT 20
+ UNION SELECT date FROM priced WHERE date IS NOT NULL) d ORDER BY date DESC LIMIT 20
 ), counts AS (
  SELECT i.symbol,i.name,i.market,i.listed_on,i.delisted_on,$1::date AS date,min(d.date) AS window_from,count(*) window_days,
  count(p.date) price_days,count(b.date) broker_days,count(raw.date) raw_broker_days,
@@ -140,7 +146,8 @@ const snapshotSQL = `WITH dates AS (
  COALESCE(jsonb_agg(d.date ORDER BY d.date) FILTER(WHERE b.confirmed_no_trades),'[]') confirmed_no_trade_dates,
  greatest(COALESCE(max(p.revision),0),COALESCE(max(b.revision),0)) revision
  FROM instruments i CROSS JOIN dates d LEFT JOIN prices p ON p.symbol=i.symbol AND p.date=d.date
- LEFT JOIN effective_broker_daily b ON b.symbol=i.symbol AND b.date=d.date LEFT JOIN broker_daily raw ON raw.symbol=i.symbol AND raw.date=d.date
+ LEFT JOIN effective_broker_daily b ON b.symbol=i.symbol AND b.date=d.date AND (cardinality($2::text[])=0 OR b.symbol=ANY($2))
+ LEFT JOIN broker_daily raw ON raw.symbol=i.symbol AND raw.date=d.date
  WHERE i.kind='stock' AND (cardinality($2::text[])=0 OR i.symbol=ANY($2))
  GROUP BY i.symbol,i.name,i.market,i.listed_on,i.delisted_on
 )

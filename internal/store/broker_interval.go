@@ -44,7 +44,10 @@ func (s *Store) BranchDays(ctx context.Context, symbol, start, end string) (map[
 func BranchDays(ctx context.Context, db interface {
 	Query(context.Context, string, ...any) (pgx.Rows, error)
 }, symbol, start, end string) (map[string]analysis.BranchDay, error) {
-	rows, err := db.Query(ctx, `SELECT d.date::text,d.revision,d.source,b.branch_id,b.name,b.buy::float8,b.sell::float8 FROM effective_broker_branch_days d LEFT JOIN effective_broker_branch_daily b USING(symbol,date) WHERE d.symbol=$1 AND d.date BETWEEN $2::date AND $3::date ORDER BY d.date,b.branch_id COLLATE "C"`, symbol, start, end)
+	// The dates are given to the branches as well: a join passes on only the
+	// symbol, and every year of its archive would be opened to read one month.
+	rows, err := db.Query(ctx, `SELECT d.date::text,d.revision,d.source,b.branch_id,b.name,b.buy::float8,b.sell::float8 FROM effective_broker_branch_days d
+ LEFT JOIN (SELECT * FROM effective_broker_branch_daily WHERE symbol=$1 AND date BETWEEN $2::date AND $3::date) b USING(symbol,date) WHERE d.symbol=$1 AND d.date BETWEEN $2::date AND $3::date ORDER BY d.date,b.branch_id COLLATE "C"`, symbol, start, end)
 	if err != nil {
 		return nil, err
 	}

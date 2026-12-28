@@ -23,6 +23,7 @@ type Worker struct {
 	calendarMu sync.RWMutex
 	archiveMu  sync.Mutex
 	r4         r4State
+	reviewed   time.Time // last check of every recovery range, old ones too
 }
 type Schedule struct {
 	Dataset   string `json:"dataset"`

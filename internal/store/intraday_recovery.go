@@ -93,11 +93,23 @@ func (s *Store) DiscoverRecoveryGaps(ctx context.Context, now time.Time) error {
 // Re-evaluate resolved ranges too: withdrawn or revised evidence reopens them.
 // A successful response or day marker alone never proves a sparse range complete.
 func (s *Store) RefreshRecoveries(ctx context.Context, now time.Time) error {
+	return s.refreshRecoveries(ctx, now, nil)
+}
+
+// RefreshRecentRecoveries re-evaluates the open ranges and those of the last
+// three days. Every resolved range is kept, so checking all of them each minute
+// takes longer every week; an occasional RefreshRecoveries covers the older ones.
+func (s *Store) RefreshRecentRecoveries(ctx context.Context, now time.Time) error {
+	since := now.In(TaipeiNow().Location()).AddDate(0, 0, -3).Format("2006-01-02")
+	return s.refreshRecoveries(ctx, now, &since)
+}
+
+func (s *Store) refreshRecoveries(ctx context.Context, now time.Time, since *string) error {
 	_, e := s.DB.Exec(ctx, `WITH coverage AS (
  SELECT r.id,NOT EXISTS(SELECT 1 FROM generate_series(r.gap_start,r.gap_end-interval '1 minute',interval '1 minute') t WHERE
  CASE WHEN r.kind='market' THEN NOT EXISTS(SELECT 1 FROM market_bars b WHERE b.product=r.symbol AND b.contract=r.contract AND b.resolution='1' AND b.source_kind='official' AND b.start_time=t AND b.session=r.session AND b.trading_date=r.trading_date)
  ELSE NOT EXISTS(SELECT 1 FROM official_minutes b WHERE b.symbol=r.symbol AND b.date=r.trading_date AND b.minute=t AND b.session=r.session) END) covered
-	 FROM intraday_recovery r
+	 FROM intraday_recovery r WHERE $2::date IS NULL OR r.trading_date>=$2 OR r.state NOT IN ('complete','no_trades')
 	 ), sessions AS MATERIALIZED (
  SELECT k.*,coalesce(CASE WHEN k.symbol='TX' THEN tx_tick_volume_matches(k.contract,k.trading_date,k.session,k.query_date) END,
  market_session_volume_verified(k.symbol,k.contract,k.trading_date,k.session)) verified FROM
@@ -118,7 +130,7 @@ func (s *Store) RefreshRecoveries(ctx context.Context, now time.Time) error {
 	 WHEN 'waiting_publication' THEN '等待所屬交易日正式分鐘資料發布' ELSE '來源資料尚待核對，保留缺口' END,
 	 recovered_at=CASE WHEN a.state IN ('complete','no_trades') THEN COALESCE(r.recovered_at,$1) END,
 	 checked_at=$1,updated_at=$1 FROM assessed a WHERE r.id=a.id AND
-	 (a.state IN ('complete','no_trades') OR r.state IN ('complete','no_trades')) AND r.state IS DISTINCT FROM a.state`, now)
+	 (a.state IN ('complete','no_trades') OR r.state IN ('complete','no_trades')) AND r.state IS DISTINCT FROM a.state`, now, since)
 	if e != nil {
 		return e
 	}

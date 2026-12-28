@@ -6,6 +6,9 @@ import (
 	"twstock/internal/store"
 )
 
+// How often resolved ranges older than a few days are checked again.
+const recoveryReview = time.Hour
+
 func (w *Worker) recoverIntraday(ctx context.Context, now time.Time) error {
 	if e := w.S.DiscoverRecoveryGaps(ctx, now); e != nil {
 		return e
@@ -13,7 +16,12 @@ func (w *Worker) recoverIntraday(ctx context.Context, now time.Time) error {
 	if e := w.S.AuditStockSessions(ctx, now); e != nil {
 		return e
 	}
-	if e := w.S.RefreshRecoveries(ctx, now); e != nil {
+	if now.Sub(w.reviewed) >= recoveryReview {
+		if e := w.S.RefreshRecoveries(ctx, now); e != nil {
+			return e
+		}
+		w.reviewed = now
+	} else if e := w.S.RefreshRecentRecoveries(ctx, now); e != nil {
 		return e
 	}
 	targets, e := w.S.RecoveryTargets(ctx, "market", now)
@@ -35,5 +43,5 @@ func (w *Worker) recoverIntraday(ctx context.Context, now time.Time) error {
 			return e
 		}
 	}
-	return w.S.RefreshRecoveries(ctx, now)
+	return w.S.RefreshRecentRecoveries(ctx, now)
 }

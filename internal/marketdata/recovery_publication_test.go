@@ -170,3 +170,42 @@ func TestSparseFutureSessionNeedsIndependentVolumeAndReopens(t *testing.T) {
 		t.Fatal("volume revision did not reopen", state)
 	}
 }
+
+func TestOldRecoveriesAreReviewedEveryHour(t *testing.T) {
+	s := testStore(t)
+	ctx := context.Background()
+	w := Worker{S: s}
+	now := stamp("2026-11-27", "10:00")
+	add := func(date, clock, state string) {
+		t.Helper()
+		if _, e := s.DB.Exec(ctx, `INSERT INTO intraday_recovery(kind,symbol,session,trading_date,query_date,dataset,gap_start,gap_end,due_at,state)
+ VALUES('market','TAIEX','day',$1::date,$1::date,'taiex_minute',($1||' '||$2||'+08')::timestamptz,($1||' '||$2||'+08')::timestamptz+interval '1 minute',($1||' 16:00+08')::timestamptz,$3)`, date, clock, state); e != nil {
+			t.Fatal(e)
+		}
+	}
+	// Resolved without evidence, as after a source withdrew it.
+	add("2026-11-17", "09:10", "complete")
+	add("2026-11-26", "09:10", "complete")
+	add("2026-11-17", "09:20", "source_missing")
+	recoveryBar(t, s, "TAIEX", "", "2026-11-17", "day", "09:20", "official")
+	states := func(want string) {
+		t.Helper()
+		var got string
+		if e := s.DB.QueryRow(ctx, `SELECT string_agg(CASE WHEN state='complete' THEN state ELSE 'open' END,',' ORDER BY trading_date,gap_start) FROM intraday_recovery`).Scan(&got); e != nil || got != want {
+			t.Fatal(got, want, e)
+		}
+	}
+	w.reviewed = now.Add(-10 * time.Minute)
+	if e := w.recoverIntraday(ctx, now); e != nil {
+		t.Fatal(e)
+	}
+	// The recent one reopens at once and an old open one still closes.
+	states("complete,complete,open")
+	if e := w.recoverIntraday(ctx, now.Add(50*time.Minute)); e != nil {
+		t.Fatal(e)
+	}
+	states("open,complete,open")
+	if !w.reviewed.Equal(now.Add(50 * time.Minute)) {
+		t.Fatal("review time not kept", w.reviewed)
+	}
+}
