@@ -170,6 +170,9 @@ for (const [i, [name, script]] of list.entries()) {
     // The Rust engine names variables that only constants use.
     const own = x.context?.variables, all = y.context?.variables
     if (own && all) for (const key of Object.keys(all)) if (!(key in own)) delete all[key]
+    // The system's own power function rounds its last bit otherwise; the module in the browser has the page's.
+    const [mine, theirs] = [x, y].map(step => step.context?.strategy)
+    if (mine && theirs && Math.abs(mine.cagr - theirs.cagr) < 1e-11) theirs.cagr = mine.cagr
     const parts = ['model', 'error', 'warnings', 'alerts', 'logs', 'context', 'order'].filter(p => difference(x[p], y[p]))
     if (parts.length) { verdict = `不同（${steps[k].name}）：${parts.join('、')}`; if (show > 3) console.log(`    ${name} ${steps[k].name} ${parts.map(p => p + difference(x[p], y[p])).join('\n      ').slice(0, 900)}`) }
   }
