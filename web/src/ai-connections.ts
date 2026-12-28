@@ -5,7 +5,10 @@ export type AIScope = 'read'|'run'|'manage'|'admin'
 export type AIState = 'ok'|'waiting'|'idle'|'expiring'|'expired'|'changed'|'closed'|'revoked'
 export type AIConnection = {id:number;kind:'login'|'key';software:string;name:string;scopes:AIScope[];compact:boolean;created_at:string;last_used_at:string|null
   expires_at:string|null;revoked_at:string|null;revoke_reason:string;state:AIState;calls:number;failed:number;last_error:string}
-export type AIConnections = {items:AIConnection[];url:string;here:string;names:Record<string,string>}
+/** The plugin for the AIs that take one: the connection with manuals (internal/aiplugin). */
+export type AIPluginKind = 'claude'|'chatgpt'|'antigravity'
+export type AIPlugin = {name:string;version:string;updated:string;marketplace:string;files:Record<AIPluginKind,string>;manuals:{id:string;name:string;text:string;try:string}[]}
+export type AIConnections = {items:AIConnection[];url:string;here:string;names:Record<string,string>;plugin:AIPlugin}
 export type AICall = {id:number;at:string;tool:string;scope:AIScope;detail:string;ok:boolean;error:string;took_ms:number;connection_id:number;name:string;software:string;member?:string;username?:string;user_id?:number}
 export type AICalls = {items:AICall[];total:number;page:number;total_pages:number;days:number}
 export type AIMember = {id:number;username:string;display_name:string;role:string;status:string;connections:AIConnection[]}

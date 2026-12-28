@@ -78,6 +78,37 @@
 .ai-sites b{overflow-wrap:anywhere}
 .ai-sites small{display:block;margin-top:3px;font-size:12px;color:var(--muted)}
 .ai-open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 8px;padding:0;border:0}
+.ai-plugin{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px 30px;align-items:start;padding:20px 22px;margin-bottom:18px}
+.ai-plugin-now{display:grid;gap:12px;justify-items:start}
+.ai-plugin-now h3{margin:0;font-size:16px}
+.ai-plugin-now .small-note{margin:0}
+.ai-ways{min-width:0}
+.ai-guide .ai-ways{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.ai-ways h2,.ai-ways h3{margin:0 0 10px;font-size:17px}
+.ai-ways p{margin:0 0 8px;line-height:1.7;max-width:70ch}
+.ai-ways table{width:100%;min-width:0;margin-top:14px;border-collapse:collapse;table-layout:fixed;font-size:14px}
+.ai-ways td,.ai-ways th{padding:10px 12px;border:1px solid var(--line);text-align:left;vertical-align:top;white-space:normal;line-height:1.55;overflow-wrap:anywhere}
+.ai-ways thead td,.ai-ways tbody th{width:22%}
+.ai-ways th{background:none;letter-spacing:0;font-size:14px;font-weight:650}
+.ai-ways tbody th{font-weight:600;color:var(--muted)}
+.ai-ways tbody tr:last-child td{border-bottom:1px solid var(--line)}
+.ai-manuals{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.ai-manuals li{display:grid;gap:3px}
+.ai-manuals b{font-size:14px}
+.ai-manuals span{font-size:13px;line-height:1.55}
+.ai-manuals small{font-size:12px;color:var(--muted)}
+.ai-way-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.ai-way-choices>section{display:grid;gap:12px;min-width:0;padding:18px;border:1px solid var(--line);border-radius:12px}
+.ai-way-choices>section:first-child{border-color:var(--accent)}
+.ai-way-choices h3{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0;font-size:17px}
+.ai-way-choices p{margin:0;line-height:1.6}
+.ai-way-choices>section>small{font-size:12px;line-height:1.5;color:var(--muted)}
+.ai-way-choices>section>button{justify-self:start}
+.ai-way-now{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 16px}
+.ai-renew{display:grid;gap:10px;margin-top:18px}
+.ai-renew .small-note{margin:0}
+.ai-renew+.small-note{margin-top:16px}
+.ai-guide .notice p{margin:0}
 
 /* 同意畫面, a page of its own. */
 .ai-consent-page{min-height:100vh;display:grid;place-items:center;align-content:center;gap:20px;padding:28px 16px}
@@ -90,7 +121,8 @@
 .ai-check input{flex:none;width:17px;height:17px;margin:2px 0 0}
 
 @media(max-width:900px){
-  .ai-guide,.ai-summary{padding:16px}
+  .ai-guide,.ai-summary,.ai-plugin{padding:16px}
+  .ai-plugin,.ai-way-choices{grid-template-columns:minmax(0,1fr)}
   .ai-steps-bar li{font-size:12px}
   .ai-calls,.ai-calls>tbody{display:block;min-width:0;width:100%}
   .ai-calls>thead{display:none}
@@ -101,6 +133,12 @@
 }
 @media(max-width:600px){
   .ai-copy>div{grid-template-columns:minmax(0,1fr)}
+  .ai-ways table,.ai-ways tbody{display:block}
+  .ai-ways thead{display:none}
+  .ai-ways tr{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+  .ai-ways tbody th,.ai-ways tbody tr td,.ai-ways tbody tr:last-child td{display:block;width:auto;padding:0;border:0}
+  .ai-ways tbody tr td,.ai-ways tbody tr:last-child td{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px}
+  .ai-ways td::before{content:attr(data-way);color:var(--muted);font-size:13px}
   .ai-copy button{justify-self:start}
   .ai-sites li{grid-template-columns:minmax(0,1fr)}
   .ai-open,.ai-consent-actions{grid-template-columns:minmax(0,1fr)}

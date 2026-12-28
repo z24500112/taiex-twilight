@@ -54,7 +54,7 @@ func (s *Server) aiConnections(w http.ResponseWriter, r *http.Request) {
 		s.dbError(w, err)
 		return
 	}
-	write(w, 200, map[string]any{"items": items, "url": s.canonicalOrigin(r) + aiPath, "here": s.origin(r) + aiPath, "names": aiauth.Names})
+	write(w, 200, map[string]any{"items": items, "url": s.canonicalOrigin(r) + aiPath, "here": s.origin(r) + aiPath, "names": aiauth.Names, "plugin": s.aiPluginAbout(r)})
 }
 
 // aiScopesProblem says what is wrong with a set of permissions sent by the page.

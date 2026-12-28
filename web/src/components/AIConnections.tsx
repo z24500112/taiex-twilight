@@ -2,7 +2,7 @@ import {useState} from 'react'
 import {api,post,dateText,timeText} from '../api'
 import {callsPath,countText,isLive,noCalls,scopeName,scopeNames,stateReason,stateText,type AICalls,type AIConnection,type AIConnections as Data,type AIScope,type CallFilter} from '../ai-connections'
 import {AIGuide} from './AIGuide'
-import {AIMark,Problem,ScopeChoices} from './AIParts'
+import {AIMark,Manuals,Problem,ScopeChoices,WaysCompared} from './AIParts'
 import {useConfirm} from './ConfirmDialog'
 import {useResource} from './DataHooks'
 import {useAuth} from './Membership'
@@ -31,6 +31,10 @@ export default function AIConnections({notify,onCount}:{notify:(text:string)=>vo
         {live.length?<div className="ai-cards">{live.map(c=><Card key={c.id} c={c} names={names} admin={admin} notify={notify} onChange={reload} onCalls={()=>{setFilter({...noCalls,connection:String(c.id)});setTab('calls')}}/>)}</div>
           :<p className="small-note">目前沒有可用的連線。</p>}
         {!!over.length&&<details className="panel ai-old" open={!live.length}><summary>已失效或中斷的 {over.length} 個（保留 30 天）</summary><div className="ai-cards">{over.map(c=><Card key={c.id} c={c} names={names} admin={admin} notify={notify} onChange={reload}/>)}</div></details>}</>}
+      {tab==='ai'&&!guiding&&<section className="panel ai-plugin" aria-label="外掛程式">
+        <WaysCompared/>
+        <div className="ai-plugin-now"><h3>外掛程式附的四份操作手冊</h3><p className="small-note">目前是 {list.data.plugin.version} 版，{dateText(list.data.plugin.updated)} 更新。已經裝過的，有新版時照導覽再裝一次就好。</p>
+          <Manuals plugin={list.data.plugin}/><button onClick={()=>{setGuiding(true);scrollTo({top:0})}}>安裝或更新外掛程式</button></div></section>}
       {tab==='calls'&&<section className="panel notify-history notify-admin" aria-label="操作紀錄">
         <Calls base="/ai/calls" filter={filter} onFilter={setFilter} connections={list.data.items}/></section>}</>}
   </>

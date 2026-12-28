@@ -1,15 +1,23 @@
 // 安裝導覽 (user, 2026-12-28): how each AI is connected, a step at a time.
 // Where a service moves its buttons, this file alone changes. The steps follow
-// the services' own documentation as read on 2026-12-28.
+// the services' own documentation as read on 2026-12-28, those of the plugins
+// (user, 2026-12-29) on 2026-12-29.
+import type {AIPlugin,AIPluginKind} from './ai-connections'
 
-export type GuideContext = {url:string;key:string}
+export type GuideContext = {url:string;key:string;plugin:AIPlugin}
 export type GuidePicture = {title:string;rows:{kind:'field'|'button'|'item'|'text';label:string;value?:string;focus?:boolean}[]}
-export type GuideStep = {text:string;detail?:string;link?:{label:string;url:string};copy?:{label:string;value:(c:GuideContext)=>string;block?:boolean}[];picture?:(c:GuideContext)=>GuidePicture}
+export type GuideStep = {text:string;detail?:string;link?:{label:string;url:string};download?:AIPluginKind;copy?:{label:string;value:(c:GuideContext)=>string;block?:boolean}[];picture?:(c:GuideContext)=>GuidePicture}
 export type Guide = {id:string;name:string;summary:string
   /** How it is let in: by the member signing in here, or with a key. */
   by:'login'|'key'
   plan:string;phone:string
-  steps:GuideStep[];after:string;notes?:string[]}
+  steps:GuideStep[];after:string;notes?:string[]
+  /** With the plugin instead of the bare connection, where the AI takes one. */
+  plugin?:PluginGuide}
+export type PluginGuide = {plan:string;phone:string;steps:GuideStep[];after:string;
+  /** What to do about a newer version; `twice`: about the connection there is already. */
+  renew:string;renewCopy?:string[];twice:string;notes?:string[]}
+export type Way = 'plugin'|'mcp'
 
 export const siteName='暮盤'
 /** A command names a server without spaces or Chinese. */
@@ -18,6 +26,23 @@ export const serverName='mupan'
 const agree:GuideStep={text:'瀏覽器會跳到暮盤。登入後勾選要給的權限，按「同意並接上」。',detail:'AI 軟體只會拿到這條連線，看不到你的帳號密碼。',
   picture:()=>({title:'暮盤',rows:[{kind:'text',label:'要讓這個 AI 使用你的暮盤帳號嗎？'},{kind:'item',label:'☑ 查詢'},{kind:'item',label:'☑ 建立、修改與執行'},{kind:'button',label:'同意並接上',focus:true}]})}
 const address=(label='連線網址')=>[{label,value:(c:GuideContext)=>c.url}]
+
+/** 外掛程式 and MCP in plain words, and side by side (user, 2026-12-29). */
+export const wayWords={
+  mcp:'MCP 就像一條線，把 AI 接到暮盤。接上以後，它查得到資料、也能幫你動手，只是該查什麼、怎麼整理，要你自己交代。',
+  plugin:'外掛程式是同一條線，再多附四份操作手冊。你只要說「幫我健檢 2330」，它就知道要查哪些東西、怎麼整理給你看。',
+  choose:'不知道選哪個，就選外掛程式。你的 AI 不支援，或想最快接好，就選 MCP。之後想換，隨時都可以換。',
+}
+export const wayRows:{name:string;plugin:string;mcp:string}[]=[
+  {name:'簡單說',plugin:'連線＋四份操作手冊',mcp:'只有連線'},
+  {name:'你要怎麼講',plugin:'「幫我健檢 2330」一句就夠',mcp:'要講細一點：「查 2330 的法人、主力和融資，整理成表格」'},
+  {name:'回答的樣子',plugin:'每次格式都一樣',mcp:'看 AI 當下怎麼整理'},
+  {name:'能做的事',plugin:'一樣，看你勾了哪些權限',mcp:'一樣，看你勾了哪些權限'},
+  {name:'怎麼裝',plugin:'下載一個檔案再放進 AI，或貼兩行指令',mcp:'貼上一個網址'},
+  {name:'要不要更新',plugin:'手冊有新版時，要再裝一次',mcp:'不用'},
+  {name:'哪些 AI 能用',plugin:'Claude、Claude Code、ChatGPT、Antigravity',mcp:'左邊這些，再加 Gemini、Grok、Muse、地端 AI'},
+  {name:'帳號安全',plugin:'要登入暮盤並按同意，AI 拿不到你的密碼',mcp:'一樣要登入並按同意；地端 AI 改用金鑰'},
+]
 
 export function localConfig(c:GuideContext):string {
   return JSON.stringify({mcpServers:{[serverName]:{url:c.url,headers:{Authorization:'Bearer '+c.key}}}},null,2)
@@ -31,14 +56,28 @@ export const guides:Guide[]=[
       {text:'登入方式保持自動偵測到的「OAuth」，按「Add」。如果出現「Connect」，也按下去。',picture:()=>({title:'Sign-in method',rows:[{kind:'item',label:'◉ OAuth',focus:true},{kind:'item',label:'○ API key'},{kind:'item',label:'○ No sign-in'},{kind:'button',label:'Add',focus:true}]})},
       agree,
       {text:'回到 Claude，在對話框按「+」→「Connectors」，確認「暮盤」是打開的。'},
-    ],after:'開一個新對話，直接問就可以。'},
+    ],after:'開一個新對話，直接問就可以。',
+    plugin:{plan:'官方沒有寫明哪些個人方案可以上傳。看不到上傳的按鈕，就改用 MCP。Team、Enterprise 的擁有者可以關閉上傳。',phone:'在網頁或桌面版安裝一次，手機用同一個帳號就能用。',
+      steps:[
+        {text:'下載外掛程式，不用解壓縮。',download:'claude',detail:'如果電腦自動把它解壓縮成資料夾，請換一個瀏覽器再下載一次。'},
+        {text:'打開 Claude 的外掛頁面，按「Add」，選「Upload plugin」，再選剛剛下載的檔案。',link:{label:'開啟 Claude 外掛頁面',url:'https://claude.ai/customize/plugins'},picture:()=>({title:'Claude › Plugins',rows:[{kind:'button',label:'Add',focus:true},{kind:'item',label:'Add marketplace'},{kind:'item',label:'Upload plugin',focus:true}]})},
+        {text:'點開「暮盤」，在「Connectors」按「Connect」。',picture:()=>({title:'暮盤',rows:[{kind:'item',label:'Skills　4'},{kind:'item',label:'Connectors　mupan',focus:true},{kind:'button',label:'Connect',focus:true}]})},
+        agree,
+      ],after:'開一個新對話，直接說就可以。',renew:'有新版時，重新下載，再到同一個頁面上傳一次。',twice:'先到 Claude 的連接器頁面移除原本的「暮盤」，免得同一組工具出現兩次。'}},
   {id:'chatgpt',name:'ChatGPT',summary:'網頁版、應用程式',by:'login',plan:'官方目前只寫明 Business、Enterprise 與 Edu 可以加入，Business 要由管理員建立。個人的 Plus、Pro 沒有寫明，可以先試試看。',phone:'在網頁版加入一次，應用程式用同一個帳號也能用。',
     steps:[
       {text:'打開 ChatGPT 的外掛頁面，按加號，選「Add custom MCP server」。',link:{label:'開啟 ChatGPT 外掛頁面',url:'https://chatgpt.com/plugins'},picture:()=>({title:'ChatGPT › Plugins',rows:[{kind:'button',label:'+',focus:true},{kind:'item',label:'Add custom MCP server',focus:true}]})},
       {text:'名稱填「暮盤」，在「Server URL」貼上連線網址，驗證方式選「OAuth」。',copy:address(),picture:c=>({title:'Add custom MCP server',rows:[{kind:'field',label:'Name',value:siteName},{kind:'field',label:'Server URL',value:c.url,focus:true},{kind:'field',label:'Authentication',value:'OAuth',focus:true}]})},
       {text:'勾選「I understand and want to continue」，按「Create as a plugin」，再安裝這個外掛。',picture:()=>({title:'Add custom MCP server',rows:[{kind:'item',label:'☑ I understand and want to continue',focus:true},{kind:'button',label:'Create as a plugin',focus:true}]})},
       agree,
-    ],after:'在對話框輸入 @，選「暮盤」後再問。每則訊息都要選一次。',notes:['看不到加入的按鈕，通常是方案或公司設定不支援。']},
+    ],after:'在對話框輸入 @，選「暮盤」後再問。每則訊息都要選一次。',notes:['看不到加入的按鈕，通常是方案或公司設定不支援。'],
+    plugin:{plan:'官方只寫「有開放時才看得到上傳」，沒有列出哪些個人方案。看不到就改用 MCP。',phone:'官方沒有說明，建議先在網頁版安裝。',
+      steps:[
+        {text:'下載外掛程式，不用解壓縮。',download:'chatgpt',detail:'如果電腦自動把它解壓縮成資料夾，請換一個瀏覽器再下載一次。'},
+        {text:'打開 ChatGPT 的外掛頁面，選「Add ZIP file」，再選剛剛下載的檔案。',link:{label:'開啟 ChatGPT 外掛頁面',url:'https://chatgpt.com/plugins'},picture:()=>({title:'ChatGPT › Plugins',rows:[{kind:'button',label:'+',focus:true},{kind:'item',label:'Add custom MCP server'},{kind:'item',label:'Add ZIP file',focus:true}]})},
+        {text:'點開「暮盤」安裝，出現連線的畫面時按下去。'},
+        agree,
+      ],after:'在對話框輸入 @，選「暮盤」後再說。',renew:'有新版時，重新下載，再上傳一次。',twice:'先移除原本加入的「暮盤」，免得同一組工具出現兩次。'}},
   {id:'gemini',name:'Gemini',summary:'Google 的網頁版，加入後手機也能用',by:'login',plan:'Google 官方寫明的條件：滿 18 歲、人在美國、個人 Google 帳號、介面用英文，並打開「History」。其他地區的帳號不一定看得到加入的地方。',phone:'只能在網頁版加入，之後手機版也能用。',
     steps:[
       {text:'打開 Gemini 的設定，進入「Connected Apps」。',link:{label:'開啟 Gemini 的設定',url:'https://gemini.google.com/apps'},detail:'沒看到「Connected Apps」時，先點「Personal Intelligence」，再點「Connected Apps」。',picture:()=>({title:'Gemini › Settings',rows:[{kind:'item',label:'Personal Intelligence'},{kind:'item',label:'Connected Apps',focus:true}]})},
@@ -52,14 +91,29 @@ export const guides:Guide[]=[
       {text:'輸入 agy 打開它，再輸入 /mcp，選標示「Auth Needed」的「mupan」，按 Enter，選「Authenticate」。',picture:()=>({title:'Antigravity › /mcp',rows:[{kind:'item',label:'mupan　[Auth Needed]',focus:true},{kind:'button',label:'Authenticate',focus:true}]})},
       agree,
       {text:'瀏覽器會顯示一段授權碼，複製後貼回終端機，按 Enter。'},
-    ],after:'在 Antigravity 裡直接問。桌面版和命令列共用同一份設定，加入一次就好。',notes:['以前的 Gemini CLI 已經不提供個人帳號使用，Google 改用 Antigravity CLI。']},
+    ],after:'在 Antigravity 裡直接問。桌面版和命令列共用同一份設定，加入一次就好。',notes:['以前的 Gemini CLI 已經不提供個人帳號使用，Google 改用 Antigravity CLI。'],
+    plugin:{plan:'個人 Google 帳號可以免費使用，每週有用量上限。',phone:'只能在電腦使用。',
+      steps:[
+        {text:'安裝 Antigravity CLI。已經裝過的，先在終端機執行 agy update 更新。',link:{label:'開啟 Antigravity 下載頁',url:'https://antigravity.google/download/'}},
+        {text:'下載外掛程式並解壓縮，會得到一個「mupan」資料夾。',download:'antigravity'},
+        {text:'在終端機切換到放著「mupan」資料夾的位置，執行這一行。',copy:[{label:'指令',value:()=>'agy plugin install ./mupan',block:true}]},
+        {text:'輸入 agy 打開它，再輸入 /mcp，選「mupan」，按 Enter，選「Authenticate」。',picture:()=>({title:'Antigravity › /mcp',rows:[{kind:'item',label:'mupan　[Auth Needed]',focus:true},{kind:'button',label:'Authenticate',focus:true}]})},
+        agree,
+        {text:'瀏覽器會顯示一段授權碼，複製後貼回終端機，按 Enter。'},
+      ],after:'在 Antigravity 裡直接說。',renew:'有新版時，重新下載、解壓縮，再執行一次安裝的指令。',twice:'先在 Antigravity 移除原本加入的「mupan」，免得同一組工具出現兩次。'}},
   {id:'claude-code',name:'Claude Code',summary:'電腦的命令列',by:'login',plan:'能使用 Claude Code 的方案都可以。',phone:'只能在電腦使用。',
     steps:[
       {text:'在終端機執行這一行，把暮盤加進去。',copy:[{label:'指令',value:c=>`claude mcp add --transport http --scope user ${serverName} ${c.url}`,block:true}]},
       {text:'接著執行這一行登入，瀏覽器會自動打開。',copy:[{label:'指令',value:()=>`claude mcp login ${serverName}`,block:true}],detail:'也可以在 Claude Code 裡輸入 /mcp，選「mupan」登入。'},
       agree,
       {text:'執行這一行，確認狀態是已連線。',copy:[{label:'指令',value:()=>'claude mcp list',block:true}]},
-    ],after:'打開 Claude Code 直接問。'},
+    ],after:'打開 Claude Code 直接問。',
+    plugin:{plan:'能使用 Claude Code 的方案都可以。',phone:'只能在電腦使用。',
+      steps:[
+        {text:'在終端機執行這兩行，一次一行。',copy:[{label:'第一行',value:c=>'claude plugin marketplace add '+c.plugin.marketplace,block:true},{label:'第二行',value:c=>`claude plugin install ${c.plugin.name}@${c.plugin.name}`,block:true}]},
+        {text:'打開 Claude Code，輸入 /mcp，選「plugin:mupan:mupan」登入。',picture:()=>({title:'Claude Code › /mcp',rows:[{kind:'item',label:'plugin:mupan:mupan',focus:true},{kind:'button',label:'Authenticate',focus:true}]})},
+        agree,
+      ],after:'在 Claude Code 裡直接說，也可以輸入 /mupan 挑一份手冊。',renew:'有新版時，在終端機執行這兩行，再重新打開 Claude Code。',renewCopy:['claude plugin marketplace update mupan','claude plugin update mupan@mupan'],twice:'先執行 claude mcp remove mupan，免得同一組工具出現兩次。'}},
   {id:'grok',name:'Grok',summary:'網頁版',by:'login',plan:'官方寫所有使用者都能用；企業版要由管理員先開通。',phone:'官方沒有說明，建議先在網頁加入。',
     steps:[
       {text:'打開 Grok 的連接器頁面，按「New Connector」，選「Custom」。',link:{label:'開啟 Grok 連接器',url:'https://grok.com/connectors'},picture:()=>({title:'Grok › Connectors',rows:[{kind:'button',label:'New Connector',focus:true},{kind:'item',label:'Custom',focus:true}]})},
@@ -92,7 +146,8 @@ export const guideOf=(id:string)=>guides.find(g=>g.id===id)
 export const tries=['幫我看台積電最近的法人買賣','今天錢往哪些產業流？','列出我的選股範本，並說明每個在選什麼','有哪些股票明天可能被處置？']
 
 /** Why nothing has come in yet. */
-export const troubles:Record<'login'|'key',string[]>={
+export const troubles:Record<'login'|'key'|'plugin',string[]>={
+  plugin:['外掛程式裝好之後，還要按一次連線並登入暮盤。','在暮盤的同意畫面有沒有按「同意並接上」。','安裝後有沒有重新打開軟體，或開一個新對話。','一直裝不起來，可以回上一步改用 MCP。'],
   login:['網址有沒有貼完整，最後面要有 /mcp。','在暮盤的同意畫面有沒有按「同意並接上」。','AI 軟體的方案是不是支援自訂連線。','同意畫面說網站還沒有核准時，請等管理員核准後再連一次。'],
   key:['設定存檔後，有沒有重新開啟軟體或開新對話。','金鑰有沒有貼完整，前面要有 Bearer 和一個空格。','要先問一個會用到暮盤的問題，軟體才會連進來。','模型是不是支援使用工具。'],
 }

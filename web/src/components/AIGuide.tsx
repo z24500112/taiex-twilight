@@ -1,40 +1,46 @@
 import {useEffect,useRef,useState} from 'react'
 import {api,post,dateText} from '../api'
 import {isLive,type AIConnection,type AIConnections,type AIScope} from '../ai-connections'
-import {guides,tries,troubles,type Guide} from '../ai-guides'
-import {AIMark,CopyText,Picture,Problem,ScopeChoices} from './AIParts'
+import {guides,tries,troubles,type Guide,type Way} from '../ai-guides'
+import {AIMark,CopyText,Manuals,Picture,Problem,ScopeChoices,WaysCompared} from './AIParts'
 
 type Made = {id:number;key:string;expires_at:string}
-const names=['選 AI','準備','照著做','確認接上']
+const names=['選 AI','選接法','照著做','確認接上']
 
 /** 安裝導覽 (user, 2026-12-28): which AI, what it may do, the steps in that AI
  *  one by one, and then the page itself sees it come in. */
 export function AIGuide({data,admin,onChange,onClose}:{data:AIConnections;admin:boolean;onChange:()=>Promise<void>;onClose?:()=>void}) {
   const [step,setStep]=useState(0),[guide,setGuide]=useState<Guide|null>(null)
-  const [made,setMade]=useState<Made|null>(null),[near,setNear]=useState(false)
+  const [made,setMade]=useState<Made|null>(null),[near,setNear]=useState(false),[way,setWay]=useState<Way>('mcp')
   const top=useRef<HTMLElement>(null)
   // What was connected before the guide began: one more is the one just made.
   const before=useRef(new Set(data.items.map(c=>c.id)))
   const go=(n:number)=>{setStep(n);top.current?.scrollIntoView({block:'nearest'})}
-  const pick=(g:Guide)=>{setGuide(g);setMade(null);before.current=new Set(data.items.map(c=>c.id));go(g.by==='key'?1:2)}
-  const url=near?data.here:data.url
+  const pick=(g:Guide)=>{setGuide(g);setMade(null);before.current=new Set(data.items.map(c=>c.id));setWay('mcp');go(g.by==='key'||g.plugin?1:2)}
+  const url=near?data.here:data.url,plugin=way==='plugin'?guide?.plugin:undefined,does=plugin??guide
+  const there=data.items.filter(c=>isLive(c)&&c.kind==='login'&&c.software===guide?.id)
   return <section ref={top} className="panel ai-guide" aria-label="安裝導覽">
     <div className="ai-guide-head"><h2>{guide?`接上 ${guide.name}`:'接上新的 AI'}</h2>{onClose&&<button onClick={onClose}>關閉導覽</button>}</div>
-    <ol className="ai-steps-bar" aria-label="進度">{names.map((name,i)=><li key={name} className={i<step?'done':''} aria-current={i===step?'step':undefined}>{i+1}．{name}</li>)}</ol>
+    <ol className="ai-steps-bar" aria-label="進度">{names.map((name,i)=><li key={name} className={i<step?'done':''} aria-current={i===step?'step':undefined}>{i+1}．{i===1&&guide?.by==='key'?'產生金鑰':name}</li>)}</ol>
     {step===0&&<Choose onPick={pick}/>}
-    {step===1&&guide&&<Prepare guide={guide} admin={admin} data={data} near={near} onNear={setNear} made={made} onMade={async m=>{setMade(m);await onChange()}} onBack={()=>go(0)} onNext={()=>go(2)}/>}
-    {step===2&&guide&&<>
-      <ol className="ai-do">{guide.steps.map((s,i)=>{
-        const c={url,key:made?.key??''}
+    {step===1&&guide?.plugin&&<ChooseWay guide={guide} data={data} onBack={()=>go(0)} onPick={w=>{setWay(w);go(2)}}/>}
+    {step===1&&guide?.by==='key'&&<Prepare guide={guide} admin={admin} data={data} near={near} onNear={setNear} made={made} onMade={async m=>{setMade(m);await onChange()}} onBack={()=>go(0)} onNext={()=>go(2)}/>}
+    {step===2&&guide&&does&&<>
+      {guide.plugin&&<p className="ai-way-now">接法：<b>{plugin?'外掛程式':'MCP'}</b><button type="button" className="link" onClick={()=>setWay(plugin?'mcp':'plugin')}>改用{plugin?' MCP':'外掛程式'}</button></p>}
+      {plugin&&!!there.length&&<div className="notice"><p><b>你之前已經接上 {guide.name}。</b>{plugin.twice}</p></div>}
+      <ol className="ai-do">{does.steps.map((s,i)=>{
+        const c={url,key:made?.key??'',plugin:data.plugin}
         return <li key={i}><span className="ai-number" aria-hidden>{i+1}</span><div className="ai-step-body"><p>{s.text}</p>
           {s.detail&&<p className="small-note">{s.detail}</p>}
           {s.link&&<a href={s.link.url} target="_blank" rel="noreferrer">{s.link.label} ↗</a>}
+          {s.download&&<a className="button-link primary" href={data.plugin.files[s.download]} download>下載外掛程式（{data.plugin.version} 版）</a>}
           {s.copy?.map(x=><CopyText key={x.label} label={x.label} value={x.value(c)} block={x.block}/>)}
           {s.picture&&<Picture {...s.picture(c)}/>}</div></li>})}</ol>
-      {guide.notes?.map(n=><p key={n} className="small-note">{n}</p>)}
+      {does.notes?.map(n=><p key={n} className="small-note">{n}</p>)}
+      {plugin&&<div className="ai-renew"><p className="small-note">{plugin.renew}</p>{plugin.renewCopy?.map((line,i)=><CopyText key={line} label={'更新指令第 '+(i+1)+' 行'} value={line} block/>)}</div>}
       <p className="small-note">示意圖只標出要按的地方；畫面可能和你看到的略有不同。</p>
-      <div className="ai-foot"><button onClick={()=>go(guide.by==='key'?1:0)}>上一步</button><button className="primary" onClick={()=>go(3)}>做完了，確認有沒有接上</button></div></>}
-    {step===3&&guide&&<Wait guide={guide} data={data} before={before.current} keyID={made?.id} onChange={onChange} onBack={()=>go(2)} onDone={()=>{setGuide(null);setMade(null);go(0);onClose?.()}}/>}
+      <div className="ai-foot"><button onClick={()=>go(guide.by==='key'||guide.plugin?1:0)}>上一步</button><button className="primary" onClick={()=>go(3)}>做完了，確認有沒有接上</button></div></>}
+    {step===3&&guide&&<Wait guide={guide} way={way} data={data} before={before.current} keyID={made?.id} onChange={onChange} onBack={()=>go(2)} onDone={()=>{setGuide(null);setMade(null);go(0);onClose?.()}}/>}
   </section>
 }
 
@@ -42,7 +48,20 @@ function Choose({onPick}:{onPick:(g:Guide)=>void}) {
   return <><p className="small-note">選你平常用的 AI。接上之後，直接用說的就能查股票、建選股、跑回測。</p>
     <div className="ai-choices">{guides.map(g=><button key={g.id} type="button" className="ai-choice" data-guide={g.id} onClick={()=>onPick(g)}>
       <AIMark software={g.id}/><span><b>{g.name}</b><small>{g.summary}</small></span>
-      <small className="ai-choice-note">方案：{g.plan}</small><small className="ai-choice-note">手機：{g.phone}</small></button>)}</div></>
+      {!g.plugin&&<><small className="ai-choice-note">方案：{g.plan}</small><small className="ai-choice-note">手機：{g.phone}</small></>}<small className="ai-choice-note"><b>{g.plugin?'外掛程式、MCP 都可以':g.by==='key'?'用金鑰接 MCP':'只能用 MCP'}</b></small></button>)}</div>
+    <WaysCompared level={3}/></>
+}
+
+/** 外掛程式 or MCP (user, 2026-12-29): the member's own choice. */
+function ChooseWay({guide,data,onPick,onBack}:{guide:Guide;data:AIConnections;onPick:(w:Way)=>void;onBack:()=>void}) {
+  const about=(x:{plan:string;phone:string})=><><small>方案：{x.plan}</small><small>手機：{x.phone}</small></>
+  return <><div className="ai-way-choices">
+    <section aria-label="外掛程式"><h3>外掛程式 <span className="badge completed">建議</span></h3><p>連線再附四份操作手冊，說一句話它就知道整件事怎麼做。</p>
+      <Manuals plugin={data.plugin}/>{about(guide.plugin!)}<button type="button" className="primary" onClick={()=>onPick('plugin')}>用外掛程式</button></section>
+    <section aria-label="MCP"><h3>MCP</h3><p>只有連線。最快接好，之後也不用更新；該查什麼、怎麼整理，由你自己交代。</p>
+      {about(guide)}<button type="button" onClick={()=>onPick('mcp')}>用 MCP</button></section></div>
+    <WaysCompared level={3}/>
+    <div className="ai-foot"><button type="button" onClick={onBack}>上一步</button></div></>
 }
 
 const keptDays=[30,90,365]
@@ -71,7 +90,7 @@ function Prepare({guide,admin,data,near,onNear,made,onMade,onBack,onNext}:{guide
 }
 
 /** The page asks every three seconds until the new one is there. */
-function Wait({guide,data,before,keyID,onChange,onBack,onDone}:{guide:Guide;data:AIConnections;before:Set<number>;keyID?:number;onChange:()=>Promise<void>;onBack:()=>void;onDone:()=>void}) {
+function Wait({guide,way,data,before,keyID,onChange,onBack,onDone}:{guide:Guide;way:Way;data:AIConnections;before:Set<number>;keyID?:number;onChange:()=>Promise<void>;onBack:()=>void;onDone:()=>void}) {
   const [items,setItems]=useState<AIConnection[]>(data.items),[slow,setSlow]=useState(false)
   const found=items.find(c=>isLive(c)&&(keyID?c.id===keyID&&!!c.last_used_at:c.kind==='login'&&!before.has(c.id)))
   const done=!!found,changed=useRef(onChange);changed.current=onChange
@@ -84,10 +103,10 @@ function Wait({guide,data,before,keyID,onChange,onBack,onDone}:{guide:Guide;data
     return ()=>{over=true;clearInterval(timer);clearTimeout(late)}
   },[done])
   if (found) return <div className="ai-wait" role="status"><p className="ai-state"><AIMark software={found.software}/>已接上「{found.name}」</p>
-    <p>{guide.after}可以先試這幾句：</p><ul>{tries.map(t=><li key={t}>{t}</li>)}</ul>
+    <p>{(way==='plugin'?guide.plugin!:guide).after}可以先試這幾句：</p><ul>{(way==='plugin'?data.plugin.manuals.map(m=>m.try):tries).map(t=><li key={t}>{t}</li>)}</ul>
     <button className="primary" onClick={onDone}>完成</button></div>
   return <div className="ai-wait"><p className="ai-state" role="status"><span className="spinner" aria-hidden/>等 {guide.name} 連進來…</p>
     <p className="small-note">{guide.by==='key'?'在軟體裡問一句，例如「幫我看台積電最近的法人買賣」，這裡就會自動顯示已接上。':'在 AI 軟體完成登入同意後，這裡會自動顯示已接上，不用重新整理。'}</p>
-    {slow&&<div className="notice"><div><b>還沒有接上，可以檢查：</b><ul>{troubles[guide.by].map(t=><li key={t}>{t}</li>)}</ul></div></div>}
+    {slow&&<div className="notice"><div><b>還沒有接上，可以檢查：</b><ul>{troubles[way==='plugin'?'plugin':guide.by].map(t=><li key={t}>{t}</li>)}</ul></div></div>}
     <div className="ai-foot"><button onClick={onBack}>回上一步看步驟</button></div></div>
 }

@@ -299,6 +299,8 @@ func (s *Server) Handler() http.Handler {
 	mux.Handle("POST /oauth/token", s.aiNoted(http.HandlerFunc(s.aiToken)))
 	mux.HandleFunc("POST /oauth/revoke", s.aiRevocation)
 	mux.Handle(aiPath, s.aiNoted(s.aiEndpoint()))
+	mux.HandleFunc("GET /plugins/marketplace.json", s.aiMarketplace)
+	mux.HandleFunc("GET /plugins/{file}", s.aiPluginFile)
 	mux.HandleFunc("GET /api/v1/admin/users", s.admin(s.adminUsers))
 	mux.HandleFunc("PUT /api/v1/admin/users/{id}", s.admin(s.adminUserUpdate))
 	mux.HandleFunc("GET /api/v1/admin/users/{id}/audit", s.admin(s.adminUserAudit))
