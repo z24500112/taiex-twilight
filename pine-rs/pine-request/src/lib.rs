@@ -760,7 +760,7 @@ impl<'a> RequestEnv<'a> {
             }
         };
         let settings = &asked.ticker.settings;
-        if settings.currency.is_some() || settings.chart.price_spans() {
+        if settings.currency.is_some() {
             self.stays.set(true);
         }
         let dataset = Rc::new(Dataset {
@@ -1666,7 +1666,7 @@ impl<'e> Caller<'e> {
             return Ok(known.to.clone());
         }
         let settings = &d.ticker.settings;
-        if d.known.is_some() || settings.currency.is_some() || settings.chart.price_spans() {
+        if d.known.is_some() || settings.currency.is_some() {
             return Err(unsupported(
                 "a request of this ticker on a chart that goes on",
             ));

@@ -312,15 +312,28 @@ impl BarData {
         let last = self.bars.last().map_or(f64::NEG_INFINITY, |b| b.time);
         let news = &next.bars[next.bars.partition_point(|b| b.time < last)..];
         let old = self.bars.partition_point(|b| b.time < last);
-        let mut bars = Vec::with_capacity(old + 1 + news.len());
-        bars.extend_from_slice(&self.bars[..old]);
-        if news.first().is_none_or(|b| b.time != last) {
-            bars.extend_from_slice(&self.bars[old..]);
-        }
-        // The first that the run comes to again.
+        // Those of these that stay, and the first that the run comes to again.
+        let kept = match news.first().is_none_or(|b| b.time != last) {
+            true => self.bars.len(),
+            false => old,
+        };
         let first = if replaced { old } else { self.bars.len() };
-        bars.extend_from_slice(news);
-        let mut out = BarData::new(bars).with_forming(next.forming.min(news.len()));
+        let bars = [&self.bars[..kept], news].concat();
+        // Those ahead of the news are not read again: the bricks of a candle that goes on
+        // are forming to the end.
+        let forming = match next.forming < news.len() {
+            true => next.forming,
+            false => news.len() + (kept + self.forming).saturating_sub(self.bars.len()),
+        };
+        let own = next.bars.len() - news.len();
+        let spans = (self.has_spans() || next.has_spans()).then(|| {
+            let ends = (0..kept).map(|i| (self.observed_close(i), self.place_in_candle(i)));
+            let news = own..next.bars.len();
+            let news = news.map(|i| (next.observed_close(i), next.place_in_candle(i)));
+            let (closes, places) = ends.chain(news).unzip();
+            Spans { closes, places }
+        });
+        let mut out = BarData::new(bars).with_forming(forming).with_spans(spans);
         let mut ends = self.ends.clone();
         if ends.is_empty() {
             ends.push((0, self.last_index(), last));
@@ -507,5 +520,34 @@ mod tests {
         assert_eq!([1, 2, 3].map(|i| end(&one_more, i)), [2.0, 2.0, 3.0]);
         assert_eq!(one_more.series(BuiltinSeries::LastBarTime, 2), 3.0);
         assert_eq!(one_more.len(), 4);
+    }
+
+    #[test]
+    fn the_bars_of_a_price_chart_go_on_with_their_candles() {
+        let spans = |closes: &[f64], places: &[f64]| {
+            Some(Spans {
+                closes: closes.to_vec(),
+                places: places.to_vec(),
+            })
+        };
+        let first = bars(&[(1.0, 2.0), (2.0, 3.0), (2.1, 4.0)], 2)
+            .with_spans(spans(&[1.5, 3.0, 3.0], &[0.0, 0.0, 1.0]));
+        let next = bars(&[(2.1, 4.0), (2.2, 5.0)], 2).with_spans(spans(&[3.5, 4.0], &[1.0, 2.0]));
+        let moved = first.followed_by(&next, true);
+        assert_eq!(moved.len(), 4);
+        assert_eq!(
+            [0, 1, 2, 3].map(|i| moved.forming(i)),
+            [false, true, true, true]
+        );
+        assert_eq!([1, 2, 3].map(|i| moved.observed_close(i)), [3.0, 3.5, 4.0]);
+        assert_eq!([1, 2, 3].map(|i| moved.place_in_candle(i)), [0.0, 1.0, 2.0]);
+        // A brick that is gone stays, with what came instead of it behind it.
+        let other = bars(&[(3.0, 1.0)], 1).with_spans(spans(&[4.0], &[0.0]));
+        let kept = first.followed_by(&other, false);
+        assert_eq!(
+            [0, 1, 2, 3].map(|i| kept.forming(i)),
+            [false, true, true, true]
+        );
+        assert_eq!([2, 3].map(|i| kept.observed_close(i)), [3.0, 4.0]);
     }
 }
