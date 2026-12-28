@@ -3,6 +3,7 @@ package httpapi
 import (
 	"context"
 	"fmt"
+	"log"
 	"net/http"
 	"sort"
 	"sync"
@@ -90,23 +91,84 @@ type daytradeList struct {
 // seconds' work, so it is built once per change of its own data, not once
 // per visit nor on every revision of the site (the minute backfill bumps
 // that every few seconds). Older history it reads too is picked up when a
-// list is half an hour old.
+// list is half an hour old: that one is shown until the new one is there.
 type daytradeCache struct {
-	mu    sync.Mutex
-	lists map[string]daytradeList
-	order []string
+	mu       sync.Mutex
+	lists    map[string]daytradeList
+	order    []string
+	building map[string]*daytradeBuild
 }
+
+// daytradeBuild is a list on its way, for everybody who asks for it.
+type daytradeBuild struct {
+	done chan struct{}
+	list daytradeList
+	err  error
+}
+
+// daytradeEvery is how often the latest day's list is looked after, so that nobody
+// waits for it (KeepDaytrade).
+const daytradeEvery = 5 * time.Minute
 
 const daytradeCacheAge = 30 * time.Minute
 
-func (c *daytradeCache) get(key string) (daytradeList, bool) {
+// get is the list there is, and whether it is to be built anew.
+func (c *daytradeCache) get(key string) (list daytradeList, ok, old bool) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	v, ok := c.lists[key]
-	if ok && time.Since(v.GeneratedAt) > daytradeCacheAge {
-		return v, false
+	list, ok = c.lists[key]
+	return list, ok, ok && time.Since(list.GeneratedAt) > daytradeCacheAge
+}
+
+// count is how many lists are on their way.
+func (c *daytradeCache) count() int {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return len(c.building)
+}
+
+// build starts a list, or gives the one that is on its way. It goes on when who asked
+// first leaves.
+func (c *daytradeCache) build(ctx context.Context, key string, list func(context.Context) (daytradeList, error)) *daytradeBuild {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if b := c.building[key]; b != nil {
+		return b
 	}
-	return v, ok
+	b := &daytradeBuild{done: make(chan struct{})}
+	if c.building == nil {
+		c.building = map[string]*daytradeBuild{}
+	}
+	c.building[key] = b
+	go func() {
+		ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 2*time.Minute)
+		defer cancel()
+		b.list, b.err = list(ctx)
+		if b.err == nil {
+			c.put(key, b.list)
+		} else {
+			log.Printf("daytrade: the list could not be built: %v", b.err)
+		}
+		c.mu.Lock()
+		delete(c.building, key)
+		c.mu.Unlock()
+		close(b.done)
+	}()
+	return b
+}
+
+// KeepDaytrade keeps the latest day's list at hand until ctx ends.
+func (s *Server) KeepDaytrade(ctx context.Context) {
+	for {
+		if _, _, _, err := s.daytradeList(ctx, ""); err != nil && ctx.Err() == nil {
+			log.Printf("daytrade: %v", err)
+		}
+		select {
+		case <-ctx.Done():
+			return
+		case <-time.After(daytradeEvery):
+		}
+	}
 }
 
 func (c *daytradeCache) put(key string, v daytradeList) {
@@ -175,14 +237,24 @@ func (s *Server) daytradeList(ctx context.Context, date string) (daytradeList, i
 	}
 	revision := s.S.CurrentRevision(ctx)
 	key := fmt.Sprintf("%s:%s:%s", DaytradeVersion, date, fingerprint)
-	list, ok := s.daytradeLists.get(key)
-	if !ok {
-		var err error
-		if list, err = s.buildDaytrade(ctx, date); err != nil {
-			return list, 0, "", err
+	list, ok, old := s.daytradeLists.get(key)
+	if !ok || old {
+		b := s.daytradeLists.build(ctx, key, func(ctx context.Context) (daytradeList, error) {
+			made, err := s.buildDaytrade(ctx, date)
+			made.Revision = revision
+			return made, err
+		})
+		if !ok {
+			select {
+			case <-b.done:
+			case <-ctx.Done():
+				return list, 0, "", ctx.Err()
+			}
+			if b.err != nil {
+				return list, 0, "", b.err
+			}
+			list = b.list
 		}
-		list.Revision = revision
-		s.daytradeLists.put(key, list)
 	}
 	list.Latest = latest
 	return list, 200, "", nil
