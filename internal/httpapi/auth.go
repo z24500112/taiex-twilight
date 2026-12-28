@@ -166,7 +166,7 @@ func (s *Server) password(w http.ResponseWriter, r *http.Request) {
 		s.dbError(w, e)
 		return
 	}
-	if e = revokeOTPAccess(r.Context(), tx, user(r).ID); e != nil {
+	if e = revokeOTPAccess(r.Context(), tx, user(r).ID, "你更改了密碼"); e != nil {
 		s.dbError(w, e)
 		return
 	}

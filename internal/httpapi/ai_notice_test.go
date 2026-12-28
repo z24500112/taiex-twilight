@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"twstock/internal/notify"
+	"twstock/internal/security"
 )
 
 // Whenever an AI is connected to a member's account or cut off, the member is told by
@@ -132,5 +133,96 @@ func TestAINotices(t *testing.T) {
 	records := f.call(f.client, "GET", "/admin/notify/records?source=ai&way=mail", nil, 200)
 	if records["total"].(float64) != 6 {
 		t.Fatal(records["total"])
+	}
+}
+
+// A change to the account cuts off every AI that worked until then: the member is told
+// of them once and together, and never of one that had ended before.
+func TestAINoticeOfAccountChange(t *testing.T) {
+	f := aiSetup(t)
+	ctx := context.Background()
+	f.sql(t, `INSERT INTO settings(key,value) VALUES('ai-open','{"open":"all"}') ON CONFLICT(key) DO UPDATE SET value=excluded.value`)
+	c, id := f.member("chen")
+	const old, next = "OriginalFixture!123", "ChangedFixture!456"
+	hash, err := security.Password(old)
+	if err != nil {
+		t.Fatal(err)
+	}
+	f.sql(t, `UPDATE users SET password_hash=$2 WHERE id=$1`, id, hash)
+	key := func(name string) map[string]any {
+		t.Helper()
+		return f.call(c, "POST", "/ai/keys", map[string]any{"name": name, "software": "local", "scopes": []string{"read"}, "days": 30}, 201)
+	}
+	f.connect(c, "read")
+	key("書房電腦")
+	over, ended := key("到期的"), key("中斷的")
+	f.sql(t, `UPDATE ai_connections SET expires_at=now()-interval '1 minute' WHERE id=$1`, over["id"])
+	f.call(c, "DELETE", fmt.Sprintf("/ai/connections/%v", ended["id"]), nil, 200)
+	// told are the titles and texts written since the last time it was asked.
+	last := int64(0)
+	told := func() []string {
+		t.Helper()
+		rows, err := f.app.S.DB.Query(ctx, `SELECT n.id,n.title||E'\n'||n.body||E'\n'||COALESCE(n.connection_id::text,'none')||' '||(SELECT count(*) FROM account_mail_queue q WHERE q.notice_id=n.id) FROM ai_notices n WHERE n.user_id=$1 AND n.id>$2 ORDER BY n.id`, id, last)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer rows.Close()
+		var out []string
+		for rows.Next() {
+			var text string
+			if err = rows.Scan(&last, &text); err != nil {
+				t.Fatal(err)
+			}
+			out = append(out, text)
+		}
+		return out
+	}
+	if n := len(told()); n != 5 {
+		t.Fatal(n)
+	}
+	one := func(parts ...string) {
+		t.Helper()
+		got := told()
+		if len(got) != 1 {
+			t.Fatal(got)
+		}
+		for _, p := range parts {
+			if !strings.Contains(got[0], p) {
+				t.Fatalf("%q is not in %q", p, got[0])
+			}
+		}
+	}
+	f.call(c, "POST", "/auth/password", map[string]any{"current_password": old, "new_password": next}, 200)
+	one("2 個 AI 已中斷，不能再使用你的暮盤帳號\n", "中斷的 AI：Claude、書房電腦\n", "原因：你更改了密碼，AI 需要重新連線\n", "\nnone 1")
+
+	// With nothing left to cut off there is nothing to tell.
+	member := fmt.Sprintf("/admin/users/%d", id)
+	f.call(f.client, "PUT", member, map[string]any{"role": "member", "status": "active", "reason": "核對"}, 200)
+	if got := told(); len(got) != 0 {
+		t.Fatal(got)
+	}
+	// One alone goes by its name.
+	alive := func(name string) {
+		t.Helper()
+		f.sql(t, `INSERT INTO ai_connections(user_id,kind,software,name,scopes,auth_version) SELECT id,'key','grok',$2,'{read}',auth_version FROM users WHERE id=$1`, id, name)
+	}
+	alive("Grok")
+	f.call(f.client, "PUT", member, map[string]any{"role": "member", "status": "active", "reason": "核對"}, 200)
+	one("Grok 已中斷，不能再使用你的暮盤帳號\n原因：管理員更新了你的帳號，")
+	// Somebody suspended is shut out of the site itself.
+	alive("Grok")
+	f.call(f.client, "PUT", member, map[string]any{"role": "member", "status": "suspended", "reason": "核對"}, 200)
+	if got := told(); len(got) != 0 {
+		t.Fatal(got)
+	}
+	// The notification service takes one about several like any other.
+	f.sql(t, `UPDATE ai_notices SET told_at=now() WHERE connection_id IS NOT NULL`)
+	runs := []int64{}
+	if err := notify.AINotices(ctx, f.app.S, func(_ context.Context, d notify.Delivery) (notify.Delivery, error) {
+		runs = append(runs, d.Task.Run)
+		d.ID = 1
+		return d, nil
+	}); err != nil || !slices.Equal(runs, []int64{0, 0}) {
+		t.Fatal(err, runs)
 	}
 }

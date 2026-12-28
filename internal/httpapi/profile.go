@@ -263,7 +263,7 @@ func (s *Server) emailChangeVerify(w http.ResponseWriter, r *http.Request) {
 			}
 			return otpResult{}, e
 		}
-		if e = revokeOTPAccess(ctx, tx, u.ID); e != nil {
+		if e = revokeOTPAccess(ctx, tx, u.ID, "你更換了信箱"); e != nil {
 			return otpResult{}, e
 		}
 		if _, e = tx.Exec(ctx, `UPDATE password_resets SET used_at=now() WHERE user_id=$1 AND used_at IS NULL`, u.ID); e != nil {

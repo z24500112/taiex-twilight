@@ -204,7 +204,7 @@ func (s *Server) adminUserUpdate(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	{
-		if e = revokeOTPAccess(r.Context(), tx, uid); e != nil {
+		if e = revokeOTPAccess(r.Context(), tx, uid, "管理員更新了你的帳號"); e != nil {
 			s.dbError(w, e)
 			return
 		}
@@ -338,7 +338,7 @@ func (s *Server) resetPassword(w http.ResponseWriter, r *http.Request) {
 		s.dbError(w, e)
 		return
 	}
-	if e = revokeOTPAccess(r.Context(), tx, uid); e != nil {
+	if e = revokeOTPAccess(r.Context(), tx, uid, "密碼已重設"); e != nil {
 		s.dbError(w, e)
 		return
 	}

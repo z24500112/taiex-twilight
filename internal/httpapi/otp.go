@@ -340,7 +340,7 @@ func (s *Server) otpConfirm(w http.ResponseWriter, r *http.Request) {
 			if _, e = tx.Exec(ctx, `UPDATE users SET otp_secret=$2,otp_status='enabled',otp_enabled_at=now(),otp_last_step=$3,auth_version=auth_version+1 WHERE id=$1`, u.ID, c.Secret, step); e != nil {
 				return otpResult{}, e
 			}
-			if e = revokeOTPAccess(ctx, tx, u.ID); e != nil {
+			if e = revokeOTPAccess(ctx, tx, u.ID, "兩步驟驗證已重新綁定"); e != nil {
 				return otpResult{}, e
 			}
 			codes, e = newRecovery(ctx, tx, u.ID)
@@ -378,7 +378,9 @@ func (s *Server) otpConfirm(w http.ResponseWriter, r *http.Request) {
 }
 
 // Caller must hold the user row lock. Used by every credential/status change.
-func revokeOTPAccess(ctx context.Context, tx pgx.Tx, uid int64) error {
+// revokeOTPAccess signs a member out everywhere after the account changed, and
+// tells of the AIs that went with it; why is what changed, as said to them.
+func revokeOTPAccess(ctx context.Context, tx pgx.Tx, uid int64, why string) error {
 	if _, e := tx.Exec(ctx, "DELETE FROM email_challenges WHERE user_id=$1", uid); e != nil {
 		return e
 	}
@@ -387,7 +389,7 @@ func revokeOTPAccess(ctx context.Context, tx pgx.Tx, uid int64) error {
 			return e
 		}
 	}
-	return nil
+	return aiAccountChanged(ctx, tx, uid, why)
 }
 func (s *Server) otpRecover(w http.ResponseWriter, r *http.Request) {
 	var b struct {
@@ -484,7 +486,7 @@ func createOTPReset(ctx context.Context, tx pgx.Tx, uid int64, actor *int64, rea
 	if e != nil {
 		return "", time.Time{}, e
 	}
-	if e = revokeOTPAccess(ctx, tx, uid); e != nil {
+	if e = revokeOTPAccess(ctx, tx, uid, "兩步驟驗證已被重設"); e != nil {
 		return "", time.Time{}, e
 	}
 	if _, e = tx.Exec(ctx, `DELETE FROM otp_recovery_codes WHERE user_id=$1`, uid); e != nil {
