@@ -69,9 +69,10 @@ impl Study {
         (to, 32_000)
     }
 
-    /// `studyOutputIndexes` of a run over history: for each bar of the chart
-    /// the finished bar of the script whose values it shows.
-    fn places(&self, chart: &[Bar], own: &BarData, frame: &str) -> Vec<Option<usize>> {
+    /// `studyOutputIndexes`: for each bar of the chart the finished bar of the script
+    /// whose values it shows. The last one of a `live` chart shows the bar that is still
+    /// forming, unless the script waits for its close.
+    fn places(&self, chart: &[Bar], own: &BarData, frame: &str, live: bool) -> Vec<Option<usize>> {
         let (length, step) = (duration(frame), duration(&self.timeframe));
         let lower = step < length;
         let close = |b: &Bar, length: f64| match b.close_time.is_nan() {
@@ -79,7 +80,7 @@ impl Study {
             false => b.close_time,
         };
         let mut next = 0;
-        chart
+        let mut places: Vec<Option<usize>> = chart
             .iter()
             .map(|bar| {
                 let end = close(bar, length);
@@ -93,7 +94,18 @@ impl Study {
                 let shown = !(lower || self.gaps) || close(&own.bars[last], step) > bar.time;
                 shown.then_some(last)
             })
-            .collect()
+            .collect();
+        if let (true, Some(bar), Some(place)) = (
+            live && (lower || !self.gaps),
+            chart.last(),
+            places.last_mut(),
+        ) {
+            let developing = own.bars.get(next).filter(|_| own.forming(next));
+            if developing.is_some_and(|b| b.time < close(bar, length)) {
+                *place = Some(next);
+            }
+        }
+        places
     }
 
     /// `studyPlotAlignment`: the plots with a point for every bar of the chart.
@@ -105,9 +117,10 @@ impl Study {
         chart: &[Bar],
         own: &BarData,
         frame: &str,
+        live: bool,
         future: &dyn Fn(usize) -> f64,
     ) -> PlotStore {
-        let places = self.places(chart, own, frame);
+        let places = self.places(chart, own, frame, live);
         let mut out = PlotStore::default();
         for entry in plots.ordered() {
             // `aR` takes the offset of the last point ahead of this.

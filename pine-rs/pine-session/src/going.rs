@@ -5,15 +5,17 @@
 //! shows one more (`continuePineStatic`). The run waits here for the next message; one that
 //! is not its own ends it. `done` says whether it can go on (`goesOn`).
 
+use std::cell::RefCell;
 use std::rc::Rc;
 
 use pine_draw::context::{self, Run};
 use pine_draw::Json;
 use pine_request::{Caller, RequestEnv, SymbolInfo};
 use pine_vm::interp::EnvValue;
-use pine_vm::{BarData, Given, RunError, Vm};
+use pine_vm::{Bar, BarData, Given, RunError, Vm};
 use serde_json::Value as JsonValue;
 
+use crate::study::Study;
 use crate::{done, error, logs, told, variables, warning, wire, End, View};
 
 pub(crate) struct Going<'a> {
@@ -22,11 +24,34 @@ pub(crate) struct Going<'a> {
     pub info: &'a SymbolInfo,
     /// The chart's session.
     pub hours: Option<&'a str>,
+    /// The timeframe of the bars the script runs on.
+    pub frame: &'a str,
+    /// Of a script on a timeframe of its own.
+    pub own: Option<Own<'a>>,
     pub env: &'a [EnvValue],
     pub given: &'a Rc<Given>,
     pub live: bool,
     /// Tells ahead of an update what its requests will read ([`crate::Options::prefetch`]).
     pub prefetch: bool,
+}
+
+/// What a script on a timeframe of its own goes on with: the bars of the chart, which its
+/// plots are put on, and how the last of its own are read again (`refreshFrame` of
+/// `web/src/pine-worker.ts` reads all of them).
+pub(crate) struct Own<'a> {
+    pub study: &'a Study,
+    pub chart: RefCell<BarData>,
+    /// Those from a time on, up to where the chart's last bar goes.
+    pub read: Box<dyn Fn(&Bar, f64) -> Result<Rc<BarData>, Json> + 'a>,
+}
+
+impl Own<'_> {
+    /// The script's own bars from its last one on, with the `next` of the chart's.
+    fn follow(&self, last: f64, next: &BarData) -> Result<Rc<BarData>, Json> {
+        let mut chart = self.chart.borrow_mut();
+        *chart = chart.followed_by(next, true);
+        (self.read)(&chart.bars[chart.len() - 1], last)
+    }
 }
 
 /// The bars of the chart that the script runs on (`calculationWindow`): the last
@@ -114,7 +139,7 @@ impl<'a> Going<'a> {
     fn set_up(&self, bars: &Rc<BarData>) -> Result<(Vm<'a>, Rc<Caller<'a>>), RunError> {
         let requests = self.requests;
         let program = self.view.program;
-        let syminfo = self.info.quotation(self.view.frame, self.hours);
+        let syminfo = self.info.quotation(self.frame, self.hours);
         if program.calendar && !bars.set_zone(pine_request::zone_of(&syminfo)) {
             let what = "not supported yet: the calendar of this time zone";
             return Err(RunError::new(what));
@@ -167,7 +192,18 @@ impl<'a> Going<'a> {
                         }
                     };
                     let own = Rc::clone(&vm.state.bars);
-                    let Some(replaced) = own.change(&next).filter(|_| !over) else {
+                    let next = match &self.own {
+                        None => next,
+                        Some(o) => match o.follow(own.bars[own.len() - 1].time, &next) {
+                            Ok(next) => next.part(0, next.len()),
+                            Err(failed) => return Ok(failed.into()),
+                        },
+                    };
+                    let change = match self.own.is_some() && !self.live {
+                        true => own.change_of_past(&next),
+                        false => own.change(&next),
+                    };
+                    let Some(replaced) = change.filter(|_| !over) else {
                         if over {
                             *bars = bars.followed_by(&next, true);
                             return Err(Again::Revised);
@@ -179,6 +215,8 @@ impl<'a> Going<'a> {
                     // A replayed bar that was not over is calculated from the start: what a
                     // strategy's orders came to on it does not go back.
                     let ordered = vm.state.strategy.is_some() && !self.live;
+                    // So is one of the script's own timeframe.
+                    let ordered = ordered || self.own.is_some() && !self.live;
                     let revised = replaced && (!own.is_forming() || ordered);
                     *bars = bars.followed_by(&next, true);
                     if revised {
@@ -271,10 +309,15 @@ impl<'a> Going<'a> {
         heard.warnings = all.len();
         let declared = self.view.program.declared;
         let model = declared.then(|| {
-            let bars = &vm.state.bars.bars;
+            let chart = self.own.as_ref().map(|o| o.chart.borrow());
+            let bars = chart.as_ref().map_or(&vm.state.bars.bars, |c| &c.bars);
             let (first, last) = (bars.first().map(|b| b.time), bars[bars.len() - 1].time);
             let view = &self.view;
-            let (built, _) = view.model(&vm.state, &vm.state.plots, first, last, |_| None);
+            let align = |future: &dyn Fn(usize) -> f64| {
+                let (study, own) = (self.own.as_ref()?.study, &vm.state.bars);
+                Some(study.align(&vm.state.plots, bars, own, view.frame, self.live, future))
+            };
+            let (built, _) = view.model(&vm.state, &vm.state.plots, first, last, align);
             let mut model = built.model;
             let trades = vm.state.strategy.as_ref();
             let trades = trades.map(|b| pine_draw::strategy::trades(b));

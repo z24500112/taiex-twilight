@@ -591,6 +591,7 @@ fn study_bars(
     study: &study::Study,
     market: &JsonValue,
     last: &pine_vm::Bar,
+    from: Option<f64>,
     host: &Host<'_>,
 ) -> Result<Rc<BarData>, Json> {
     let refused = |what: &str| error(&format!("{}{what}", pine_sema::UNSUPPORTED));
@@ -600,10 +601,11 @@ fn study_bars(
         return Err(refused("indicator(timeframe=) on this chart"));
     }
     let (to, limit) = study::Study::range(last);
+    // One that goes on reads its last bar again, and what came after it.
     let range = Range {
-        from: None,
+        from,
         to,
-        limit: Some(limit),
+        limit: from.is_none().then_some(limit),
     };
     match host.bars_of(ticker, &study.timeframe, &range, text("session")) {
         Ok(b) if b.is_empty() => Err(refused("a run without bars")),
@@ -624,7 +626,7 @@ fn study_of_failed(source: &str, request: &JsonValue, host: &Host<'_>) -> Option
     let dialog = dialog(request)?;
     let study = study::Study::of(&decl, frame.unwrap_or(""), &dialog).ok()??;
     let bars = wire::bars(request.get("bars")).ok()?.bars;
-    study_bars(&study, market, bars.last()?, host).err()
+    study_bars(&study, market, bars.last()?, None, host).err()
 }
 
 /// The values of the settings dialog a run is asked for with. `None`: one that is
@@ -782,13 +784,11 @@ fn execute(
         Ok(study) => study,
         Err(e) => return error(&e).into(),
     };
-    if live && study.is_some() {
-        return unsupported("a timeframe of its own on a chart that goes on").into();
-    }
+    let whole_chart = study.is_some().then(|| bars.part(0, bars.len()));
     let chart_bars = bars.bars.clone();
     let bars = match &study {
         None => Rc::new(bars),
-        Some(s) => match study_bars(s, &market, &chart_bars[chart_bars.len() - 1], host) {
+        Some(s) => match study_bars(s, &market, &chart_bars[chart_bars.len() - 1], None, host) {
             Ok(b) => b,
             Err(failed) => return failed.into(),
         },
@@ -948,7 +948,17 @@ fn execute(
         }
     }
     // What the engine cannot go on with ends here, and the page starts over with what comes.
-    if goes_on && study.is_none() && !bars.has_spans() {
+    if goes_on && !bars.has_spans() {
+        let own = study
+            .as_ref()
+            .zip(whole_chart)
+            .map(|(study, chart)| going::Own {
+                study,
+                chart: RefCell::new(chart),
+                read: Box::new(|last: &Bar, from: f64| {
+                    study_bars(study, &market, last, Some(from), host)
+                }),
+            });
         let going = going::Going {
             view: View {
                 instance_id,
@@ -960,6 +970,8 @@ fn execute(
             requests: &requests,
             info: &info,
             hours,
+            frame: chart,
+            own,
             env: &env,
             given: &given,
             live,
@@ -1080,7 +1092,7 @@ fn execute(
     let last = chart_bars.last().map_or(f64::NAN, |b| b.time);
     let align = |future: &dyn Fn(usize) -> f64| {
         let study = study.as_ref()?;
-        Some(study.align(&plots, &chart_bars, &bars, chart_frame, future))
+        Some(study.align(&plots, &chart_bars, &bars, chart_frame, live, future))
     };
     let (built, more_years) = view.model(&state, &plots, anchor, last, align);
     // The JavaScript engine runs the script again for these years.

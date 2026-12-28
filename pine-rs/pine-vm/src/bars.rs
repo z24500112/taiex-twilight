@@ -290,6 +290,23 @@ impl BarData {
         }
     }
 
+    /// [`BarData::change`] in replay, where a bar that is still forming and has the same
+    /// prices is nothing new either (`stockExtendsChartBars` of `web/src/pine-worker.ts`).
+    pub fn change_of_past(&self, next: &BarData) -> Option<bool> {
+        let change = self.change(next)?;
+        let last = self.bars.last()?;
+        let from = next.bars.partition_point(|b| b.time < last.time);
+        let fields = |x: &Bar| [x.open, x.high, x.low, x.close, x.volume, x.close_time];
+        let same = |a: f64, b: f64| a.to_bits() == b.to_bits() || a.is_nan() && b.is_nan();
+        let mut pairs = fields(last).into_iter().zip(fields(&next.bars[from]));
+        let kept =
+            change && self.is_forming() == next.forming(from) && pairs.all(|(a, b)| same(a, b));
+        match kept {
+            false => Some(change),
+            true => (from + 1 < next.bars.len()).then_some(false),
+        }
+    }
+
     /// These with what [`BarData::change`] tells of, the last one `replaced` or not.
     pub fn followed_by(&self, next: &BarData, replaced: bool) -> BarData {
         let last = self.bars.last().map_or(f64::NEG_INFINITY, |b| b.time);
