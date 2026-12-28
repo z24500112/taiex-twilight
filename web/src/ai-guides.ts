@@ -39,6 +39,20 @@ export const guides:Guide[]=[
       {text:'勾選「I understand and want to continue」，按「Create as a plugin」，再安裝這個外掛。',picture:()=>({title:'Add custom MCP server',rows:[{kind:'item',label:'☑ I understand and want to continue',focus:true},{kind:'button',label:'Create as a plugin',focus:true}]})},
       agree,
     ],after:'在對話框輸入 @，選「暮盤」後再問。每則訊息都要選一次。',notes:['看不到加入的按鈕，通常是方案或公司設定不支援。']},
+  {id:'gemini',name:'Gemini',summary:'Google 的網頁版，加入後手機也能用',by:'login',plan:'Google 官方寫明的條件：滿 18 歲、人在美國、個人 Google 帳號、介面用英文，並打開「History」。其他地區的帳號不一定看得到加入的地方。',phone:'只能在網頁版加入，之後手機版也能用。',
+    steps:[
+      {text:'打開 Gemini 的設定，進入「Connected Apps」。',link:{label:'開啟 Gemini 的設定',url:'https://gemini.google.com/apps'},detail:'沒看到「Connected Apps」時，先點「Personal Intelligence」，再點「Connected Apps」。',picture:()=>({title:'Gemini › Settings',rows:[{kind:'item',label:'Personal Intelligence'},{kind:'item',label:'Connected Apps',focus:true}]})},
+      {text:'在「Custom apps」按「Add a custom app」，貼上連線網址，按「Next」。',copy:address(),detail:'「Advanced features」裡的欄位不用填。',picture:c=>({title:'Custom apps',rows:[{kind:'button',label:'Add a custom app',focus:true},{kind:'field',label:'MCP server URL',value:c.url,focus:true},{kind:'item',label:'Advanced features'},{kind:'button',label:'Next',focus:true}]})},
+      agree,
+    ],after:'在對話框輸入 @，選剛加入的暮盤後再問。建立或修改東西時，Gemini 會先請你確認。',notes:['找不到「Custom apps」，代表 Google 還沒有對你的帳號開放。可以改接「Antigravity」，用的也是 Gemini。','出現「Account linking is required」時，按「Try again」再試一次。']},
+  {id:'antigravity',name:'Antigravity',summary:'Google 在電腦上的 Gemini 工具',by:'login',plan:'個人 Google 帳號可以免費使用，每週有用量上限。官方沒有寫明開放哪些地區。',phone:'只能在電腦使用。',
+    steps:[
+      {text:'安裝 Antigravity CLI。已經裝過的，先在終端機執行 agy update 更新。',link:{label:'開啟 Antigravity 下載頁',url:'https://antigravity.google/download/'},detail:'較舊的版本登入時不會打開瀏覽器，要更新到 1.5.16 以上。'},
+      {text:'在終端機執行這一行，把暮盤加進去。',copy:[{label:'指令',value:c=>`agy mcp add --type http ${serverName} ${c.url}`,block:true}]},
+      {text:'輸入 agy 打開它，再輸入 /mcp，選標示「Auth Needed」的「mupan」，按 Enter，選「Authenticate」。',picture:()=>({title:'Antigravity › /mcp',rows:[{kind:'item',label:'mupan　[Auth Needed]',focus:true},{kind:'button',label:'Authenticate',focus:true}]})},
+      agree,
+      {text:'瀏覽器會顯示一段授權碼，複製後貼回終端機，按 Enter。'},
+    ],after:'在 Antigravity 裡直接問。桌面版和命令列共用同一份設定，加入一次就好。',notes:['以前的 Gemini CLI 已經不提供個人帳號使用，Google 改用 Antigravity CLI。']},
   {id:'claude-code',name:'Claude Code',summary:'電腦的命令列',by:'login',plan:'能使用 Claude Code 的方案都可以。',phone:'只能在電腦使用。',
     steps:[
       {text:'在終端機執行這一行，把暮盤加進去。',copy:[{label:'指令',value:c=>`claude mcp add --transport http --scope user ${serverName} ${c.url}`,block:true}]},

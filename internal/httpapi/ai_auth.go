@@ -2,6 +2,7 @@ package httpapi
 
 import (
 	"context"
+	"crypto/subtle"
 	"encoding/json"
 	"errors"
 	"log"
@@ -90,7 +91,7 @@ func (w *aiStatus) WriteHeader(code int) {
 // what a connection calls is in ai_calls.
 func (s *Server) aiNoted(h http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.Header.Get("Authorization") != "" {
+		if a := r.Header.Get("Authorization"); a != "" && !strings.HasPrefix(a, "Basic ") {
 			h.ServeHTTP(w, r)
 			return
 		}
@@ -124,7 +125,8 @@ func (s *Server) aiServerMetadata(w http.ResponseWriter, r *http.Request) {
 }
 
 // aiSiteAllowed is whether software of a site may be let in: the ones the
-// guide names, and those an administrator allowed.
+// guide names, and those an administrator allowed. An address on Google's relay
+// has to be Gemini's as well (aiCheckSites).
 func (s *Server) aiSiteAllowed(ctx context.Context, host string) (bool, error) {
 	var state string
 	err := s.S.DB.QueryRow(ctx, `SELECT state FROM ai_sites WHERE host=$1`, host).Scan(&state)
@@ -156,9 +158,16 @@ func (s *Server) aiCheckSites(ctx context.Context, c aiauth.Client) error {
 		hosts = append(hosts, aiauth.Host(c.ID))
 	}
 	for _, raw := range c.RedirectURIs {
-		if !aiauth.Loopback(raw) {
-			hosts = append(hosts, aiauth.Host(raw))
+		if aiauth.Loopback(raw) {
+			continue
 		}
+		host := aiauth.Host(raw)
+		if aiauth.Sites[host] != "" && aiauth.Site(raw) == "" {
+			// Somebody else's account linking: no word of an administrator lets it in.
+			log.Printf("ai: %q of %.80q is not an address of %s", raw, c.Name, aiauth.Names[aiauth.Sites[host]])
+			return aiRefused{"「" + host + "」的這個回傳網址不是 " + aiauth.Names[aiauth.Sites[host]] + " 的，為了安全不能連線"}
+		}
+		hosts = append(hosts, host)
 	}
 	for _, host := range hosts {
 		ok, err := s.aiSiteAllowed(ctx, host)
@@ -245,6 +254,9 @@ func (s *Server) aiRegister(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	c := aiauth.Client{ID: "ai_" + security.Random(18), Name: b.Name, RedirectURIs: b.RedirectURIs}
+	if b.Method != "client_secret_post" && b.Method != "client_secret_basic" {
+		b.Method = "none"
+	}
 	if err := c.Check(); err != nil {
 		aiFail(w, 400, "invalid_redirect_uri", err.Error())
 		return
@@ -254,17 +266,47 @@ func (s *Server) aiRegister(w http.ResponseWriter, r *http.Request) {
 		aiFail(w, 400, "invalid_redirect_uri", refused.message)
 		return
 	}
+	answer := map[string]any{"client_id": c.ID, "client_id_issued_at": time.Now().Unix(), "client_name": c.Name, "redirect_uris": c.RedirectURIs,
+		"token_endpoint_auth_method": b.Method, "grant_types": []string{"authorization_code", "refresh_token"}, "response_types": []string{"code"}}
 	if err == nil {
 		err = s.aiSaveClient(r.Context(), c)
+	}
+	if err == nil && b.Method != "none" {
+		// The metadata offers public clients alone, whom PKCE serves; one that asks
+		// for a secret all the same gets it and has to show it from then on.
+		secret := "mps_" + security.Random(32)
+		answer["client_secret"], answer["client_secret_expires_at"] = secret, 0
+		_, err = s.S.DB.Exec(r.Context(), `UPDATE ai_clients SET secret_hash=$2 WHERE id=$1`, c.ID, security.Hash(secret))
 	}
 	if err != nil {
 		log.Printf("ai register: %v", err)
 		aiFail(w, 500, "server_error", "暫時無法登記，請稍後再試")
 		return
 	}
-	// Every client is a public one: there is no secret to lose.
-	aiJSON(w, 201, map[string]any{"client_id": c.ID, "client_id_issued_at": time.Now().Unix(), "client_name": c.Name, "redirect_uris": c.RedirectURIs,
-		"token_endpoint_auth_method": "none", "grant_types": []string{"authorization_code", "refresh_token"}, "response_types": []string{"code"}})
+	log.Printf("ai: registered %.80q, %d addresses at %.80q, %s", c.Name, len(c.RedirectURIs), aiauth.Host(c.RedirectURIs[0]), b.Method)
+	aiJSON(w, 201, answer)
+}
+
+// aiClientSecret checks the secret of software that has one, from the form or
+// a Basic header (RFC 6749 2.3.1), and takes the client's id from the header
+// where the form leaves it out.
+func (s *Server) aiClientSecret(r *http.Request) (bool, error) {
+	id, secret := r.PostForm.Get("client_id"), r.PostForm.Get("client_secret")
+	if name, password, ok := r.BasicAuth(); ok {
+		name, err1 := url.QueryUnescape(name)
+		password, err2 := url.QueryUnescape(password)
+		if err1 != nil || err2 != nil || id != "" && id != name {
+			return false, nil
+		}
+		id, secret = name, password
+		r.PostForm.Set("client_id", id)
+	}
+	var known string
+	// Without an id, the client of the code or token itself.
+	err := s.S.DB.QueryRow(r.Context(), `SELECT COALESCE(max(secret_hash),'') FROM ai_clients WHERE id=$1
+		OR $1='' AND id IN (SELECT client_id FROM ai_codes WHERE hash=$2 UNION SELECT c.client_id FROM ai_tokens t JOIN ai_connections c ON c.id=t.connection_id WHERE t.hash=$3)`,
+		id, security.Hash(r.PostForm.Get("code")), security.Hash(r.PostForm.Get("refresh_token"))).Scan(&known)
+	return known == "" || subtle.ConstantTimeCompare([]byte(known), []byte(security.Hash(secret))) == 1, err
 }
 
 // aiAsk is a request to be let in, as the software sent the member with it.
@@ -462,8 +504,18 @@ func (s *Server) aiToken(w http.ResponseWriter, r *http.Request) {
 		aiFail(w, 400, "invalid_target", "這不是本站的 AI 連線網址")
 		return
 	}
+	ok, err := s.aiClientSecret(r)
+	if err != nil {
+		log.Printf("ai client: %v", err)
+		aiFail(w, 500, "server_error", "暫時無法處理，請稍後再試")
+		return
+	}
+	if !ok {
+		w.Header().Set("WWW-Authenticate", `Basic realm="twstock"`)
+		aiFail(w, 401, "invalid_client", "軟體的代號或密碼不正確，請重新連線")
+		return
+	}
 	var out map[string]any
-	var err error
 	switch r.PostForm.Get("grant_type") {
 	case "authorization_code":
 		out, err = s.aiTokenForCode(r.Context(), r.PostForm)
@@ -558,13 +610,14 @@ func (s *Server) aiTokenAgain(ctx context.Context, form url.Values) (out map[str
 	err = pgx.BeginFunc(ctx, s.S.DB, func(tx pgx.Tx) error {
 		var id int64
 		var client *string
+		var software string
 		var scopes []string
 		var live, late, works bool
 		hash := security.Hash(form.Get("refresh_token"))
-		err := tx.QueryRow(ctx, `SELECT c.id,c.client_id,c.scopes,t.expires_at>now(),COALESCE(t.replaced_at<now()-make_interval(secs=>$2),false),
+		err := tx.QueryRow(ctx, `SELECT c.id,c.client_id,c.software,c.scopes,t.expires_at>now(),COALESCE(t.replaced_at<now()-make_interval(secs=>$2),false),
 			c.revoked_at IS NULL AND u.status='active' AND u.auth_version=c.auth_version AND (u.role='admin' OR `+aiOpen+`)
 			FROM ai_tokens t JOIN ai_connections c ON c.id=t.connection_id JOIN users u ON u.id=c.user_id WHERE t.hash=$1 AND t.kind='refresh' FOR UPDATE OF t`, hash, aiRefreshGrace.Seconds()).
-			Scan(&id, &client, &scopes, &live, &late, &works)
+			Scan(&id, &client, &software, &scopes, &live, &late, &works)
 		if errors.Is(err, pgx.ErrNoRows) {
 			refused = aiRefused{"連線已失效，請重新連線"}
 			return nil
@@ -581,6 +634,14 @@ func (s *Server) aiTokenAgain(ctx context.Context, form url.Values) (out map[str
 			refused = aiRefused{"連線已失效，請重新連線"}
 			return aiRevoke(ctx, tx, id, nil, "舊的更新金鑰被重複使用，為了安全已中斷")
 		}
+		if aiauth.KeepsRefresh(software) {
+			// The same one, good for as long again.
+			if _, err = tx.Exec(ctx, `UPDATE ai_tokens SET expires_at=$2 WHERE hash=$1`, hash, time.Now().Add(aiRefreshLife)); err != nil {
+				return err
+			}
+			out, err = aiAccess(ctx, tx, id, scopes, form.Get("refresh_token"))
+			return err
+		}
 		if _, err = tx.Exec(ctx, `UPDATE ai_tokens SET replaced_at=COALESCE(replaced_at,now()) WHERE hash=$1`, hash); err != nil {
 			return err
 		}
@@ -595,10 +656,18 @@ func (s *Server) aiTokenAgain(ctx context.Context, form url.Values) (out map[str
 
 // aiIssue writes a new pair of tokens for a connection.
 func aiIssue(ctx context.Context, tx pgx.Tx, id int64, scopes []string) (map[string]any, error) {
-	access, refresh := "mpa_"+security.Random(32), "mpr_"+security.Random(32)
-	now := time.Now()
-	if _, err := tx.Exec(ctx, `INSERT INTO ai_tokens(hash,connection_id,kind,expires_at) VALUES($1,$3,'access',$4),($2,$3,'refresh',$5)`,
-		security.Hash(access), security.Hash(refresh), id, now.Add(aiAccessLife), now.Add(aiRefreshLife)); err != nil {
+	refresh := "mpr_" + security.Random(32)
+	if _, err := tx.Exec(ctx, `INSERT INTO ai_tokens(hash,connection_id,kind,expires_at) VALUES($1,$2,'refresh',$3)`,
+		security.Hash(refresh), id, time.Now().Add(aiRefreshLife)); err != nil {
+		return nil, err
+	}
+	return aiAccess(ctx, tx, id, scopes, refresh)
+}
+
+// aiAccess writes a new access token, to go with a refresh token.
+func aiAccess(ctx context.Context, tx pgx.Tx, id int64, scopes []string, refresh string) (map[string]any, error) {
+	access := "mpa_" + security.Random(32)
+	if _, err := tx.Exec(ctx, `INSERT INTO ai_tokens(hash,connection_id,kind,expires_at) VALUES($1,$2,'access',$3)`, security.Hash(access), id, time.Now().Add(aiAccessLife)); err != nil {
 		return nil, err
 	}
 	return map[string]any{"access_token": access, "token_type": "Bearer", "expires_in": int(aiAccessLife.Seconds()), "refresh_token": refresh, "scope": strings.Join(scopes, " ")}, nil

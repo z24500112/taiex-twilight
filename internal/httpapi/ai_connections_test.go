@@ -428,6 +428,152 @@ func TestAIConnect(t *testing.T) {
 	}
 }
 
+// Gemini (user, 2026-12-28) as Google's documents and developers' logs of
+// December 2026 have it: one registration of six addresses, a secret with
+// every request, and one refresh token for good.
+func TestAIGemini(t *testing.T) {
+	f := aiSetup(t)
+	six := []string{}
+	for _, path := range []string{"/r/", "/a/"} {
+		for _, host := range []string{"oauth-redirect-sandbox", "oauth-redirect-test", "oauth-redirect"} {
+			six = append(six, "https://"+host+".googleusercontent.com"+path+"user_bound_custom-mcp-52daa21ec0e98956d5f21956")
+		}
+	}
+	post := func(body map[string]any) (int, map[string]any) {
+		t.Helper()
+		b, _ := json.Marshal(body)
+		r, err := http.Post(f.srv.URL+"/oauth/register", "application/json", bytes.NewReader(b))
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer r.Body.Close()
+		out := map[string]any{}
+		json.NewDecoder(r.Body).Decode(&out)
+		return r.StatusCode, out
+	}
+	// Below the path of /mcp it takes the first answer, and gives up on a 404.
+	r, err := http.Get(f.srv.URL + "/mcp/.well-known/oauth-authorization-server")
+	if err != nil {
+		t.Fatal(err)
+	}
+	about := map[string]any{}
+	json.NewDecoder(r.Body).Decode(&about)
+	r.Body.Close()
+	if r.StatusCode != 200 || about["issuer"] != f.srv.URL || about["registration_endpoint"] != f.srv.URL+"/oauth/register" {
+		t.Fatal(r.StatusCode, about)
+	}
+
+	// Another account linking on Google's relay, alone or among Gemini's own.
+	for _, bad := range [][]string{{"https://oauth-redirect.googleusercontent.com/r/somebody-else"}, append([]string{"https://oauth-redirect.googleusercontent.com/r/somebody-else"}, six...)} {
+		if status, out := post(map[string]any{"client_name": "Gemini", "redirect_uris": bad}); status != 400 || out["error"] != "invalid_redirect_uri" || strings.Contains(out["error_description"].(string), "已通知管理員") {
+			t.Fatal(status, out)
+		}
+	}
+	if sites := f.call(f.client, "GET", "/admin/ai/settings", nil, 200)["sites"].([]any); len(sites) != 0 {
+		t.Fatal("an administrator could let the whole relay in: ", sites)
+	}
+
+	status, client := post(map[string]any{"client_name": "Google", "redirect_uris": six, "token_endpoint_auth_method": "client_secret_post"})
+	id, _ := client["client_id"].(string)
+	secret, _ := client["client_secret"].(string)
+	if status != 201 || id == "" || len(secret) < 40 || client["client_secret_expires_at"] != 0.0 || client["token_endpoint_auth_method"] != "client_secret_post" || len(client["redirect_uris"].([]any)) != 6 {
+		t.Fatal(status, client)
+	}
+	var kept string
+	if err := f.app.S.DB.QueryRow(context.Background(), `SELECT secret_hash FROM ai_clients WHERE id=$1`, id).Scan(&kept); err != nil || kept != security.Hash(secret) {
+		t.Fatal(kept, err)
+	}
+	back := "https://oauth-redirect.googleusercontent.com/r/user_bound_custom-mcp-52daa21ec0e98956d5f21956"
+	ask := f.ask(id, back)
+	ask.Del("resource") // Google's documents name none
+	page := f.call(f.client, "GET", "/ai/authorize?"+ask.Encode(), nil, 200)
+	if c := page["client"].(map[string]any); c["software"] != "gemini" || c["software_name"] != "Gemini" || c["host"] != "oauth-redirect.googleusercontent.com" {
+		t.Fatal(page)
+	}
+	code := f.agree(f.client, ask, []string{"run"}, nil)
+	exchange := func(more url.Values, header func(*http.Request)) (int, map[string]any) {
+		t.Helper()
+		r, _ := http.NewRequest("POST", f.srv.URL+"/oauth/token", strings.NewReader(more.Encode()))
+		r.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		if header != nil {
+			header(r)
+		}
+		res, err := http.DefaultClient.Do(r)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer res.Body.Close()
+		out := map[string]any{}
+		json.NewDecoder(res.Body).Decode(&out)
+		return res.StatusCode, out
+	}
+	form := func(more ...string) url.Values {
+		q := url.Values{"grant_type": {"authorization_code"}, "client_id": {id}, "redirect_uri": {back}, "code": {code}, "code_verifier": {aiVerifier}}
+		for i := 0; i+1 < len(more); i += 2 {
+			q.Set(more[i], more[i+1])
+		}
+		return q
+	}
+	// Without its secret, or with another, nothing is given and the code is still good.
+	for _, q := range []url.Values{form(), form("client_secret", "guess"), form("client_id", "")} {
+		if status, out := exchange(q, nil); status != 401 || out["error"] != "invalid_client" {
+			t.Fatal(status, out)
+		}
+	}
+	if status, _ := exchange(form(), func(r *http.Request) { r.SetBasicAuth("ai_other", secret) }); status != 401 {
+		t.Fatal(status)
+	}
+	status, first := exchange(form("client_secret", secret), nil)
+	if status != 200 || first["token_type"] != "Bearer" || first["scope"] != "read run" {
+		t.Fatal(status, first)
+	}
+
+	// The refresh token stays the same and lasts as long again.
+	refresh := first["refresh_token"].(string)
+	f.sql(t, `UPDATE ai_tokens SET expires_at=now()+interval '1 day' WHERE hash=$1`, security.Hash(refresh))
+	last := first["access_token"].(string)
+	for i := range 3 {
+		q := url.Values{"grant_type": {"refresh_token"}, "client_id": {id}, "client_secret": {secret}, "refresh_token": {refresh}}
+		header := func(*http.Request) {}
+		if i == 2 { // the same in a header
+			q.Del("client_id")
+			q.Del("client_secret")
+			header = func(r *http.Request) { r.SetBasicAuth(url.QueryEscape(id), url.QueryEscape(secret)) }
+		}
+		status, next := exchange(q, header)
+		if status != 200 || next["refresh_token"] != refresh || next["access_token"] == last {
+			t.Fatal(i, status, next)
+		}
+		last = next["access_token"].(string)
+		f.sql(t, `UPDATE ai_tokens SET created_at=created_at-interval '1 hour'`)
+	}
+	var days float64
+	var many int
+	if err := f.app.S.DB.QueryRow(context.Background(), `SELECT extract(epoch FROM max(expires_at)-now())/86400,count(*) FROM ai_tokens WHERE kind='refresh'`).Scan(&days, &many); err != nil || many != 1 || days < 59 {
+		t.Fatal(days, many, err)
+	}
+	if res, body := f.mcpStatus(last, nil); res.StatusCode != 200 || !strings.Contains(body, "find_fields") {
+		t.Fatal(res.StatusCode, body[:min(300, len(body))])
+	}
+	if status, _ := exchange(url.Values{"grant_type": {"refresh_token"}, "client_id": {id}, "refresh_token": {refresh}}, nil); status != 401 {
+		t.Fatal("renewed without the secret")
+	}
+
+	// One that asks for no secret gets none.
+	if status, out := post(map[string]any{"client_name": "Google", "redirect_uris": six}); status != 201 || out["client_secret"] != nil || out["token_endpoint_auth_method"] != "none" {
+		t.Fatal(status, out)
+	}
+	// Keeping one of the relay's hosts out ends it.
+	f.call(f.client, "PUT", "/admin/ai/sites/oauth-redirect.googleusercontent.com", map[string]any{"state": "blocked"}, 200)
+	if res, _ := f.mcpStatus(last, nil); res.StatusCode != 401 {
+		t.Fatal(res.StatusCode)
+	}
+	f.call(f.client, "PUT", "/admin/ai/sites/oauth-redirect.googleusercontent.com", map[string]any{"state": "allowed"}, 200)
+	if status, _ := post(map[string]any{"client_name": "Gemini", "redirect_uris": []string{"https://oauth-redirect.googleusercontent.com/r/somebody-else"}}); status != 400 {
+		t.Fatal("letting the site in again let everybody on the relay in")
+	}
+}
+
 // A member before and after it is opened to them; keys; and who sees what.
 func TestAIPages(t *testing.T) {
 	f := aiSetup(t)

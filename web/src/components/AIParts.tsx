@@ -3,7 +3,7 @@ import {scopes,type AIScope} from '../ai-connections'
 import type {GuidePicture} from '../ai-guides'
 import './AI.css'
 
-const marks:Record<string,string>={claude:'Cl','claude-code':'>_',chatgpt:'GP',grok:'Gk',muse:'Mu',local:'地',other:'AI'}
+const marks:Record<string,string>={claude:'Cl','claude-code':'>_',chatgpt:'GP',gemini:'Gm',antigravity:'Ag',grok:'Gk',muse:'Mu',local:'地',other:'AI'}
 /** A plain mark of our own for each AI: the services' logos are theirs. */
 export const AIMark=({software}:{software:string})=><span className="ai-mark" aria-hidden>{marks[software]??'AI'}</span>
 

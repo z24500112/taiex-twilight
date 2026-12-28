@@ -290,6 +290,8 @@ func (s *Server) Handler() http.Handler {
 	mux.Handle("GET /.well-known/oauth-authorization-server", s.aiNoted(http.HandlerFunc(s.aiServerMetadata)))
 	// ChatGPT asks for the document of the server's own address.
 	mux.Handle("GET /.well-known/oauth-authorization-server"+aiPath, s.aiNoted(http.HandlerFunc(s.aiServerMetadata)))
+	// Google asks below a server's path, and gives up at the first answer that is not 200.
+	mux.Handle("GET "+aiPath+"/.well-known/oauth-authorization-server", s.aiNoted(http.HandlerFunc(s.aiServerMetadata)))
 	// What software looks for in vain is no page of the site, which it would take for it.
 	mux.Handle("/.well-known/", s.aiNoted(http.HandlerFunc(http.NotFound)))
 	mux.Handle(aiPath+"/", s.aiNoted(http.HandlerFunc(http.NotFound)))

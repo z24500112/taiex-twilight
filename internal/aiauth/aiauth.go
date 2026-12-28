@@ -17,6 +17,7 @@ import (
 	"net/http"
 	"net/netip"
 	"net/url"
+	"regexp"
 	"slices"
 	"strings"
 	"syscall"
@@ -61,20 +62,46 @@ func Granted(ticked []string, admin bool) []string {
 
 // The software the pages know by name.
 const (
-	Claude     = "claude"
-	ClaudeCode = "claude-code"
-	ChatGPT    = "chatgpt"
-	Grok       = "grok"
-	Muse       = "muse"
-	Local      = "local"
-	Other      = "other"
+	Claude      = "claude"
+	ClaudeCode  = "claude-code"
+	ChatGPT     = "chatgpt"
+	Gemini      = "gemini"
+	Antigravity = "antigravity"
+	Grok        = "grok"
+	Muse        = "muse"
+	Local       = "local"
+	Other       = "other"
 )
 
-var Names = map[string]string{Claude: "Claude", ClaudeCode: "Claude Code", ChatGPT: "ChatGPT", Grok: "Grok", Muse: "Muse", Local: "地端 AI", Other: "其他 AI"}
+var Names = map[string]string{Claude: "Claude", ClaudeCode: "Claude Code", ChatGPT: "ChatGPT", Gemini: "Gemini", Antigravity: "Antigravity", Grok: "Grok", Muse: "Muse", Local: "地端 AI", Other: "其他 AI"}
 
 // Sites may be let in without an administrator's word: the services the
-// member's guide names.
-var Sites = map[string]string{"claude.ai": Claude, "claude.com": Claude, "chatgpt.com": ChatGPT, "grok.com": Grok}
+// member's guide names. Antigravity is Google's Gemini on the computer.
+var Sites = map[string]string{"claude.ai": Claude, "claude.com": Claude, "chatgpt.com": ChatGPT, "grok.com": Grok, "antigravity.google": Antigravity, "antigravity.google.com": Antigravity,
+	"oauth-redirect.googleusercontent.com": Gemini, "oauth-redirect-sandbox.googleusercontent.com": Gemini, "oauth-redirect-test.googleusercontent.com": Gemini}
+
+// geminiApp is where the Gemini app takes a member back to. Google's relay
+// serves whoever links accounts with a Google product, each under a name of
+// their own after /r/ or /a/; those of an app that a member added to Gemini
+// begin with this (developers' logs of November and December 2026). It
+// registers all six at once: three hosts, two paths.
+var geminiApp = regexp.MustCompile(`^/[ra]/user_bound_custom-mcp-[A-Za-z0-9._-]{1,200}$`)
+
+// Site is the service of Sites that an address belongs to.
+func Site(raw string) string {
+	software := Sites[Host(raw)]
+	if software == Gemini {
+		if u, err := url.Parse(raw); err != nil || u.Scheme != "https" || u.Port() != "" || u.RawQuery != "" || !geminiApp.MatchString(u.EscapedPath()) {
+			return ""
+		}
+	}
+	return software
+}
+
+// KeepsRefresh: Google goes on using the refresh token it was first given and
+// asks servers not to change it (developers.google.com/connected-apps/mcp/oauth,
+// "Persistent Linking").
+func KeepsRefresh(software string) bool { return software == Gemini }
 
 // Client is a piece of software that asks to be let in.
 type Client struct {
@@ -89,7 +116,7 @@ type Client struct {
 // member back to: its name is only what it says of itself.
 func (c Client) Software() string {
 	for _, raw := range c.RedirectURIs {
-		if s := Sites[Host(raw)]; s != "" {
+		if s := Site(raw); s != "" {
 			return s
 		}
 	}

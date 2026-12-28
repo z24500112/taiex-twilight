@@ -116,7 +116,7 @@ const scenes = [
   {name: 'AI 連線-操作紀錄', open: async page => { await openPage(page, 'AI 連線'); await tab(page, '操作紀錄') }},
   {name: 'AI 連線-導覽', open: async page => { await openPage(page, 'AI 連線'); await page.getByRole('button', exact('接上新的 AI')).click(); await settle(page) }},
   {name: 'AI 連線-導覽金鑰', open: async page => { await openPage(page, 'AI 連線'); await page.getByRole('button', exact('接上新的 AI')).click(); await page.locator('[data-guide="local"]').click(); await settle(page) }},
-  ...['claude', 'chatgpt', 'claude-code', 'grok', 'muse'].map(id => ({name: 'AI 連線-導覽步驟-' + id, open: async page => { await openPage(page, 'AI 連線'); await page.getByRole('button', exact('接上新的 AI')).click(); await page.locator(`[data-guide="${id}"]`).click(); await settle(page) }})),
+  ...['claude', 'chatgpt', 'gemini', 'antigravity', 'claude-code', 'grok', 'muse'].map(id => ({name: 'AI 連線-導覽步驟-' + id, open: async page => { await openPage(page, 'AI 連線'); await page.getByRole('button', exact('接上新的 AI')).click(); await page.locator(`[data-guide="${id}"]`).click(); await settle(page) }})),
   {name: 'AI 連線-導覽等待', open: async page => { await openPage(page, 'AI 連線'); await page.getByRole('button', exact('接上新的 AI')).click(); await page.locator('[data-guide="claude"]').click(); await page.getByRole('button', {name: /^做完了/}).click(); await settle(page) }},
   {name: 'AI 管理', open: async page => { await openPage(page, 'AI 管理'); await page.locator('tr[data-member="peer_trader"]').getByRole('button', exact('查看')).click(); await settle(page) }},
   {name: 'AI 管理-操作紀錄', open: async page => { await openPage(page, 'AI 管理'); await tab(page, '操作紀錄') }},

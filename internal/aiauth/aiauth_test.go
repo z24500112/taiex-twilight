@@ -70,12 +70,45 @@ func TestGrantedAndSoftware(t *testing.T) {
 		{Client{ID: "ai_2", Name: "Claude Code (twstock)", RedirectURIs: []string{"http://localhost:3118/callback"}}, ClaudeCode},
 		{Client{ID: "https://chatgpt.com/oauth/client.json", Document: true, Name: "ChatGPT", RedirectURIs: []string{"https://chatgpt.com/connector_platform_oauth_redirect"}}, ChatGPT},
 		{Client{ID: "ai_3", Name: "whatever", RedirectURIs: []string{"https://grok.com/connectors-oauth-exchange-code/"}}, Grok},
+		{Client{ID: "ai_6", Name: "Google", RedirectURIs: []string{"https://oauth-redirect.googleusercontent.com/r/user_bound_custom-mcp-52daa21ec0e98956d5f21956"}}, Gemini},
+		{Client{ID: "https://antigravity.google/oauth/client-metadata.json", Document: true, Name: "Google Antigravity", RedirectURIs: []string{"https://antigravity.google/oauth-callback"}}, Antigravity},
+		// Google's relay serves other people's account linking as well.
+		{Client{ID: "ai_7", Name: "Gemini", RedirectURIs: []string{"https://oauth-redirect.googleusercontent.com/r/somebody-else"}}, Other},
 		// A name alone makes nobody Claude or ChatGPT.
 		{Client{ID: "ai_4", Name: "ChatGPT", RedirectURIs: []string{"https://evil.example/cb"}}, Other},
 		{Client{ID: "ai_5", Name: "Meta Muse", RedirectURIs: []string{"https://muse.example/cb"}}, Muse},
 	} {
 		if got := c.client.Software(); got != c.want {
 			t.Errorf("%s: %s", c.client.ID, got)
+		}
+	}
+}
+
+func TestSite(t *testing.T) {
+	for raw, want := range map[string]string{
+		"https://claude.ai/anything": Claude, "https://CHATGPT.com/x": ChatGPT, "https://antigravity.google.com/oauth/callback": Antigravity, "https://evil.example/r/user_bound_custom-mcp-1": "",
+		"https://oauth-redirect.googleusercontent.com/r/user_bound_custom-mcp-123-stock_example_com": Gemini,
+		"https://oauth-redirect.googleusercontent.com/a/user_bound_custom-mcp-123":                   Gemini,
+		"https://oauth-redirect-sandbox.googleusercontent.com/r/user_bound_custom-mcp-123":           Gemini,
+		"https://oauth-redirect-test.googleusercontent.com/a/user_bound_custom-mcp-123":              Gemini,
+		"https://oauth-redirect.googleusercontent.com/r/user_bound_custom-mcp-":                      "",
+		"https://oauth-redirect.googleusercontent.com/r/other-project":                               "",
+		"https://oauth-redirect.googleusercontent.com/r/other-project/user_bound_custom-mcp-123":     "",
+		"https://oauth-redirect.googleusercontent.com/r/user_bound_custom-mcp-123/../other-project":  "",
+		"https://oauth-redirect.googleusercontent.com/r/user_bound_custom-mcp-123%2f..%2fother":      "",
+		"https://oauth-redirect.googleusercontent.com/r/user_bound_custom-mcp-123?next=other":        "",
+		"https://oauth-redirect.googleusercontent.com:8443/r/user_bound_custom-mcp-123":              "",
+		"http://oauth-redirect.googleusercontent.com/r/user_bound_custom-mcp-123":                    "",
+		"https://oauth-redirect.googleusercontent.com.evil.example/r/user_bound_custom-mcp-123":      "",
+		"https://lh3.googleusercontent.com/r/user_bound_custom-mcp-123":                              "",
+	} {
+		if got := Site(raw); got != want {
+			t.Errorf("%s: %q, want %q", raw, got, want)
+		}
+	}
+	for _, software := range Sites {
+		if Names[software] == "" {
+			t.Errorf("%s has no name", software)
 		}
 	}
 }

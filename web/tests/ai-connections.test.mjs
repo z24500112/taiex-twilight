@@ -27,7 +27,7 @@ test('a filter that is empty is left out of the address', () => {
 })
 
 test('the guide has every AI, and no step leaves the address or the key out', () => {
- assert.deepEqual(guides.map(g => g.id), ['claude', 'chatgpt', 'claude-code', 'grok', 'muse', 'local', 'other'])
+ assert.deepEqual(guides.map(g => g.id), ['claude', 'chatgpt', 'gemini', 'antigravity', 'claude-code', 'grok', 'muse', 'local', 'other'])
  const c = { url: 'https://stock.example/mcp', key: 'mpk_example' }
  for (const g of guides) {
   assert.equal(guideOf(g.id), g)
@@ -39,7 +39,7 @@ test('the guide has every AI, and no step leaves the address or the key out', ()
   assert.equal(g.steps.some(s => s.text.includes('同意並接上')), g.by === 'login', g.id)
   for (const s of g.steps) {
    assert.doesNotMatch(s.text, /undefined|null/)
-   if (s.link) assert.match(s.link.url, /^https:\/\/(claude\.ai|chatgpt\.com|grok\.com)\//)
+   if (s.link) assert.match(s.link.url, /^https:\/\/(claude\.ai|chatgpt\.com|gemini\.google\.com|antigravity\.google|grok\.com)\//)
    const picture = s.picture?.(c)
    if (picture) assert.ok(picture.title && picture.rows.length && (picture.title === siteName || picture.rows.some(r => r.focus)), g.id)
   }

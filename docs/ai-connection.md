@@ -1,6 +1,6 @@
 # AI 連線（MCP）
 
-會員可以用自己的 AI（Claude、ChatGPT、Claude Code、Grok、地端軟體）操作本站。使用者 2026-12-28 要求：「等於本站網站上的功能他都可以執行」。
+會員可以用自己的 AI（Claude、ChatGPT、Gemini、Antigravity、Claude Code、Grok、地端軟體）操作本站。使用者 2026-12-28 要求：「等於本站網站上的功能他都可以執行」。
 
 使用者的決定：先只給管理員，之後由管理員自己打開給全部會員；管理功能只能看；連線時勾選權限；會員看得到自己接了幾個 AI，「AI 管理」看得到全部使用者；要有安裝導覽。
 
@@ -19,7 +19,13 @@
 - **連線金鑰**：給不能登入的軟體，放在 `Authorization: Bearer` 標頭；不接受放在網址。只在產生時顯示一次。
 - 授權碼 5 分鐘、只能用一次；存取權杖 1 小時；更新權杖 60 天且每次換新，舊的 1 分鐘後再出現就中斷整條連線。資料庫只存雜湊。
 - 會員停權、改密碼、改角色、重設兩步驟驗證後，連線立刻失效（和登入一樣看 `auth_version`）。
-- **只有核准的網站能登記**：內建 `claude.ai`、`claude.com`、`chatgpt.com`、`grok.com` 與會員自己電腦上的軟體。其他網站第一次會被拒絕並列入「AI 管理 › 開放與核准」，核准後再連一次。說明檔也只向核准的網站讀取，且不連私人網路位址。
+- **只有核准的網站能登記**：內建 `claude.ai`、`claude.com`、`chatgpt.com`、`grok.com`、Google 的 `antigravity.google` 與 Gemini 的轉址網站，還有會員自己電腦上的軟體。其他網站第一次會被拒絕並列入「AI 管理 › 開放與核准」，核准後再連一次。說明檔也只向核准的網站讀取，且不連私人網路位址。
+- **Gemini 和其他 AI 不同的地方**（Google 文件 `developers.google.com/connected-apps/mcp/oauth` 與開發者 2026 年 11、12 月的紀錄）：
+  - 一次登記六個回傳網址：`oauth-redirect`、`oauth-redirect-sandbox`、`oauth-redirect-test` 三個 `googleusercontent.com` 主機，各有 `/r/` 與 `/a/`。這個轉址服務也給別人的帳號連結使用，所以只接受 `user_bound_custom-mcp-` 開頭的（`aiauth.Site`），管理員也不能把整個主機放行。
+  - Google 一直使用第一次拿到的更新權杖，要求伺服器不要換新；所以 Gemini 的更新權杖回傳同一把並延長 60 天（`aiauth.KeepsRefresh`），其他軟體仍然每次換新。
+  - 登記時要求軟體密碼的（`client_secret_post`、`client_secret_basic`）會發給一組，之後換權杖都要帶；只存雜湊（遷移 093）。沒有要求的照舊用 PKCE。
+  - 登入設定在 `/mcp/.well-known/oauth-authorization-server` 也讀得到：Google 遇到第一個不是 200 的回答就放棄。
+- **Antigravity**（Google 給個人帳號的電腦版工具，取代 Gemini CLI）用公開說明檔 `https://antigravity.google/oauth/client-metadata.json` 當身分，本站原本就支援。
 - `/mcp` 另外接受 `host.docker.internal`，讓 Docker 裡的地端軟體連本機，只限這個路徑。
 
 ## 權限與限制
