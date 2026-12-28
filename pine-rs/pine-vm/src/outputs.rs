@@ -112,6 +112,32 @@ impl DrawingStore {
         self.live_count = self.list.len();
     }
 
+    /// The drawings as they are at the close of a bar.
+    fn keep(&self) -> Kept {
+        let live = self.list.iter().zip(&self.made);
+        let live = live.filter(|(d, _)| !is_deleted(d));
+        Kept(
+            live.filter_map(|(d, made)| Some((d.clone(), d.borrow().drawing()?, *made)))
+                .collect(),
+        )
+    }
+
+    /// Those of the close of a bar again, each as it was; the ones made since go.
+    fn put_back(&mut self, kept: &Kept) {
+        for drawing in self.list.drain(..) {
+            drawing.borrow_mut().delete();
+        }
+        self.made.clear();
+        for (drawing, was, made) in &kept.0 {
+            if let Some(was) = was.drawing() {
+                *drawing.borrow_mut() = was;
+            }
+            self.list.push(drawing.clone());
+            self.made.push(*made);
+        }
+        self.live_count = self.list.len();
+    }
+
     /// Keeps the live ones made on such bars.
     fn keep_if(&mut self, on: impl Fn(usize) -> bool) {
         let mut to = 0;
@@ -152,12 +178,20 @@ pub struct Drawings {
     budget: Option<Budget>,
 }
 
-/// The polylines at the close of a bar (`stockRememberPolylines`).
+/// The drawings of one kind at the close of a bar: each, what it was, and the bar
+/// it was made on.
+#[derive(Debug)]
+struct Kept(Vec<(ObjRef, Object, usize)>);
+
+/// The polylines at the close of a bar (`stockRememberPolylines`), and, for an
+/// update of the next one, the labels, lines, boxes, fills and tables
+/// (`stockKeepDrawings`).
 #[derive(Debug)]
 pub struct Before {
     polylines: Vec<ObjRef>,
     made: Vec<usize>,
     budget: Option<Budget>,
+    others: Option<[Kept; 5]>,
 }
 
 /// `_collection` of the polylines (`web/pine-drawing-build.ts:116-160`): how
@@ -210,12 +244,23 @@ impl Drawings {
     }
 
     /// What [`Drawings::roll_back`] needs of the drawings as they are at the close of
-    /// the bar before.
-    pub fn keep(&self) -> Before {
+    /// the bar before. `all`: an update of the bar takes back what was done to every
+    /// one of them, deletions, texts, places and cells (TradingView, 2026-12-28:
+    /// `testdata/live-20261228`); a calculation on a fill leaves that.
+    pub fn keep(&self, all: bool) -> Before {
         Before {
             polylines: self.polylines.list.clone(),
             made: self.polylines.made.clone(),
             budget: self.budget,
+            others: all.then(|| {
+                [
+                    self.labels.keep(),
+                    self.lines.keep(),
+                    self.boxes.keep(),
+                    self.linefills.keep(),
+                    self.tables.keep(),
+                ]
+            }),
         }
     }
 
@@ -233,14 +278,22 @@ impl Drawings {
     }
 
     /// `rollbackDrawings`: the drawings the calculations on the running bar made go; a
-    /// table stays. The polylines are those of the close of the bar before again, the
-    /// ones that went since too.
+    /// table stays, unless `before` has them all. The polylines are those of the close
+    /// of the bar before again, the ones that went since too.
     pub fn roll_back(&mut self, before: &Before) {
-        self.labels.cut();
-        self.lines.cut();
-        self.boxes.cut();
-        self.linefills.cut();
-        self.tables.sync();
+        if let Some([labels, lines, boxes, linefills, tables]) = &before.others {
+            self.labels.put_back(labels);
+            self.lines.put_back(lines);
+            self.boxes.put_back(boxes);
+            self.linefills.put_back(linefills);
+            self.tables.put_back(tables);
+        } else {
+            self.labels.cut();
+            self.lines.cut();
+            self.boxes.cut();
+            self.linefills.cut();
+            self.tables.sync();
+        }
         for made in &self.polylines.list {
             made.borrow_mut().delete();
         }

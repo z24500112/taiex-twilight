@@ -9,7 +9,12 @@
 //  - which value a request with barmerge.gaps_on gave last;
 //  - on a live chart the states of ta.* and their like, by call. They tell the
 //    same bar by themselves, but one behind a condition may have run on an update
-//    and not on the last one.
+//    and not on the last one;
+//  - every drawing made before the bar: one the bar deleted is back, and a text, a
+//    place, a colour or a table's cell is what it was. TradingView does so on each
+//    update (2026-12-28: testdata/live-20261228); a line
+//    moved on by one place ran away with every price. The polylines, whose limit
+//    counts what went before, have this of their own (pine-drawing-build.ts).
 // A calculation on a fill (calc_on_order_fills) leaves all these as they are.
 export function adaptPineRollback(source:string) {
   const sites=[
@@ -42,10 +47,32 @@ export function adaptPineRollback(source:string) {
           return kept;
         }),
         gaps,
+        drawings:stockKeepDrawings(context),
         states:context.source?.stockLiveChart&&bar?.forming?stockCopyState(context.taState??{}):undefined,
       };
     }
-    function stockTakeRecordsBack(context,{scopes,gaps,states}){
+    function stockKeepDrawings(context){
+      const kept=[];
+      for(const helper of context._drawingHelpers??[])for(const name of ["_labels","_lines","_boxes","_linefills","_tables"]){
+        // A table has its cells in it; a fill's lines are the lines themselves.
+        if(Array.isArray(helper[name]))kept.push({helper,name,drawings:helper[name].filter(drawing=>!drawing._deleted)
+          .map(drawing=>[drawing,name==="_tables"?stockCopyFields(drawing):{...drawing}])});
+      }
+      return kept;
+    }
+    function stockCopyFields(object){
+      const copy={};
+      for(const key of Object.keys(object))copy[key]=key==="_helper"?object[key]:stockCopyState(object[key]);
+      return copy;
+    }
+    function stockTakeDrawingsBack(kept){
+      for(const {helper,name,drawings} of kept){
+        for(const drawing of helper[name])drawing._deleted=true;
+        helper[name]=drawings.map(([drawing,was])=>Object.assign(drawing,name==="_tables"?stockCopyFields(was):was));
+      }
+    }
+    function stockTakeRecordsBack(context,{scopes,gaps,drawings,states}){
+      stockTakeDrawingsBack(drawings);
       stockScopes(context).forEach((scope,at)=>{
         for(const name of Object.keys(scope.params??{})){
           const record=scope.params[name],kept=scopes[at]?.[name];

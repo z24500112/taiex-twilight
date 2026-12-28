@@ -1215,7 +1215,7 @@ impl<'p> Vm<'p> {
                 before = Some(self.keep(false)?);
             }
             let plots = self.state.plots.lengths();
-            let drawings = self.state.drawings.keep();
+            let drawings = self.state.drawings.keep(false);
             self.state.drawings.begin(self.state.idx);
             self.state.tick += 1;
             let queue = self.broker().begin_calculation(way[f]);
@@ -1279,7 +1279,7 @@ impl<'p> Vm<'p> {
             rest: records.then(|| Rest {
                 states: self.ta.iter().map(copy).collect(),
                 plots: self.state.plots.lengths(),
-                drawings: self.state.drawings.keep(),
+                drawings: self.state.drawings.keep(true),
             }),
         })
     }

@@ -1,0 +1,66 @@
+//@version=6
+indicator("P TW live series v6", precision = 10)
+// 2330 five-minute bars on TradingView's delayed TWSE feed, 10:00 to 10:15 of
+// 2026-12-28: the history of expressions, var, varip, collections and objects.
+// Each bar of the window comes several times, a minute's trades more each time;
+// every execution logs its bar and what the script makes of it. Afterwards the
+// same bars once they are history.
+const int begin = 1798423200000
+const int finish = 1798424100000
+fmt(float n) => str.tostring(n, "0.##########")
+f(bool b) => b ? 1 : 0
+bool active = time >= begin and time < finish
+int state = f(barstate.isnew) + 2 * f(barstate.isconfirmed) + 4 * f(barstate.ishistory) + 8 * f(barstate.isrealtime) + 16 * f(barstate.islast) + 32 * f(barstate.islastconfirmedhistory) + 64 * f(barstate.isfirst)
+string barRow = fmt(time) + "," + fmt(time_close) + "," + fmt(open) + "," + fmt(high) + "," + fmt(low) + "," + fmt(close) + "," + fmt(volume) + "," + fmt(state)
+// The bar before, however it is written.
+average(float x) => ta.sma(x, 3)[1]
+float mean = ta.sma(close, 3)
+float past1 = ta.sma(close, 3)[1]
+float past2 = (close + open)[1]
+float past3 = mean[1]
+float past4 = ta.ema(close, 3)[2]
+float past5 = average(close)
+float past6 = nz(ta.change(ta.sma(close, 3)))
+int past7 = f(barstate.islast[1])
+bool crossed = ta.crossover(close, ta.sma(close, 3))
+float held = fixnan(close > open ? close : na)
+bool quarter = timeframe.change("15")
+int since = ta.barssince(close > open)
+float when = ta.valuewhen(close > open, close, 1)
+var int bars = 0
+varip int ticks = 0
+var int counted = 0
+varip int inner = 0
+var array<float> kept = array.new<float>()
+varip array<float> stays = array.new<float>()
+type Pair
+    int plain = 0
+    varip int lasting = 0
+var Pair p = Pair.new()
+varip Pair q = Pair.new()
+float running = 0.0
+float draw = math.random(0, 1, 7)
+if active
+    bars += 1
+    ticks += 1
+    kept.push(close)
+    stays.push(close)
+    p.plain += 1
+    p.lasting += 1
+    q.plain += 1
+    q.lasting += 1
+    if close >= open
+        var int branch = 0
+        branch += 1
+        counted := branch
+    inner := ticks * 100 + bars
+running := active ? nz(running[1]) + 1 : 0
+tell(string tag, string row) =>
+    if barstate.islastconfirmedhistory
+        log.info(tag + "EDGE6|" + row)
+    else if active
+        log.info(tag + (barstate.isrealtime ? "LIVE6|" : "HIST6|") + row)
+    else if time >= begin - 349200000 and time < finish + 900000 and barstate.isconfirmed
+        log.info(tag + "BASE6|" + row)
+tell("A", barRow + "," + fmt(bars) + "," + fmt(ticks) + "," + fmt(past1) + "," + fmt(past2) + "," + fmt(past3) + "," + fmt(past4) + "," + fmt(past5) + "," + fmt(past6) + "," + fmt(past7) + "," + fmt(close[1]) + "," + fmt(mean) + "," + fmt(f(crossed)) + "," + fmt(held) + "," + fmt(f(quarter)) + "," + fmt(since) + "," + fmt(when) + "," + fmt(kept.size()) + "," + fmt(stays.size()) + "," + fmt(p.plain) + "," + fmt(p.lasting) + "," + fmt(q.plain) + "," + fmt(q.lasting) + "," + fmt(counted) + "," + fmt(inner) + "," + fmt(running) + "," + fmt(draw))
+plot(close, "close")

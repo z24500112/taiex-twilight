@@ -1,0 +1,342 @@
+# logs
+DR6|1798428120000,1,0,0,1,odd 1,1,2,2
+DR6|1798428120000,2,0,0,2,first,1,2,2
+DR6|1798428120000,3,0,0,1,odd 3,1,2,2
+DR6|1798428120000,4,0,0,2,first,1,2,2
+DR6|1798428120000,5,0,0,1,odd 5,1,2,2
+DR6|1798428120000,6,0,0,2,first,1,2,2
+DR6|1798428120000,7,0,0,1,odd 7,1,2,2
+DR6|1798428120000,8,0,0,2,first,1,2,2
+DR6|1798428120000,9,0,0,1,odd 9,1,2,2
+DR6|1798428120000,10,0,0,2,first,1,2,2
+DR6|1798428120000,11,0,0,1,odd 11,1,2,2
+DR6|1798428120000,12,0,0,2,first,1,2,2
+DR6|1798428120000,13,0,0,1,odd 13,1,2,2
+DR6|1798428120000,14,0,0,2,first,1,2,2
+DR6|1798428120000,15,0,0,1,odd 15,1,2,2
+DR6|1798428120000,16,0,0,2,first,1,2,2
+DR6|1798428120000,17,0,0,1,odd 17,1,2,2
+DR6|1798428120000,18,0,0,2,first,1,2,2
+DR6|1798428120000,19,0,0,1,odd 19,1,2,2
+DR6|1798428120000,20,0,0,2,first,1,2,2
+DR6|1798428120000,21,0,0,1,odd 21,1,2,2
+DR6|1798428120000,22,0,0,2,first,1,2,2
+DR6|1798428120000,23,0,0,1,odd 23,1,2,2
+DR6|1798428120000,24,0,0,2,first,1,2,2
+DR6|1798428120000,25,0,0,1,odd 25,1,2,2
+DR6|1798428120000,26,0,0,2,first,1,2,2
+DR6|1798428120000,27,0,0,1,odd 27,1,2,2
+DR6|1798428120000,28,0,0,2,first,1,2,2
+DR6|1798428120000,29,0,0,1,odd 29,1,2,2
+DR6|1798428120000,30,0,0,2,first,1,2,2
+DR6|1798428120000,31,0,0,1,odd 31,1,2,2
+DR6|1798428120000,32,0,0,2,first,1,2,2
+DR6|1798428120000,33,0,0,1,odd 33,1,2,2
+DR6|1798428120000,34,0,0,2,first,1,2,2
+DR6|1798428120000,35,0,0,1,odd 35,1,2,2
+DR6|1798428120000,36,0,0,2,first,1,2,2
+DR6|1798428120000,37,0,0,1,odd 37,1,2,2
+DR6|1798428120000,38,0,0,2,first,1,2,2
+DR6|1798428120000,39,0,0,1,odd 39,1,2,2
+DR6|1798428120000,40,0,0,2,first,1,2,2
+DR6|1798428120000,41,0,0,1,odd 41,1,2,2
+DR6|1798428120000,42,0,0,2,first,1,2,2
+DR6|1798428120000,43,0,0,1,odd 43,1,2,2
+DR6|1798428120000,44,0,1,2,first,1,2,2
+DR6|1798428180000,45,1,0,1,odd 45,2,3,2
+DR6|1798428180000,46,0,0,2,first,2,3,2
+DR6|1798428180000,47,0,0,1,odd 47,2,3,2
+DR6|1798428180000,48,0,0,2,first,2,3,2
+DR6|1798428180000,49,0,0,1,odd 49,2,3,2
+DR6|1798428180000,50,0,0,2,first,2,3,2
+DR6|1798428180000,51,0,0,1,odd 51,2,3,2
+DR6|1798428180000,52,0,0,2,first,2,3,2
+DR6|1798428180000,53,0,0,1,odd 53,2,3,2
+DR6|1798428180000,54,0,0,2,first,2,3,2
+DR6|1798428180000,55,0,0,1,odd 55,2,3,2
+DR6|1798428180000,56,0,0,2,first,2,3,2
+DR6|1798428180000,57,0,0,1,odd 57,2,3,2
+DR6|1798428180000,58,0,0,2,first,2,3,2
+DR6|1798428180000,59,0,0,1,odd 59,2,3,2
+DR6|1798428180000,60,0,0,2,first,2,3,2
+DR6|1798428180000,61,0,0,1,odd 61,2,3,2
+DR6|1798428180000,62,0,0,2,first,2,3,2
+DR6|1798428180000,63,0,0,1,odd 63,2,3,2
+DR6|1798428180000,64,0,0,2,first,2,3,2
+DR6|1798428180000,65,0,0,1,odd 65,2,3,2
+DR6|1798428180000,66,0,0,2,first,2,3,2
+DR6|1798428180000,67,0,0,1,odd 67,2,3,2
+DR6|1798428180000,68,0,0,2,first,2,3,2
+DR6|1798428180000,69,0,0,1,odd 69,2,3,2
+DR6|1798428180000,70,0,0,2,first,2,3,2
+DR6|1798428180000,71,0,0,1,odd 71,2,3,2
+DR6|1798428180000,72,0,0,2,first,2,3,2
+DR6|1798428180000,73,0,0,1,odd 73,2,3,2
+DR6|1798428180000,74,0,0,2,first,2,3,2
+DR6|1798428180000,75,0,0,1,odd 75,2,3,2
+DR6|1798428180000,76,0,0,2,first,2,3,2
+DR6|1798428180000,77,0,0,1,odd 77,2,3,2
+DR6|1798428180000,78,0,0,2,first,2,3,2
+DR6|1798428180000,79,0,0,1,odd 79,2,3,2
+DR6|1798428180000,80,0,0,2,first,2,3,2
+DR6|1798428180000,81,0,0,1,odd 81,2,3,2
+DR6|1798428180000,82,0,0,2,first,2,3,2
+DR6|1798428180000,83,0,0,1,odd 83,2,3,2
+DR6|1798428180000,84,0,0,2,first,2,3,2
+DR6|1798428180000,85,0,0,1,odd 85,2,3,2
+DR6|1798428180000,86,0,0,2,first,2,3,2
+DR6|1798428180000,87,0,0,1,odd 87,2,3,2
+DR6|1798428180000,88,0,0,2,first,2,3,2
+DR6|1798428180000,89,0,0,1,odd 89,2,3,2
+DR6|1798428180000,90,0,0,2,first,2,3,2
+DR6|1798428180000,91,0,0,1,odd 91,2,3,2
+DR6|1798428180000,92,0,0,2,first,2,3,2
+DR6|1798428180000,93,0,0,1,odd 93,2,3,2
+DR6|1798428180000,94,0,0,2,first,2,3,2
+DR6|1798428180000,95,0,0,1,odd 95,2,3,2
+DR6|1798428180000,96,0,0,2,first,2,3,2
+DR6|1798428180000,97,0,0,1,odd 97,2,3,2
+DR6|1798428180000,98,0,0,2,first,2,3,2
+DR6|1798428180000,99,0,0,1,odd 99,2,3,2
+DR6|1798428180000,100,0,0,2,first,2,3,2
+DR6|1798428180000,101,0,0,1,odd 101,2,3,2
+DR6|1798428180000,102,0,0,2,first,2,3,2
+DR6|1798428180000,103,0,0,1,odd 103,2,3,2
+DR6|1798428180000,104,0,0,2,first,2,3,2
+DR6|1798428180000,105,0,0,1,odd 105,2,3,2
+DR6|1798428180000,106,0,0,2,first,2,3,2
+DR6|1798428180000,107,0,0,1,odd 107,2,3,2
+DR6|1798428180000,108,0,0,2,first,2,3,2
+DR6|1798428180000,109,0,0,1,odd 109,2,3,2
+DR6|1798428180000,110,0,0,2,first,2,3,2
+DR6|1798428180000,111,0,0,1,odd 111,2,3,2
+DR6|1798428180000,112,0,0,2,first,2,3,2
+DR6|1798428180000,113,0,0,1,odd 113,2,3,2
+DR6|1798428180000,114,0,0,2,first,2,3,2
+DR6|1798428180000,115,0,0,1,odd 115,2,3,2
+DR6|1798428180000,116,0,0,2,first,2,3,2
+DR6|1798428180000,117,0,0,1,odd 117,2,3,2
+DR6|1798428180000,118,0,0,2,first,2,3,2
+DR6|1798428180000,119,0,0,1,odd 119,2,3,2
+DR6|1798428180000,120,0,0,2,first,2,3,2
+DR6|1798428180000,121,0,0,1,odd 121,2,3,2
+DR6|1798428180000,122,0,0,2,first,2,3,2
+DR6|1798428180000,123,0,0,1,odd 123,2,3,2
+DR6|1798428180000,124,0,0,2,first,2,3,2
+DR6|1798428180000,125,0,0,1,odd 125,2,3,2
+DR6|1798428180000,126,0,0,2,first,2,3,2
+DR6|1798428180000,127,0,0,1,odd 127,2,3,2
+DR6|1798428180000,128,0,0,2,first,2,3,2
+DR6|1798428180000,129,0,0,1,odd 129,2,3,2
+DR6|1798428180000,130,0,0,2,first,2,3,2
+DR6|1798428180000,131,0,0,1,odd 131,2,3,2
+DR6|1798428180000,132,0,0,2,first,2,3,2
+DR6|1798428180000,133,0,0,1,odd 133,2,3,2
+DR6|1798428180000,134,0,0,2,first,2,3,2
+DR6|1798428180000,135,0,0,1,odd 135,2,3,2
+DR6|1798428180000,136,0,0,2,first,2,3,2
+DR6|1798428180000,137,0,0,1,odd 137,2,3,2
+DR6|1798428180000,138,0,0,2,first,2,3,2
+DR6|1798428180000,139,0,0,1,odd 139,2,3,2
+DR6|1798428180000,140,0,0,2,first,2,3,2
+DR6|1798428180000,141,0,0,1,odd 141,2,3,2
+DR6|1798428180000,142,0,0,2,first,2,3,2
+DR6|1798428180000,143,0,0,1,odd 143,2,3,2
+DR6|1798428180000,144,0,0,2,first,2,3,2
+DR6|1798428180000,145,0,0,1,odd 145,2,3,2
+DR6|1798428180000,146,0,0,2,first,2,3,2
+DR6|1798428180000,147,0,0,1,odd 147,2,3,2
+DR6|1798428180000,148,0,0,2,first,2,3,2
+DR6|1798428180000,149,0,0,1,odd 149,2,3,2
+DR6|1798428180000,150,0,0,2,first,2,3,2
+DR6|1798428180000,151,0,0,1,odd 151,2,3,2
+DR6|1798428180000,152,0,0,2,first,2,3,2
+DR6|1798428180000,153,0,0,1,odd 153,2,3,2
+DR6|1798428180000,154,0,0,2,first,2,3,2
+DR6|1798428180000,155,0,0,1,odd 155,2,3,2
+DR6|1798428180000,156,0,0,2,first,2,3,2
+DR6|1798428180000,157,0,0,1,odd 157,2,3,2
+DR6|1798428180000,158,0,0,2,first,2,3,2
+DR6|1798428180000,159,0,0,1,odd 159,2,3,2
+DR6|1798428180000,160,0,0,2,first,2,3,2
+DR6|1798428180000,161,0,0,1,odd 161,2,3,2
+DR6|1798428180000,162,0,0,2,first,2,3,2
+DR6|1798428180000,163,0,0,1,odd 163,2,3,2
+DR6|1798428180000,164,0,0,2,first,2,3,2
+DR6|1798428180000,165,0,0,1,odd 165,2,3,2
+DR6|1798428180000,166,0,0,2,first,2,3,2
+DR6|1798428180000,167,0,0,1,odd 167,2,3,2
+DR6|1798428180000,168,0,0,2,first,2,3,2
+DR6|1798428180000,169,0,0,1,odd 169,2,3,2
+DR6|1798428180000,170,0,0,2,first,2,3,2
+DR6|1798428180000,171,0,0,1,odd 171,2,3,2
+DR6|1798428180000,172,0,0,2,first,2,3,2
+DR6|1798428180000,173,0,0,1,odd 173,2,3,2
+DR6|1798428180000,174,0,0,2,first,2,3,2
+DR6|1798428180000,175,0,0,1,odd 175,2,3,2
+DR6|1798428180000,176,0,0,2,first,2,3,2
+DR6|1798428180000,177,0,0,1,odd 177,2,3,2
+DR6|1798428180000,178,0,0,2,first,2,3,2
+DR6|1798428180000,179,0,0,1,odd 179,2,3,2
+DR6|1798428180000,180,0,0,2,first,2,3,2
+DR6|1798428180000,181,0,0,1,odd 181,2,3,2
+DR6|1798428180000,182,0,1,2,first,2,3,2
+DR6|1798428240000,183,1,0,1,odd 183,3,4,2
+DR6|1798428240000,184,0,0,2,first,3,4,2
+DR6|1798428240000,185,0,0,1,odd 185,3,4,2
+DR6|1798428240000,186,0,0,2,first,3,4,2
+DR6|1798428240000,187,0,0,1,odd 187,3,4,2
+DR6|1798428240000,188,0,0,2,first,3,4,2
+DR6|1798428240000,189,0,0,1,odd 189,3,4,2
+DR6|1798428240000,190,0,0,2,first,3,4,2
+DR6|1798428240000,191,0,0,1,odd 191,3,4,2
+DR6|1798428240000,192,0,0,2,first,3,4,2
+DR6|1798428240000,193,0,0,1,odd 193,3,4,2
+DR6|1798428240000,194,0,0,2,first,3,4,2
+DR6|1798428240000,195,0,0,1,odd 195,3,4,2
+DR6|1798428240000,196,0,0,2,first,3,4,2
+DR6|1798428240000,197,0,0,1,odd 197,3,4,2
+DR6|1798428240000,198,0,0,2,first,3,4,2
+DR6|1798428240000,199,0,0,1,odd 199,3,4,2
+DR6|1798428240000,200,0,0,2,first,3,4,2
+DR6|1798428240000,201,0,0,1,odd 201,3,4,2
+DR6|1798428240000,202,0,0,2,first,3,4,2
+# sampled: log ; table cell ; fill colour index ; labels on the chart
+DR6|1798428120000,27,0,0,1,odd 27,1,2,2 ; cell odd 27 ; fill 4 ; labels odd 27
+DR6|1798428120000,28,0,0,2,first,1,2,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428120000,29,0,0,1,odd 29,1,2,2 ; cell odd 29 ; fill 4 ; labels odd 29
+DR6|1798428120000,30,0,0,2,first,1,2,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428120000,31,0,0,1,odd 31,1,2,2 ; cell odd 31 ; fill 4 ; labels odd 31
+DR6|1798428120000,32,0,0,2,first,1,2,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428120000,33,0,0,1,odd 33,1,2,2 ; cell odd 33 ; fill 4 ; labels odd 33
+DR6|1798428120000,34,0,0,2,first,1,2,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428120000,35,0,0,1,odd 35,1,2,2 ; cell odd 35 ; fill 4 ; labels odd 35
+DR6|1798428120000,36,0,0,2,first,1,2,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428120000,37,0,0,1,odd 37,1,2,2 ; cell odd 37 ; fill 4 ; labels odd 37
+DR6|1798428120000,38,0,0,2,first,1,2,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428120000,39,0,0,1,odd 39,1,2,2 ; cell odd 39 ; fill 4 ; labels odd 39
+DR6|1798428120000,40,0,0,2,first,1,2,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428120000,41,0,0,1,odd 41,1,2,2 ; cell odd 41 ; fill 4 ; labels odd 41
+DR6|1798428120000,42,0,0,2,first,1,2,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428120000,43,0,0,1,odd 43,1,2,2 ; cell odd 43 ; fill 4 ; labels odd 43
+DR6|1798428180000,45,1,0,1,odd 45,2,3,2 ; cell odd 45 ; fill 4 ; labels odd 45
+DR6|1798428180000,46,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,47,0,0,1,odd 47,2,3,2 ; cell odd 47 ; fill 4 ; labels odd 47
+DR6|1798428180000,48,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,49,0,0,1,odd 49,2,3,2 ; cell odd 49 ; fill 4 ; labels odd 49
+DR6|1798428180000,50,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,51,0,0,1,odd 51,2,3,2 ; cell odd 51 ; fill 4 ; labels odd 51
+DR6|1798428180000,52,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,53,0,0,1,odd 53,2,3,2 ; cell odd 53 ; fill 4 ; labels odd 53
+DR6|1798428180000,54,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,55,0,0,1,odd 55,2,3,2 ; cell odd 55 ; fill 4 ; labels odd 55
+DR6|1798428180000,56,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,57,0,0,1,odd 57,2,3,2 ; cell odd 57 ; fill 4 ; labels odd 57
+DR6|1798428180000,58,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,59,0,0,1,odd 59,2,3,2 ; cell odd 59 ; fill 4 ; labels odd 59
+DR6|1798428180000,60,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,61,0,0,1,odd 61,2,3,2 ; cell odd 61 ; fill 4 ; labels odd 61
+DR6|1798428180000,62,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,63,0,0,1,odd 63,2,3,2 ; cell odd 63 ; fill 4 ; labels odd 63
+DR6|1798428180000,64,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,65,0,0,1,odd 65,2,3,2 ; cell odd 65 ; fill 4 ; labels odd 65
+DR6|1798428180000,66,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,67,0,0,1,odd 67,2,3,2 ; cell odd 67 ; fill 4 ; labels odd 67
+DR6|1798428180000,68,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,69,0,0,1,odd 69,2,3,2 ; cell odd 69 ; fill 4 ; labels odd 69
+DR6|1798428180000,70,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,74,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,76,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,80,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,84,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,88,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,92,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,96,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,97,0,0,1,odd 97,2,3,2 ; cell odd 97 ; fill 4 ; labels odd 97
+DR6|1798428180000,98,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,99,0,0,1,odd 99,2,3,2 ; cell odd 99 ; fill 4 ; labels odd 99
+DR6|1798428180000,100,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,101,0,0,1,odd 101,2,3,2 ; cell odd 101 ; fill 4 ; labels odd 101
+DR6|1798428180000,102,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,103,0,0,1,odd 103,2,3,2 ; cell odd 103 ; fill 4 ; labels odd 103
+DR6|1798428180000,104,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,105,0,0,1,odd 105,2,3,2 ; cell odd 105 ; fill 4 ; labels odd 105
+DR6|1798428180000,106,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,107,0,0,1,odd 107,2,3,2 ; cell odd 107 ; fill 4 ; labels odd 107
+DR6|1798428180000,108,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,109,0,0,1,odd 109,2,3,2 ; cell odd 109 ; fill 4 ; labels odd 109
+DR6|1798428180000,110,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,111,0,0,1,odd 111,2,3,2 ; cell odd 111 ; fill 4 ; labels odd 111
+DR6|1798428180000,112,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,113,0,0,1,odd 113,2,3,2 ; cell odd 113 ; fill 4 ; labels odd 113
+DR6|1798428180000,114,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,115,0,0,1,odd 115,2,3,2 ; cell odd 115 ; fill 4 ; labels odd 115
+DR6|1798428180000,116,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,117,0,0,1,odd 117,2,3,2 ; cell odd 117 ; fill 4 ; labels odd 117
+DR6|1798428180000,118,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,119,0,0,1,odd 119,2,3,2 ; cell odd 119 ; fill 4 ; labels odd 119
+DR6|1798428180000,120,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,121,0,0,1,odd 121,2,3,2 ; cell odd 121 ; fill 4 ; labels odd 121
+DR6|1798428180000,122,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,123,0,0,1,odd 123,2,3,2 ; cell odd 123 ; fill 4 ; labels odd 123
+DR6|1798428180000,124,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,125,0,0,1,odd 125,2,3,2 ; cell odd 125 ; fill 4 ; labels odd 125
+DR6|1798428180000,126,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,127,0,0,1,odd 127,2,3,2 ; cell odd 127 ; fill 4 ; labels odd 127
+DR6|1798428180000,128,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,129,0,0,1,odd 129,2,3,2 ; cell odd 129 ; fill 4 ; labels odd 129
+DR6|1798428180000,130,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,131,0,0,1,odd 131,2,3,2 ; cell odd 131 ; fill 4 ; labels odd 131
+DR6|1798428180000,132,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,133,0,0,1,odd 133,2,3,2 ; cell odd 133 ; fill 4 ; labels odd 133
+DR6|1798428180000,134,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,135,0,0,1,odd 135,2,3,2 ; cell odd 135 ; fill 4 ; labels odd 135
+DR6|1798428180000,136,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,137,0,0,1,odd 137,2,3,2 ; cell odd 137 ; fill 4 ; labels odd 137
+DR6|1798428180000,138,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,139,0,0,1,odd 139,2,3,2 ; cell odd 139 ; fill 4 ; labels odd 139
+DR6|1798428180000,140,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,141,0,0,1,odd 141,2,3,2 ; cell odd 141 ; fill 4 ; labels odd 141
+DR6|1798428180000,142,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,143,0,0,1,odd 143,2,3,2 ; cell odd 143 ; fill 4 ; labels odd 143
+DR6|1798428180000,144,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,145,0,0,1,odd 145,2,3,2 ; cell odd 145 ; fill 4 ; labels odd 145
+DR6|1798428180000,146,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,147,0,0,1,odd 147,2,3,2 ; cell odd 147 ; fill 4 ; labels odd 147
+DR6|1798428180000,148,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,149,0,0,1,odd 149,2,3,2 ; cell odd 149 ; fill 4 ; labels odd 149
+DR6|1798428180000,150,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,151,0,0,1,odd 151,2,3,2 ; cell odd 151 ; fill 4 ; labels odd 151
+DR6|1798428180000,152,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,154,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,157,0,0,1,odd 157,2,3,2 ; cell odd 157 ; fill 4 ; labels odd 157
+DR6|1798428180000,160,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,163,0,0,1,odd 163,2,3,2 ; cell odd 163 ; fill 4 ; labels odd 163
+DR6|1798428180000,164,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,166,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,168,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,170,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,172,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,173,0,0,1,odd 173,2,3,2 ; cell odd 173 ; fill 4 ; labels odd 173
+DR6|1798428180000,175,0,0,1,odd 175,2,3,2 ; cell odd 175 ; fill 4 ; labels odd 175
+DR6|1798428180000,178,0,0,2,first,2,3,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428180000,181,0,0,1,odd 181,2,3,2 ; cell odd 181 ; fill 4 ; labels odd 181
+DR6|1798428240000,184,0,0,2,first,3,4,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428240000,185,0,0,1,odd 185,3,4,2 ; cell odd 185 ; fill 4 ; labels odd 185
+DR6|1798428240000,186,0,0,2,first,3,4,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428240000,187,0,0,1,odd 187,3,4,2 ; cell odd 187 ; fill 4 ; labels odd 187
+DR6|1798428240000,188,0,0,2,first,3,4,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428240000,189,0,0,1,odd 189,3,4,2 ; cell odd 189 ; fill 4 ; labels odd 189
+DR6|1798428240000,190,0,0,2,first,3,4,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428240000,191,0,0,1,odd 191,3,4,2 ; cell odd 191 ; fill 4 ; labels odd 191
+DR6|1798428240000,192,0,0,2,first,3,4,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428240000,193,0,0,1,odd 193,3,4,2 ; cell odd 193 ; fill 4 ; labels odd 193
+DR6|1798428240000,194,0,0,2,first,3,4,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428240000,195,0,0,1,odd 195,3,4,2 ; cell odd 195 ; fill 4 ; labels odd 195
+DR6|1798428240000,196,0,0,2,first,3,4,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428240000,197,0,0,1,odd 197,3,4,2 ; cell odd 197 ; fill 4 ; labels odd 197
+DR6|1798428240000,198,0,0,2,first,3,4,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428240000,199,0,0,1,odd 199,3,4,2 ; cell odd 199 ; fill 4 ; labels odd 199
+DR6|1798428240000,200,0,0,2,first,3,4,2 ; cell first ; fill 2 ; labels first/gone
+DR6|1798428240000,201,0,0,1,odd 201,3,4,2 ; cell odd 201 ; fill 4 ; labels odd 201
+DR6|1798428240000,202,0,0,2,first,3,4,2 ; cell first ; fill 2 ; labels first/gone

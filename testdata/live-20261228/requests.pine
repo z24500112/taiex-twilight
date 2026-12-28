@@ -1,0 +1,43 @@
+//@version=6
+indicator("P TW live requests v6", precision = 10)
+// 2330 five-minute bars on TradingView's delayed TWSE feed, 10:00 to 10:15 of
+// 2026-12-28: requests of longer, shorter and equal bars while both bars form.
+// Each bar of the window comes several times, a minute's trades more each time;
+// every execution logs its bar and what the script makes of it. Afterwards the
+// same bars once they are history.
+const int begin = 1798423200000
+const int finish = 1798424100000
+fmt(float n) => str.tostring(n, "0.##########")
+f(bool b) => b ? 1 : 0
+bool active = time >= begin and time < finish
+int state = f(barstate.isnew) + 2 * f(barstate.isconfirmed) + 4 * f(barstate.ishistory) + 8 * f(barstate.isrealtime) + 16 * f(barstate.islast) + 32 * f(barstate.islastconfirmedhistory) + 64 * f(barstate.isfirst)
+string barRow = fmt(time) + "," + fmt(time_close) + "," + fmt(open) + "," + fmt(high) + "," + fmt(low) + "," + fmt(close) + "," + fmt(volume) + "," + fmt(state)
+string id = syminfo.tickerid
+[qTime, qClose, qSure, qReal, qNew] = request.security(id, "15", [time, close, f(barstate.isconfirmed), f(barstate.isrealtime), f(barstate.isnew)])
+float ahead = request.security(id, "15", close, lookahead = barmerge.lookahead_on)
+float gapped = request.security(id, "15", close, gaps = barmerge.gaps_on)
+// The usual way to a longer bar that is over.
+float steady = request.security(id, "15", ta.sma(close, 3)[1], lookahead = barmerge.lookahead_on)
+float moving = request.security(id, "15", ta.sma(close, 3))
+float day = request.security(id, "D", close)
+float dayBefore = request.security(id, "D", close[1], lookahead = barmerge.lookahead_on)
+float same = request.security(id, "5", ta.sma(close, 3)[1])
+float minute = request.security(id, "1", close)
+array<float> inside = request.security_lower_tf(id, "1", close)
+counter() =>
+    var int runs = 0
+    varip int all = 0
+    runs += 1
+    all += 1
+    [runs, all]
+[runs, all] = request.security(id, "15", counter())
+int firstRun = runs
+tell(string tag, string row) =>
+    if barstate.islastconfirmedhistory
+        log.info(tag + "EDGE6|" + row)
+    else if active
+        log.info(tag + (barstate.isrealtime ? "LIVE6|" : "HIST6|") + row)
+    else if time >= begin - 349200000 and time < finish + 900000 and barstate.isconfirmed
+        log.info(tag + "BASE6|" + row)
+tell("B", barRow + "," + fmt(qTime) + "," + fmt(qClose) + "," + fmt(qSure) + "," + fmt(qReal) + "," + fmt(qNew) + "," + fmt(ahead) + "," + fmt(gapped) + "," + fmt(steady) + "," + fmt(moving) + "," + fmt(day) + "," + fmt(dayBefore) + "," + fmt(same) + "," + fmt(minute) + "," + fmt(inside.size()) + "," + fmt(inside.size() > 0 ? inside.first() : na) + "," + fmt(inside.size() > 0 ? inside.last() : na) + "," + fmt(all - firstRun))
+plot(close, "close")

@@ -297,3 +297,111 @@ fn what_it_goes_on_from_stays_small() {
         child.wait().expect("an end");
     }
 }
+
+/// Every update of a bar as TradingView had it (`testdata/live-20261228/README.md`): what
+/// the script logs of each is the same. Of `math.random()`, the last value, each has its own.
+#[test]
+fn each_update_of_a_bar_is_as_on_tradingview() {
+    let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../testdata/live-20261228/");
+    for (name, own) in [("series", 1), ("drawings", 0)] {
+        let read = |file: String| std::fs::read_to_string(format!("{root}{file}")).expect("a file");
+        let source = read(format!("{name}.pine"));
+        let captured = read(format!("{name}-live.csv"));
+        let rows: Vec<&str> = captured
+            .lines()
+            .skip(1)
+            .filter_map(|line| Some(line.split_once(",\"")?.1.trim_end_matches('"')))
+            .collect();
+        let field = |row: &str, k: usize| -> f64 {
+            let values = row.split_once('|').expect("a row").1;
+            values
+                .split(',')
+                .nth(k)
+                .expect("a value")
+                .parse()
+                .expect("a number")
+        };
+        let bar = |row: &str, open: bool| {
+            let mut bar = json!({"time": field(row, 0), "closeTime": field(row, 1), "open": field(row, 2),
+                "high": field(row, 3), "low": field(row, 4), "close": field(row, 5), "volume": field(row, 6)});
+            if open {
+                bar["forming"] = json!(true);
+            }
+            bar
+        };
+        // The day before is the history the chart starts with. A bar outside the window has
+        // only its last row: it was open before that.
+        let past = rows
+            .iter()
+            .take_while(|row| field(row, 0) < 1_798_400_000_000.0)
+            .count();
+        let mut chart: Vec<Value> = rows[..past].iter().map(|row| bar(row, false)).collect();
+        let mut messages = vec![
+            json!({"kind": "execute", "source": source, "instanceId": "x",
+            "request": {"mode": "live", "bars": chart, "historyState": "complete",
+            "market": {"symbol": "TWSE:2330", "timeframe": "5", "symbolInfo": {"tickerid": "TWSE:2330",
+                "timezone": "Asia/Taipei", "session": "0900-1330", "mintick": 5, "pricescale": 1, "minmove": 5}}}}),
+        ];
+        for row in &rows[past..] {
+            let over = field(row, 7) as u32 & 2 != 0;
+            let updates: &[bool] = match (row.contains("BASE"), over) {
+                (true, _) => &[true, false],
+                (_, true) => &[false],
+                _ => &[true],
+            };
+            for open in updates {
+                let next = bar(row, *open);
+                let last = chart.last_mut().expect("a bar");
+                let before = last["time"].clone();
+                if before == next["time"] {
+                    *last = next;
+                } else {
+                    chart.push(next);
+                }
+                let tail: Vec<&Value> = chart
+                    .iter()
+                    .filter(|b| b["time"].as_f64() >= before.as_f64())
+                    .collect();
+                messages.push(json!({"kind": "bars", "bars": tail}));
+            }
+        }
+        let mut child = Command::new(env!("CARGO_BIN_EXE_pine-host"))
+            .args(["--whole-context", "--goes-on"])
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .spawn()
+            .expect("pine-host");
+        let mut input = child.stdin.take().expect("its input");
+        let mut lines = BufReader::new(child.stdout.take().expect("its output")).lines();
+        let mut logged: Vec<String> = Vec::new();
+        for message in messages {
+            writeln!(input, "{message}").expect("it listens");
+            loop {
+                let line = lines.next().expect("an answer").expect("a line");
+                let said: Value = serde_json::from_str(&line).expect("a message");
+                match said["kind"].as_str() {
+                    Some("logs") => {
+                        logged.extend(said["value"].as_array().expect("lines").iter().map(|line| {
+                            let text = line["text"].as_str().expect("a text");
+                            text.split_once("] ").map_or(text, |t| t.1).to_string()
+                        }))
+                    }
+                    Some("done") => break,
+                    Some("error") => panic!("{name}: {said}"),
+                    _ => {}
+                }
+            }
+        }
+        assert_eq!(logged.len(), rows.len(), "{name}");
+        // The captured bars are not all TradingView had: averages settle on the first day.
+        for (i, row) in rows.iter().enumerate().skip(46) {
+            let cut = |line: &str| -> Vec<String> {
+                let values: Vec<String> = line.split(',').map(String::from).collect();
+                values[..values.len() - own].to_vec()
+            };
+            assert_eq!(cut(&logged[i]), cut(row), "{name}, line {i}");
+        }
+        drop(input);
+        child.wait().expect("an end");
+    }
+}

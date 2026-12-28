@@ -1,0 +1,48 @@
+//@version=6
+indicator("P TW live drawings v6", overlay = true, precision = 10, max_labels_count = 5, max_lines_count = 5, max_polylines_count = 5)
+// 2330 five-minute bars on TradingView's delayed TWSE feed, 10:00 to 10:15 of
+// 2026-12-28: drawings of a bar that comes again, and what is done to older ones.
+// Each bar of the window comes several times, a minute's trades more each time;
+// every execution logs its bar and what the script makes of it. Afterwards the
+// same bars once they are history.
+const int begin = 1798423200000
+const int finish = 1798424100000
+fmt(float n) => str.tostring(n, "0.##########")
+f(bool b) => b ? 1 : 0
+bool active = time >= begin and time < finish
+int state = f(barstate.isnew) + 2 * f(barstate.isconfirmed) + 4 * f(barstate.ishistory) + 8 * f(barstate.isrealtime) + 16 * f(barstate.islast) + 32 * f(barstate.islastconfirmedhistory) + 64 * f(barstate.isfirst)
+string barRow = fmt(time) + "," + fmt(time_close) + "," + fmt(open) + "," + fmt(high) + "," + fmt(low) + "," + fmt(close) + "," + fmt(volume) + "," + fmt(state)
+// Made before the window; every execution moves it on from where it is.
+var line older = line.new(bar_index, close, bar_index, close, color = color.blue)
+var label note = label.new(bar_index, high, "")
+var int from = 0
+if time == begin - 300000 and barstate.isconfirmed
+    line.set_xy1(older, bar_index, close)
+    line.set_xy2(older, bar_index, close)
+    label.set_text(note, "")
+    from := bar_index
+if active
+    line.set_x2(older, line.get_x2(older) + 1)
+    label.set_text(note, label.get_text(note) + "x")
+    line.new(bar_index, low, bar_index, high, color = color.red)
+    label.new(bar_index, low, "n", style = label.style_label_up)
+    polyline.new(array.from(chart.point.now(low), chart.point.now(high)))
+var label last = na
+if active
+    label.delete(last)
+    last := label.new(bar_index, high * 1.001, "last")
+var box area = na
+if active and na(area)
+    area := box.new(bar_index, high, bar_index + 1, low)
+if active
+    box.set_right(area, bar_index + 1)
+    box.set_top(area, math.max(box.get_top(area), high))
+tell(string tag, string row) =>
+    if barstate.islastconfirmedhistory
+        log.info(tag + "EDGE6|" + row)
+    else if active
+        log.info(tag + (barstate.isrealtime ? "LIVE6|" : "HIST6|") + row)
+    else if time >= begin - 349200000 and time < finish + 900000 and barstate.isconfirmed
+        log.info(tag + "BASE6|" + row)
+tell("C", barRow + "," + fmt(line.all.size()) + "," + fmt(label.all.size()) + "," + fmt(polyline.all.size()) + "," + fmt(box.all.size()) + "," + fmt(line.get_x2(older) - from) + "," + fmt(str.length(label.get_text(note))) + "," + fmt(line.get_x1(array.first(line.all)) - from) + "," + fmt(label.get_x(last) - from) + "," + fmt(na(area) ? na : box.get_top(area)) + "," + fmt(na(area) ? na : box.get_right(area) - from))
+plot(close, "close")

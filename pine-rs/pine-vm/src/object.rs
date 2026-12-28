@@ -52,6 +52,20 @@ impl Object {
         })
     }
 
+    /// A drawing as it is now, for [`crate::outputs::Drawings::roll_back`]. The
+    /// lines a fill is between stay the same ones.
+    pub fn drawing(&self) -> Option<Object> {
+        Some(match self {
+            Object::Label(l) => Object::Label(l.clone()),
+            Object::Table(t) => Object::Table(t.clone()),
+            Object::Line(l) => Object::Line(l.clone()),
+            Object::Box(b) => Object::Box(b.clone()),
+            Object::Linefill(f) => Object::Linefill(f.clone()),
+            Object::Polyline(p) => Object::Polyline(p.clone()),
+            _ => return None,
+        })
+    }
+
     /// Marks a drawing deleted; whether it was not.
     pub fn delete(&mut self) -> bool {
         self.mark(true)

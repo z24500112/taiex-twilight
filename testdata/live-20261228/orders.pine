@@ -1,0 +1,34 @@
+//@version=6
+strategy("P TW live orders v6", overlay = true, precision = 10, initial_capital = 100000000, default_qty_type = strategy.fixed, default_qty_value = 1000)
+// 2330 five-minute bars on TradingView's delayed TWSE feed, 10:00 to 10:15 of
+// 2026-12-28: a strategy that is calculated at the close of a bar.
+// Each bar of the window comes several times, a minute's trades more each time;
+// every execution logs its bar and what the script makes of it. Afterwards the
+// same bars once they are history.
+const int begin = 1798423200000
+const int finish = 1798424100000
+fmt(float n) => str.tostring(n, "0.##########")
+f(bool b) => b ? 1 : 0
+bool active = time >= begin and time < finish
+int state = f(barstate.isnew) + 2 * f(barstate.isconfirmed) + 4 * f(barstate.ishistory) + 8 * f(barstate.isrealtime) + 16 * f(barstate.islast) + 32 * f(barstate.islastconfirmedhistory) + 64 * f(barstate.isfirst)
+string barRow = fmt(time) + "," + fmt(time_close) + "," + fmt(open) + "," + fmt(high) + "," + fmt(low) + "," + fmt(close) + "," + fmt(volume) + "," + fmt(state)
+int n = active ? int((time - begin) / 300000) : na
+varip int ticks = 0
+if active
+    ticks += 1
+    if n == 0
+        strategy.entry("L", strategy.long)
+    if n == 1
+        strategy.exit("X", "L", limit = strategy.position_avg_price + 5, stop = strategy.position_avg_price - 5)
+        strategy.entry("S", strategy.short, stop = low - 5)
+if time >= finish and strategy.position_size != 0
+    strategy.close_all()
+tell(string tag, string row) =>
+    if barstate.islastconfirmedhistory
+        log.info(tag + "EDGE6|" + row)
+    else if active
+        log.info(tag + (barstate.isrealtime ? "LIVE6|" : "HIST6|") + row)
+    else if time >= begin - 349200000 and time < finish + 900000 and barstate.isconfirmed
+        log.info(tag + "BASE6|" + row)
+tell("D", barRow + "," + fmt(ticks) + "," + fmt(strategy.position_size) + "," + fmt(strategy.position_avg_price) + "," + fmt(strategy.opentrades) + "," + fmt(strategy.closedtrades) + "," + fmt(strategy.openprofit) + "," + fmt(strategy.netprofit) + "," + fmt(strategy.equity) + "," + fmt(strategy.max_runup) + "," + fmt(strategy.max_drawdown))
+plot(close, "close")

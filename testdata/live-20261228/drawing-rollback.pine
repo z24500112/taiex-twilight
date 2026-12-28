@@ -1,0 +1,34 @@
+//@version=6
+indicator("P live drawing rollback", overlay = true, precision = 10)
+// What an update of a bar takes back of drawings made before it: a deletion on
+// every other execution, a text set on every other one, a position moved on by
+// each, a table's cell and a line fill set on every other one.
+varip int ticks = 0
+var label kept = na
+var label gone = na
+var line moved = na
+var line other = na
+var linefill fill = na
+var box area = na
+var table grid = table.new(position.top_right, 1, 1)
+var int made = 0
+if barstate.islastconfirmedhistory
+    kept := label.new(bar_index, high, "first")
+    gone := label.new(bar_index, low, "gone")
+    moved := line.new(bar_index, close, bar_index, close)
+    other := line.new(bar_index, low, bar_index, low)
+    fill := linefill.new(moved, other, color.new(color.blue, 90))
+    area := box.new(bar_index, high, bar_index + 1, low)
+    table.cell(grid, 0, 0, "first")
+    made := bar_index
+if barstate.isrealtime
+    ticks += 1
+    if ticks % 2 == 1
+        label.delete(gone)
+        label.set_text(kept, "odd " + str.tostring(ticks))
+        table.cell(grid, 0, 0, "odd " + str.tostring(ticks))
+        linefill.set_color(fill, color.new(color.red, 50))
+    line.set_x2(moved, line.get_x2(moved) + 1)
+    box.set_right(area, box.get_right(area) + 1)
+    log.info("DR6|" + str.tostring(time) + "," + str.tostring(ticks) + "," + str.tostring(barstate.isnew ? 1 : 0) + "," + str.tostring(barstate.isconfirmed ? 1 : 0) + "," + str.tostring(label.all.size()) + "," + label.get_text(kept) + "," + str.tostring(line.get_x2(moved) - made) + "," + str.tostring(box.get_right(area) - made) + "," + str.tostring(line.all.size()))
+plot(close, "close")

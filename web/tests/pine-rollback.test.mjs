@@ -44,7 +44,7 @@ function run(source,steps,mode) {
     const worker=new Worker(`const {parentPort}=require('node:worker_threads');global.self=global;
       self.postMessage=m=>parentPort.postMessage(m);parentPort.on('message',data=>self.onmessage({data}));`+bundle,{eval:true,stdout:true})
     worker.stdout.resume()
-    const timer=setTimeout(()=>finish(Error('worker timed out')),30_000), frames=[], logs=[]
+    const timer=setTimeout(()=>finish(Error('worker timed out')),30_000), frames=[], logs=[], drawings=[]
     function finish(error,result){clearTimeout(timer);void worker.terminate();if(error)reject(error);else resolve(result)}
     worker.on('error',finish)
     worker.on('message',m=>{
@@ -61,7 +61,8 @@ function run(source,steps,mode) {
         } else worker.postMessage({kind:'data',id:m.id,value:[]})
       } else if(m.kind==='model'){
         frames.push(m.value.series.map(s=>s.points.map(p=>p.value)))
-        if(frames.length===steps.length)finish(null,{frames,logs})
+        drawings.push(Object.fromEntries(['labels','lines','boxes','fills','tables'].map(kind=>[kind,JSON.parse(JSON.stringify(m.value[kind]??null,(key,value)=>key==='id'?undefined:value))])))
+        if(frames.length===steps.length)finish(null,{frames,logs,drawings})
         else worker.postMessage({kind:'bars',bars:steps[frames.length]})
       }
     })
@@ -74,6 +75,47 @@ async function asHistory(source) {
   for(const [i,bars] of steps.entries())
     assert.deepEqual(frames[i],(await run(source,[bars],'static')).frames[0],'after update '+i)
 }
+
+// TradingView, 2026-12-28 (testdata/live-20261228): on each
+// update a deleted label is back, and a text, a place, a cell and a colour are what
+// they were at the close of the bar before.
+test('an update takes back what was done to an older drawing',async()=>{
+  const source=`
+var line moved = line.new(bar_index, close, bar_index, close)
+var line other = line.new(bar_index, low, bar_index, low)
+var linefill fill = linefill.new(moved, other, color.blue)
+var label note = label.new(bar_index, high, "")
+var label gone = na
+var box area = box.new(bar_index, high, bar_index, low)
+var table grid = table.new(position.top_right, 2, 2)
+if bar_index % 4 == 0
+    gone := label.new(bar_index, low, "gone")
+line.set_x2(moved, line.get_x2(moved) + 1)
+label.set_text(note, label.get_text(note) + "x")
+box.set_right(area, box.get_right(area) + 1)
+if close > 12
+    label.delete(gone)
+    label.set_color(note, color.red)
+    linefill.set_color(fill, color.green)
+    table.cell(grid, bar_index % 2, 0, str.tostring(bar_index))
+    table.set_bgcolor(grid, color.yellow)
+if bar_index == 11 and close > 18
+    table.merge_cells(grid, 0, 0, 1, 0)
+    line.delete(other)
+plot(line.get_x2(moved))
+plot(str.length(label.get_text(note)))
+plot(box.get_right(area))
+plot(label.all.size())
+plot(line.all.size())
+plot(linefill.all.size())`
+  const steps=sequence(), {frames,drawings}=await run(source,steps,'live')
+  for(const [i,bars] of steps.entries()){
+    const history=await run(source,[bars],'static')
+    assert.deepEqual(frames[i],history.frames[0],'after update '+i)
+    assert.deepEqual(drawings[i],history.drawings[0],'the drawings after update '+i)
+  }
+  for(const kind of ['labels','lines','boxes','tables'])assert.ok(drawings.at(-1)[kind]?.length,kind)
+})
 
 test('an updated bar has the history of an expression',()=>asHistory(`
 plot(ta.sma(close, 3)[1])
