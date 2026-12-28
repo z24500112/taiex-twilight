@@ -8,9 +8,9 @@ use std::rc::Rc;
 use std::time::Duration;
 
 use crate::again::Contents;
-use crate::bars::{BarData, BarState, BuiltinSeries};
+use crate::bars::{Bar, BarData, BarState, BuiltinSeries};
 use crate::broker::finer::{self, FinerBars};
-use crate::broker::{Broker, Candle, Now};
+use crate::broker::{Broker, Candle, Met, Now};
 use crate::instant::Instant;
 use crate::ir::{
     Body, CallSite, Capture, DataKind, Expr, ForInLoop, ForLoop, FuncId, Leaf, Offset, Place,
@@ -231,6 +231,8 @@ pub struct State {
     pub live: bool,
     /// The chart's bar has come, or has come again (`stockChartTick`): whether it is new.
     pub update: Option<bool>,
+    /// It is a strategy's, which is calculated at the close of a bar alone.
+    at_close: bool,
     /// How often its bars have changed (`dataVersion`).
     pub version: u32,
     /// The opening of the last bar the script asked for its state while it was forming
@@ -308,6 +310,7 @@ impl State {
             strategy: None,
             live: false,
             update: None,
+            at_close: false,
             version: 0,
             open_seen: Cell::new(f64::NAN),
             new_seen: Cell::new((-1, f64::NAN, true)),
@@ -354,7 +357,9 @@ impl State {
             return true;
         }
         if self.live {
-            return self.update == Some(true);
+            // A strategy that waits for the close is calculated on the bar once.
+            let once = self.at_close && !self.bars.forming(self.idx);
+            return self.update == Some(true) || once;
         }
         let (run, bar, known) = self.new_seen.get();
         if run == self.tick {
@@ -530,6 +535,8 @@ pub struct Vm<'p> {
     met: HashSet<(u32, u32, String, String)>,
     /// The run goes on: a bar to come asks for no request that is new.
     goes_on: bool,
+    /// What a strategy's orders meet of the update that is calculated; `None`: nothing.
+    meets: Option<Met>,
     /// The finer bars of the chart's, once a bar needed them
     /// (`use_bar_magnifier`).
     finer: Option<FinerBars>,
@@ -605,6 +612,29 @@ fn next_item(
     })
 }
 
+/// `priceField` of `stockApplyChartUpdate`: what an update of the last bar has a strategy's
+/// orders meet. `secondary`: another stock's prices moved, maybe these as well.
+fn met_of(old: &BarData, new: &BarData, last: usize, secondary: bool) -> Option<Met> {
+    let (a, b) = (&old.bars[last], &new.bars[last]);
+    let open = new.forming(last);
+    let same = |x: f64, y: f64| x.to_bits() == y.to_bits() || x.is_nan() && y.is_nan();
+    let fields = |x: &Bar| [x.open, x.high, x.low, x.close, x.volume, x.close_time];
+    let still = fields(a)
+        .into_iter()
+        .zip(fields(b))
+        .all(|(x, y)| same(x, y));
+    if secondary && open && still {
+        return None;
+    }
+    // A bar on its way can hold a new extreme ahead of the last price: an order at the
+    // market may be filled there while the script sees the whole.
+    Some(match (open, b.high > a.high, b.low < a.low) {
+        (true, true, false) => Met::High,
+        (true, false, true) => Met::Low,
+        _ => Met::Close,
+    })
+}
+
 impl<'p> Vm<'p> {
     pub fn new(program: &'p Program, bars: impl Into<Rc<BarData>>) -> Vm<'p> {
         let slots = &program.slots;
@@ -656,6 +686,7 @@ impl<'p> Vm<'p> {
             captured: Captured::default(),
             met: HashSet::new(),
             goes_on: false,
+            meets: None,
             finer: None,
             clock: Instant::now(),
             turns: 0,
@@ -1021,6 +1052,7 @@ impl<'p> Vm<'p> {
     fn limits(&mut self) {
         let given = Rc::clone(&self.state.given);
         self.state.drawings.limit(&self.program.decl, &given);
+        self.state.at_close = self.program.decl.strategy && !self.every_tick();
     }
 
     /// Runs every bar of a run that goes on ([`Vm::go_on`]).
@@ -1053,14 +1085,19 @@ impl<'p> Vm<'p> {
 
     /// The bars as they are now, from the last one on: that one again where it was
     /// `replaced`, from what the bar before left, and those that came
-    /// (`stockApplyChartUpdate`, `updateTail`). `chart`: they are the chart's.
+    /// (`stockApplyChartUpdate`, `updateTail`). `chart`: they are the chart's. `secondary`:
+    /// another stock's prices moved, which a strategy's orders do not meet.
     pub fn go_on(
         &mut self,
         bars: Rc<BarData>,
         replaced: bool,
         chart: bool,
+        secondary: bool,
     ) -> Result<(), RunError> {
         let last = self.state.bars.len() - 1;
+        if replaced && self.state.live && self.state.strategy.is_some() {
+            self.meets = met_of(&self.state.bars, &bars, last, secondary);
+        }
         self.state.bars = bars;
         self.state.version += 1;
         if let Some(requests) = &self.requests {
@@ -1083,6 +1120,7 @@ impl<'p> Vm<'p> {
                 self.carry();
             }
             self.state.update = chart.then_some(true);
+            self.meets = Some(Met::Open);
             self.run_last(idx)?;
         }
         self.state.update = None;
@@ -1095,11 +1133,16 @@ impl<'p> Vm<'p> {
         self.state.tick += 1;
         self.state.drawings.begin(self.state.idx);
         let open = self.state.live && self.state.bars.forming(self.state.idx);
+        let mut on_fill = false;
         if let Some(b) = &mut self.state.strategy {
             b.open_bar = open;
-            self.fill_orders()?;
+            if self.state.live && self.state.update.is_some() {
+                on_fill = self.meet_prices()?;
+            } else {
+                self.fill_orders()?;
+            }
         }
-        if open && self.program.decl.strategy && !self.every_tick() {
+        if open && self.program.decl.strategy && !self.every_tick() && !on_fill {
             return Ok(false);
         }
         // `_acCounter` restarts on every exec tick.
@@ -1183,6 +1226,22 @@ impl<'p> Vm<'p> {
         }
         self.broker().end_fills();
         Ok(())
+    }
+
+    /// The same on an update of a live chart: whether the script is to be calculated on a
+    /// fill (`calc_on_order_fills`).
+    fn meet_prices(&mut self) -> Result<bool, RunError> {
+        let now = self.state.now();
+        let met = self.meets;
+        self.broker().next_bar(now);
+        if self.broker().needs_rate() {
+            self.read_rate()?;
+        }
+        let b = self.broker();
+        let before = b.filled_so_far();
+        b.update_fills(met);
+        b.end_fills();
+        Ok(b.config.calc_on_order_fills && b.filled_so_far() > before)
     }
 
     /// `stockMagnifiedPath`: the way of the bar's price through its finer bars.

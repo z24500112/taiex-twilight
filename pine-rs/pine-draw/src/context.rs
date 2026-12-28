@@ -78,16 +78,23 @@ pub fn answer(
     select: Option<&[&str]>,
 ) -> Json {
     let phase = if run.live { "streaming" } else { "idle" };
-    told(select, run.bars.len() as f64 - 1.0, phase, |part| {
-        match part {
+    told(
+        select,
+        run.bars.len() as f64 - 1.0,
+        phase,
+        |part| match part {
             "meta" => Some(meta(run)),
             "plots" => Some(context_plots(plots)),
             "variables" => Some(variables()),
-            // A strategy does not go on.
-            "strategy" | "trades" => None,
+            "strategy" => run.strategy.map(|b| account(&b.summary(run.bars))),
+            "trades" => {
+                let close = run.bars.last().map_or(f64::NAN, |b| b.close);
+                let all = run.strategy.map_or_else(Vec::new, |b| trades(b, close));
+                (!all.is_empty()).then_some(Json::Arr(all))
+            }
             _ => Some(Json::Arr(run.warnings.clone())),
-        }
-    })
+        },
+    )
 }
 
 fn told(

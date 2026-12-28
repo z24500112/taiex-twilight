@@ -136,6 +136,26 @@ test('a live chart: one update at a time, the last one of each bar', async () =>
   assert.equal(told(worker).length, 5)
 })
 
+test('a live chart: a strategy meets every price, those that wait too', async () => {
+  const chart = apply('live', [bar(1), bar(2, 2, true)]), every = {...done, everyUpdate: true}
+  await settled()
+  const [worker] = workers
+  await chart.change([bar(1), bar(2, 9, true)])
+  await chart.change([bar(1), bar(2, 2.2, true)], 'secondary')
+  await chart.change([bar(1), bar(2, 2.3), bar(3, 3, true)])
+  worker.say(model('history'), every)
+  await settled()
+  worker.say(model('a'), every)
+  await settled()
+  worker.say(model('b'), every)
+  await settled()
+  assert.deepEqual(told(worker), ['run 1,2', 'on 9', 'on 2.2 secondary', 'on 2.3,3'])
+  worker.say(model('c'), every)
+  await settled()
+  assert.deepEqual(chart.shown, ['history', 'a', 'b', 'c'])
+  assert.equal(workers.length, 1)
+})
+
 test('a live chart: other settings take the place of the updates that wait', async () => {
   const chart = apply('live', [bar(1), bar(2, 2, true)])
   await settled()

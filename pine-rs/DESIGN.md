@@ -1960,8 +1960,14 @@ and is the next one's. `done` says whether it can go on (`goesOn`).
   fields that are none go back); the records of arguments, which are the history of an expression
   (`ta.sma(close, 3)[1]`, also in a request); the states of `ta.*`; the plots; the drawings made on it,
   by the bar each was made on; which value a request with `barmerge.gaps_on` gave last. What closes a
-  bar (`carry`) waits until the next one comes. Changes of an older drawing stay, and a seeded
-  `math.random()` goes on: no capture of TradingView says otherwise.
+  bar (`carry`) waits until the next one comes. Every older drawing goes back as well, deletions,
+  texts, places and cells, and a seeded `math.random()` goes on, as on TradingView
+  (`testdata/live-20261228`).
+- **A strategy** (`Vm::meet_prices`, `Broker::update_fills`; `stockProcessBrokerTick`). Its orders do not go
+  back. On each update they meet the bar from its new extreme (`met_of`; a new bar has its open) to its last
+  price, and one placed on this very bar counts too (`price_met`). Then the script runs, where it is calculated on every tick, at the
+  bar's close, or behind a fill (`calc_on_order_fills`). An update of another stock alone (`reason: 'secondary'`) meets
+  nothing. `done` says `everyUpdate`. In replay a bar that was not over starts everything over.
 - **What has a value of every bar is not copied**: the history of a window (`Trail`, `pine-vm/src/ta.rs`)
   keeps its length, and is cut to it. With 48,000 minutes behind a request an update had taken 390 ms
   of copies; it takes 20.
@@ -1990,17 +1996,18 @@ and is the next one's. `done` says whether it can go on (`goesOn`).
   alerts, the warnings, the logs of the new bars in the place of all, the model. An alert once per
   bar close comes with the run that closes the bar.
 
-**What does not go on**, and has `goesOn: false`: a strategy; a declared timeframe; a chart of prices
+**What does not go on**, and has `goesOn: false`: a declared timeframe; a chart of prices
 (Renko and its like); a request with a currency, of such a chart or of Pine Seeds; footprints.
 
 **The page** (`web/src/pine-engine.ts`). `channel` gives the engine one calculation at a time, each with all
 of the limit of time. What comes meanwhile it makes one of (`wanted`): only more bars, and the run goes
 on with them; new settings, or other bars, and it calculates anew, and what it was at is not shown.
-A replayed chart's new bars go to the engine where those before are the same, else all of them; a
-strategy goes to the JavaScript engine, with the run before and the bars it lacks. A worker takes
+A replayed chart's new bars go to the engine where those before are the same, else all of them; what
+does not go on goes to the JavaScript engine, with the run before and the bars it lacks. A worker takes
 another chart when nothing is under way or waits.
 `relay` sends a live chart's updates one at a time: of those that wait, the last one of each bar, so
-that no bar is left out nor how it ended. It leaves a script that does not go on to the JavaScript
+that no bar is left out nor how it ended; a strategy (`everyUpdate`) has every one, as an order may be
+filled at a price that the next one has left. It leaves a script that does not go on to the JavaScript
 engine at the first bar that changes, which calculates it behind the chart and takes its place when
 it has caught up; so too where the engine fails on an update (the last 20 are kept for that).
 

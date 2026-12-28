@@ -76,6 +76,7 @@ fn told(message: &Value) -> Value {
     let fields = message.as_object_mut().expect("an object");
     fields.remove("reusable");
     fields.remove("goesOn");
+    fields.remove("everyUpdate");
     if let Some(Value::Object(value)) = fields.get_mut("value") {
         renumber(value);
         if let Some(Value::Object(variables)) = value.get("variables") {
@@ -303,15 +304,22 @@ fn what_it_goes_on_from_stays_small() {
 #[test]
 fn each_update_of_a_bar_is_as_on_tradingview() {
     let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../testdata/live-20261228/");
-    for (name, own) in [("series", 1), ("drawings", 0)] {
+    // A strategy that waits for the close logs that alone: the updates are of another.
+    for (name, updates, own) in [
+        ("series", "series", 1),
+        ("drawings", "drawings", 0),
+        ("orders", "series", 0),
+        ("orders-tick", "orders-tick", 0),
+    ] {
         let read = |file: String| std::fs::read_to_string(format!("{root}{file}")).expect("a file");
         let source = read(format!("{name}.pine"));
-        let captured = read(format!("{name}-live.csv"));
-        let rows: Vec<&str> = captured
-            .lines()
-            .skip(1)
-            .filter_map(|line| Some(line.split_once(",\"")?.1.trim_end_matches('"')))
-            .collect();
+        let captured = [name, updates].map(|of| read(format!("{of}-live.csv")));
+        let [wanted, rows] = [0, 1].map(|i| -> Vec<&str> {
+            let lines = captured[i].lines().skip(1);
+            lines
+                .filter_map(|line| Some(line.split_once(",\"")?.1.trim_end_matches('"')))
+                .collect()
+        });
         let field = |row: &str, k: usize| -> f64 {
             let values = row.split_once('|').expect("a row").1;
             values
@@ -392,9 +400,9 @@ fn each_update_of_a_bar_is_as_on_tradingview() {
                 }
             }
         }
-        assert_eq!(logged.len(), rows.len(), "{name}");
+        assert_eq!(logged.len(), wanted.len(), "{name}");
         // The captured bars are not all TradingView had: averages settle on the first day.
-        for (i, row) in rows.iter().enumerate().skip(46) {
+        for (i, row) in wanted.iter().enumerate().skip(46) {
             let cut = |line: &str| -> Vec<String> {
                 let values: Vec<String> = line.split(',').map(String::from).collect();
                 values[..values.len() - own].to_vec()

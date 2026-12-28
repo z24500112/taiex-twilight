@@ -176,7 +176,10 @@ impl<'a> Going<'a> {
                         over = !self.publish(vm, Ok(()), !self.live, &mut heard);
                         continue;
                     };
-                    let revised = replaced && !own.is_forming();
+                    // A replayed bar that was not over is calculated from the start: what a
+                    // strategy's orders came to on it does not go back.
+                    let ordered = vm.state.strategy.is_some() && !self.live;
+                    let revised = replaced && (!own.is_forming() || ordered);
                     *bars = bars.followed_by(&next, true);
                     if revised {
                         return Err(Again::Revised);
@@ -188,7 +191,9 @@ impl<'a> Going<'a> {
                     if self.prefetch {
                         self.tell_reads(&own);
                     }
-                    let outcome = vm.go_on(Rc::new(own), replaced, true);
+                    let reason = message.get("reason").and_then(JsonValue::as_str);
+                    let secondary = reason == Some("secondary");
+                    let outcome = vm.go_on(Rc::new(own), replaced, true, secondary);
                     if self.requests.wanting() {
                         return Err(Again::Wanting);
                     }
@@ -270,7 +275,13 @@ impl<'a> Going<'a> {
             let (first, last) = (bars.first().map(|b| b.time), bars[bars.len() - 1].time);
             let view = &self.view;
             let (built, _) = view.model(&vm.state, &vm.state.plots, first, last, |_| None);
-            of("model", built.model)
+            let mut model = built.model;
+            let trades = vm.state.strategy.as_ref();
+            let trades = trades.map(|b| pine_draw::strategy::trades(b));
+            if let Some(trades) = trades.filter(|t| !t.is_empty()) {
+                model.push("trades", Json::Arr(trades));
+            }
+            of("model", model)
         });
         let (ahead, behind) = match self.live {
             true => (Vec::new(), [warnings, alerts].concat()),
@@ -278,7 +289,12 @@ impl<'a> Going<'a> {
         };
         let told = ahead.iter().chain(&said).chain(&model).chain(&behind);
         told.for_each(|m| host.send(m));
-        host.send(&done().with("goesOn", self.requests.follows()));
+        let mut end = done().with("goesOn", self.requests.follows());
+        // An order may be filled at a price that the next update has left again.
+        if self.live && self.view.program.decl.strategy {
+            end.push("everyUpdate", true);
+        }
+        host.send(&end);
         true
     }
 
@@ -312,7 +328,7 @@ impl<'a> Going<'a> {
             bars: &vm.state.bars.bars[..=vm.state.idx],
             plots: Rc::default(),
             variables: Json::Null,
-            strategy: None,
+            strategy: vm.state.strategy.as_deref(),
             warnings,
             live: self.live,
         };

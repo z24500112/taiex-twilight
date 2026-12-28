@@ -11,7 +11,7 @@ use pine_num::js::{math_max, math_min, math_sign};
 use super::fills::Phase;
 use super::price::path_of;
 use super::risk::Look;
-use super::{Broker, Candle, Now, OpenFills, OrderRef};
+use super::{Broker, Candle, Met, Now, OpenFills, OrderRef};
 
 /// One of the parts a bar is taken apart into (`_excSeg`).
 fn leg(path: &[f64], f: usize) -> (Candle, (f64, f64)) {
@@ -69,6 +69,40 @@ impl Broker {
         self.begin_course();
         self.begin_day();
         self.rest_of_margin_call();
+    }
+
+    /// `stockProcessBrokerTick`: the fills at the prices of an update, from the one met
+    /// first to the last. A new bar has its open alone. `None`: no price of the chart's
+    /// moved, and none is met.
+    pub fn update_fills(&mut self, met: Option<Met>) {
+        self.on_ticks();
+        let Some(met) = met else { return };
+        let whole = self.now.candle;
+        let from = match met {
+            Met::Open => whole.open,
+            Met::High => whole.high,
+            Met::Low => whole.low,
+            Met::Close => whole.close,
+        };
+        let to = if met == Met::Open { from } else { whole.close };
+        self.now.candle = Candle {
+            open: from,
+            high: math_max([from, to]),
+            low: math_min([from, to]),
+            close: to,
+        };
+        self.price_met = true;
+        self.begin_course();
+        self.begin_day();
+        self.rest_of_margin_call();
+        self.fills();
+        self.price_met = false;
+        self.now.candle = whole;
+    }
+
+    /// How many orders were filled so far.
+    pub fn filled_so_far(&self) -> u64 {
+        self.fill_count
     }
 
     /// The bar on ticks, for the way through its finer bars.

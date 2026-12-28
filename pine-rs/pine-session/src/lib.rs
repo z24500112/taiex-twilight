@@ -948,7 +948,7 @@ fn execute(
         }
     }
     // What the engine cannot go on with ends here, and the page starts over with what comes.
-    if goes_on && study.is_none() && !program.decl.strategy && !bars.has_spans() {
+    if goes_on && study.is_none() && !bars.has_spans() {
         let going = going::Going {
             view: View {
                 instance_id,

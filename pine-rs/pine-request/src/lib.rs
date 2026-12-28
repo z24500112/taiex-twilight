@@ -1779,7 +1779,7 @@ impl<'e> Caller<'e> {
                         if going.vm.reads_calendar() {
                             bars.set_zone(zone_of(&going.vm.state.syminfo));
                         }
-                        going.vm.go_on(bars, replaced, false)?;
+                        going.vm.go_on(bars, replaced, false, false)?;
                     }
                 }
                 Rc::clone(&entry.values)

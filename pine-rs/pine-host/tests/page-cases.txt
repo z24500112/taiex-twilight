@@ -850,3 +850,87 @@ plot(request.security("TWSE:2317", "D", ta.ema(close, 3)))
 if barstate.islast
     label.new(bar_index, high, str.tostring(close))
 log.info(str.tostring(close))
+=====
+// goes on: a strategy on every price
+// @ live forming
+strategy("every tick", calc_on_every_tick = true, pyramiding = 3)
+if close > open
+    strategy.entry("L", strategy.long, stop = high + 0.05)
+if close < open
+    strategy.entry("S", strategy.short, limit = close + 0.1)
+strategy.exit("X", "L", profit = 40, loss = 60)
+strategy.exit("Y", "S", trail_points = 20, trail_offset = 10)
+varip int runs = 0
+runs += 1
+log.info(str.format("{0} {1} {2} {3} {4}", runs, strategy.position_size, strategy.position_avg_price, strategy.closedtrades, strategy.netprofit))
+plot(strategy.equity)
+plot(strategy.openprofit)
+=====
+// goes on: a strategy at the close
+// @ live forming
+strategy("at the close", default_qty_type = strategy.percent_of_equity, default_qty_value = 50)
+fast = ta.ema(close, 3)
+slow = ta.ema(close, 8)
+if ta.crossover(fast, slow)
+    strategy.entry("L", strategy.long)
+if ta.crossunder(fast, slow)
+    strategy.close("L")
+strategy.exit("X", "L", stop = strategy.position_avg_price * 0.995, limit = strategy.position_avg_price * 1.006)
+log.info(str.format("{0} {1} {2} {3}", strategy.position_size, strategy.opentrades, strategy.closedtrades, barstate.isnew))
+plot(strategy.equity)
+=====
+// goes on: a strategy on fills
+// @ live forming
+strategy("on fills", calc_on_order_fills = true, pyramiding = 2)
+if strategy.position_size == 0
+    strategy.entry("L", strategy.long, limit = close - 0.1)
+else
+    strategy.exit("X", "L", profit = 15, loss = 25)
+varip int runs = 0
+runs += 1
+log.info(str.format("{0} {1} {2} {3}", runs, strategy.position_size, strategy.closedtrades, barstate.isconfirmed))
+plot(strategy.closedtrades)
+=====
+// goes on: a strategy of all these
+// @ live forming
+strategy("both", calc_on_order_fills = true, calc_on_every_tick = true, process_orders_on_close = true, slippage = 2, commission_type = strategy.commission.percent, commission_value = 0.1)
+if close > ta.sma(close, 5) and strategy.position_size <= 0
+    strategy.entry("L", strategy.long)
+if close < ta.sma(close, 5) and strategy.position_size >= 0
+    strategy.entry("S", strategy.short)
+if barstate.isconfirmed and dayofmonth % 3 == 0
+    strategy.close_all(immediately = true)
+var label note = label.new(bar_index, high, "")
+label.set_text(note, str.tostring(strategy.position_size))
+label.set_xy(note, bar_index, high)
+plot(strategy.position_size)
+plot(strategy.max_drawdown)
+plot(strategy.max_runup)
+=====
+// goes on: a strategy with groups and risk rules
+// @ live forming
+strategy("groups", calc_on_every_tick = true, margin_long = 20, margin_short = 20, default_qty_type = strategy.percent_of_equity, default_qty_value = 300)
+strategy.risk.max_intraday_filled_orders(6)
+strategy.risk.max_drawdown(30, strategy.percent_of_equity)
+strategy.entry("up", strategy.long, stop = high + 0.03, oca_name = "o", oca_type = strategy.oca.cancel)
+strategy.entry("down", strategy.short, stop = low - 0.03, oca_name = "o", oca_type = strategy.oca.cancel)
+if bar_index % 4 == 0
+    strategy.cancel_all()
+strategy.order("r", strategy.long, 1, limit = low, oca_name = "p", oca_type = strategy.oca.reduce)
+strategy.order("s", strategy.short, 1, stop = low - 0.02, limit = low - 0.01, oca_name = "p", oca_type = strategy.oca.reduce)
+plot(strategy.equity)
+plot(strategy.margin_liquidation_price)
+plot(strategy.opentrades > 0 ? strategy.opentrades.max_runup(0) : na)
+plot(strategy.closedtrades > 0 ? strategy.closedtrades.max_drawdown(strategy.closedtrades - 1) : na)
+=====
+// goes on: a strategy that is replayed
+// @ replay
+strategy("on fills", calc_on_order_fills = true, pyramiding = 2)
+if strategy.position_size == 0
+    strategy.entry("L", strategy.long, limit = close - 0.1)
+else
+    strategy.exit("X", "L", profit = 15, loss = 25)
+varip int runs = 0
+runs += 1
+log.info(str.format("{0} {1} {2} {3}", runs, strategy.position_size, strategy.closedtrades, barstate.isconfirmed))
+plot(strategy.closedtrades)

@@ -5,14 +5,13 @@
 // their order, and the whole context.
 //
 //   node pine-rs/tools/going.mjs live|replay --exe <pine-host> [--runtime <pine-runtime.js>]
-//     [--tf 1D] [--bars 90] [--plan day|minute|evening|hours] [--part i/n] [--show <n>]
+//     [--tf 1D] [--bars 90] [--plan day|minute|evening|prices|hours] [--part i/n] [--show <n>]
 //     testdata[:<regex>] | templates | cases:<file> | <file> …
 //
 // The market of a live chart is that of the moment (`until` of market.cjs): the last
 // minute is on its way, and what a request reads comes with it. A case file holds scripts separated by
 // lines `=====`. LAST=1 lists the last two values of every plot after each update,
-// TRACE=1 the reads. A strategy, and what else the Rust engine does not go on with, is
-// listed as left (退回).
+// TRACE=1 the reads. What the Rust engine does not go on with is listed as left (退回).
 import {readFileSync, readdirSync} from 'node:fs'
 import path from 'node:path'
 import {createRequire} from 'node:module'
@@ -52,6 +51,11 @@ const plans = {
   minute: [['第一次', 0, '10:07:30', 0.4], ['變動', 0, '10:07:40', 0.8], ['回落', 0, '10:07:50', 0.2], ['下一分', 0, '10:08:10', 0.6], ['相同', 0, '10:08:10', 0.6], ['再下一分', 0, '10:09:20', 0.5], ['十分', 0, '10:10:00', 1],
     ['十五分', 0, '10:15:30', 0.5], ['收盤', 0, '13:25:00', 1], ['收盤後相同', 0, '13:25:00', 1], ['隔天', 1, '09:00:20', 0.3], ['隔天2', 1, '09:01:20', 0.3]],
   evening: [['收盤後', 0, '13:30:00', 1], ['相同', 0, '13:30:00', 1], ['新的一根', 1, '09:00:20', 0.3], ['變動', 1, '12:00:30', 0.7], ['收盤', 1, '13:25:00', 1], ['新的又收完', 2, '13:25:00', 1], ['又新的一根', 3, '09:31:20', 0.3]],
+  // Many prices in a bar, for the orders that meet them; now and then only others move.
+  prices: [['第一次', 0, '09:12:30', 0.4], ...[0, 1, 2].flatMap(day => Array.from({length: 14}, (_, i) => {
+    const minute = 9 * 60 + 13 + i * 18 + i * i % 7, at = `${String(Math.floor(minute / 60)).padStart(2, '0')}:${String(minute % 60).padStart(2, '0')}:30`
+    return [`${day}-${i}`, day, i === 13 ? '13:25:00' : at, i === 13 ? 1 : (i * 5 % 9 + 1) / 10, ...i % 5 === 4 ? [{other: 0.95}] : []]
+  }))],
   hours: [['第一次', 0, '10:00:00', 1], ['多一根', 0, '11:00:00', 1], ['多兩根', 0, '13:25:00', 1], ['隔天', 1, '10:00:00', 1], ['隔天又兩根', 1, '12:00:00', 1]],
   replay: [['第一次', 0, '13:25:00', 1], ['多一根', 1, '13:25:00', 1], ['再一根', 2, '13:25:00', 1], ['相同', 2, '13:25:00', 1], ['多兩根', 4, '13:25:00', 1], ['又一根', 5, '13:25:00', 1]],
 }

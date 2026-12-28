@@ -185,6 +185,16 @@ pub struct Candle {
     pub close: f64,
 }
 
+/// Which price of an update of a live chart is met first (`priceField`): the open of a new
+/// bar, a new extreme of one that is there, else its last price.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Met {
+    Open,
+    High,
+    Low,
+    Close,
+}
+
 /// The bar the broker works on.
 #[derive(Debug, Clone, Copy)]
 pub struct Now {
@@ -624,6 +634,9 @@ pub struct Broker {
     /// The chart's last bar is still forming, and goes on: what is to be filled at its
     /// close waits.
     pub open_bar: bool,
+    /// `stockBrokerTick`: a price of a live chart is met. An order placed on this very bar
+    /// may be filled at it.
+    price_met: bool,
     /// `_rawBar`: the bar as traded while the broker has it on ticks.
     raw: Option<Candle>,
     /// `stockStrategyRate()` on this bar, for an account in another currency.
@@ -721,6 +734,7 @@ impl Broker {
             market,
             now,
             open_bar: false,
+            price_met: false,
             raw: None,
             rate: None,
             path_at: None,

@@ -65,7 +65,7 @@ async function dispatch(m:Message) {
       case 'bars':
         // What was asked for ahead of the update before, and not read then.
         ahead.clear()
-        await engine!.message(encodeText({kind:'bars',bars:columns(m.bars)})); break
+        await engine!.message(encodeText({kind:'bars',bars:columns(m.bars),...m.reason && {reason:m.reason}})); break
       default: await engine!.message(encodeText(m))
     }
   } catch (error) {

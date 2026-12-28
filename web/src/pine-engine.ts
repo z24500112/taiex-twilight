@@ -346,7 +346,7 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
     /** It cannot go on: whether another takes over behind what it showed. */
     takesOver?:()=>boolean
     /** It has come to the end of a calculation, and goes on from there. */
-    onEnd?:(goesOn:boolean)=>void
+    onEnd?:(goesOn:boolean,everyUpdate:boolean)=>void
     /** Takes the logs in the page's place. */
     holdLogs?:(logs:PineLog[],replace:boolean)=>void
     limit?:number}
@@ -373,7 +373,7 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
           for(const level of message.value.priceLines??[])level.pineLevel=true
           handlers.onModel(message.value)
           break
-        case 'done': clients.get(endpoint)!.onEnd?.(message.goesOn===true); handlers.onDone?.(); break
+        case 'done': clients.get(endpoint)!.onEnd?.(message.goesOn===true,message.everyUpdate===true); handlers.onDone?.(); break
         case 'warning': handlers.onWarning?.(message.value); break
         case 'alert': handlers.onAlert?.(message.value); break
         case 'logs': {
@@ -425,8 +425,9 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
   }
   /** A script on a chart that goes on from bar to bar. The Rust engine shows what the
    *  bars so far come to, with every new setting again, and goes on with them, one update
-   *  at a time: of those that come while it calculates, the last one of each bar. What it
-   *  does not go on with (a strategy; `goesOn` of its answer) it leaves at the first bar
+   *  at a time: of those that come while it calculates, the last one of each bar, but for a
+   *  strategy, whose orders meet each price, every one (`everyUpdate` of its answer). What
+   *  it does not go on with (`goesOn`) it leaves at the first bar
    *  that changes: the JavaScript engine calculates the same behind it, and takes its
    *  place when it has caught up with the chart. */
   function relay(client:Client, source:string, barsNow:()=>Bars): Endpoint {
@@ -437,7 +438,7 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
     let run!:EventData, since:EventData[] = [], sent = 0, told = 0, last = ''
     // The Rust engine has shown it, and goes on with it; it ended with an error; it left
     // the script to the other engine, which goes on with it as ever.
-    let shown = false, goes = false, over = false, refused = false, model:KeptModel|undefined
+    let shown = false, goes = false, every = false, over = false, refused = false, model:KeptModel|undefined
     let front:Endpoint = start(), back:Endpoint|undefined, timer:ReturnType<typeof setTimeout>|undefined
     // The models the one behind has given: its first is what the chart shows.
     let models = 0
@@ -449,9 +450,9 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
         onModel(next) {model = next; handlers.onModel(next)},
         onDone:undefined,
         onError(error) {over = true; handlers.onError?.(error)},
-      },onEnd(goesOn) {
+      },onEnd(goesOn,everyUpdate) {
         if (shown) {told++; forget(); goOn(); return}
-        shown = true; goes = goesOn
+        shown = true; goes = goesOn; every = everyUpdate
         if (repeated && model) handlers.onModel(model)
         goOn()
       },takesOver() {
@@ -476,7 +477,7 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
     }
     function restart(changes:Partial<ExecutionRequest>) {
       run = {...run,request:{...run.request,...changes,bars:barsOf(barsNow())}}
-      since = []; sent = told = 0; shown = goes = over = repeated = false; model = undefined
+      since = []; sent = told = 0; shown = goes = every = over = repeated = false; model = undefined
       drop()
       if (front.engine() === 'js' || !front.alive()) {close(front); front = start()}
       begin()
@@ -489,7 +490,14 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
     function goOn() {
       if (!shown || over || back || sent > told || sent === since.length) return
       if (!goes) return takeOver()
-      front.send({kind:'bars',tail:true,bars:since[sent++].tail})
+      // The ones that waited come to nothing the chart would show for long: but where a new
+      // bar has opened, the one before ends as it stood.
+      while (!every && sent+1 < since.length && since[sent+1].bars.at(-1).time === since[sent+1].from) {
+        const [first,next] = since.splice(sent,2) as [EventData,EventData]
+        since.splice(sent,0,{...next,reason:first.reason && next.reason,from:first.from,tail:next.bars.filter((b:Bars[number]) => b.time >= first.from)})
+      }
+      const {tail,reason} = since[sent++]
+      front.send({kind:'bars',tail:true,bars:tail,...reason === 'secondary' && {reason}})
     }
     function takeOver() {
       if (back) return
@@ -550,12 +558,7 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
         const from = before.at(-1)?.time ?? -Infinity
         const update = {...message,bars,from,tail:bars.filter(b => b.time >= from)}
         if (!update.tail.length) return
-        // The one that waits for its turn comes to nothing the chart would show for long:
-        // but where a new bar has opened, the one before ends as it stood.
-        const waiting = !back && sent < since.length ? since.at(-1) : undefined
-        if (waiting && bars.at(-1)!.time === from) since[since.length-1] = {...update,reason:waiting.reason && message.reason,
-          from:waiting.from,tail:bars.filter(b => b.time >= waiting.from)}
-        else since.push(update)
+        since.push(update)
         if (!back) goOn()
         else if (models) back.send(whole(update))
       }

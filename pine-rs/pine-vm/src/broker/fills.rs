@@ -198,9 +198,9 @@ fn size_of(trade: &TradeRef) -> f64 {
 }
 
 impl Broker {
-    /// `qu`.
+    /// `qu`, `stockOrderIsReady`.
     fn waits(&self, o: &Order) -> bool {
-        o.bar < self.now.idx
+        o.bar < self.now.idx || self.price_met
     }
 
     fn path(&self) -> [f64; 4] {
@@ -640,7 +640,7 @@ impl Broker {
                     let opened = |o: &Order| {
                         o.kind == OrderKind::Stop
                             && o.stop.is_some()
-                            && o.bar < idx
+                            && self.waits(o)
                             && !o.is_exit()
                             && stop_reached(o, open)
                     };
