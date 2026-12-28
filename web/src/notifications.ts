@@ -29,8 +29,9 @@ export type TaskKind = 'screening'|'backtest'|'pine_notify'|'disposition'|'remin
 /** Where a task's result is: a run, a Pine 腳本通知's with its rule. `stage` is
  *  'started' for one that begins, and 'skipped' for a day a 選股範本 that runs
  *  by itself (`screener`) went without a run, when `run` is 0. A comparison of
- *  a strategy's 規則組合 is a 'backtest_batch', `run` its report and `rule` its strategy. */
-export type NotifyTask = {kind:TaskKind|'backtest_batch';run:number;rule?:number;failed?:boolean;stage?:'started'|'skipped';screener?:number}
+ *  a strategy's 規則組合 is a 'backtest_batch', `run` its report and `rule` its strategy.
+ *  An AI that was 'connected' to the account or 'removed' is an 'ai', always told about. */
+export type NotifyTask = {kind:TaskKind|'backtest_batch'|'ai';run:number;rule?:number;failed?:boolean;stage?:'started'|'skipped'|'connected'|'removed';screener?:number}
 export type TaskChoice = {start:boolean;end:boolean;channels:NotifyKind[];min_seconds:number;watch_only:boolean}
 export type TaskChoices = {tasks:Record<TaskKind,TaskChoice>}
 export const taskKinds:{kind:TaskKind;label:string;hint:string}[] = [
@@ -45,13 +46,14 @@ export const taskWaits:[number,string][] = [[0,'每次都通知'],[30,'執行 30
 /** Whether a kind's choice tells the member anything. */
 export const taskOn = (c:TaskChoice) => c.start||c.end
 /** What a task's notification opens. */
-export const taskAction = (t:NotifyTask) => t.kind==='disposition'?'看名單':t.kind==='reminder'?'看提醒':t.stage==='started'?'看進度':t.stage==='skipped'?'看範本':t.failed?'看原因':'看結果'
+export const taskAction = (t:NotifyTask) => t.kind==='ai'?'看連線':t.kind==='disposition'?'看名單':t.kind==='reminder'?'看提醒':t.stage==='started'?'看進度':t.stage==='skipped'?'看範本':t.failed?'看原因':'看結果'
 /** The Excel of a finished 快速選股's matched stocks or a 腳本通知's, or '' for any other task. */
 export const taskExcel = (t:NotifyTask) => t.kind==='screening'&&t.run&&!t.failed&&!t.stage?`/api/v1/screening-runs/${t.run}/export?format=xlsx&status=matched&scope=range`
   :t.kind==='pine_notify'&&t.run&&!t.failed&&!t.stage?`/api/v1/pine-notify/runs/${t.run}/export`:''
 /** What a delivery is about, for the lists: a rule, a finished task or a test. */
 const testNames=['測試通知','管理員測試通知']
 export function deliverySource(d:Pick<NotifyDelivery,'rule_id'|'rule_name'|'task'>):string {
+  if (d.task?.kind==='ai') return d.task.stage==='removed'?'AI 中斷連線':'AI 接上'
   if (d.task?.kind==='disposition') return '處置股推論'
   if (d.task?.kind==='reminder') return '個股提醒'
   if (d.task?.stage) return d.task.stage==='skipped'?'自動選股沒有執行':(d.task.screener?'自動選股':taskLabel(d.task.kind))+'開始'

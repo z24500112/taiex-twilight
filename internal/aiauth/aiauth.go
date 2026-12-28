@@ -34,6 +34,19 @@ const (
 
 var Scopes = []string{ScopeRead, ScopeRun, ScopeManage, ScopeAdmin}
 
+var scopeNames = map[string]string{ScopeRead: "查詢", ScopeRun: "建立、修改與執行", ScopeManage: "刪除與分享", ScopeAdmin: "查看管理狀態"}
+
+// Labels are permissions as the pages name them.
+func Labels(scopes []string) []string {
+	out := []string{}
+	for _, s := range Scopes {
+		if slices.Contains(scopes, s) {
+			out = append(out, scopeNames[s])
+		}
+	}
+	return out
+}
+
 // Granted puts what a member ticked in order. 查詢 is part of every
 // connection, and 管理狀態 only of an administrator's.
 func Granted(ticked []string, admin bool) []string {
