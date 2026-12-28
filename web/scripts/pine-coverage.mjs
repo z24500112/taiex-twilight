@@ -3081,7 +3081,8 @@ function taiwanPriceGridEvidence(hash) {
       b.totals.differences!==(spec.id==='slippage-0050-1D-v6'?21:0))return false
     site+=b.totals.compared
   }
-  return native===125813&&site===98023
+  // Three weeks with a day without a regular trade count too since such a day has no candle.
+  return native===125813&&site===98092
 }
 
 function taiwanAssignmentEvidence(hash,typed=false) {
