@@ -152,7 +152,7 @@ function Records({filter,onFilter,openStock}:{filter:RecordFilter;onFilter:(f:Re
         const [text,badge]=outcomeText(r)
         return <Fragment key={r.key}>
           <tr className={open===r.key?'selected':''} data-record={r.key}>
-            <td>{timeText(r.at)}</td><td>{r.member}</td><td>{recordSource(r)}</td><td><b>{r.title}</b><small className="notify-body notify-admin-body">{r.body}</small></td>
+            <td>{timeText(r.at)}</td><td>{r.member}</td><td>{recordSource(r)}</td><td><b>{r.title}</b><small className={'notify-body notify-admin-body'+(r.source==='ai'?' notify-lines':'')}>{r.body}</small></td>
             <td>{r.ways.length?r.ways.map(w=>wayLabels[w]).join('、'):'—'}</td><td><span className={'badge '+badge}>{text}</span></td>
             <td>{(r.id>0&&!r.ways.includes('mail')||r.error)&&<button aria-expanded={open===r.key} onClick={()=>setOpen(open===r.key?'':r.key)}>{open===r.key?'收合':'查看'}</button>}</td>
           </tr>

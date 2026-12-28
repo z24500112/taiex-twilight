@@ -427,6 +427,10 @@ func TestSitePreview(t *testing.T) {
 			CASE n%4 WHEN 0 THEN '[]' WHEN 1 THEN '[{"subscription":1,"kind":"browser","label":"Chrome（Windows）","status":201,"ok":true},{"channel":2,"kind":"telegram","label":"投資討論群","ok":false,"error":"這個聊天室封鎖了機器人"}]'
 				ELSE '[{"channel":1,"kind":"telegram","label":"Telegram・同好","ok":true}]' END::jsonb,
 			(n%4<>0)::int,(n%4=1)::int,now()-n*interval '37 minutes' FROM generate_series(1,58) n`, peer)
+	f.sql(t, `INSERT INTO notify_deliveries(user_id,rule_name,date,title,body,symbols,task,results,sent,failed,created_at) SELECT u,'',current_date,t,b,'[]',k::jsonb,
+			'[{"channel":1,"kind":"telegram","label":"Telegram・同好","ok":true}]',1,0,now()-m*interval '1 minute' FROM unnest(ARRAY[$1,$2]::bigint[]) u,(VALUES
+		('ChatGPT 已接上你的暮盤帳號',E'連線方式：登入同意\n權限：查詢、建立、修改與執行\n時間：2026/12/28 12:32\n\n如果不是你本人操作，請立刻到網站的「AI 連線」中斷它，並更改密碼。','{"kind":"ai","run":1,"stage":"connected"}',3),
+		('地端 AI 已中斷，不能再使用你的暮盤帳號',E'連線名稱：書房電腦\n原因：由管理員中斷\n時間：2026/12/28 12:40\n\n要再使用，請到網站的「AI 連線」重新接上。如果不是你本人操作，請更改密碼。','{"kind":"ai","run":2,"stage":"removed"}',1)) x(t,b,k,m)`, peer, f.uid)
 	f.sql(t, `INSERT INTO disposition_mail_log(user_id,date,symbols,sent_at,error,created_at) VALUES
 		($1,current_date-1,'{2330,2317}',now()-interval '20 hours',NULL,now()-interval '20 hours'),
 		($1,current_date-2,'{2317}',NULL,'連不上寄信主機：逾時',now()-interval '44 hours')`, peer)

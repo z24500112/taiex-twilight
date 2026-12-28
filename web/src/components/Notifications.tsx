@@ -699,7 +699,7 @@ function History({opened,linked,onOpen,openStock,openTask}:{opened:number;linked
     <p className="small-note">今天已推播 {list.data.today} 則。紀錄保留 30 天。</p>
     {list.data.items.length?<div className="table-scroll"><table className="notify-runs"><thead><tr><th>時間</th><th>來源</th><th>通知</th><th>檔數</th><th>送達</th><th/></tr></thead><tbody>
       {list.data.items.map(d=><tr key={d.id} className={opened===d.id?'selected':''}>
-        <td>{timeText(d.created_at)}</td><td>{d.task?deliverySource(d):d.rule_name}</td><td><b>{d.title}</b><small className="notify-body">{d.body}</small></td>
+        <td>{timeText(d.created_at)}</td><td>{d.task?deliverySource(d):d.rule_name}</td><td><b>{d.title}</b><small className={'notify-body'+(d.task?.kind==='ai'?' notify-lines':'')}>{d.body}</small></td>
         <td className="num">{d.task?'—':d.count}</td><td>{d.sent+d.failed?`${d.sent}／${d.sent+d.failed}`:'沒有啟用的裝置'}</td>
         <td>{d.task?<button onClick={()=>{if(!d.read_at)void markNotifyRead({ids:[d.id]}).catch(()=>{});openTask(d.task!)}}>{taskAction(d.task)}</button>:<button onClick={()=>onOpen(d.id)}>查看</button>}{d.task&&taskExcel(d.task)&&<a className="notify-excel" href={taskExcel(d.task)} download>下載 Excel</a>}</td>
       </tr>)}</tbody></table></div>:<p className="small-note">還沒有通知紀錄。</p>}

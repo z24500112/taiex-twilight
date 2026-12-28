@@ -25,6 +25,7 @@
 .notify-drawer-head b{font-weight:550;min-width:0;overflow-wrap:anywhere}
 .notify-drawer-head time{flex-shrink:0;font-size:11px;color:var(--muted)}
 .notify-drawer-body{font-size:12px;line-height:1.6;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.notify-drawer-body.whole{display:block;white-space:pre-line}
 .notify-drawer-list small{font-size:11px;color:var(--muted)}
 .notify-drawer-empty{padding:12px 18px;font-size:12px;color:var(--muted);line-height:1.7}
 .notify-drawer-empty p{margin:0 0 6px}
