@@ -14,17 +14,22 @@ use pine_vm::{DataCall, RunError, Value};
 use crate::{unsupported, Caller};
 
 /// What a run has read, by the opening of the bars, and what it has made of it.
+#[derive(Default)]
 pub(crate) struct Bars {
     levels: HashMap<u64, Vec<Level>>,
     built: HashMap<u64, Value>,
+    /// The version of the run's bars they were read for (`loadedVersion`).
+    version: u32,
+    warned: bool,
 }
 
 /// The read (`read('footprints', [symbol, timeframe, range])`).
 #[derive(Debug, Clone, Copy)]
 pub struct FootprintRange {
     pub from: f64,
-    pub to: f64,
-    pub limit: usize,
+    /// The end and how many bars there are: not of what is read once the bars went on.
+    pub to: Option<f64>,
+    pub limit: Option<usize>,
     pub ticks: f64,
 }
 
@@ -80,8 +85,34 @@ impl Caller<'_> {
         let bar = &state.bars.bars[state.idx];
         let mut known = self.footprints.borrow_mut();
         let bars = match &mut *known {
-            Some(bars) => bars,
-            None => known.insert(self.read_footprints(call, ticks)?),
+            Some(bars) => {
+                // From this bar on they are read again (`kl` with its opening).
+                if state.version > bars.version {
+                    let range = FootprintRange {
+                        from: bar.time,
+                        to: None,
+                        limit: None,
+                        ticks,
+                    };
+                    self.read_footprints(call, range, bars)?;
+                }
+                bars
+            }
+            None => {
+                let all = &state.bars.bars;
+                let (Some(first), Some(last)) = (all.first(), all.last()) else {
+                    return Err(unsupported("request.footprint() without bars"));
+                };
+                let range = FootprintRange {
+                    from: first.time,
+                    to: Some(last.close_time),
+                    limit: Some(all.len()),
+                    ticks,
+                };
+                let mut bars = Bars::default();
+                self.read_footprints(call, range, &mut bars)?;
+                known.insert(bars)
+            }
         };
         let at = bar.time.to_bits();
         let Some(levels) = bars.levels.get(&at) else {
@@ -104,18 +135,12 @@ impl Caller<'_> {
         Ok(bars.built.entry(at).or_insert_with(make).clone())
     }
 
-    fn read_footprints(&self, call: &DataCall<'_>, ticks: f64) -> Result<Bars, RunError> {
-        let bars = &call.state.bars;
-        let (Some(first), Some(last)) = (bars.bars.first(), bars.bars.last()) else {
-            return Err(unsupported("request.footprint() without bars"));
-        };
-        let range = FootprintRange {
-            from: first.time,
-            to: last.close_time,
-            limit: bars.len(),
-            ticks,
-        };
-        self.env.stays.set(true);
+    fn read_footprints(
+        &self,
+        call: &DataCall<'_>,
+        range: FootprintRange,
+        bars: &mut Bars,
+    ) -> Result<(), RunError> {
         let symbol = self.ticker.text.split(';').next().unwrap_or("");
         let read = self
             .env
@@ -127,22 +152,21 @@ impl Caller<'_> {
                 return Err(RunError::new(e.message))
             }
             Err(e) => {
-                self.warn(
-                    call.state,
-                    "request.footprint",
-                    format!(
-                        "request.footprint(): footprint data could not be loaded ({})",
-                        e.message
-                    ),
-                );
+                if !std::mem::replace(&mut bars.warned, true) {
+                    let what = "request.footprint(): footprint data could not be loaded";
+                    let what = format!("{what} ({})", e.message);
+                    self.warn(call.state, "request.footprint", what);
+                }
                 Vec::new()
             }
             Ok(read) => read,
         };
-        let bars = read.into_iter().map(|b| (b.open_time.to_bits(), b.levels));
-        Ok(Bars {
-            levels: bars.collect(),
-            built: HashMap::new(),
-        })
+        for bar in read {
+            let at = bar.open_time.to_bits();
+            bars.levels.insert(at, bar.levels);
+            bars.built.remove(&at);
+        }
+        bars.version = call.state.version;
+        Ok(())
     }
 }

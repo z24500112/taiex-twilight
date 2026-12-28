@@ -175,8 +175,6 @@ pub struct RequestEnv<'a> {
     pub going: Cell<bool>,
     /// And is live.
     pub live: Cell<bool>,
-    /// A request was made that does not go on yet.
-    stays: Cell<bool>,
     /// The datasets that were read, as they are now.
     current: RefCell<Vec<Rc<Dataset>>>,
     /// The datasets that have gone on since the chart last did, by what they were, and
@@ -446,7 +444,6 @@ impl<'a> RequestEnv<'a> {
             probing: Cell::default(),
             going: Cell::default(),
             live: Cell::default(),
-            stays: Cell::default(),
             current: RefCell::default(),
             renewed: RefCell::default(),
             levels: Default::default(),
@@ -569,11 +566,6 @@ impl<'a> RequestEnv<'a> {
         }
     }
 
-    /// Whether all that was requested goes on with the chart.
-    pub fn follows(&self) -> bool {
-        !self.stays.get()
-    }
-
     /// What the datasets of the run will read when the chart goes on to these bars, as far
     /// as its requests ask for them again.
     pub fn tails(&self, chart: &BarData) -> Vec<(String, String, Range)> {
@@ -596,7 +588,6 @@ impl<'a> RequestEnv<'a> {
         self.quota.borrow_mut().clear();
         self.inner_counts.set(false);
         self.footprint.take();
-        self.stays.set(false);
         self.current.borrow_mut().clear();
         self.datasets.borrow_mut().clear();
         self.renewed.borrow_mut().clear();
@@ -759,10 +750,6 @@ impl<'a> RequestEnv<'a> {
                 }
             }
         };
-        let settings = &asked.ticker.settings;
-        if settings.currency.is_some() {
-            self.stays.set(true);
-        }
         let dataset = Rc::new(Dataset {
             sorted: align::sorted(&bars),
             bars,
@@ -782,6 +769,33 @@ impl<'a> RequestEnv<'a> {
         }
         datasets.borrow_mut().insert(key, Rc::clone(&dataset));
         Ok(Ok(dataset))
+    }
+}
+
+impl RequestEnv<'_> {
+    /// What there is of a dataset by now: `None`, it cannot be read.
+    fn read_on(
+        &self,
+        source: &Option<Rc<Source>>,
+        ticker: &str,
+        timeframe: &str,
+        range: &Range,
+    ) -> Option<Rc<BarData>> {
+        match (source, &*self.bars.borrow()) {
+            (Some(source), _) => Some(source.part(range)),
+            (None, Some(chart)) if self.is_chart(ticker, timeframe) => {
+                Some(convert::part(chart, range))
+            }
+            _ => self.provider.bars(ticker, timeframe, range).ok(),
+        }
+    }
+
+    /// The details of a symbol that were read.
+    fn symbol_known(&self, ticker: &str) -> Option<Rc<SymbolInfo>> {
+        match ticker == self.chart.ticker {
+            true => Some(Rc::clone(&self.chart.info)),
+            false => self.symbols.borrow().get(ticker).cloned(),
+        }
     }
 }
 
@@ -837,7 +851,6 @@ impl RequestEnv<'_> {
         range: Range,
         (source, symbol, ignore): (&str, &str, bool),
     ) -> Result<Rc<Dataset>, RunError> {
-        self.stays.set(true);
         if let Some(known) = self.seeds.borrow().get(&asked.ticker.text) {
             return known.clone().map_err(failed);
         }
@@ -1271,7 +1284,8 @@ impl<'e> Caller<'e> {
         if let Some(known) = env.datasets.borrow().get(&key) {
             return Ok(Rc::clone(known));
         }
-        let (bars, traded) = self.quoted(state, &asked.ticker, asked.timeframe, frame, range)?;
+        let (bars, traded) =
+            self.quoted(state, &asked.ticker, asked.timeframe, frame, range, false)?;
         let Traded { info, shared } = traded;
         let text = &asked.ticker.text;
         let currency = asked.ticker.settings.currency.as_deref();
@@ -1300,7 +1314,8 @@ impl<'e> Caller<'e> {
     }
 
     /// `stockPriceSource`: the prices of a ticker in the currency it names, and
-    /// what the symbol is as traded.
+    /// what the symbol is as traded. `on`: those that come behind a dataset, which are
+    /// not kept.
     fn quoted(
         &self,
         state: &State,
@@ -1308,6 +1323,7 @@ impl<'e> Caller<'e> {
         timeframe: &str,
         frame: Timeframe,
         range: Range,
+        on: bool,
     ) -> Result<(Rc<BarData>, Traded), RunError> {
         let env = self.env;
         let traded = env.ticker(&ticker::in_currency(&ticker.text, None)?)?;
@@ -1319,6 +1335,19 @@ impl<'e> Caller<'e> {
                     shared: false,
                 };
                 return Ok((convert::part(&state.bars, &range), traded));
+            }
+            let info = env.symbol_known(&traded.text).filter(|_| on);
+            if let Some(info) = info {
+                let source = Source::find(&self.source, &traded.text, timeframe);
+                let bars = env.read_on(&source, &traded.text, timeframe, &range);
+                let bars = bars.ok_or_else(|| RunError::new("nothing new"))?;
+                return Ok((
+                    bars,
+                    Traded {
+                        info,
+                        shared: false,
+                    },
+                ));
             }
             let asked = Asked {
                 ticker: Rc::clone(&traded),
@@ -1357,7 +1386,11 @@ impl<'e> Caller<'e> {
                 }
                 let range = Range {
                     from: Some(first.time),
-                    to: range.to.min(last.close_time),
+                    // Of a dataset that goes on nobody says where it ends.
+                    to: match on {
+                        true => last.close_time,
+                        false => range.to.min(last.close_time),
+                    },
                     limit: None,
                 };
                 let day = timeframe::runtime("1D").expect("a day");
@@ -1659,34 +1692,35 @@ impl<'e> Caller<'e> {
 
     /// A dataset as it is now (`updateTail`), and whether its last bar was replaced;
     /// `None`: nothing new.
-    fn renewed(&self, d: &Rc<Dataset>) -> Result<Option<(Rc<Dataset>, bool)>, RunError> {
+    fn renewed(
+        &self,
+        state: &State,
+        d: &Rc<Dataset>,
+    ) -> Result<Option<(Rc<Dataset>, bool)>, RunError> {
         let env = self.env;
         let known = |r: &&Renewed| Rc::ptr_eq(&r.from, d);
         if let Some(known) = env.renewed.borrow().iter().find(known) {
             return Ok(known.to.clone());
         }
-        let settings = &d.ticker.settings;
-        if d.known.is_some() || settings.currency.is_some() {
-            return Err(unsupported(
-                "a request of this ticker on a chart that goes on",
-            ));
+        // All the days of a seed were read at once.
+        if d.known.is_some() {
+            return Ok(None);
         }
         let from = d.bars.bars.last().map(|b| b.time);
-        let chart = env.bars.borrow().clone();
         let range = Range {
             from,
             to: self.now(),
             limit: None,
         };
-        let read = match (&d.source, chart) {
-            (Some(source), _) => Ok(source.part(&range)),
-            (None, Some(chart)) if env.is_chart(&d.ticker.text, &d.timeframe) => Ok(chart),
-            _ => env.provider.bars(&d.ticker.text, &d.timeframe, &range),
-        };
         // `_updateMarketData` goes on without what cannot be read.
-        let change = read
-            .ok()
-            .and_then(|next| d.bars.change(&next).map(|r| (next, r)));
+        let read = match d.ticker.settings.currency {
+            None => env.read_on(&d.source, &d.ticker.text, &d.timeframe, &range),
+            Some(_) => match self.quoted(state, &d.ticker, &d.timeframe, d.frame, range, true) {
+                Err(e) if e.message.starts_with("not supported yet") => return Err(e),
+                read => read.ok().map(|(bars, _)| bars),
+            },
+        };
+        let change = read.and_then(|next| d.bars.change(&next).map(|r| (next, r)));
         let to = change.map(|(next, replaced)| {
             let bars = Rc::new(d.bars.followed_by(&next, replaced));
             let dataset = Dataset {
@@ -1743,7 +1777,7 @@ impl<'e> Caller<'e> {
                 });
                 (next, None, Place::Same { ahead })
             }
-            (Some(dataset), _) => match self.renewed(dataset)? {
+            (Some(dataset), _) => match self.renewed(call.state, dataset)? {
                 None => {
                     let place = self.lined_up(call, dataset)?;
                     (None, Some(Rc::clone(dataset)), place)

@@ -325,7 +325,7 @@ impl Place {
             let bars = match &d.source {
                 _ if d.ticker.settings.currency.is_some() => {
                     let (bars, _) =
-                        caller.quoted(chart, &d.ticker, &d.timeframe, d.frame, range)?;
+                        caller.quoted(chart, &d.ticker, &d.timeframe, d.frame, range, false)?;
                     bars
                 }
                 Some(source) => source.part(&range),

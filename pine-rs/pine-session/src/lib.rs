@@ -224,11 +224,14 @@ impl RequestProvider for Host<'_> {
         timeframe: &str,
         range: &FootprintRange,
     ) -> Result<Vec<FootprintBar>, ProviderError> {
-        let wanted = Json::obj()
-            .with("from", range.from)
-            .with("to", range.to)
-            .with("limit", range.limit as f64)
-            .with("ticksPerRow", range.ticks);
+        let mut wanted = Json::obj().with("from", range.from);
+        if let Some(to) = range.to {
+            wanted.push("to", to);
+        }
+        if let Some(limit) = range.limit {
+            wanted.push("limit", limit as f64);
+        }
+        wanted.push("ticksPerRow", range.ticks);
         let answer = self.read("footprints", vec![symbol.into(), timeframe.into(), wanted])?;
         wire::footprints(answer.get("value")).ok_or_else(|| {
             ProviderError::new(format!("{}these footprints", pine_sema::UNSUPPORTED))

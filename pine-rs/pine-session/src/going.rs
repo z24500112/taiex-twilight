@@ -42,8 +42,10 @@ pub(crate) struct Own<'a> {
     pub study: &'a Study,
     pub chart: RefCell<BarData>,
     /// Those from a time on, up to where the chart's last bar goes.
-    pub read: Box<dyn Fn(&Bar, f64) -> Result<Rc<BarData>, Json> + 'a>,
+    pub read: Box<Tail<'a>>,
 }
+
+type Tail<'a> = dyn Fn(&Bar, f64) -> Result<Rc<BarData>, Json> + 'a;
 
 impl Own<'_> {
     /// The script's own bars from its last one on, with the `next` of the chart's.
@@ -175,11 +177,6 @@ impl<'a> Going<'a> {
             match message.get("kind").and_then(JsonValue::as_str) {
                 Some("context") => self.answer(known.then_some(&*vm), &message),
                 Some("bars") if over && self.live => host.send(&done()),
-                // The page knows (`goesOn`), and does not ask.
-                Some("bars") if !over && !self.requests.follows() => {
-                    let what = "a request of this kind on a chart that goes on";
-                    return Ok(error(&format!("{}{what}", pine_sema::UNSUPPORTED)).into());
-                }
                 Some("bars") => {
                     let now = wire::number(message.get("now"));
                     let clock = self.requests.clock();
@@ -332,7 +329,7 @@ impl<'a> Going<'a> {
         };
         let told = ahead.iter().chain(&said).chain(&model).chain(&behind);
         told.for_each(|m| host.send(m));
-        let mut end = done().with("goesOn", self.requests.follows());
+        let mut end = done().with("goesOn", true);
         // An order may be filled at a price that the next update has left again.
         if self.live && self.view.program.decl.strategy {
             end.push("everyUpdate", true);

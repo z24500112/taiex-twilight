@@ -1996,8 +1996,20 @@ and is the next one's. `done` says whether it can go on (`goesOn`).
   alerts, the warnings, the logs of the new bars in the place of all, the model. An alert once per
   bar close comes with the run that closes the bar.
 
-**What does not go on**, and has `goesOn: false`: a declared timeframe; a chart of prices
-(Renko and its like); a request with a currency, of such a chart or of Pine Seeds; footprints.
+- **A price chart that is requested** (`ticker.renko()` and its like) keeps with its bars when the candle of
+  each closed and which of its bricks each is (`BarData::followed_by`): a chart bar that is over takes the
+  brick by that. A forming brick that is gone stays, as the host is asked for those from it on alone.
+- **A request in a currency** reads the prices from its last bar on and converts them
+  (`Caller::quoted`, `on`), the days of a week or a month to its end, whatever the chart shows. Pine Seeds
+  were read whole. Footprints are read again from the first bar on that asks after an update
+  (`Bars::version`), with no end.
+- **A declared timeframe** (`indicator(timeframe = "W")`; `going::Own`): the script's bars are read from the
+  last one on with each update, and the plots lined up with the chart's bars anew. On a live chart
+  the last bar shows the one that is forming; in replay a bar that is still forming and has the same
+  prices is not run again (`BarData::change_of_past`).
+
+**What does not go on**, and has `goesOn: false`: a chart that is itself one of prices (Renko and its
+like), which the page does not offer.
 
 **The page** (`web/src/pine-engine.ts`). `channel` gives the engine one calculation at a time, each with all
 of the limit of time. What comes meanwhile it makes one of (`wanted`): only more bars, and the run goes

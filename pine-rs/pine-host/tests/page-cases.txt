@@ -934,3 +934,83 @@ varip int runs = 0
 runs += 1
 log.info(str.format("{0} {1} {2} {3}", runs, strategy.position_size, strategy.closedtrades, barstate.isconfirmed))
 plot(strategy.closedtrades)
+=====
+// goes on: a timeframe of its own
+// @ live forming
+indicator("t", timeframe = "W", timeframe_gaps = false)
+var n = 0
+n += 1
+varip int runs = 0
+runs += 1
+plot(ta.sma(close, 2))
+plot(close)
+plotshape(barstate.isconfirmed)
+log.info("{0} {1} {2} {3} {4}", n, runs, close, barstate.islast, barstate.isnew)
+alertcondition(close > open, "a", "b")
+if barstate.islast
+    label.new(bar_index, high, str.tostring(close))
+=====
+// goes on: a timeframe of its own, with gaps
+// @ live forming
+indicator("t", timeframe = "30", timeframe_gaps = true)
+plot(close)
+plot(ta.ema(close, 3), color = close > open ? color.red : color.green)
+=====
+// goes on: a timeframe of its own, replayed
+// @ replay
+indicator("t", timeframe = "W")
+plot(ta.sma(close, 2))
+log.info("{0} {1} {2}", bar_index, close, barstate.isconfirmed)
+=====
+// goes on: price charts that are requested
+// @ live forming
+[o, c, t, n] = request.security(ticker.renko(syminfo.tickerid, "Traditional", 1), timeframe.period, [open, close, time, bar_index])
+[o2, c2, t2, n2] = request.security(ticker.linebreak("TWSE:2317", 3), "60", [open, close, time, bar_index], gaps = barmerge.gaps_on)
+[o3, c3, t3, n3] = request.security(ticker.kagi(syminfo.tickerid, 1), "1D", [open, close, time, bar_index], lookahead = barmerge.lookahead_on)
+[o4, c4, t4, n4] = request.security(ticker.pointfigure(syminfo.tickerid, "hl", "Traditional", 1, 2), "15", [open, close, time, bar_index])
+log.info("{0} {1} {2} {3} | {4} {5} {6} {7}", o, c, t, n, o2, c2, t2, n2)
+log.info("{0} {1} {2} {3} | {4} {5} {6} {7}", o3, c3, t3, n3, o4, c4, t4, n4)
+b = request.security_lower_tf(ticker.renko(syminfo.tickerid, "ATR", 5), "60", close)
+plot(array.size(b))
+plot(c)
+=====
+// goes on: price charts that are requested, replayed
+// @ replay
+[o, c, t, tc, n] = request.security(ticker.renko(syminfo.tickerid, "Traditional", 1), timeframe.period, [open, close, time, time_close, bar_index])
+[o2, c2, t2, tc2, n2] = request.security(ticker.linebreak(syminfo.tickerid, 3), timeframe.period, [open, close, time, time_close, bar_index])
+[o4, c4, t4, tc4, n4] = request.security(ticker.pointfigure(syminfo.tickerid, "hl", "Traditional", 1, 2), timeframe.period, [open, close, time, time_close, bar_index], gaps = barmerge.gaps_on)
+log.info("{0} {1} {2} {3} {4}", o, c, t, tc, n)
+log.info("{0} {1} {2} {3} {4}", o2, c2, t2, tc2, n2)
+log.info("{0} {1} {2} {3} {4}", o4, c4, t4, tc4, n4)
+b = request.security_lower_tf(ticker.renko(syminfo.tickerid, "Traditional", 0.5), "60", close)
+plot(array.size(b))
+=====
+// goes on: requests in a currency
+// @ live forming
+[o, c, t] = request.security(syminfo.tickerid, timeframe.period, [open, close, time], currency = currency.USD)
+[o2, c2, t2] = request.security("TWSE:2317", "1W", [open, ta.sma(close, 2), time], currency = "USD", lookahead = barmerge.lookahead_on)
+b = request.security_lower_tf("TWSE:2317", "60", close, currency = "USD")
+r = request.security(ticker.renko(syminfo.tickerid, "Traditional", 1), "1D", close, currency = "USD")
+log.info("{0} {1} {2} | {3} {4} {5} | {6} | {7}", o, c, t, o2, c2, t2, str.tostring(b), r)
+plot(c)
+=====
+// goes on: requests in a currency, replayed
+// @ replay
+[o, c, t] = request.security(syminfo.tickerid, timeframe.period, [open, close, time], currency = currency.USD)
+[h2, l2, c2, t2] = request.security("TWSE:2317", "1W", [high, low, close, time], currency = "USD", lookahead = barmerge.lookahead_on)
+log.info("{0} {1} {2} | {3} {4} {5} {6}", o, c, t, h2, l2, c2, t2)
+plot(c)
+=====
+// goes on: footprints
+// @ live forming
+fp = request.footprint(10, 70)
+log.info("{0} {1} {2}", na(fp), na(fp) ? 0 : fp.delta(), na(fp) ? 0 : fp.total_volume())
+plot(na(fp) ? na : fp.poc().total_volume())
+=====
+// goes on: footprints and Pine Seeds, replayed
+// @ replay
+f() =>
+    fp = request.footprint(5, 60)
+    na(fp) ? na : fp.buy_volume()
+plot(request.security(syminfo.tickerid, "60", f()))
+plot(request.seed("seed_nosuch_repo", "NOSUCH", close, ignore_invalid_symbol = true))

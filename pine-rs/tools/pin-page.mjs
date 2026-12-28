@@ -20,11 +20,13 @@
 //   node pine-rs/tools/pin-page.mjs pine-rs/pine-host/tests/page-cases.txt
 //     → pine-rs/pine-host/tests/page-cases.json
 // PINE_RUNTIME: another build of the JavaScript engine than web/dist's.
+// PINE_RUST_HOST: the Rust engine, which is asked for its questions alone: on a chart that
+// goes on it reads from its last bar on where the other reads a whole window again.
 import {readFileSync, writeFileSync} from 'node:fs'
 import path from 'node:path'
 import {createRequire} from 'node:module'
 const require = createRequire(import.meta.url)
-const {startJsEngine, encodeLine} = require('./node-engine.cjs'), {market, answers} = require('./market.cjs'), {events} = require('./events.cjs'), {toColumns} = require('./columns.cjs')
+const {startJsEngine, startRustEngine, encodeLine} = require('./node-engine.cjs'), {market, answers} = require('./market.cjs'), {events} = require('./events.cjs'), {toColumns} = require('./columns.cjs')
 
 const now = Date.parse('2026-02-11T18:00:00+08:00')
 const clock = `const NativeDate = Date; globalThis.Date = class Date extends NativeDate { constructor(...a) { if (a.length) super(...a); else super(${now}) } static now() { return ${now} } };\n`
@@ -40,6 +42,26 @@ const [{own}] = worlds
 const runtime = path.resolve(process.env.PINE_RUNTIME ?? path.join(import.meta.dirname, '../../web/dist/pine-runtime.js'))
 const contexts = [['variables', 'strategy', 'warnings'], ['trades'], ['plots'], ['meta'], null]
 const file = process.argv[2], cases = []
+const exe = path.resolve(process.env.PINE_RUST_HOST ?? path.join(import.meta.dirname, '../target/release/pine-host.exe'))
+/** Pins what is read in a world: the answer the engine gets. */
+const read = (at, m, columns) => {
+  const {answer, reads} = worlds[at], r = answer(m.resource, m.args)
+  // The JavaScript engine leaves an unused last argument undefined.
+  const args = m.args.slice(0, m.args.findLastIndex(a => a !== undefined) + 1)
+  const value = m.resource === 'bars' && r.error === undefined ? toColumns(r.value) : r.value
+  reads[encodeLine([m.resource, args]).trim()] ??= JSON.parse(encodeLine(r.error === undefined ? {value} : r))
+  return {kind: 'data', id: m.id, ...r, ...columns && r.error === undefined && {value}}
+}
+/** What the Rust engine asks for on the way through the same messages. */
+async function questions(talk) {
+  let hear
+  const engine = startRustEngine({rustHost: exe, rustArgs: ['--whole-context', '--goes-on']}, undefined, m => hear(m), message => hear({kind: 'fatal', message}))
+  for (const {rust, at} of talk) await new Promise(resolve => {
+    hear = m => { if (m.kind === 'read') engine.post(read(at, m, true)); else if (['done', 'error', 'reply', 'fatal'].includes(m.kind)) resolve() }
+    engine.post(rust)
+  })
+  engine.close()
+}
 
 /** Another value the dialog would take for each input. */
 const others = inputs => Object.fromEntries(inputs.map(i => [i.key, i.type === 'int' ? Math.min(i.max ?? 1e9, i.defval + 1) : i.type === 'float' ? i.defval + 0.5 : i.type === 'bool' ? !i.defval
@@ -62,13 +84,7 @@ for (const block of readFileSync(file, 'utf8').split(/^=====\n/m)) {
   const say = (message, last) => new Promise(resolve => {
     const heard = []
     hear = m => {
-      if (m.kind === 'read') {
-        const {answer, reads} = worlds[at], r = answer(m.resource, m.args)
-        // The JavaScript engine leaves an unused last argument undefined.
-        const args = m.args.slice(0, m.args.findLastIndex(a => a !== undefined) + 1)
-        reads[encodeLine([m.resource, args]).trim()] = JSON.parse(encodeLine(r.error === undefined ? {value: m.resource === 'bars' ? toColumns(r.value) : r.value} : r))
-        return engine.post({kind: 'data', id: m.id, ...r})
-      }
+      if (m.kind === 'read') return engine.post(read(at, m))
       heard.push(JSON.parse(encodeLine(m)))
       if (['done', 'error', 'reply', 'fatal'].includes(m.kind)) resolve(heard)
       // What it tells behind a model on a chart that goes on; it says no `done` there.
@@ -76,9 +92,10 @@ for (const block of readFileSync(file, 'utf8').split(/^=====\n/m)) {
     }
     engine.post(message)
   })
-  const talk = [], step = async (message, rust = message, last) => {
+  const talk = [], told = [], step = async (message, rust = message, last) => {
     const heard = await say(message, last)
     talk.push({say: JSON.parse(encodeLine(rust)), world: at, heard})
+    told.push({rust, at})
     return heard
   }
   const [{value: prepared}] = await step({kind: 'prepare', id: 1, source, instanceId: 'x'})
@@ -101,6 +118,7 @@ for (const block of readFileSync(file, 'utf8').split(/^=====\n/m)) {
     }
   }
   engine.close()
+  if (options.live || options.replay) await questions(told)
   cases.push({name, talk})
 }
 // The Rust engine asks for the chart's own symbol where the other has it at hand.
