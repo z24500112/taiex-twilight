@@ -526,7 +526,7 @@ func markPauses(bars []Bar, records []map[string]any) {
 		}
 	}
 	for i := range bars {
-		if bars[i].Gap && !bars[i].MissingPriceRow {
+		if bars[i].Gap && !bars[i].MissingPriceRow && !untraded(bars[i]) {
 			mark(i, false)
 		}
 	}
