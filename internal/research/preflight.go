@@ -254,7 +254,7 @@ func InspectVersion(ctx context.Context, s *store.Store, d Definition, start, en
 		}
 	}
 	if version != LegacyEngineVersion {
-		missing, err := inspectChipFields(ctx, s, d, inst, start, end)
+		missing, err := inspectChipFields(ctx, s, d, inst, start, end, version)
 		if err != nil {
 			return out, err
 		}

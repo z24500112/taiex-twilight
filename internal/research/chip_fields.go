@@ -213,7 +213,45 @@ func operandMissingReason(bars []Bar, i int, o Operand) string {
 }
 
 // Check the same windows as chart/preview without downloading supplemental data.
-func inspectChipFields(ctx context.Context, s *store.Store, d Definition, stocks []Instrument, start, end string) ([]Missing, error) {
+// pauseWindows tells the windows a backtest goes on past without a value: those
+// that lack nothing but days the stock was suspended, traded odd lots alone or
+// had left the exchange, and those of a stock listed within the range. The
+// marks are the ones the backtest itself goes by (suspensionWindow). A window
+// with any other day missing is a gap.
+type pauseWindows struct {
+	days map[string]bool
+	// listed is the listing date of a stock listed within the range.
+	listed string
+}
+
+func loadPauseWindows(ctx context.Context, s *store.Store, d Definition, inst Instrument, start, end, version string) (pauseWindows, error) {
+	out := pauseWindows{days: map[string]bool{}}
+	in, err := LoadVersion(ctx, s, d, inst, start, end, version)
+	if err != nil {
+		return out, err
+	}
+	for _, b := range in.Daily {
+		if b.Values["suspended"] == true || b.Values[pausedMark] == true || b.Values["terminated"] == true || untraded(b) {
+			out.days[b.Date] = true
+		}
+	}
+	if newListings(version) && listedAt(inst.Listed, in.Daily) {
+		out.listed = inst.Listed
+	}
+	return out, nil
+}
+
+func (p pauseWindows) covers(info ChipFieldInfo) bool {
+	listing := info.Status == "new_listing" && p.listed != ""
+	for _, date := range info.MissingDates {
+		if !p.days[date] && !(listing && date < p.listed) {
+			return false
+		}
+	}
+	return listing || info.Status == "missing_data" && len(info.MissingDates) > 0
+}
+
+func inspectChipFields(ctx context.Context, s *store.Store, d Definition, stocks []Instrument, start, end, version string) ([]Missing, error) {
 	fields := []string{}
 	for id := range NeededFields(d) {
 		_, _, interval := intervalField(id)
@@ -249,6 +287,7 @@ func inspectChipFields(ctx context.Context, s *store.Store, d Definition, stocks
 				return nil, err
 			}
 		}
+		var pauses *pauseWindows
 		for _, id := range fields {
 			f, _ := FieldByID(id)
 			miss := Missing{Symbol: inst.Symbol, Dataset: "每日籌碼指標"}
@@ -271,6 +310,18 @@ func inspectChipFields(ctx context.Context, s *store.Store, d Definition, stocks
 				// after it count the days before: it is not entered on them.
 				if emerging >= 0 && j-emerging < period {
 					continue
+				}
+				if j >= 0 && corporateTerms(version) && d.Type != "intraday" {
+					if pauses == nil {
+						p, err := loadPauseWindows(ctx, s, d, inst, start, end, version)
+						if err != nil {
+							return nil, err
+						}
+						pauses = &p
+					}
+					if pauses.covers(bars[j].FieldInfo[id]) {
+						continue
+					}
 				}
 				if miss.Count == 0 {
 					miss.Start = b.Date
