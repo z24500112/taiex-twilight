@@ -15,17 +15,22 @@ function chart(days, minutes, holidays = []) {
 }
 const begins = (bars, timeframe) => new Date(scriptWindow(timeframe).bars(bars)[0].time+taipei).toISOString().slice(0,16)
 
-// TradingView's script on 2330 had 10,716 bars on 2026-12-29, from 2026-11-02 on.
-test('a script begins with the week of the 10,000th bar from the end', () => {
+// TradingView's scripts on 2330 had 10,716, 10,094, 10,142, 10,877 and 10,918 bars on 2026-12-29,
+// from 2026-11-02, 2026-03-23, 2024-09-02, 2022-01-03 and 2018-01-02 on. There are no holidays here.
+test('a script begins with the week, month or year of the 10,000th bar from the end', () => {
   assert.equal(begins(chart(200, 1), '1'), '2026-11-02T09:00')
+  assert.equal(begins(chart(900, 5), '5'), '2026-04-13T09:00')
+  assert.equal(begins(chart(1500, 15), '15'), '2024-11-01T09:00')
+  assert.equal(begins(chart(3000, 30), '30'), '2022-01-03T09:00')
+  assert.equal(begins(chart(5000, 60), '60'), '2019-01-01T09:00')
   // Monday 2026-10-26 was a holiday: 3324 began on the Tuesday.
   assert.equal(begins(chart(200, 1, ['2026-10-26', '2026-11-02', '2026-11-03', '2026-11-04', '2026-11-05', '2026-11-06']), '1'), '2026-10-27T09:00')
 })
 
-test('all bars where there are no more than 10,000, and of any other timeframe', () => {
+test('all bars where there are no more than 10,000, and of days, weeks and months', () => {
   const few = chart(40, 1), many = chart(200, 1)
   assert.equal(scriptWindow('1').bars(few), few)
-  for (const timeframe of ['5', '60', '1D', '1W']) assert.equal(scriptWindow(timeframe).bars(many), many)
+  for (const timeframe of ['1D', 'D', '1W', '1M']) assert.equal(scriptWindow(timeframe).bars(many), many)
   assert.deepEqual(scriptWindow('1').bars([]), [])
 })
 
