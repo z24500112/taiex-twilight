@@ -50,6 +50,7 @@ const STRATEGY: u32 = 8;
 const KEEP_CALLS: u32 = 16;
 const PREFETCH: u32 = 32;
 const GOES_ON: u32 = 64;
+const PATCHES: u32 = 128;
 
 struct Engine {
     session: Session,
@@ -156,6 +157,7 @@ pub extern "C" fn start(flags: u32) {
         whole_context: true,
         prefetch: has(PREFETCH),
         goes_on: has(GOES_ON),
+        patches: has(PATCHES),
         compile: pine_sema::Options {
             drop_calls: !has(KEEP_CALLS),
             ..Default::default()

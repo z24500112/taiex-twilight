@@ -33,6 +33,10 @@ pub(crate) struct Going<'a> {
     pub live: bool,
     /// Tells ahead of an update what its requests will read ([`crate::Options::prefetch`]).
     pub prefetch: bool,
+    /// [`crate::Options::patches`]
+    pub patches: bool,
+    /// The model as the page has it, where it is told what changes of it.
+    pub known: RefCell<Option<Json>>,
 }
 
 /// What a script on a timeframe of its own goes on with: the bars of the chart, which its
@@ -321,14 +325,29 @@ impl<'a> Going<'a> {
             if let Some(trades) = trades.filter(|t| !t.is_empty()) {
                 model.push("trades", Json::Arr(trades));
             }
-            of("model", model)
+            model
+        });
+        let told = model.as_ref().map(|model| {
+            let known = self.known.borrow();
+            match (&*known, self.patches) {
+                (Some(before), true) => {
+                    let change = pine_draw::patch(before, model).unwrap_or(Json::Null);
+                    let told = Json::obj().with("kind", "model");
+                    told.with("patch", pine_draw::packed(&change))
+                }
+                (None, true) => of("model", pine_draw::packed(model)),
+                (_, false) => of("model", model.clone()),
+            }
         });
         let (ahead, behind) = match self.live {
             true => (Vec::new(), [warnings, alerts].concat()),
             false => ([alerts, warnings].concat(), Vec::new()),
         };
-        let told = ahead.iter().chain(&said).chain(&model).chain(&behind);
-        told.for_each(|m| host.send(m));
+        let all = ahead.iter().chain(&said).chain(&told).chain(&behind);
+        all.for_each(|m| host.send(m));
+        if self.patches {
+            self.known.replace(model);
+        }
         let mut end = done().with("goesOn", true);
         // An order may be filled at a price that the next update has left again.
         if self.live && self.view.program.decl.strategy {

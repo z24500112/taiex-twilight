@@ -484,3 +484,21 @@ test('a script on a chart of minutes gets the bars TradingView gives it, and goe
   const on = worker.got.at(-1)
   assert.deepEqual([on.kind, on.tail, on.bars.map(b => b.time)], ['bars', true, [all.at(-1).time, all.at(-1).time+minute]])
 })
+
+test('what an update changes of the model: the chart has the whole one, and writes on none but its own', async () => {
+  const now = [bar(1), bar(2, 5, true)], given = []
+  const session = engine.execute({prepared, market: {symbol: '2330', timeframe: '1D', symbolInfo: {}}, bars: now, getBars: () => now, inputs: {}, props: {}, mode: 'live', historyState: 'complete'},
+    {onModel(value) {given.push(value); value.series[0].paneId = 'price'}, onError: assert.fail, onDone() {}})
+  await settled()
+  const worker = workers.at(-1), points = (...values) => values.map((value, time) => ({time, value})), first = model('a')
+  first.value.series = [{id: 's', paneId: 'unrouted', points: points(1, 2)}]
+  worker.say(first, done)
+  await settled()
+  const change = async (close, patch) => {now[1] = bar(2, close, true); session.notifyBars(); await settled(); worker.say({kind: 'model', patch}, done); await settled()}
+  await change(6, {o: {series: {i: [[0, {o: {points: {a: [1, 0, [{time: 1, value: 3}]]}}}]]}}})
+  await change(7, null)
+  await change(8, {o: {tag: {v: 'b'}, series: {i: [[0, {o: {points: {a: [2, 0, [{time: 2, value: 4}]]}}}]]}}})
+  assert.deepEqual(given.map(m => [m.tag, m.series[0].points.map(p => p.value).join(' ')]), [['a', '1 2'], ['a', '1 3'], ['a', '1 3'], ['b', '1 3 4']])
+  assert.equal(new Set(given.map(m => m.series[0])).size, 4)
+  session.stop()
+})

@@ -65,6 +65,9 @@ pub struct Options {
     /// A run waits for the next message where its chart goes on (`bars`), a live one and one
     /// that is replayed (`request.replay`), and goes on with it ([`going`]).
     pub goes_on: bool,
+    /// The model is told as the page makes it up ([`pine_draw::packed`]), and what an update
+    /// changes of it in the place of the whole ([`pine_draw::patch`]).
+    pub patches: bool,
     pub compile: pine_sema::Options,
 }
 
@@ -979,6 +982,8 @@ fn execute(
             given: &given,
             live,
             prefetch: options.prefetch,
+            patches: options.patches,
+            known: RefCell::default(),
         };
         return going.run(bars.part(0, bars.len()));
     }
@@ -1136,6 +1141,10 @@ fn execute(
                 .with("bars", Json::Arr(trace.take())),
         );
     }
+    let model = match options.patches {
+        true => pine_draw::packed(&model),
+        false => model,
+    };
     host.send(&Json::obj().with("kind", "model").with("value", model));
     told.iter().for_each(|t| host.send(t));
     if options.timing {

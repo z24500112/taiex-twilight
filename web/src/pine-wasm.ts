@@ -21,8 +21,8 @@ export type PineModule = {
 }
 
 /** `prefetch`: the engine tells ahead what it will read; `goesOn`: a run waits for
- *  more bars (pine-session). */
-const prefetch = 32, goesOn = 64
+ *  more bars; `patches`: and tells what these change of its model (pine-session). */
+const prefetch = 32, goesOn = 64, patches = 128
 
 export function pineModule(module:WebAssembly.Module, {read,send}:{read(text:string):Promise<string>;send(text:string):void}): PineModule {
   const encoder = new TextEncoder(), decoder = new TextDecoder(), jspi = WebAssembly as unknown as Suspendable
@@ -53,7 +53,7 @@ export function pineModule(module:WebAssembly.Module, {read,send}:{read(text:str
     panicked:(at:number,length:number) => {panic = text(at,length)},
     out_of_memory:() => {throw Error(UNSUPPORTED+'a script that needs this much memory')},
   }}).exports as unknown as Exports
-  exports.start(prefetch|goesOn)
+  exports.start(prefetch|goesOn|patches)
   const run = jspi.promising(exports.message)
   return {
     get memory() {return exports.memory.buffer.byteLength},

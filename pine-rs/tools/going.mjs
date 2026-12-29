@@ -5,13 +5,15 @@
 // their order, and the whole context.
 //
 //   node pine-rs/tools/going.mjs live|replay --exe <pine-host> [--runtime <pine-runtime.js>]
-//     [--tf 1D] [--bars 90] [--plan day|minute|evening|prices|hours] [--part i/n] [--show <n>]
+//     [--tf 1D] [--bars 90] [--plan day|minute|evening|prices|hours] [--part i/n] [--show <n>] [--patches]
 //     testdata[:<regex>] | templates | cases:<file> | <file> …
 //
 // The market of a live chart is that of the moment (`until` of market.cjs): the last
 // minute is on its way, and what a request reads comes with it. A case file holds scripts separated by
 // lines `=====`. LAST=1 lists the last two values of every plot after each update,
-// TRACE=1 the reads. What the Rust engine does not go on with is listed as left (退回).
+// TRACE=1 the reads. With --patches the Rust engine tells what an update changes of its
+// model, which the page's own code puts together (web/src/pine-model-patch.ts; node with
+// --experimental-strip-types). What the Rust engine does not go on with is listed as left (退回).
 import {readFileSync, readdirSync} from 'node:fs'
 import path from 'node:path'
 import {createRequire} from 'node:module'
@@ -22,6 +24,8 @@ const {toColumns} = require('./columns.cjs'), {splitLibraries, answerLibrary} = 
 const args = process.argv.slice(2), take = (name, d) => { const i = args.indexOf(name); return i < 0 ? d : args.splice(i, 2)[1] }
 const exe = path.resolve(take('--exe', process.env.PINE_RUST_HOST ?? path.join(root, 'pine-rs/target/release/pine-host.exe'))), runtime = path.resolve(take('--runtime', path.join(root, 'web/dist/pine-runtime.js')))
 const tf = take('--tf', '1D'), count = Number(take('--bars', 90)), [part, parts] = take('--part', '0/1').split('/').map(Number), show = Number(take('--show', 3)), planned = take('--plan', 'day')
+const patches = args.includes('--patches') && args.splice(args.indexOf('--patches'), 1)
+const {patched, unpacked, handedOut} = patches ? await import('../../web/src/pine-model-patch.ts') : {}
 const live = args.shift() === 'live'
 
 // ---------------------------------------------------------------------------
@@ -81,7 +85,7 @@ class Talker {
   start() {
     this.dead = false
     const deliver = m => this.hear?.(m), fail = message => { this.dead = true; this.hear?.({kind: 'fatal', message}) }
-    this.engine = this.rust ? startRustEngine({rustHost: exe, rustArgs: ['--whole-context', '--goes-on']}, undefined, deliver, fail) : startJsEngine({runtime}, clock, deliver, fail)
+    this.engine = this.rust ? startRustEngine({rustHost: exe, rustArgs: ['--whole-context', '--goes-on', ...patches ? ['--patches'] : []]}, undefined, deliver, fail) : startJsEngine({runtime}, clock, deliver, fail)
   }
   renew() { this.engine.close(); this.start() }
   /** Sends a message; what is heard until `last`, and for `more` milliseconds. */
@@ -95,6 +99,10 @@ class Talker {
           const r = m.resource === 'library' ? {value: answerLibrary(libraries, m.args)?.value ?? null} : answer(m.resource, m.args)
           if (process.env.TRACE) console.log(this.rust ? 'Rust' : 'JS  ', name, m.resource, JSON.stringify(m.args), Array.isArray(r.value) ? r.value.length : '')
           return this.engine.post({kind: 'data', id: m.id, ...r, ...this.rust && m.resource === 'bars' && r.error === undefined && {value: toColumns(r.value)}})
+        }
+        if (patches && this.rust && m.kind === 'model') {
+          this.model = 'patch' in m ? patched(this.model, unpacked(m.patch)) : unpacked(m.value)
+          m = {kind: 'model', value: handedOut(this.model)}
         }
         heard.push(m)
         if (m.kind === 'fatal') end(); else if (last(m)) more ? setTimeout(end, more) : end()

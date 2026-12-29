@@ -69,6 +69,7 @@ fn run() {
             "--strategy" => options.strategy = true,
             "--whole-context" => options.whole_context = true,
             "--goes-on" => options.goes_on = true,
+            "--patches" => options.patches = true,
             "--keep-calls" => options.compile.drop_calls = false,
             "--memory-limit" => {
                 let megabytes = args.next().and_then(|n| n.parse().ok());

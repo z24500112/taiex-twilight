@@ -7,6 +7,7 @@ import { scriptInputs, styleInputs, withStyleSettings } from './pine-style-setti
 import { withLegendPricescale } from './pine-legend-args'
 import { canSuspend, UNSUPPORTED } from './pine-wasm'
 import { scriptWindow } from './pine-script-window'
+import { handedOut, patched, unpacked } from './pine-model-patch'
 
 export type LibraryLookup = (author:string,name:string,version:number)=>Promise<string|null>
 export type PineEventSample = PineEventPoint
@@ -136,6 +137,8 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
   // It takes messages while it calculates: which of them a result is of nobody knows
   // (`mixed`), but where they were the same bars once more. `of`: the key of its bars.
   let running = false, mixed = false, still = false, of = ''
+  // The Rust engine's last model, which it says the changes of.
+  let base:KeptModel|undefined
   const asked = new Map<number,EventData>()
   // The limit counts the script's own work. While the worker waits for the
   // host to answer a data request (candles, symbols, events, libraries) the
@@ -172,6 +175,7 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
     if (refusal.takesOver()) return stop()
     close(); connected = false; settleTimer(); reads = 0
     engine = 'js'
+    base = undefined
     const first = wanted?.anew ? wanted.run : before ?? run, now = (wanted ?? {run}).run
     behind = first && first !== now ? {kind:'bars',bars:now!.request.bars} : undefined
     run = before = wanted = undefined; busy = false; held.length = 0
@@ -267,6 +271,10 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
     if (message.memory) memory = message.memory
     if (engine === 'rust' && (message.kind === 'fatal' || message.kind === 'error' && String(message.message).startsWith(UNSUPPORTED) ||
       message.kind === 'reply' && String(message.error??'').startsWith(UNSUPPORTED))) return useJavaScript()
+    if (message.kind === 'model' && engine === 'rust') {
+      base = 'patch' in message ? patched(base,unpacked(message.patch)) : unpacked(message.value as KeptModel)
+      message = {kind:'model',value:handedOut(base)}
+    }
     if (behind && !['connected','read','reply','fatal'].includes(message.kind)) {
       if (message.kind === 'done' || message.kind === 'error') {const bars = behind; behind = undefined; running = false; settleTimer(); arm(); send(bars)}
       return
@@ -286,6 +294,7 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
       } else if (ends) {
         settleTimer(); busy = false; before = undefined
         goesOn = message.kind === 'error' ? 'anew' : message.goesOn === true
+        if (!goesOn) base = undefined
       }
       if (message.kind === 'read') {reads++; pause(); message = {...message,id:{wire,read:message.id}}}
       // What a run comes to that another has taken the place of is not shown: its bars or
@@ -317,7 +326,7 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
   /** Whether it may take another run: the Rust engine, with nothing under way. */
   function quiet() {
     if (!alive || engine !== 'rust' || busy || wanted || reads || pending.size) return false
-    settleTimer(); run = before = ran = undefined; goesOn = false
+    settleTimer(); run = before = ran = undefined; base = undefined; goesOn = false
     return true
   }
   /** The key of the bars of what it has shown last, unless more has come since. */

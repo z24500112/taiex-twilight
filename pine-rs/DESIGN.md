@@ -1995,6 +1995,14 @@ and is the next one's. `done` says whether it can go on (`goesOn`).
 - **Told**: of a live chart the logs that are new, the model, the warnings, the alerts; of a replayed one the
   alerts, the warnings, the logs of the new bars in the place of all, the model. An alert once per
   bar close comes with the run that closes the bar.
+- **The model as the page is told it** (`Options::patches`; `--patches` of `pine-host`;
+  `pine-draw/src/patch.rs`, `web/src/pine-model-patch.ts`). With 36 series on 10,716 minutes a model is
+  19 MB of text: of the 1.2 s an update took, 0.08 were the script's. The page has the model before, and
+  is told what the update changes of it (`{kind: 'model', patch}`, a few thousand characters); the points
+  of a long series come as columns, those of a chart that stands as well. What the page puts together
+  is the model of the other engine, bit for bit: `tools/going.mjs --patches` compares it after every
+  update, `web/tests/browser/pine-browser-engine.cjs` through the page. The chart writes on the model it is
+  given (the pane of each part), so the page keeps one for itself; the points are shared.
 
 - **A price chart that is requested** (`ticker.renko()` and its like) keeps with its bars when the candle of
   each closed and which of its bricks each is (`BarData::followed_by`): a chart bar that is over takes the

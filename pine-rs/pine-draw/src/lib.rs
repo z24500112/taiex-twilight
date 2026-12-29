@@ -14,9 +14,11 @@ pub mod json;
 pub mod label;
 pub mod line;
 pub mod model;
+mod patch;
 pub mod plot;
 mod scene;
 pub mod strategy;
 pub mod table;
 
 pub use json::Json;
+pub use patch::{packed, patch};
