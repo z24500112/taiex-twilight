@@ -144,17 +144,25 @@ func TestBankDays(t *testing.T) {
 		}
 	}
 	// A day of odd lots alone without a report is not one to wait for.
-	exec(`UPDATE prices SET close=0 WHERE symbol='1103' AND date='2023-01-11'; UPDATE bank_days SET checked_at=now()-interval '8 days'`)
+	exec(`UPDATE prices SET close=0 WHERE symbol='1103' AND date='2023-01-11'; UPDATE bank_days SET checked_at=now()-interval '13 hours'`)
 	if err := w.syncBankDays(ctx, now, time.Minute); err != nil || days() != "2023-01-11 3 0; 2023-01-12 2 1" {
 		t.Fatal(err, days())
 	}
 	exec(`UPDATE prices SET close=10 WHERE close=0; UPDATE bank_days SET missing=1`)
-	// 1103's report has come; an old day is looked at again a week later.
-	exec(`INSERT INTO broker_branch_days(symbol,date,row_count,revision) SELECT '1103',date,1,1 FROM calendar; UPDATE bank_days SET checked_at=now()-interval '8 days'`)
+	// 1103's report has come; an old day is looked at again twelve hours later.
+	exec(`INSERT INTO broker_branch_days(symbol,date,row_count,revision) SELECT '1103',date,1,1 FROM calendar; UPDATE bank_days SET checked_at=now()-interval '13 hours'`)
 	if err := w.syncBankDays(ctx, now, time.Minute); err != nil {
 		t.Fatal(err)
 	}
 	if days() != "2023-01-11 4 0; 2023-01-12 3 0" || !strings.Contains(rows(), "1103 2023-01-12 0 0") {
 		t.Fatal(rows(), days())
+	}
+	// A past day is filled from the reports there are, without 2330's too: it
+	// is one of those that wait. The day itself waits for all of them.
+	exec(`INSERT INTO calendar(market,date,is_open,source) VALUES('all','2023-01-13',true,'test'),('all','2026-12-30',true,'test');
+ INSERT INTO prices(symbol,date,close,volume,market,source,revision) SELECT s,d::date,10,5000,'twse','test',1 FROM unnest(ARRAY['2330','1101']) s,unnest(ARRAY['2023-01-13','2026-12-30']) d;
+ INSERT INTO broker_branch_days(symbol,date,row_count,revision) VALUES('1101','2023-01-13',1,1),('1101','2026-12-30',1,1)`)
+	if err := w.syncBankDays(ctx, now, time.Minute); err != nil || days() != "2023-01-11 4 0; 2023-01-12 3 0; 2023-01-13 1 1" {
+		t.Fatal(err, days())
 	}
 }

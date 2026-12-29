@@ -402,6 +402,8 @@ var marginFields = []string{"margin_balance", "margin_change", "short_balance", 
 //     FinMind counts lots, and drops trades that are alike.
 //   - 八大行庫淨買賣超: the row of the eight together. Earlier versions add
 //     the eight's own rows to it, which doubles the figure.
+//   - 市值: the close times the shares issued that day where the source has
+//     left a day out, as it did nine times in five years.
 func applyOfficialChips(ctx context.Context, src loadSource, bars []Bar, byDate map[string][]map[string]any, d Definition, inst Instrument) error {
 	if len(bars) == 0 {
 		return nil
@@ -422,6 +424,14 @@ func applyOfficialChips(ctx context.Context, src loadSource, bars []Bar, byDate 
 			delete(b.Values, "lending")
 			if n, ok := lots[b.Date]; ok && !b.MissingPriceRow && (b.Market == "twse" || b.Market == "tpex") {
 				b.Values["lending"] = n * 1000
+			}
+		}
+	}
+	if needed["market_value"] {
+		for i := range bars {
+			b := &bars[i]
+			if shares, ok := num(b.Values["issued"]); ok && shares > 0 && b.Close > 0 && b.Values["market_value"] == nil && !b.MissingPriceRow && text(b.Values["shares_date"]) == b.Date {
+				b.Values["market_value"] = b.Close * shares
 			}
 		}
 	}

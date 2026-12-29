@@ -201,6 +201,9 @@ func InspectVersion(ctx context.Context, s *store.Store, d Definition, start, en
 				// alone. The stock is not traded on them, and not entered
 				// while a condition reads back over one (listUntraded).
 				none = " AND p.close>0"
+			case "TaiwanStockMarketValue":
+				// Worked out from the day's shares (applyOfficialChips).
+				none = " AND p.close>0 AND NOT EXISTS(SELECT 1 FROM shares s WHERE s.symbol=p.symbol AND s.date=p.date AND s.issued>0)"
 			}
 		}
 		rows, e := s.JSON(ctx, `SELECT jsonb_build_object('symbol',p.symbol,'start',min(p.date),'end',max(p.date),'count',count(*)) FROM prices p WHERE p.symbol=ANY($1) AND p.date BETWEEN $2::date AND $3::date AND p.volume>0 AND p.market<>'emerging' AND ($5::text[] IS NULL OR p.market=ANY($5)) `+record+none+` GROUP BY p.symbol`, symbols, start, end, dataset, markets)

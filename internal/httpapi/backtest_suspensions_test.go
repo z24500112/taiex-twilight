@@ -615,4 +615,29 @@ func TestBacktestWaitsOutANewListing(t *testing.T) {
 	if out := margins(); !out.Ready {
 		t.Fatal("a day of odd lots alone without the banks", out.Missing)
 	}
+
+	// A market value the source left out is the close times the shares issued
+	// that day; without them the day is missing.
+	f.sql(t, `INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) SELECT 'TaiwanStockMarketValue','7734',date,'0','{"market_value":1}',1 FROM calendar WHERE is_open AND date BETWEEN '2026-10-20' AND '2026-12-11' AND date<>'2026-11-10';
+		INSERT INTO shares(symbol,date,issued,source,revision) VALUES('7734','2026-11-10',2000000,'test',1)`)
+	d.Entry = research.Condition{Op: "gt", Left: research.Operand{Field: "market_value"}, Right: research.Operand{Value: 1000000.}}
+	d.Exit = d.Entry
+	if out := margins(); !out.Ready {
+		t.Fatal("a day whose market value is worked out", out.Missing)
+	}
+	if err := f.app.S.DB.QueryRow(ctx, `INSERT INTO strategy_versions(strategy_id,version,definition) SELECT strategy_id,5,$2 FROM strategy_versions WHERE id=$1 RETURNING id`, version, d).Scan(&version); err != nil {
+		t.Fatal(err)
+	}
+	if state, _, _ := run(research.EngineVersion); state != "completed" {
+		t.Fatal("a backtest on the market value", state)
+	}
+	f.app.S.DB.QueryRow(ctx, `SELECT string_agg((t->>'side')||' '||(t->>'signal'),',' ORDER BY t->>'key') FROM backtest_steps s JOIN backtests b ON b.id=s.run_id, jsonb_array_elements(s.trades) t WHERE b.version_id=$1`, version).Scan(&signals)
+	// Sold for its three days, not for the exit condition.
+	if signals != "buy 2026-11-10,sell 2026-11-13" {
+		t.Fatal(signals)
+	}
+	f.sql(t, `DELETE FROM shares WHERE symbol='7734' AND date='2026-11-10'`)
+	if out := margins(); out.Ready || len(out.Missing) != 1 {
+		t.Fatal("a day without its shares", out.Missing)
+	}
 }

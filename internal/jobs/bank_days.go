@@ -27,14 +27,14 @@ const bankDaysFirst = "2021-11-04"
 
 // syncBankDays fills the days not done yet, the newest first, for as long as
 // budget lasts. A day is done over while stocks lack their branch report: the
-// last week's every hour, an older one once a week, as reports still come in.
+// last week's every hour, an older one twice a day, as reports still come in.
+// The day itself waits for the banks' own figures and the reports.
 func (w *Worker) syncBankDays(ctx context.Context, now time.Time, budget time.Duration) error {
 	until := time.Now().Add(budget)
 	rows, err := w.S.DB.Query(ctx, `SELECT d.date::text FROM (SELECT DISTINCT date FROM calendar WHERE is_open AND date BETWEEN $1::date AND $2::date) d
  LEFT JOIN bank_days b ON b.date=d.date
- WHERE (d.date<$2::date OR EXISTS(SELECT 1 FROM dataset_schedule_runs r WHERE r.dataset=$3 AND r.target_date=d.date AND r.state IN ('completed','completed_with_errors')))
- AND EXISTS(SELECT 1 FROM broker_branch_days k WHERE k.date=d.date AND k.symbol='2330')
- AND (b.date IS NULL OR b.missing>0 AND b.checked_at<now()-CASE WHEN d.date>=$2::date-7 THEN interval '1 hour' ELSE interval '7 days' END)
+ WHERE (d.date<$2::date OR EXISTS(SELECT 1 FROM broker_branch_days k WHERE k.date=d.date AND k.symbol='2330') AND EXISTS(SELECT 1 FROM dataset_schedule_runs r WHERE r.dataset=$3 AND r.target_date=d.date AND r.state IN ('completed','completed_with_errors')))
+ AND (b.date IS NULL OR b.missing>0 AND b.checked_at<now()-CASE WHEN d.date>=$2::date-7 THEN interval '1 hour' ELSE interval '12 hours' END)
  ORDER BY d.date DESC`, bankDaysFirst, now.Format(time.DateOnly), bankDataset)
 	if err != nil {
 		return err
