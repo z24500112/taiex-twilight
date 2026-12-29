@@ -360,6 +360,17 @@ func (d ScreenDefinition) ResultOperands() []Operand {
 	return operands
 }
 
+// dropStockFields takes the fields a fund has none of off its bars.
+func dropStockFields(bars []Bar) {
+	for j := range bars {
+		for _, f := range Fields {
+			if f.StockOnly {
+				delete(bars[j].Values, f.ID)
+			}
+		}
+	}
+}
+
 func ScreenEvaluate(d ScreenDefinition, input Input, date string) map[string]any {
 	// A screening with 盤中價 fields judges the date at their time: every
 	// other field reads the trading day before (intraday-fields-v1).
@@ -393,13 +404,7 @@ func screenEvaluate(d ScreenDefinition, input Input, date string, intraday bool)
 		input.Daily[i].Values = values
 	}
 	if input.Instrument.Kind == "etf" {
-		for j := range input.Daily {
-			for _, f := range Fields {
-				if f.StockOnly {
-					delete(input.Daily[j].Values, f.ID)
-				}
-			}
-		}
+		dropStockFields(input.Daily)
 	}
 	values = input.Daily[i].Values
 	input.Daily[i].Texts = input.Texts

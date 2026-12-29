@@ -75,6 +75,9 @@ func valuationReach(d Definition) int {
 // valuationMissing is the most days of a stock derived while a screening runs.
 const valuationMissing = 5
 
+// valuationAbsent is why a day without a row has no value.
+const valuationAbsent = "這一天沒有收盤價，或估值尚未計算"
+
 // applyValuationFields sets the fields from the days computed after the close
 // (valuation_days). Days not there yet, tonight's before they are computed
 // or before the table's first, are derived now when a condition reads them.
@@ -120,7 +123,7 @@ func applyValuationFields(ctx context.Context, src loadSource, bars []Bar, d Def
 			case inst.Kind != "stock":
 				info.Status, info.Reason = "not_applicable", "基金沒有每股盈餘，不適用"
 			case row == nil:
-				info.Status, info.Reason = "missing_data", "這一天沒有收盤價，或估值尚未計算"
+				info.Status, info.Reason = "missing_data", valuationAbsent
 			case !ok:
 				info.Status, info.Reason = "missing_data", f.missing
 			default:

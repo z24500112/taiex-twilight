@@ -99,7 +99,6 @@ func (w Worker) screenPool(ctx context.Context, jid, rid int64, sd ScreenDefinit
 	sort.Strings(remaining)
 	var finished atomic.Int64
 	finished.Store(int64(len(stocks) - len(remaining)))
-	definition := sd.Research()
 	work, stop := context.WithCancel(ctx)
 	defer stop()
 	var mu sync.Mutex
@@ -130,24 +129,16 @@ func (w Worker) screenPool(ctx context.Context, jid, rid int64, sd ScreenDefinit
 			defer wg.Done()
 			for symbol := range queue {
 				s := stocks[symbol]
-				loader := NewScreenLoader(w.S, symbol, dates[s.days[len(s.days)-1].date])
+				judge := newPoolJudge(w.S, sd, version, symbol, dates, s)
 				matched, unknown := []string{}, []string{}
 				for _, day := range s.days {
-					date, inst := dates[day.date], s.variants[day.variant]
-					input := Input{Engine: version, Instrument: inst, Daily: []Bar{}, Sources: []map[string]any{}}
-					if inst.Market != "unknown" {
-						var err error
-						if len(s.days) > 1 {
-							input, err = loader.Load(work, definition, inst, date, version)
-						} else {
-							input, err = LoadScreenVersion(work, w.S, definition, inst, date, version)
-						}
-						if err != nil {
-							fail(err)
-							return
-						}
+					date := dates[day.date]
+					status, err := judge.status(work, s.variants[day.variant], date)
+					if err != nil {
+						fail(err)
+						return
 					}
-					switch ScreenEvaluate(sd, input, date)["status"] {
+					switch status {
 					case "matched":
 						matched = append(matched, date)
 					case "unknown":
