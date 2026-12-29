@@ -66,8 +66,8 @@ var readinessSources = []readinessSource{
 	{ID: "branch", Name: "區間主力（券商分點明細）", count: `SELECT count(*) FROM broker_branch_days p WHERE p.date=d.date`, release: "stock/TaiwanStockTradingDailyReport", share: readinessShare},
 	recordSource("margin", "融資融券", "TaiwanStockMarginPurchaseShortSale", readinessShare),
 	recordSource("shareholding", "外資持股", "TaiwanStockShareholding", readinessShare),
-	// How many stocks are lent differs a lot from day to day.
-	recordSource("lending", "借券成交", "TaiwanStockSecuritiesLending", 0.3),
+	// The day's trades come all at once, after the post-close.
+	{ID: "lending", Name: "借券成交", count: `SELECT count(*) FROM lending_days p WHERE p.date=d.date`, release: "stock/TaiwanStockSecuritiesLending", share: 1},
 	recordSource("bank", "八大行庫買賣超", "TaiwanStockGovernmentBankBuySell", readinessShare),
 	recordSource("valuation", "本益比／淨值比／殖利率", "TaiwanStockPER", readinessShare),
 	recordSource("market_value", "市值", "TaiwanStockMarketValue", readinessShare),

@@ -183,6 +183,12 @@ func (w *Worker) runSchedules(ctx context.Context) {
 			if err := w.scheduleMarginCheck(ctx); err != nil {
 				log.Printf("margin check: %v", err)
 			}
+			if err := w.scheduleLendingCheck(ctx); err != nil {
+				log.Printf("lending check: %v", err)
+			}
+			if err := w.syncBankDays(ctx, now, 20*time.Second); err != nil {
+				log.Printf("bank days: %v", err)
+			}
 			if err := w.scheduleInsiderHistory(ctx); err != nil {
 				log.Printf("insider history: %v", err)
 			}

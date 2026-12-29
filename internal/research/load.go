@@ -298,8 +298,8 @@ func load(ctx context.Context, s *store.Store, src loadSource, d Definition, ins
 			applyDataset(b, text(r["dataset"]), p)
 		}
 	}
-	if corporateTerms(version) && needsMargin(d) {
-		if err := applyNoMargin(ctx, src, input.Daily, inst); err != nil {
+	if corporateTerms(version) {
+		if err := applyOfficialChips(ctx, src, input.Daily, byDate, d, inst); err != nil {
 			return input, err
 		}
 	}
@@ -394,14 +394,57 @@ func number(v any) float64 { n, _ := num(v); return n }
 // marginFields are read off a day's margin balances.
 var marginFields = []string{"margin_balance", "margin_change", "short_balance", "short_change"}
 
-func needsMargin(d Definition) bool {
+// applyOfficialChips sets the figures whose days without a row the exchanges'
+// own records settle (user, 2026-12-30), as of research-v23.
+//
+//   - 融資融券: 0 for a stock neither exchange's list has (applyNoMargin).
+//   - 借券成交股數: the shares of 證交所's lending trades, 0 without one.
+//     FinMind counts lots, and drops trades that are alike.
+//   - 八大行庫淨買賣超: the row of the eight together. Earlier versions add
+//     the eight's own rows to it, which doubles the figure.
+func applyOfficialChips(ctx context.Context, src loadSource, bars []Bar, byDate map[string][]map[string]any, d Definition, inst Instrument) error {
+	if len(bars) == 0 {
+		return nil
+	}
 	needed := NeededFields(d)
-	for _, id := range marginFields {
-		if needed[id] {
-			return true
+	if slices.ContainsFunc(marginFields, func(id string) bool { return needed[id] }) {
+		if err := applyNoMargin(ctx, src, bars, inst); err != nil {
+			return err
 		}
 	}
-	return false
+	if needed["lending"] {
+		lots, err := src.lending(ctx, inst.Symbol, bars[0].Date, bars[len(bars)-1].Date)
+		if err != nil {
+			return err
+		}
+		for i := range bars {
+			b := &bars[i]
+			delete(b.Values, "lending")
+			if n, ok := lots[b.Date]; ok && !b.MissingPriceRow && (b.Market == "twse" || b.Market == "tpex") {
+				b.Values["lending"] = n * 1000
+			}
+		}
+	}
+	if needed["bank_net"] {
+		for i := range bars {
+			b := &bars[i]
+			delete(b.Values, "bank_net")
+			if b.ConfirmedZero {
+				b.Values["bank_net"] = 0.
+			}
+			for _, r := range byDate[b.Date] {
+				p, _ := r["payload"].(map[string]any)
+				if text(r["dataset"]) != "TaiwanStockGovernmentBankBuySell" || text(p["bank_name"]) != "八大官股" {
+					continue
+				}
+				buy, ok := num(p["buy"])
+				if sell, ok2 := num(p["sell"]); ok && ok2 {
+					b.Values["bank_net"] = buy - sell
+				}
+			}
+		}
+	}
+	return nil
 }
 
 // applyNoMargin gives a stock that could not be traded on margin its balances

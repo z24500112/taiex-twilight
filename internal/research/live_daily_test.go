@@ -31,6 +31,9 @@ func (r rowSource) screenStart(_ context.Context, _ string, end string, lookback
 func (r rowSource) marginDays(context.Context, string, string, string) (map[string]bool, error) {
 	return nil, nil
 }
+func (r rowSource) lending(context.Context, string, string, string) (map[string]float64, error) {
+	return nil, nil
+}
 func (r rowSource) coreRows(_ context.Context, _ Instrument, start, end string) ([]map[string]any, error) {
 	out := []map[string]any{}
 	for _, row := range r.rows {

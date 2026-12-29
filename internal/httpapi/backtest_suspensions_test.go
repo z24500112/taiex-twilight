@@ -580,4 +580,33 @@ func TestBacktestWaitsOutANewListing(t *testing.T) {
 	if out := margins(); out.Ready || len(out.Missing) != 1 || out.Missing[0].Count != 2 || out.Missing[0].Start != "2026-10-27" || out.Missing[0].End != "2026-10-28" {
 		t.Fatal("a listed day without its balance, and one without lists", out.Missing)
 	}
+
+	// The shares lent are those of the exchange's trades, 0 without one, and
+	// the eight banks' figure is their row together, not twice. An entry on
+	// exactly these figures is on 2026-11-03 alone.
+	f.sql(t, `INSERT INTO lending_days(date,trades,lots) SELECT date,10,1000 FROM calendar WHERE is_open AND date<='2026-12-11';
+		INSERT INTO lending_lots(symbol,date,lots) VALUES('7734','2026-11-03',112),('7734','2026-11-04',5);
+		INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) SELECT 'TaiwanStockSecuritiesLending','7734','2026-11-03',k,'{"volume":14}',1 FROM unnest(ARRAY['0','1']) k;
+		INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) SELECT 'TaiwanStockGovernmentBankBuySell','7734',date,k,jsonb_build_object('bank_name',b,'buy',9000,'sell',1000),1 FROM calendar,(VALUES('0','兆豐'),('1','八大官股')) v(k,b) WHERE is_open AND date BETWEEN '2026-10-20' AND '2026-12-11'`)
+	d.Entry = research.Condition{Op: "and", Children: []research.Condition{
+		{Op: "eq", Left: research.Operand{Field: "lending"}, Right: research.Operand{Value: 112000.}},
+		{Op: "eq", Left: research.Operand{Field: "bank_net"}, Right: research.Operand{Value: 8000.}}}}
+	d.Exit = research.Condition{Op: "eq", Left: research.Operand{Field: "lending"}, Right: research.Operand{Value: 5000.}}
+	if out := margins(); !out.Ready {
+		t.Fatal("days without a lending trade", out.Missing)
+	}
+	if err := f.app.S.DB.QueryRow(ctx, `INSERT INTO strategy_versions(strategy_id,version,definition) SELECT strategy_id,4,$2 FROM strategy_versions WHERE id=$1 RETURNING id`, version, d).Scan(&version); err != nil {
+		t.Fatal(err)
+	}
+	if state, _, _ := run(research.EngineVersion); state != "completed" {
+		t.Fatal("a backtest on lending and the banks", state)
+	}
+	f.app.S.DB.QueryRow(ctx, `SELECT string_agg((t->>'side')||' '||(t->>'signal'),',' ORDER BY t->>'key') FROM backtest_steps s JOIN backtests b ON b.id=s.run_id, jsonb_array_elements(s.trades) t WHERE b.version_id=$1`, version).Scan(&signals)
+	if signals != "buy 2026-11-03,sell 2026-11-04" {
+		t.Fatal(signals)
+	}
+	f.sql(t, `DELETE FROM lending_days WHERE date='2026-11-05'; DELETE FROM dataset_records WHERE dataset='TaiwanStockGovernmentBankBuySell' AND date='2026-11-06'`)
+	if out := margins(); out.Ready || len(out.Missing) != 2 {
+		t.Fatal("a day whose trades are not known, and one without the banks", out.Missing)
+	}
 }

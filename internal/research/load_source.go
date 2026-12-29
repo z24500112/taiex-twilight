@@ -34,6 +34,9 @@ type loadSource interface {
 	// margin trading are known and leave the stock out, or have it with a
 	// balance on the site.
 	marginDays(ctx context.Context, symbol, start, end string) (map[string]bool, error)
+	// lending are the lots of the stock lent on each day whose trades are all
+	// known, 0 where it is in none of them.
+	lending(ctx context.Context, symbol, start, end string) (map[string]float64, error)
 	instrumentEvents(ctx context.Context, symbol string) ([]map[string]any, error)
 	publications(ctx context.Context, symbol string) ([]map[string]any, error)
 	filings(ctx context.Context, symbol string) ([]map[string]any, error)
@@ -120,6 +123,35 @@ func (d dbSource) marginDays(ctx context.Context, symbol, start, end string) (ma
 		out[day] = true
 	}
 	return out, err
+}
+
+func (d dbSource) lending(ctx context.Context, symbol, start, end string) (map[string]float64, error) {
+	rows, err := d.s.DB.Query(ctx, `SELECT d.date::text,COALESCE(l.lots,0)::float8 FROM lending_days d LEFT JOIN lending_lots l ON l.symbol=$1 AND l.date=d.date WHERE d.date BETWEEN $2::date AND $3::date`, symbol, start, end)
+	if err != nil {
+		return nil, err
+	}
+	out := map[string]float64{}
+	var date string
+	var lots float64
+	_, err = pgx.ForEachRow(rows, []any{&date, &lots}, func() error { out[date] = lots; return nil })
+	return out, err
+}
+
+func (c *screenCache) lending(ctx context.Context, symbol, start, end string) (map[string]float64, error) {
+	if symbol != c.symbol || end > c.end {
+		return c.db.lending(ctx, symbol, start, end)
+	}
+	if c.lent == nil {
+		days, err := c.db.lending(ctx, symbol, start, c.end)
+		if err != nil {
+			return nil, err
+		}
+		c.lent, c.lentLo = days, start
+	}
+	if start < c.lentLo {
+		return c.db.lending(ctx, symbol, start, end)
+	}
+	return c.lent, nil
 }
 
 func (c *screenCache) marginDays(ctx context.Context, symbol, start, end string) (map[string]bool, error) {
@@ -248,6 +280,8 @@ type screenCache struct {
 	indices   map[string][]indexClose
 	margins   map[string]bool
 	marginLo  string
+	lent      map[string]float64
+	lentLo    string
 }
 
 // ScreenLoader reads one stock on the dates of a screening run up to end,

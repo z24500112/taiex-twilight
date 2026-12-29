@@ -69,7 +69,7 @@ var Catalog = []Dataset{
 	{ID: "TaiwanStockMarginPurchaseShortSale", Name: "融資融券", Group: "籌碼", Units: "買賣／餘額：張；價格：元", Batch: true},
 	{ID: "TaiwanStockMarginMaintenance", Name: "融資維持率", Group: "籌碼", Tier: "sponsor", Units: "維持率：百分點", Batch: true},
 	{ID: "TaiwanStockHoldingSharesPer", Name: "股東持股分級", Group: "籌碼", Tier: "backer", Frequency: "weekly", Keys: []string{"HoldingSharesLevel"}, Units: "people：人；unit：股；percent：百分點", Batch: true},
-	{ID: "TaiwanStockSecuritiesLending", Name: "借券成交", Group: "籌碼", Keys: []string{"transaction_type"}, Units: "依來源欄位：股數為股，費率為百分點", Batch: true},
+	{ID: "TaiwanStockSecuritiesLending", Name: "借券成交", Group: "籌碼", Keys: []string{"transaction_type"}, Units: "依來源欄位：成交數量為張，費率為百分點", Batch: true},
 	{ID: "TaiwanDailyShortSaleBalances", Name: "信用額度管制餘額", Group: "籌碼", Units: "股數：股", Batch: true},
 	{ID: "TaiwanStockGovernmentBankBuySell", Global: true, Frequency: "day", Since: "2021-06-30", Keys: []string{"bank_name"}, Name: "八大行庫", Group: "籌碼", Tier: "sponsor", Units: "股數：股；金額：元"},
 	{ID: "TaiwanStockLoanCollateralBalance", Batch: true, Name: "借貸擔保品餘額", Group: "籌碼", Tier: "sponsor", Units: "餘額：股"},
