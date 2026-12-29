@@ -344,6 +344,19 @@ func TestBacktestAppliesAStockDividend(t *testing.T) {
 	if state, codes, shares := run(research.EngineVersion); state != "completed" || codes["corporate_action_applied"] != 1 || codes["corporate_action"] != 0 || int(shares)%1000 != 60 {
 		t.Fatal("research-v23", state, codes, shares)
 	}
+
+	// Another one, ex on a day a typhoon closed the market, as 4743's of
+	// 2024-07-25: the provider's limits of the next day are those of the close
+	// before (48.5), the exchange's result of the ex-day has the right ones.
+	f.sql(t, `DELETE FROM prices WHERE symbol='1815' AND date='2026-10-14';
+		UPDATE calendar SET is_open=false WHERE date='2026-10-14';
+		UPDATE dataset_records SET payload='{"limit_up":53.3,"limit_down":43.7,"reference_price":48.5}' WHERE dataset='TaiwanStockPriceLimit' AND symbol='1815' AND date='2026-10-15';
+		INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) VALUES('TaiwanStockDividend','1815','2026-10-20','test',
+			'{"StockEarningsDistribution":0.5,"StockStatutorySurplus":0,"StockExDividendTradingDate":"2026-10-14","CashEarningsDistribution":0,"CashExDividendTradingDate":""}',1),
+			('TaiwanStockDividendResult','1815','2026-10-14','test','{"date":"2026-10-14","before_price":48.5,"after_price":44.09,"reference_price":44.09,"max_price":48.5,"min_price":39.7}',1)`)
+	if state, codes, shares := run(research.EngineVersion); state != "completed" || codes["corporate_action_applied"] != 2 || codes["corporate_action"] != 0 || int(shares)%1000 != 166 {
+		t.Fatal("an ex-day of a closed market", state, codes, shares)
+	}
 }
 
 // The backtest worker over a stock listed within its range, with no prices

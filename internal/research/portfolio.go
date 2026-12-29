@@ -983,10 +983,13 @@ func applyAction(pos Position, e Event, bars []Bar, date string, terms bool) (Po
 		if reason != "Cash refund" && reason != "現金減資" {
 			return pos, 0, none, "", "減資不是現金減資（" + reason + "），不推算減資比例"
 		}
-		if before <= 0 || after <= par || opening <= 0 {
+		if terms {
+			return applyRefund(pos, before, after, opening, previous, e.Cash, par)
+		}
+		if before <= 0 || after <= parValue || opening <= 0 {
 			return pos, 0, none, "", "現金減資缺減資前收盤價或減資後參考價，不推算減資比例"
 		}
-		r := (after - before) / (after - par)
+		r := (after - before) / (after - parValue)
 		if r <= 0 || r >= 1 {
 			return pos, 0, none, "", fmt.Sprintf("現金減資前後價格 %.2f／%.2f 推得的減資比例 %.4f 不合理", before, after, r)
 		}
@@ -998,13 +1001,13 @@ func applyAction(pos Position, e Event, bars []Bar, date string, terms bool) (Po
 		if kept <= 0 {
 			return pos, 0, none, "", "現金減資後持股不足一股"
 		}
-		refund := math.Round((pos.Shares*par*r+(remain-kept)*par)*100) / 100
+		refund := math.Round((pos.Shares*parValue*r+(remain-kept)*parValue)*100) / 100
 		held := pos.Shares
 		pos.Shares = kept
-		pos.EntryPrice = math.Max((pos.EntryPrice-par*r)/(1-r), 0)
-		pos.LastPrice = math.Max((pos.LastPrice-par*r)/(1-r), 0)
+		pos.EntryPrice = math.Max((pos.EntryPrice-parValue*r)/(1-r), 0)
+		pos.LastPrice = math.Max((pos.LastPrice-parValue*r)/(1-r), 0)
 		if pos.PeakClose > 0 {
-			pos.PeakClose = math.Max((pos.PeakClose-par*r)/(1-r), 0)
+			pos.PeakClose = math.Max((pos.PeakClose-parValue*r)/(1-r), 0)
 		}
 		pos.Income += refund
 		return pos, refund, none, fmt.Sprintf("現金減資 %.2f%%：持股 %.0f 股減為 %.0f 股，退還現金 %.2f 元", r*100, held, kept, refund), ""
@@ -1068,4 +1071,39 @@ func applyLossReduction(pos Position, before, after, opening, previous, exright,
 	pos.PeakClose /= factor
 	pos.Income += fraction
 	return pos, fraction, none, fmt.Sprintf("彌補虧損減資 %.2f%%：持股 %.0f 股減為 %.0f 股，不足一股按面額折現 %.2f 元", (1-factor)*100, held, kept, fraction), ""
+}
+
+// applyRefund cancels the shares a cash capital reduction pays back at par.
+// The price after is the one before, without the cash dividends of the
+// suspension and the refund, over the shares left, so the two prices tell the
+// ratio, unless they are too near the par.
+func applyRefund(pos Position, before, after, opening, previous, dividend, par float64) (Position, float64, Receivable, string, string) {
+	none := Receivable{}
+	if before <= 0 || after <= 0 || opening <= 0 {
+		return pos, 0, none, "", "現金減資缺減資前收盤價或減資後參考價，不推算減資比例"
+	}
+	if math.Abs(after-par) < .1 {
+		return pos, 0, none, "", fmt.Sprintf("現金減資後參考價 %.2f 太接近面額 %g 元，推不出減資比例", after, par)
+	}
+	r := (after - before + dividend) / (after - par)
+	if r <= 0 || r >= 1 {
+		return pos, 0, none, "", fmt.Sprintf("現金減資前後價格 %.2f／%.2f 推得的減資比例 %.4f 不合理", before, after, r)
+	}
+	if previous <= 0 || math.Abs(previous-before) > .005*before || math.Abs(opening-after) > math.Max(Tick(after, "stock"), .005*after) {
+		return pos, 0, none, "", fmt.Sprintf("現金減資的減資前收盤價 %.2f、減資後參考價 %.2f 與行情（前一交易日收盤 %.2f、開盤參考價 %.2f）不符，不推算減資比例", before, after, previous, opening)
+	}
+	remain := pos.Shares * (1 - r)
+	kept := math.Floor(remain + 1e-9)
+	if kept <= 0 {
+		return pos, 0, none, "", "現金減資後持股不足一股"
+	}
+	held, refund := pos.Shares, math.Round((pos.Shares*par*r+(remain-kept)*par)*100)/100
+	pos.Shares = kept
+	pos.EntryPrice = math.Max((pos.EntryPrice-par*r)/(1-r), 0)
+	pos.LastPrice = math.Max((pos.LastPrice-dividend-par*r)/(1-r), 0)
+	if pos.PeakClose > 0 {
+		pos.PeakClose = math.Max((pos.PeakClose-par*r)/(1-r), 0)
+	}
+	pos.Income += refund
+	return pos, refund, none, fmt.Sprintf("現金減資 %.2f%%：持股 %.0f 股減為 %.0f 股，退還現金 %.2f 元", r*100, held, kept, refund), ""
 }

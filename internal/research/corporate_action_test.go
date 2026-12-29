@@ -248,6 +248,56 @@ func TestCorporateTerms(t *testing.T) {
 		}
 	}
 
+	// Cash dividends that went ex during the suspension are not in the price
+	// after either: 2323 paid 0.1 on 2022-10-14 and 0.2 on 2026-10-01, 3356
+	// 2.9 on 2024-10-31. 1806 traded below its par.
+	for _, c := range []struct {
+		symbol, last, paid, date string
+		dividend                 float64
+		before, after, opening   float64
+		ratio                    float64
+	}{
+		{"2323", "2022-10-13", "2022-10-14", "2022-10-24", .1, 6.53, 6.2, 6.2, .06},
+		{"2323", "2026-09-30", "2026-10-01", "2026-10-12", .2, 11, 10.88, 10.9, .1},
+		{"3356", "2024-10-30", "2024-10-31", "2024-11-11", 2.9, 62.1, 65.28, 65.3, .11},
+		{"1806", "2022-11-09", "2022-07-18", "2022-11-21", 1, 9.22, 9.13, 9.13, .1},
+	} {
+		events := []Event{{Date: c.paid, Kind: "dividend", Cash: c.dividend}, reduction(c.date, "Cash refund", c.before, c.after, c.opening, -1)}
+		suspendedDividends(events, []Bar{{Date: c.last, Close: c.before}, {Date: c.date, Close: c.after}})
+		pos := Position{Symbol: c.symbol, Shares: 10000, EntryPrice: c.before, LastPrice: c.before, Cost: 10000 * c.before}
+		got, refund, _, note, block := applyAction(pos, events[1], nil, c.date, true)
+		// The prices are rounded, so the ratio is near, and what the holder
+		// has is worth what it was, the dividend aside.
+		worth := got.Shares*got.LastPrice + refund + 10000*events[1].Cash
+		if block != "" || math.Abs(1-got.Shares/10000-c.ratio) > .01 || math.Abs(worth-10000*c.before) > .002*10000*c.before || math.Abs(got.LastPrice-c.after) > .01 {
+			t.Errorf("%s on %s: %s %s %+v", c.symbol, c.date, block, note, got)
+		}
+	}
+
+	// 4743 went ex-rights on 2024-07-25, when a typhoon closed the market. The
+	// provider's limits of the 26th are 10 % off the 185 of the 23rd; the
+	// exchange's result of the 25th has those of 176.2.
+	result := []map[string]any{{"dataset": "TaiwanStockDividendResult", "date": "2024-07-25", "payload": map[string]any{"before_price": 185., "max_price": 193.5, "min_price": 159.}}}
+	typhoon := func(closed bool, before float64) []Bar {
+		days := []Bar{{Date: "2024-07-23", Close: before, Values: map[string]any{}}, {Date: "2024-07-26", Close: 170, Values: map[string]any{"limit_up": 203.5, "limit_down": 166.5}}}
+		if !closed {
+			days[1].Date = "2024-07-25"
+		}
+		closedDayLimits(days, result)
+		return days
+	}
+	if days := typhoon(true, 185); days[1].Values["limit_up"] != 193.5 || days[1].Values["limit_down"] != 159. {
+		t.Error("the limits of the day after", days[1].Values)
+	} else if got, _, _, _, block := applyAction(Position{Symbol: "4743", Shares: 1000, LastPrice: 185, Cost: 1}, stock("2024-07-25", .4996750063, 0, 0, 0), days, "2024-07-26", true); block != "" || got.Shares != 1049 {
+		t.Error("4743", block, got)
+	}
+	if days := typhoon(false, 185); days[1].Values["limit_up"] != 203.5 {
+		t.Error("an open day keeps its own limits")
+	}
+	if days := typhoon(true, 180); days[1].Values["limit_up"] != 203.5 {
+		t.Error("a result of another close is not this day's")
+	}
+
 	// What the prices do not bear out still stops it.
 	bars := []Bar{{Date: "2024-07-26", Values: map[string]any{"limit_up": 203.5, "limit_down": 166.5}}}
 	for name, c := range map[string]struct {

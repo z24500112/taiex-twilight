@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"maps"
+	"math"
 	"slices"
 	"sort"
 	"strings"
@@ -309,7 +310,9 @@ func load(ctx context.Context, s *store.Store, src loadSource, d Definition, ins
 		extractEvents(&input, text(r["dataset"]), r["payload"].(map[string]any))
 	}
 	if !screen && corporateTerms(version) {
+		closedDayLimits(input.Daily, ds)
 		parValues(input.Events)
+		suspendedDividends(input.Events, input.Daily)
 	}
 	events, e := src.instrumentEvents(ctx, inst.Symbol)
 	if e != nil {
@@ -465,6 +468,62 @@ func parValues(events []Event) {
 		}
 		if par != parValue {
 			e.Par = par
+		}
+	}
+}
+
+// closedDayLimits corrects the price limits of the first trading day after an
+// ex-dividend or ex-rights day on which the market was closed. The provider's
+// TPEx limits of such a day are those of the close before, as if nothing had
+// gone ex (12 stocks on 2024-07-26 and 2024-10-04, after typhoons); the
+// exchange's own result of the ex-day has the right ones.
+func closedDayLimits(bars []Bar, records []map[string]any) {
+	for _, r := range records {
+		if text(r["dataset"]) != "TaiwanStockDividendResult" {
+			continue
+		}
+		p, _ := r["payload"].(map[string]any)
+		date, up, down := text(r["date"]), number(p["max_price"]), number(p["min_price"])
+		i := sort.Search(len(bars), func(i int) bool { return bars[i].Date >= date })
+		if i == 0 || i == len(bars) || bars[i].Date == date || up <= 0 || down <= 0 || number(bars[i].Values["limit_up"]) <= 0 {
+			continue
+		}
+		if previous := lastClose(bars, i); previous > 0 && math.Abs(previous-number(p["before_price"])) < .005 {
+			bars[i].Values["limit_up"], bars[i].Values["limit_down"] = up, down
+		}
+	}
+}
+
+// lastClose is the last price before bar i, 0 without one.
+func lastClose(bars []Bar, i int) float64 {
+	for i--; i >= 0; i-- {
+		if bars[i].Close > 0 {
+			return bars[i].Close
+		}
+	}
+	return 0
+}
+
+// suspendedDividends gives a capital reduction the cash dividends that went ex
+// while the stock's trading was suspended for it: its reference price is
+// without them too.
+func suspendedDividends(events []Event, bars []Bar) {
+	for i := range events {
+		e := &events[i]
+		if e.Kind != "capital_reduction" {
+			continue
+		}
+		last := ""
+		for j := sort.Search(len(bars), func(j int) bool { return bars[j].Date >= e.Date }) - 1; j >= 0; j-- {
+			if bars[j].Close > 0 {
+				last = bars[j].Date
+				break
+			}
+		}
+		for _, paid := range events {
+			if last != "" && paid.Kind == "dividend" && paid.Date > last && paid.Date <= e.Date {
+				e.Cash += paid.Cash
+			}
 		}
 	}
 }
