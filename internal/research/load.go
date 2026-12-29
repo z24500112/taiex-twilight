@@ -394,6 +394,9 @@ func number(v any) float64 { n, _ := num(v); return n }
 // marginFields are read off a day's margin balances.
 var marginFields = []string{"margin_balance", "margin_change", "short_balance", "short_change"}
 
+// publishedValuations are the figures of the exchanges' daily list of 本益比.
+var publishedValuations = []string{"per", "pbr", "dividend_yield"}
+
 // applyOfficialChips sets the figures whose days without a row the exchanges'
 // own records settle (user, 2026-12-30), as of research-v23.
 //
@@ -402,8 +405,9 @@ var marginFields = []string{"margin_balance", "margin_change", "short_balance", 
 //     FinMind counts lots, and drops trades that are alike.
 //   - 八大行庫淨買賣超: the row of the eight together. Earlier versions add
 //     the eight's own rows to it, which doubles the figure.
-//   - 本益比: a day the exchange published none of the stock is marked
-//     (unpublishedMark): its conditions do not hold (user, 2026-12-30).
+//   - 本益比, 股價淨值比, 殖利率: a day the exchange published none of the
+//     stock is marked (unpublishedMark): its conditions do not hold (user,
+//     2026-12-30).
 //   - 市值: the close times the shares issued that day where the source has
 //     left a day out, as it did nine times in five years.
 func applyOfficialChips(ctx context.Context, src loadSource, bars []Bar, byDate map[string][]map[string]any, d Definition, inst Instrument) error {
@@ -429,13 +433,13 @@ func applyOfficialChips(ctx context.Context, src loadSource, bars []Bar, byDate 
 			}
 		}
 	}
-	if needed["per"] {
+	if slices.ContainsFunc(publishedValuations, func(id string) bool { return needed[id] }) {
 		days, err := src.unpublished(ctx, inst.Symbol, bars[0].Date, bars[len(bars)-1].Date)
 		if err != nil {
 			return err
 		}
 		for i := range bars {
-			if days[bars[i].Date] && bars[i].Values["per"] == nil {
+			if days[bars[i].Date] && bars[i].Values["per"] == nil && bars[i].Values["pbr"] == nil && bars[i].Values["dividend_yield"] == nil {
 				bars[i].Values[unpublishedMark] = true
 			}
 		}

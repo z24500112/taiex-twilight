@@ -202,9 +202,9 @@ func InspectVersion(ctx context.Context, s *store.Store, d Definition, start, en
 				// while a condition reads back over one (listUntraded).
 				none = " AND p.close>0"
 			case "TaiwanStockPER":
-				// A 本益比 the exchange did not publish does not hold and the
-				// stock is not entered: 本益比 alone, on a daily backtest.
-				if d.Type != "intraday" && !needed["pbr"] && !needed["dividend_yield"] {
+				// A condition on what the exchange did not publish does not
+				// hold and the stock is not entered, on a daily backtest.
+				if d.Type != "intraday" {
 					none = " AND NOT EXISTS(SELECT 1 FROM valuation_unpublished u WHERE u.symbol=p.symbol AND u.date=p.date)"
 					if err := warnUnpublished(ctx, s, &out, symbols, start, end); err != nil {
 						return out, err
@@ -347,8 +347,8 @@ func listUntraded(ctx context.Context, s *store.Store, out *Preflight, inst []In
 	return nil
 }
 
-// warnUnpublished names the stocks the exchange published no 本益比 of on days
-// of the range.
+// warnUnpublished names the stocks the exchange published no 本益比, 股價淨值比
+// and 殖利率 of on days of the range.
 func warnUnpublished(ctx context.Context, s *store.Store, out *Preflight, symbols []string, start, end string) error {
 	rows, err := s.JSON(ctx, `SELECT jsonb_build_object('symbol',u.symbol,'name',i.name,'days',count(*)) FROM valuation_unpublished u JOIN instruments i ON i.symbol=u.symbol
  WHERE u.symbol=ANY($1) AND u.date BETWEEN $2::date AND $3::date GROUP BY u.symbol,i.name ORDER BY u.symbol`, symbols, start, end)
@@ -359,7 +359,7 @@ func warnUnpublished(ctx context.Context, s *store.Store, out *Preflight, symbol
 	for _, r := range rows {
 		listed = append(listed, fmt.Sprintf("%s %s %d 天", text(r["symbol"]), text(r["name"]), int(number(r["days"]))))
 	}
-	out.Warnings = append(out.Warnings, "區間內櫃買中心沒有公布本益比："+strings.Join(listed, "、")+"。這些日子本益比條件不成立，不進場；持有中的股票只依停損、停利與持有天數出場。")
+	out.Warnings = append(out.Warnings, "區間內櫃買中心沒有公布本益比、股價淨值比與殖利率："+strings.Join(listed, "、")+"。這些日子用到這三項的條件不成立，不進場；持有中的股票只依停損、停利與持有天數出場。")
 	return nil
 }
 

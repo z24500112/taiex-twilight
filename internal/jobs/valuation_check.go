@@ -12,15 +12,15 @@ import (
 )
 
 // ValuationCheckPurpose is the official job that looks in 櫃買中心's daily list
-// for the 本益比 the site's source has none of. What the list has is saved; a
-// day it leaves the stock out is one without a published 本益比
-// (valuation_unpublished), on which a backtest's 本益比 condition does not
-// hold and the stock is not entered.
+// for the 本益比, 股價淨值比 and 殖利率 the site's source has none of. What the
+// list has is saved; a day it leaves the stock out is one without published
+// figures (valuation_unpublished), on which a backtest's condition on one does
+// not hold and the stock is not entered.
 const ValuationCheckPurpose = "valuation-check"
 
 // valuationSymbols are the stocks the user has agreed to this for
 // (2026-12-30): 中光電投控, set up in September 2026, and 竣邦-KY, listed in
-// November 2023. Any other stock's missing 本益比 stops a backtest as before.
+// November 2023. Any other stock's missing figure stops a backtest as before.
 var valuationSymbols = []string{"3718", "4442"}
 
 const valuationDataset = "TaiwanStockPER"
@@ -137,5 +137,5 @@ func (w *Worker) saveValuation(ctx context.Context, symbol, date string, list ma
 		return 0, "", fmt.Errorf("櫃買中心本益比日報可能不完整：本站有 %d 檔的資料，日報沒列 %d 檔（%s）", len(held), len(stray), sample(stray, 5))
 	}
 	_, err = w.S.DB.Exec(ctx, `INSERT INTO valuation_unpublished(symbol,date,listed) VALUES($1,$2::date,$3) ON CONFLICT(symbol,date) DO UPDATE SET listed=excluded.listed,checked_at=now()`, symbol, date, len(list))
-	return 0, fmt.Sprintf("櫃買中心當天的日報列了 %d 檔，沒有這一檔：官方沒有公布本益比", len(list)), err
+	return 0, fmt.Sprintf("櫃買中心當天的日報列了 %d 檔，沒有這一檔：官方沒有公布本益比、股價淨值比與殖利率", len(list)), err
 }

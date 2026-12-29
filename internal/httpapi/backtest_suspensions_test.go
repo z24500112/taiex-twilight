@@ -654,7 +654,7 @@ func TestBacktestWaitsOutANewListing(t *testing.T) {
 	}
 	f.sql(t, `INSERT INTO valuation_unpublished(symbol,date,listed) VALUES('7734','2026-11-05',900),('7734','2026-11-06',900),('7734','2026-11-10',900)`)
 	out := margins()
-	if !out.Ready || !strings.Contains(strings.Join(out.Warnings, "\n"), "沒有公布本益比：7734") {
+	if !out.Ready || !strings.Contains(strings.Join(out.Warnings, "\n"), "沒有公布本益比、股價淨值比與殖利率：7734") {
 		t.Fatal("days without a published 本益比", out.Missing, out.Warnings)
 	}
 	if err := f.app.S.DB.QueryRow(ctx, `INSERT INTO strategy_versions(strategy_id,version,definition) SELECT strategy_id,6,$2 FROM strategy_versions WHERE id=$1 RETURNING id`, version, d).Scan(&version); err != nil {
@@ -665,13 +665,32 @@ func TestBacktestWaitsOutANewListing(t *testing.T) {
 	}
 	var notes string
 	f.app.S.DB.QueryRow(ctx, `SELECT string_agg((t->>'side')||' '||(t->>'signal'),',' ORDER BY t->>'key') FROM backtest_steps s JOIN backtests b ON b.id=s.run_id, jsonb_array_elements(s.trades) t WHERE b.version_id=$1`, version).Scan(&signals)
-	f.app.S.DB.QueryRow(ctx, `SELECT string_agg((t->>'code')||' '||(t->>'key'),',' ORDER BY t->>'key') FROM backtest_steps s JOIN backtests b ON b.id=s.run_id, jsonb_array_elements(s.diagnostics) t WHERE b.version_id=$1 AND t->>'code' LIKE '本益比%'`, version).Scan(&notes)
-	if !strings.HasPrefix(signals, "buy 2026-11-09,sell 2026-11-12") || notes != "本益比未公布 2026-11-05,本益比未公布 2026-11-06,本益比未公布（出場） 2026-11-10" {
+	f.app.S.DB.QueryRow(ctx, `SELECT string_agg((t->>'code')||' '||(t->>'key'),',' ORDER BY t->>'key') FROM backtest_steps s JOIN backtests b ON b.id=s.run_id, jsonb_array_elements(s.diagnostics) t WHERE b.version_id=$1 AND t->>'code' LIKE '估值%'`, version).Scan(&notes)
+	if !strings.HasPrefix(signals, "buy 2026-11-09,sell 2026-11-12") || notes != "估值未公布 2026-11-05,估值未公布 2026-11-06,估值未公布（出場） 2026-11-10" {
 		t.Fatal(signals, notes)
 	}
-	// The other figures of the list are not passed over.
-	d.Exit = research.Condition{Op: "gt", Left: research.Operand{Field: "pbr"}, Right: research.Operand{Value: 100.}}
-	if out := margins(); out.Ready || len(out.Missing) != 1 {
-		t.Fatal("股價淨值比 is not there either", out.Missing)
+	// So with the list's other two figures, and not with a day it has not been
+	// asked about.
+	d.Entry = research.Condition{Op: "and", Children: []research.Condition{
+		{Op: "lt", Left: research.Operand{Field: "pbr"}, Right: research.Operand{Value: 2.}},
+		{Op: "eq", Left: research.Operand{Field: "close"}, Right: research.Operand{Value: 60.}}}}
+	d.Exit = research.Condition{Op: "gt", Left: research.Operand{Field: "dividend_yield"}, Right: research.Operand{Value: 0.5}}
+	if out := margins(); !out.Ready {
+		t.Fatal("days without a published 股價淨值比 and 殖利率", out.Missing)
+	}
+	if err := f.app.S.DB.QueryRow(ctx, `INSERT INTO strategy_versions(strategy_id,version,definition) SELECT strategy_id,7,$2 FROM strategy_versions WHERE id=$1 RETURNING id`, version, d).Scan(&version); err != nil {
+		t.Fatal(err)
+	}
+	if state, _, _ := run(research.EngineVersion); state != "completed" {
+		t.Fatal("a backtest on 股價淨值比 and 殖利率", state)
+	}
+	notes = ""
+	f.app.S.DB.QueryRow(ctx, `SELECT string_agg((t->>'code')||' '||(t->>'key'),',' ORDER BY t->>'key') FROM backtest_steps s JOIN backtests b ON b.id=s.run_id, jsonb_array_elements(s.diagnostics) t WHERE b.version_id=$1 AND t->>'code' LIKE '估值%'`, version).Scan(&notes)
+	if !strings.Contains(notes, "估值未公布 2026-11-06") {
+		t.Fatal(notes)
+	}
+	f.sql(t, `DELETE FROM valuation_unpublished WHERE date='2026-11-06'`)
+	if out := margins(); out.Ready || len(out.Missing) != 1 || out.Missing[0].Count != 1 {
+		t.Fatal("a day the list has not been asked about", out.Missing)
 	}
 }
