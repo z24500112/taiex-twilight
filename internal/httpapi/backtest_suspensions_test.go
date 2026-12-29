@@ -640,4 +640,38 @@ func TestBacktestWaitsOutANewListing(t *testing.T) {
 	if out := margins(); out.Ready || len(out.Missing) != 1 {
 		t.Fatal("a day without its shares", out.Missing)
 	}
+
+	// On a day the exchange published no 本益比 of the stock the condition does
+	// not hold: 2026-11-05 and 11-06 are passed over, and bought on 11-09. An
+	// exit condition does not sell on 11-10. A day not known to be one stops it.
+	f.sql(t, `DELETE FROM dataset_records WHERE dataset='TaiwanStockPER' AND symbol='7734';
+		INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) SELECT 'TaiwanStockPER','7734',date,'0',jsonb_build_object('PER',CASE WHEN date<'2026-11-05' THEN 30 ELSE 10 END,'PBR',1,'dividend_yield',2),1 FROM calendar WHERE is_open AND date<='2026-12-11' AND date NOT IN ('2026-11-05','2026-11-06','2026-11-10');
+		UPDATE prices SET open=60,high=60,low=60,close=60,volume=5000000 WHERE symbol='7734' AND date='2026-11-06'`)
+	d.Entry = research.Condition{Op: "lt", Left: research.Operand{Field: "per"}, Right: research.Operand{Value: 20.}}
+	d.Exit = research.Condition{Op: "gt", Left: research.Operand{Field: "per"}, Right: research.Operand{Value: 100.}}
+	if out := margins(); out.Ready || len(out.Missing) != 1 || out.Missing[0].Count != 3 {
+		t.Fatal("days without a 本益比", out.Missing)
+	}
+	f.sql(t, `INSERT INTO valuation_unpublished(symbol,date,listed) VALUES('7734','2026-11-05',900),('7734','2026-11-06',900),('7734','2026-11-10',900)`)
+	out := margins()
+	if !out.Ready || !strings.Contains(strings.Join(out.Warnings, "\n"), "沒有公布本益比：7734") {
+		t.Fatal("days without a published 本益比", out.Missing, out.Warnings)
+	}
+	if err := f.app.S.DB.QueryRow(ctx, `INSERT INTO strategy_versions(strategy_id,version,definition) SELECT strategy_id,6,$2 FROM strategy_versions WHERE id=$1 RETURNING id`, version, d).Scan(&version); err != nil {
+		t.Fatal(err)
+	}
+	if state, _, _ := run(research.EngineVersion); state != "completed" {
+		t.Fatal("a backtest on the 本益比", state)
+	}
+	var notes string
+	f.app.S.DB.QueryRow(ctx, `SELECT string_agg((t->>'side')||' '||(t->>'signal'),',' ORDER BY t->>'key') FROM backtest_steps s JOIN backtests b ON b.id=s.run_id, jsonb_array_elements(s.trades) t WHERE b.version_id=$1`, version).Scan(&signals)
+	f.app.S.DB.QueryRow(ctx, `SELECT string_agg((t->>'code')||' '||(t->>'key'),',' ORDER BY t->>'key') FROM backtest_steps s JOIN backtests b ON b.id=s.run_id, jsonb_array_elements(s.diagnostics) t WHERE b.version_id=$1 AND t->>'code' LIKE '本益比%'`, version).Scan(&notes)
+	if !strings.HasPrefix(signals, "buy 2026-11-09,sell 2026-11-12") || notes != "本益比未公布 2026-11-05,本益比未公布 2026-11-06,本益比未公布（出場） 2026-11-10" {
+		t.Fatal(signals, notes)
+	}
+	// The other figures of the list are not passed over.
+	d.Exit = research.Condition{Op: "gt", Left: research.Operand{Field: "pbr"}, Right: research.Operand{Value: 100.}}
+	if out := margins(); out.Ready || len(out.Missing) != 1 {
+		t.Fatal("股價淨值比 is not there either", out.Missing)
+	}
 }

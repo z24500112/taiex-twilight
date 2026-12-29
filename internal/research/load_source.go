@@ -37,6 +37,8 @@ type loadSource interface {
 	// lending are the lots of the stock lent on each day whose trades are all
 	// known, 0 where it is in none of them.
 	lending(ctx context.Context, symbol, start, end string) (map[string]float64, error)
+	// unpublished are the days the exchange published no 本益比 of the stock.
+	unpublished(ctx context.Context, symbol, start, end string) (map[string]bool, error)
 	instrumentEvents(ctx context.Context, symbol string) ([]map[string]any, error)
 	publications(ctx context.Context, symbol string) ([]map[string]any, error)
 	filings(ctx context.Context, symbol string) ([]map[string]any, error)
@@ -123,6 +125,23 @@ func (d dbSource) marginDays(ctx context.Context, symbol, start, end string) (ma
 		out[day] = true
 	}
 	return out, err
+}
+
+func (d dbSource) unpublished(ctx context.Context, symbol, start, end string) (map[string]bool, error) {
+	rows, err := d.s.DB.Query(ctx, `SELECT date::text FROM valuation_unpublished WHERE symbol=$1 AND date BETWEEN $2::date AND $3::date`, symbol, start, end)
+	if err != nil {
+		return nil, err
+	}
+	days, err := pgx.CollectRows(rows, pgx.RowTo[string])
+	out := make(map[string]bool, len(days))
+	for _, day := range days {
+		out[day] = true
+	}
+	return out, err
+}
+
+func (c *screenCache) unpublished(ctx context.Context, symbol, start, end string) (map[string]bool, error) {
+	return c.db.unpublished(ctx, symbol, start, end)
 }
 
 func (d dbSource) lending(ctx context.Context, symbol, start, end string) (map[string]float64, error) {

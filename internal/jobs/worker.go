@@ -297,6 +297,9 @@ func (w *Worker) step(ctx context.Context, j job) error {
 		if j.Params.Purpose == MarginCheckPurpose {
 			return w.marginCheckStep(ctx, j)
 		}
+		if j.Params.Purpose == ValuationCheckPurpose {
+			return w.valuationCheckStep(ctx, j)
+		}
 		if j.Params.Purpose == LendingCheckPurpose {
 			return w.lendingCheckStep(ctx, j)
 		}

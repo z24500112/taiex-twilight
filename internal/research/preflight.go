@@ -201,6 +201,15 @@ func InspectVersion(ctx context.Context, s *store.Store, d Definition, start, en
 				// alone. The stock is not traded on them, and not entered
 				// while a condition reads back over one (listUntraded).
 				none = " AND p.close>0"
+			case "TaiwanStockPER":
+				// A 本益比 the exchange did not publish does not hold and the
+				// stock is not entered: 本益比 alone, on a daily backtest.
+				if d.Type != "intraday" && !needed["pbr"] && !needed["dividend_yield"] {
+					none = " AND NOT EXISTS(SELECT 1 FROM valuation_unpublished u WHERE u.symbol=p.symbol AND u.date=p.date)"
+					if err := warnUnpublished(ctx, s, &out, symbols, start, end); err != nil {
+						return out, err
+					}
+				}
 			case "TaiwanStockMarketValue":
 				// Worked out from the day's shares (applyOfficialChips).
 				none = " AND p.close>0 AND NOT EXISTS(SELECT 1 FROM shares s WHERE s.symbol=p.symbol AND s.date=p.date AND s.issued>0)"
@@ -335,6 +344,22 @@ func listUntraded(ctx context.Context, s *store.Store, out *Preflight, inst []In
 		rule = "這些日子會讓回測停止並標示不完整"
 	}
 	out.Warnings = append(out.Warnings, fmt.Sprintf("區間內有 %d 檔股票共 %d 天一般交易時段無成交（只有零股成交）：%s。%s。", len(rows), days, strings.Join(listed, "、"), rule))
+	return nil
+}
+
+// warnUnpublished names the stocks the exchange published no 本益比 of on days
+// of the range.
+func warnUnpublished(ctx context.Context, s *store.Store, out *Preflight, symbols []string, start, end string) error {
+	rows, err := s.JSON(ctx, `SELECT jsonb_build_object('symbol',u.symbol,'name',i.name,'days',count(*)) FROM valuation_unpublished u JOIN instruments i ON i.symbol=u.symbol
+ WHERE u.symbol=ANY($1) AND u.date BETWEEN $2::date AND $3::date GROUP BY u.symbol,i.name ORDER BY u.symbol`, symbols, start, end)
+	if err != nil || len(rows) == 0 {
+		return err
+	}
+	listed := []string{}
+	for _, r := range rows {
+		listed = append(listed, fmt.Sprintf("%s %s %d 天", text(r["symbol"]), text(r["name"]), int(number(r["days"]))))
+	}
+	out.Warnings = append(out.Warnings, "區間內櫃買中心沒有公布本益比："+strings.Join(listed, "、")+"。這些日子本益比條件不成立，不進場；持有中的股票只依停損、停利與持有天數出場。")
 	return nil
 }
 

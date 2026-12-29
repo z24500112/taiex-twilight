@@ -666,6 +666,13 @@ func (p *Portfolio) suspensionWindow(d Definition, bars []Bar, i int, mark strin
 // its reach: listing_entry／listing_exit after a listing,
 // suspension_entry／suspension_exit otherwise.
 func (p *Portfolio) window(b Bar, side, text string) Diagnostic {
+	if b.Values[unpublishedMark] == true {
+		// 回測結果 shows a code it has no name for as it is.
+		if side == "entry" {
+			return Diagnostic{b.Symbol, b.Key, "本益比未公布", "櫃買中心當天沒有公布本益比，條件不成立，當天不進場"}
+		}
+		return Diagnostic{b.Symbol, b.Key, "本益比未公布（出場）", "櫃買中心當天沒有公布本益比，出場條件不成立；停損、停利與持有天數照常"}
+	}
 	if b.Values[listingWindowMark] == true {
 		return Diagnostic{b.Symbol, b.Key, "listing_" + side, "上市後" + text}
 	}
@@ -706,6 +713,9 @@ const (
 	// pausedMark is on a day of the whole history (markPauses), not in the
 	// snapshot.
 	pausedMark = "paused"
+	// unpublishedMark is on a day without a published 本益比 of the stock
+	// (applyOfficialChips), if the strategy reads it.
+	unpublishedMark = "per_unpublished"
 )
 
 // suspensionReach is how far back to look for a suspension: twice the
@@ -719,11 +729,11 @@ func suspensionReach(d Definition, conditions ...Condition) int {
 	return max(2*n, 40)
 }
 
-// pausedWithin: a suspended day, or with untradedDays an untraded one, among
-// the n bars to bars[i].
+// pausedWithin: a suspended day, one without a published 本益比, or with
+// untradedDays an untraded one, among the n bars to bars[i].
 func pausedWithin(bars []Bar, i, n int, untradedDays bool) bool {
 	for j := i; j >= 0 && j > i-n; j-- {
-		if bars[j].Values["suspended"] == true || bars[j].Values[pausedMark] == true || untradedDays && untraded(bars[j]) {
+		if bars[j].Values["suspended"] == true || bars[j].Values[pausedMark] == true || bars[j].Values[unpublishedMark] == true || untradedDays && untraded(bars[j]) {
 			return true
 		}
 	}

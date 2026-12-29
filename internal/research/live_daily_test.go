@@ -34,6 +34,9 @@ func (r rowSource) marginDays(context.Context, string, string, string) (map[stri
 func (r rowSource) lending(context.Context, string, string, string) (map[string]float64, error) {
 	return nil, nil
 }
+func (r rowSource) unpublished(context.Context, string, string, string) (map[string]bool, error) {
+	return nil, nil
+}
 func (r rowSource) coreRows(_ context.Context, _ Instrument, start, end string) ([]map[string]any, error) {
 	out := []map[string]any{}
 	for _, row := range r.rows {

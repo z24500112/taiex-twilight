@@ -609,6 +609,9 @@ func snapshotRows(ctx context.Context, s *store.Store, rid int64, d Definition, 
 			// The steps read this day alone: mark a suspension in the
 			// conditions' reach from the whole history.
 			if calculate && suspensionWindows(version) {
+				if b.Values[unpublishedMark] == true {
+					v[unpublishedMark] = true
+				}
 				if pausedWithin(bars, i, entryReach, untradedDays(version)) {
 					v[entryWindowMark] = true
 				}
