@@ -196,6 +196,11 @@ func InspectVersion(ctx context.Context, s *store.Store, d Definition, start, en
 				none = " AND NOT EXISTS(SELECT 1 FROM margin_days m WHERE m.date=p.date AND NOT p.symbol=ANY(m.gaps))"
 			case "TaiwanStockSecuritiesLending":
 				record = "AND $4<>'' AND NOT EXISTS(SELECT 1 FROM lending_days m WHERE m.date=p.date)"
+			case "TaiwanStockGovernmentBankBuySell":
+				// The source has no branch report for most days of odd lots
+				// alone. The stock is not traded on them, and not entered
+				// while a condition reads back over one (listUntraded).
+				none = " AND p.close>0"
 			}
 		}
 		rows, e := s.JSON(ctx, `SELECT jsonb_build_object('symbol',p.symbol,'start',min(p.date),'end',max(p.date),'count',count(*)) FROM prices p WHERE p.symbol=ANY($1) AND p.date BETWEEN $2::date AND $3::date AND p.volume>0 AND p.market<>'emerging' AND ($5::text[] IS NULL OR p.market=ANY($5)) `+record+none+` GROUP BY p.symbol`, symbols, start, end, dataset, markets)

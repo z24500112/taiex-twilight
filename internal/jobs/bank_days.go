@@ -67,7 +67,7 @@ func (w *Worker) fillBankDay(ctx context.Context, day string) error {
 			return err
 		}
 		_, err = tx.Exec(ctx, `INSERT INTO bank_days(date,filled,missing) SELECT $1::date,$2,count(*) FROM prices p JOIN instruments i ON i.symbol=p.symbol AND i.kind IN ('stock','etf')
- WHERE p.date=$1::date AND p.market IN ('twse','tpex') AND p.volume>0 AND NOT EXISTS(SELECT 1 FROM dataset_records r WHERE r.dataset=$3 AND r.symbol=p.symbol AND r.date=p.date)
+ WHERE p.date=$1::date AND p.market IN ('twse','tpex') AND p.volume>0 AND p.close>0 AND NOT EXISTS(SELECT 1 FROM dataset_records r WHERE r.dataset=$3 AND r.symbol=p.symbol AND r.date=p.date)
  ON CONFLICT(date) DO UPDATE SET filled=bank_days.filled+excluded.filled,missing=excluded.missing,checked_at=now()`, day, tag.RowsAffected(), bankDataset)
 		return err
 	})

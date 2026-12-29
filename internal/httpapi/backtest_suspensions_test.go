@@ -609,4 +609,10 @@ func TestBacktestWaitsOutANewListing(t *testing.T) {
 	if out := margins(); out.Ready || len(out.Missing) != 2 {
 		t.Fatal("a day whose trades are not known, and one without the banks", out.Missing)
 	}
+	// Nothing but odd lots traded on the day without the banks: the backtest
+	// does not read it.
+	f.sql(t, `INSERT INTO lending_days(date,trades,lots) VALUES('2026-11-05',10,1000); UPDATE prices SET open=0,high=0,low=0,close=0,volume=300 WHERE symbol='7734' AND date='2026-11-06'`)
+	if out := margins(); !out.Ready {
+		t.Fatal("a day of odd lots alone without the banks", out.Missing)
+	}
 }

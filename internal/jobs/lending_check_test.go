@@ -143,6 +143,12 @@ func TestBankDays(t *testing.T) {
 			t.Fatal(got, days())
 		}
 	}
+	// A day of odd lots alone without a report is not one to wait for.
+	exec(`UPDATE prices SET close=0 WHERE symbol='1103' AND date='2023-01-11'; UPDATE bank_days SET checked_at=now()-interval '8 days'`)
+	if err := w.syncBankDays(ctx, now, time.Minute); err != nil || days() != "2023-01-11 3 0; 2023-01-12 2 1" {
+		t.Fatal(err, days())
+	}
+	exec(`UPDATE prices SET close=10 WHERE close=0; UPDATE bank_days SET missing=1`)
 	// 1103's report has come; an old day is looked at again a week later.
 	exec(`INSERT INTO broker_branch_days(symbol,date,row_count,revision) SELECT '1103',date,1,1 FROM calendar; UPDATE bank_days SET checked_at=now()-interval '8 days'`)
 	if err := w.syncBankDays(ctx, now, time.Minute); err != nil {
