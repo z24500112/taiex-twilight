@@ -30,6 +30,9 @@ type Worker struct {
 	// insiderHistoryIdle is when the insider backfill last found no month to
 	// queue.
 	insiderHistoryIdle time.Time
+	// dividendNight is the night the stocks short of dividend coverage were last
+	// looked for.
+	dividendNight string
 	// sitca is the funds' holdings report page an import job posts its
 	// queries from, read at sitcaOpened.
 	sitca       sitcaReport

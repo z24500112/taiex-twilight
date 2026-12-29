@@ -227,6 +227,9 @@ func (w *Worker) dispatchPostclose(ctx context.Context, now time.Time) error {
 	if err := w.scheduleChipMarket(ctx, now); err != nil {
 		return err
 	}
+	if err := w.scheduleDividendCoverage(ctx, now); err != nil {
+		return err
+	}
 	var enabled bool
 	if err := w.S.DB.QueryRow(ctx, "SELECT enabled AND sponsor_verified FROM providers WHERE id='finmind'").Scan(&enabled); err != nil {
 		return err
