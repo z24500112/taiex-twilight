@@ -744,3 +744,15 @@ On a day a stock trades only odd lots or a block, the exchange's row has prices 
 - A backtest keeps treating the day as a suspended one (research-v10); its own conditions, trades and results are those of research-v21. Finished screenings and backtests keep their results.
 
 The stock page's chart (`untradedDay` in `web/src/chart.ts`) follows the same rule. Compared on 2026-12-24 with the production data, 605 stocks have such days in their last 2,000 days: 439 have other values, none lost one, and the stock page and the screening agree on all of them but stocks with a suspension, which the page passes over and a screening does not.
+
+### A company's action on the terms of its day (research-v23-corporate-terms)
+
+From research-v11 a backtest applies a held stock's stock dividend, change of par value and cash capital reduction once the exchange's prices bear out the ratio, and stops when they do not. Until 2026-12-30 it took every par value for 10, so backtest #89 stopped on 8932's stock dividend of 2025-09-08 (par 5 since 2024-09-09).
+
+- **Par value.** 10, divided at every change of par value before the action (`parValues`). A stock dividend's shares are the amount over the par of its day; a fraction of a share is paid at it. On 2024-10-28 the par of 10 had passed the 1 % check and given 8932 half its shares.
+- **New shares for cash the same day.** They lower the reference price and the limit down, but the exchange counts the limit up without them, so the limit up over 1.1 is the price that checks the stock dividend. The holder does not subscribe.
+- **Splits.** Any ratio the prices before and after tell alone (`shareaction.SplitRatio`), for a stock (2 for 5, 1 for 20) or a fund, a reverse split too. The price before must be the last close. What does not make a whole share is paid at the price after.
+- **Reductions that cover losses.** The shares left are the close before over the reference price after; nothing is paid but the fraction, at par.
+- **Still a stop:** a day without price limits, a reduction with new shares the same day, and prices that contradict the action. Of the 1,052 actions from 2021-12-14 to 2026-12-29, 24 are left (research-v22: 164); 20 of them are on days without price limits, when the stock was still on the emerging market and a backtest cannot have bought it.
+
+Earlier versions keep their results: the event's par value and the flag `corporate_terms` are only there from research-v23.

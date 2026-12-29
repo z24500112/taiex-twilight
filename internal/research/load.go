@@ -10,6 +10,7 @@ import (
 	"strings"
 	"time"
 	"twstock/internal/analysis"
+	"twstock/internal/shareaction"
 	"twstock/internal/store"
 )
 
@@ -32,6 +33,9 @@ type Event struct {
 	Factor   float64 `json:"factor"`
 	Evidence any     `json:"evidence"`
 	Block    string  `json:"block,omitempty"`
+	// Par is the par value of the stock's shares on the event's day where it
+	// is not 10 (parValues).
+	Par float64 `json:"par,omitempty"`
 }
 type Input struct {
 	Engine     string           `json:"engine_version,omitempty"`
@@ -304,6 +308,9 @@ func load(ctx context.Context, s *store.Store, src loadSource, d Definition, ins
 	for _, r := range ds {
 		extractEvents(&input, text(r["dataset"]), r["payload"].(map[string]any))
 	}
+	if !screen && corporateTerms(version) {
+		parValues(input.Events)
+	}
 	events, e := src.instrumentEvents(ctx, inst.Symbol)
 	if e != nil {
 		return input, e
@@ -435,6 +442,30 @@ func extractEvents(input *Input, d string, p map[string]any) {
 		input.Events = append(input.Events, Event{Date: text(p["date"]), Kind: "split", Evidence: p, Block: "分割缺正式換股比例，禁止用已四捨五入的參考價格比推算"})
 	case "TaiwanStockCapitalReductionReferencePrice":
 		input.Events = append(input.Events, Event{Date: text(p["date"]), Kind: "capital_reduction", Evidence: p, Block: "減資缺有效股數比例／退還資金證據，禁止以價格比猜測"})
+	}
+}
+
+// parValues gives each stock dividend and capital reduction the par value of
+// its day: 10, divided at every change of par value before it.
+func parValues(events []Event) {
+	for i := range events {
+		e := &events[i]
+		if e.Kind != "stock_dividend" && e.Kind != "capital_reduction" {
+			continue
+		}
+		par := parValue
+		for _, change := range events {
+			ev, _ := change.Evidence.(map[string]any)
+			if change.Kind != "split" || change.Date >= e.Date || text(ev["type"]) != "面額變更" {
+				continue
+			}
+			if n, d := shareaction.SplitRatio(number(ev["before_price"]), number(ev["after_price"])); n > 0 {
+				par *= float64(d) / float64(n)
+			}
+		}
+		if par != parValue {
+			e.Par = par
+		}
 	}
 }
 

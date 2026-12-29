@@ -6,6 +6,7 @@ import (
 	"sort"
 	"strings"
 	"time"
+	"twstock/internal/shareaction"
 )
 
 type Position struct {
@@ -69,6 +70,9 @@ type Portfolio struct {
 	// CorporateActions: research-v11 applies a held stock's stock dividend,
 	// par-value change and cash capital reduction (corporateAction).
 	CorporateActions bool `json:"corporate_actions,omitempty"`
+	// CorporateTerms: research-v23 applies them on the terms of their day
+	// (applyAction).
+	CorporateTerms bool `json:"corporate_terms,omitempty"`
 	// ConditionSets: research-v13 trades by all of the strategy's condition
 	// sets (sets).
 	ConditionSets bool `json:"condition_sets,omitempty"`
@@ -357,7 +361,7 @@ func (p *Portfolio) events(date string, inputs map[string]Input, s *Step) {
 				continue
 			}
 			if e.Block != "" && p.CorporateActions {
-				adjusted, cash, receivable, note, block := corporateAction(pos, e, inputs[symbol].Daily, date)
+				adjusted, cash, receivable, note, block := corporateAction(pos, e, inputs[symbol].Daily, date, p.CorporateTerms)
 				if block == "" {
 					pos = adjusted
 					p.Cash += cash
@@ -881,15 +885,16 @@ func (p *Portfolio) due(e Event, date string) bool {
 }
 
 // parValue is the par value the stock dividend and cash capital reduction
-// formulas take. A stock whose par differs fails their checks.
+// formulas take, from research-v23 where the event does not tell another
+// (parValues). A stock whose par differs fails their checks.
 const parValue = 10.0
 
 // corporateAction applies a held stock's stock dividend, par-value change or
 // cash capital reduction from its evidence (research-v11), each checked
 // against the exchange's prices. It returns the position, the cash paid now
 // and later, a note, or why the action cannot be applied.
-func corporateAction(pos Position, e Event, bars []Bar, date string) (Position, float64, Receivable, string, string) {
-	pos, cash, receivable, note, block := applyAction(pos, e, bars, date)
+func corporateAction(pos Position, e Event, bars []Bar, date string, terms bool) (Position, float64, Receivable, string, string) {
+	pos, cash, receivable, note, block := applyAction(pos, e, bars, date, terms)
 	if block == "" && e.Date != date {
 		note += "（" + e.Date + " 停市，順延至 " + date + "）"
 	}
@@ -897,10 +902,17 @@ func corporateAction(pos Position, e Event, bars []Bar, date string) (Position, 
 }
 
 // applyAction is corporateAction on the trading day date, the action's date
-// or, when the market was closed that day, the first one after it.
-func applyAction(pos Position, e Event, bars []Bar, date string) (Position, float64, Receivable, string, string) {
+// or, when the market was closed that day, the first one after it. terms are
+// those of research-v23: the day's par value, new shares offered for cash
+// beside a stock dividend, any split the prices tell, and a reduction that
+// covers losses.
+func applyAction(pos Position, e Event, bars []Bar, date string, terms bool) (Position, float64, Receivable, string, string) {
 	ev, _ := e.Evidence.(map[string]any)
 	none := Receivable{}
+	par := parValue
+	if terms && e.Par > 0 {
+		par = e.Par
+	}
 	// The day's bar (a backtest step reads only that day's), and the last
 	// valid close before it, which the position carries.
 	i := sort.Search(len(bars), func(i int) bool { return bars[i].Date >= date })
@@ -912,7 +924,7 @@ func applyAction(pos Position, e Event, bars []Bar, date string) (Position, floa
 		if text(ev["CashExDividendTradingDate"]) == e.Date {
 			cash = number(ev["CashEarningsDistribution"]) + number(ev["CashStatutorySurplus"])
 		}
-		ratio := stock / parValue
+		ratio := stock / par
 		if i >= len(bars) || bars[i].Date != date || previous <= 0 || ratio <= 0 {
 			return pos, 0, none, "", "配股缺除權日行情或前一交易日收盤價，無法驗證配股比例"
 		}
@@ -922,12 +934,18 @@ func applyAction(pos Position, e Event, bars []Bar, date string) (Position, floa
 			return pos, 0, none, "", "配股缺除權日漲跌停價，無法驗證配股比例"
 		}
 		reference, expected := (up+down)/2, (previous-cash)/(1+ratio)
+		if terms && number(ev["CashIncreaseSubscriptionRate"]) > 0 {
+			// New shares offered for cash the same day lower the day's
+			// reference price and limit down, but the exchange counts the
+			// limit up without them: that one tells the stock dividend.
+			reference = up / 1.1
+		}
 		if math.Abs(reference-expected) > .01*expected {
-			return pos, 0, none, "", fmt.Sprintf("配股比例無法以除權參考價驗證：每股配 %.4f 元、面額 %.0f 元推得參考價 %.2f，交易所漲跌停中點 %.2f", stock, parValue, expected, reference)
+			return pos, 0, none, "", fmt.Sprintf("配股比例無法以除權參考價驗證：每股配 %.4f 元、面額 %g 元推得參考價 %.2f，交易所漲跌停中點 %.2f", stock, par, expected, reference)
 		}
 		exact := pos.Shares * ratio
 		added := math.Floor(exact + 1e-9)
-		fraction := math.Round((exact-added)*parValue*100) / 100
+		fraction := math.Round(math.Max(exact-added, 0)*par*100) / 100
 		pos.Shares += added
 		pos.EntryPrice /= 1 + ratio
 		pos.LastPrice /= 1 + ratio
@@ -940,6 +958,9 @@ func applyAction(pos Position, e Event, bars []Bar, date string) (Position, floa
 		return pos, fraction, none, note, ""
 	case "split":
 		before, after := number(ev["before_price"]), number(ev["after_price"])
+		if terms {
+			return applySplit(pos, before, after, previous)
+		}
 		if text(ev["type"]) != "面額變更" || before <= 0 || after <= 0 {
 			return pos, 0, none, "", "分割不是面額變更或缺變更前後參考價，不推算換股比例"
 		}
@@ -956,13 +977,16 @@ func applyAction(pos Position, e Event, bars []Bar, date string) (Position, floa
 	case "capital_reduction":
 		reason := text(ev["ReasonforCapitalReduction"])
 		before, after, opening := number(ev["ClosingPriceonTheLastTradingDay"]), number(ev["PostReductionReferencePrice"]), number(ev["OpeningReferencePrice"])
+		if terms && (reason == "Making up losses" || reason == "彌補虧損") {
+			return applyLossReduction(pos, before, after, opening, previous, number(ev["ExrightReferencePrice"]), par)
+		}
 		if reason != "Cash refund" && reason != "現金減資" {
 			return pos, 0, none, "", "減資不是現金減資（" + reason + "），不推算減資比例"
 		}
-		if before <= 0 || after <= parValue || opening <= 0 {
+		if before <= 0 || after <= par || opening <= 0 {
 			return pos, 0, none, "", "現金減資缺減資前收盤價或減資後參考價，不推算減資比例"
 		}
-		r := (after - before) / (after - parValue)
+		r := (after - before) / (after - par)
 		if r <= 0 || r >= 1 {
 			return pos, 0, none, "", fmt.Sprintf("現金減資前後價格 %.2f／%.2f 推得的減資比例 %.4f 不合理", before, after, r)
 		}
@@ -974,16 +998,74 @@ func applyAction(pos Position, e Event, bars []Bar, date string) (Position, floa
 		if kept <= 0 {
 			return pos, 0, none, "", "現金減資後持股不足一股"
 		}
-		refund := math.Round((pos.Shares*parValue*r+(remain-kept)*parValue)*100) / 100
+		refund := math.Round((pos.Shares*par*r+(remain-kept)*par)*100) / 100
 		held := pos.Shares
 		pos.Shares = kept
-		pos.EntryPrice = math.Max((pos.EntryPrice-parValue*r)/(1-r), 0)
-		pos.LastPrice = math.Max((pos.LastPrice-parValue*r)/(1-r), 0)
+		pos.EntryPrice = math.Max((pos.EntryPrice-par*r)/(1-r), 0)
+		pos.LastPrice = math.Max((pos.LastPrice-par*r)/(1-r), 0)
 		if pos.PeakClose > 0 {
-			pos.PeakClose = math.Max((pos.PeakClose-parValue*r)/(1-r), 0)
+			pos.PeakClose = math.Max((pos.PeakClose-par*r)/(1-r), 0)
 		}
 		pos.Income += refund
 		return pos, refund, none, fmt.Sprintf("現金減資 %.2f%%：持股 %.0f 股減為 %.0f 股，退還現金 %.2f 元", r*100, held, kept, refund), ""
 	}
 	return pos, 0, none, "", e.Block
+}
+
+// applySplit turns a held stock's or fund's shares into those after a split, a
+// reverse split or a change of par value, at the one ratio the exchange's
+// prices before and after it tell. What does not make a whole share is paid
+// at the price after.
+func applySplit(pos Position, before, after, previous float64) (Position, float64, Receivable, string, string) {
+	none := Receivable{}
+	n, d := shareaction.SplitRatio(before, after)
+	if n == 0 {
+		return pos, 0, none, "", fmt.Sprintf("分割前後參考價 %.2f／%.2f 推不出唯一的換股比例", before, after)
+	}
+	if previous <= 0 || math.Abs(previous-before) > .005*before {
+		return pos, 0, none, "", fmt.Sprintf("分割前參考價 %.2f 與前一交易日收盤 %.2f 不符，不推算換股比例", before, previous)
+	}
+	factor := float64(n) / float64(d)
+	exact := pos.Shares * factor
+	kept := math.Floor(exact + 1e-6)
+	if kept <= 0 {
+		return pos, 0, none, "", "分割後持股不足一股"
+	}
+	fraction := math.Round(math.Max(exact-kept, 0)*after*100) / 100
+	pos.Shares = kept
+	pos.EntryPrice /= factor
+	pos.LastPrice /= factor
+	pos.PeakClose /= factor
+	pos.Income += fraction
+	note := fmt.Sprintf("分割或面額變更：%d 股換 %d 股，持股 %.0f 股", d, n, kept)
+	if fraction > 0 {
+		note += fmt.Sprintf("，不足一股折現 %.2f 元", fraction)
+	}
+	return pos, fraction, none, note, ""
+}
+
+// applyLossReduction takes the shares a capital reduction cancels to cover
+// losses off a held stock: nothing is paid, so the price rises by the same
+// ratio. What does not make a whole share is paid at par.
+func applyLossReduction(pos Position, before, after, opening, previous, exright, par float64) (Position, float64, Receivable, string, string) {
+	none := Receivable{}
+	if before <= 0 || after <= before || opening <= 0 || exright > 0 {
+		return pos, 0, none, "", "彌補虧損減資缺減資前收盤價或減資後參考價，或同時辦理增資，不推算減資比例"
+	}
+	if previous <= 0 || math.Abs(previous-before) > .005*before || math.Abs(opening-after) > math.Max(Tick(after, "stock"), .005*after) {
+		return pos, 0, none, "", fmt.Sprintf("彌補虧損減資的減資前收盤價 %.2f、減資後參考價 %.2f 與行情（前一交易日收盤 %.2f、開盤參考價 %.2f）不符，不推算減資比例", before, after, previous, opening)
+	}
+	factor := before / after
+	exact := pos.Shares * factor
+	kept := math.Floor(exact + 1e-9)
+	if kept <= 0 {
+		return pos, 0, none, "", "彌補虧損減資後持股不足一股"
+	}
+	held, fraction := pos.Shares, math.Round((exact-kept)*par*100)/100
+	pos.Shares = kept
+	pos.EntryPrice /= factor
+	pos.LastPrice /= factor
+	pos.PeakClose /= factor
+	pos.Income += fraction
+	return pos, fraction, none, fmt.Sprintf("彌補虧損減資 %.2f%%：持股 %.0f 股減為 %.0f 股，不足一股按面額折現 %.2f 元", (1-factor)*100, held, kept, fraction), ""
 }

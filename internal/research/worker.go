@@ -240,6 +240,7 @@ func (w Worker) step(ctx context.Context, jid, rid int64) error {
 	p.SuspensionWindows, p.UntradedDays, p.CorporateActions = suspensionWindows(version), untradedDays(version), corporateActions(version)
 	p.ConditionSets, p.ExitConditions = conditionSets(version), exitConditions(version)
 	p.ScreenedPool = screened
+	p.CorporateTerms = corporateTerms(version)
 	p.HoldAndAdd = holdAndAdd(version)
 	p.DelistingDays = delistingDays(version)
 	p.IntradayConditions = intradayConditions(version) && d.Type != "intraday"

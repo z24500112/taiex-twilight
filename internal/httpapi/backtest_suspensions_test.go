@@ -331,6 +331,19 @@ func TestBacktestAppliesAStockDividend(t *testing.T) {
 		rows.Close()
 		t.Fatal("research-v11", state, codes, shares, msgs)
 	}
+
+	// The same dividend on a par of 5 since May, as 8932's of 2025-09-08: 60
+	// shares for each 1,000 and a reference price of 47.17. research-v22 took
+	// the par for 10 and stopped; research-v23 reads it off the change.
+	f.sql(t, `INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) VALUES('TaiwanStockSplitPrice','1815','2026-05-20','test',
+			'{"date":"2026-05-20","type":"面額變更","before_price":100,"after_price":50}',1);
+		UPDATE dataset_records SET payload='{"limit_up":51.8,"limit_down":42.5}' WHERE dataset='TaiwanStockPriceLimit' AND symbol='1815' AND date='2026-10-07'`)
+	if state, codes, _ := run(research.OddLotDaysEngineVersion); state != "completed_with_errors" || codes["corporate_action"] != 1 {
+		t.Fatal("research-v22", state, codes)
+	}
+	if state, codes, shares := run(research.EngineVersion); state != "completed" || codes["corporate_action_applied"] != 1 || codes["corporate_action"] != 0 || int(shares)%1000 != 60 {
+		t.Fatal("research-v23", state, codes, shares)
+	}
 }
 
 // The backtest worker over a stock listed within its range, with no prices

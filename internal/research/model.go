@@ -7,12 +7,20 @@ import (
 	"time"
 )
 
-// EngineVersion is the current research engine. From research-v22 a screening
+// EngineVersion is the current research engine. From research-v23 a held
+// stock's stock dividend counts on the par value of its day, not always 10,
+// also when new shares are offered for cash the same day; a split takes any
+// ratio the exchange's prices tell, a fund's too; a capital reduction that
+// covers losses is applied (applyAction). Each used to stop a backtest (user,
+// 2026-12-30).
+const EngineVersion = "research-v23-corporate-terms"
+
+// From research-v22 a screening
 // passes over a day on which a stock traded only odd lots or a block, which
 // has no price: its averages, KD, MACD and bands go on from the day before, as
 // on TradingView, where that day has no candle (user, 2026-12-27). A backtest
 // keeps treating it as a suspended day (research-v10).
-const EngineVersion = "research-v22-odd-lot-days"
+const OddLotDaysEngineVersion = "research-v22-odd-lot-days"
 
 // From research-v21 a strategy
 // with a take-profit, stop-loss, hold or add condition reads the bars before

@@ -125,6 +125,7 @@ func FollowPosition(ctx context.Context, s *store.Store, symbol string, pos Posi
 	pos.Set, pos.PeakClose = 0, math.Max(pos.PeakClose, math.Max(pos.LastPrice, pos.EntryPrice))
 	p := NewPortfolio(d)
 	p.SuspensionWindows, p.UntradedDays, p.CorporateActions, p.ConditionSets, p.ExitConditions, p.DelistingDays = true, true, true, true, true, true
+	p.CorporateTerms = true
 	p.Positions[symbol], p.Last = pos, last
 	inputs := map[string]Input{symbol: input}
 	for i, b := range input.Daily {

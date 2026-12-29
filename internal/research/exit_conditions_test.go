@@ -75,7 +75,7 @@ func TestExitConditionReadsBack(t *testing.T) {
 func TestPeakCloseFollowsASplit(t *testing.T) {
 	bars := actionBars("2022-07-05", "2022-07-13", 2485, 683, 560)
 	pos := Position{Symbol: "6415", Shares: 1000, EntryPrice: 2400, LastPrice: 2485, PeakClose: 2600, Cost: 2400000}
-	got, _, _, _, block := corporateAction(pos, Event{Date: "2022-07-13", Kind: "split", Evidence: map[string]any{"type": "面額變更", "before_price": 2485., "after_price": 621.25}}, bars, "2022-07-13")
+	got, _, _, _, block := corporateAction(pos, Event{Date: "2022-07-13", Kind: "split", Evidence: map[string]any{"type": "面額變更", "before_price": 2485., "after_price": 621.25}}, bars, "2022-07-13", false)
 	if block != "" || got.PeakClose != 650 {
 		t.Fatal(block, got.PeakClose)
 	}

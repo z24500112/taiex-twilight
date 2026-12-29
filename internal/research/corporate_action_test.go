@@ -190,3 +190,81 @@ func TestActionsOfAClosedDayApplyOnTheNextTradingDay(t *testing.T) {
 		t.Fatal(q.Failed, q.Positions["1519"])
 	}
 }
+
+// The actions a backtest of research-v22 stopped on, with the exchanges'
+// figures of their days: research-v23 applies them on the terms of the day.
+func TestCorporateTerms(t *testing.T) {
+	if corporateTerms(OddLotDaysEngineVersion) || !corporateTerms(EngineVersion) || !oddLotDays(OddLotDaysEngineVersion) || !corporateActions(OddLotDaysEngineVersion) || !supportedEngine(OddLotDaysEngineVersion) {
+		t.Fatal("only research-v23 applies them, and it keeps research-v22's rules")
+	}
+	par := func(date string, before, after float64) Event {
+		return Event{Date: date, Kind: "split", Block: "x", Evidence: map[string]any{"type": "面額變更", "before_price": before, "after_price": after}}
+	}
+	stock := func(date string, stock, cash, rate, price float64) Event {
+		ev := map[string]any{"StockEarningsDistribution": stock, "StockExDividendTradingDate": date, "CashEarningsDistribution": cash, "CashExDividendTradingDate": "", "CashIncreaseSubscriptionRate": rate, "CashIncreaseSubscriptionpRrice": price}
+		if cash > 0 {
+			ev["CashExDividendTradingDate"] = date
+		}
+		return Event{Date: date, Kind: "stock_dividend", Block: "x", Evidence: ev}
+	}
+	reduction := func(date, reason string, before, after, opening, exright float64) Event {
+		return Event{Date: date, Kind: "capital_reduction", Block: "x", Evidence: map[string]any{"ReasonforCapitalReduction": reason, "ClosingPriceonTheLastTradingDay": before,
+			"PostReductionReferencePrice": after, "OpeningReferencePrice": opening, "ExrightReferencePrice": exright}}
+	}
+	split := func(date, kind string, before, after float64) Event {
+		return Event{Date: date, Kind: "split", Block: "x", Evidence: map[string]any{"type": kind, "before_price": before, "after_price": after}}
+	}
+	wisely := []Event{par("2024-09-09", 169.5, 84.75), par("2026-03-09", 199.5, 99.75)}
+	for _, c := range []struct {
+		name              string
+		event             Event
+		earlier           []Event
+		previous          float64
+		up, down          float64
+		shares, last, now float64
+	}{
+		{"8932 at a par of 5", stock("2025-09-08", .4207061155, .28194759, 0, 0), wisely, 241.5, 244.5, 200.5, 1084, 222.76, .71},
+		{"8932 at a par of 2.5", stock("2026-08-28", .4804, .7207, 0, 0), wisely, 105, 96.2, 78.8, 1192, 88.07, .4},
+		{"5314 at a par of 0.5", stock("2026-08-14", 1.5785146805, 0, 0, 0), []Event{par("2025-03-31", 1390, 69.5)}, 61.3, 16.2, 13.3, 4157, 14.75, .01},
+		{"3188 with new shares at 10", stock("2022-08-29", .5, .5, 37.408001255, 10), nil, 15.5, 15.7, 11.65, 1050, 14.76, 0},
+		{"8104 with new shares at 32", stock("2025-09-16", .1, .1, 10.341783535, 32), nil, 40.1, 43.55, 34.85, 1010, 39.7, 0},
+		{"6548, 2 for 5", split("2022-09-05", "面額變更", 90.6, 36.24), nil, 90.6, 0, 0, 2500, 36.24, 0},
+		{"5314, 1 for 20", split("2025-03-31", "面額變更", 1390, 69.5), nil, 1390, 0, 0, 20000, 69.5, 0},
+		{"0050, 1 for 4", split("2025-06-18", "分割", 188.65, 47.16), nil, 188.65, 0, 0, 4000, 47.16, 0},
+		{"00632R, 7 for 1", split("2024-12-11", "反分割", 3.28, 22.96), nil, 3.28, 0, 0, 142, 22.96, 19.68},
+		{"8085 covering losses", reduction("2021-12-27", "彌補虧損", 15.15, 17.02, 17, 0), nil, 15.15, 0, 0, 890, 17.02, 1.29},
+	} {
+		events := append(append([]Event{}, c.earlier...), c.event)
+		parValues(events)
+		e := events[len(events)-1]
+		bars := []Bar{{Date: e.Date, Values: map[string]any{"limit_up": c.up, "limit_down": c.down}}}
+		pos := Position{Symbol: "1", Shares: 1000, EntryPrice: c.previous, LastPrice: c.previous, PeakClose: c.previous, Cost: 1000 * c.previous}
+		if _, _, _, _, block := applyAction(pos, c.event, bars, e.Date, false); block == "" {
+			t.Errorf("%s: research-v22 did not stop", c.name)
+		}
+		got, paid, _, note, block := applyAction(pos, e, bars, e.Date, true)
+		if block != "" || got.Shares != c.shares || math.Abs(got.LastPrice-c.last) > .01 || math.Abs(paid-c.now) > .001 || math.Abs(got.EntryPrice-got.LastPrice) > 1e-9 || math.Abs(got.PeakClose-got.LastPrice) > 1e-9 {
+			t.Errorf("%s: %s %s %+v paid %v", c.name, block, note, got, paid)
+		}
+	}
+
+	// What the prices do not bear out still stops it.
+	bars := []Bar{{Date: "2024-07-26", Values: map[string]any{"limit_up": 203.5, "limit_down": 166.5}}}
+	for name, c := range map[string]struct {
+		event    Event
+		previous float64
+	}{
+		"4743, a day without its ex-rights limits":   {stock("2024-07-26", .4996750063, 0, 0, 0), 185},
+		"a reduction with new shares the same day":   {reduction("2024-07-26", "彌補虧損", 15.15, 17.02, 17, 16.5), 15.15},
+		"a reduction after another close":            {reduction("2024-07-26", "彌補虧損", 15.15, 17.02, 17, 0), 14},
+		"a reduction that lowers the price":          {reduction("2024-07-26", "彌補虧損", 17.02, 15.15, 15.15, 0), 17.02},
+		"a split after another close":                {split("2024-07-26", "分割", 188.65, 47.16), 150},
+		"a split whose prices tell more than one":    {split("2024-07-26", "分割", .5, .1), .5},
+		"a cash reduction the prices do not explain": {reduction("2024-07-26", "Cash refund", 11, 10.88, 10.9, -1), 11},
+	} {
+		pos := Position{Symbol: "1", Shares: 1000, EntryPrice: c.previous, LastPrice: c.previous, Cost: 1000}
+		if got, _, _, note, block := applyAction(pos, c.event, bars, "2024-07-26", true); block == "" || got.Shares != 1000 {
+			t.Errorf("%s was applied: %s %+v", name, note, got)
+		}
+	}
+}
