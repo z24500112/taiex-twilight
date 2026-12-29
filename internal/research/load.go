@@ -499,8 +499,9 @@ func closedDayLimits(bars []Bar, records []map[string]any) {
 
 // markPauses marks the days without a price that are no gap in the data,
 // besides the suspensions and days of odd lots a backtest knows: those before
-// a stock's first price, those before a reduction or a split, for which the
-// exchange stops its trading, and those whose row says that nothing traded.
+// a stock's first price, those on the emerging market before its listing,
+// those before a reduction or a split, for which the exchange stops its
+// trading, and those whose row says that nothing traded.
 // The site's record of suspensions begins later than its prices, so a
 // condition that read back over such a day in 2021 stopped a backtest.
 func markPauses(bars []Bar, records []map[string]any) {
@@ -526,7 +527,7 @@ func markPauses(bars []Bar, records []map[string]any) {
 		}
 	}
 	for i := range bars {
-		if bars[i].Gap && !bars[i].MissingPriceRow && !untraded(bars[i]) {
+		if bars[i].Gap && !bars[i].MissingPriceRow && !untraded(bars[i]) || bars[i].Market == "emerging" {
 			mark(i, false)
 		}
 	}

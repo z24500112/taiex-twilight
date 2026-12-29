@@ -371,6 +371,18 @@ func TestInstitutionZeros(t *testing.T) {
 	if err != nil || days != 2 || doubtful != 2 || filled != 5 || zeros("2026-06-10") != "0099,1204" || zeros("2026-06-08") != "0099,1203,1204" || zeros("2026-06-09") != "" || zeros("2026-06-11") != "" {
 		t.Fatal(days, doubtful, filled, err, zeros("2026-06-10"), zeros("2026-06-08"))
 	}
+
+	// 2471 was delisted since, so its listing date is not known; the exchange
+	// gave it price limits that day, so it was listed. 1260, on the emerging
+	// market, is not one of the day's even if a record gives it some.
+	exec(`INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) VALUES('TaiwanStockPriceLimit','2471','2026-06-10','x','{"limit_up":11,"limit_down":9}',1),
+ ('TaiwanStockPriceLimit','1260','2026-06-10','x','{"limit_up":11,"limit_down":9}',1),('TaiwanStockPriceLimit','2471','2026-06-08','x','{"limit_up":0,"limit_down":0}',1)`)
+	if r = check("2026-06-10", late, other, true); r.Empty != 1 || zeros("2026-06-10") != "0099,1204,2471" {
+		t.Fatal(r, zeros("2026-06-10"))
+	}
+	if r = check("2026-06-08", list(), other, true); r.Empty != 0 || zeros("2026-06-08") != "0099,1203,1204" {
+		t.Fatal(r, zeros("2026-06-08"))
+	}
 }
 
 // The newest day is checked by itself as soon as its foreign holdings are in, and again

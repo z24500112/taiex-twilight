@@ -441,8 +441,10 @@ type institutionDay struct {
 // institutionBlanks finds the stocks and ETFs of a day without a row that are
 // sure to have had no institutional trading (user, 2026-12-27: 要確定都沒有買賣
 // 才可以改成 0). The exchanges list every security the institutions traded, so
-// it is one with a price on an exchange that day, known to be listed by then,
-// in neither report. The reports have to be whole for that: each lists at
+// it is one with a price on an exchange that day, known to be listed by then
+// (the exchange's listing date, or its price limits for the stock that day,
+// which a stock of the emerging market has none of: the listing dates are
+// those of the stocks still listed), in neither report. The reports have to be whole for that: each lists at
 // least half of its market's stocks that traded, nothing listed that the site
 // has trading of is missing from them, and the site had its own source's rows
 // of nine in ten of what they list to tell so. The foreign holding of the
@@ -456,7 +458,8 @@ func institutionBlanks(ctx context.Context, q interface {
 	day := institutionDay{Date: date, TWSE: len(twse), TPEx: len(tpex), Blanks: []string{}}
 	rows, err := q.Query(ctx, `SELECT p.symbol,p.market,p.volume>0,n.symbol IS NOT NULL,
  COALESCE(n.foreign_buy,0)+COALESCE(n.foreign_sell,0)+COALESCE(n.trust_buy,0)+COALESCE(n.trust_sell,0)+COALESCE(n.dealer_buy,0)+COALESCE(n.dealer_sell,0)>0,
- l.since IS NOT NULL AND NOT EXISTS(SELECT 1 FROM instrument_events d WHERE d.symbol=p.symbol AND d.kind='delisting' AND d.start_date>l.since AND d.start_date<=p.date),
+ l.since IS NOT NULL AND NOT EXISTS(SELECT 1 FROM instrument_events d WHERE d.symbol=p.symbol AND d.kind='delisting' AND d.start_date>l.since AND d.start_date<=p.date)
+  OR n.symbol IS NULL AND EXISTS(SELECT 1 FROM dataset_records u WHERE u.dataset='TaiwanStockPriceLimit' AND u.symbol=p.symbol AND u.date=p.date AND (u.payload->>'limit_up')::numeric>0),
  n.symbol IS NULL AND COALESCE((SELECT r.payload->0->>'ForeignInvestmentShares' FROM raw_data r WHERE r.source='finmind' AND r.dataset='shares' AND r.symbol=p.symbol AND r.date=p.date)
   =(SELECT r.payload->0->>'ForeignInvestmentShares' FROM raw_data r WHERE r.source='finmind' AND r.dataset='shares' AND r.symbol=p.symbol AND r.date=b.date),false)
  FROM (SELECT max(date) date FROM prices WHERE date<$1::date AND market IN ('twse','tpex')) b CROSS JOIN prices p JOIN instruments i ON i.symbol=p.symbol AND i.kind IN ('stock','etf') LEFT JOIN institutional n ON n.symbol=p.symbol AND n.date=p.date

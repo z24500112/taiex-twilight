@@ -510,4 +510,35 @@ func TestBacktestWaitsOutANewListing(t *testing.T) {
 	if state != "completed" || codes["listing_entry"] == 0 || codes["unknown_condition"] != 0 || codes["suspension_entry"] != 0 || bought == 0 {
 		t.Fatal("research-v12", state, codes, bought)
 	}
+
+	// Conditions on figures no source has for a stock on the emerging market:
+	// 7734's days there are not asked for, and it is not entered on the days
+	// after its listing whose five-day figure counts them. A listed day without
+	// its figures is missing.
+	f.sql(t, `INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) SELECT 'TaiwanStockPER',symbol,date,'test','{"PER":12,"PBR":1,"dividend_yield":2}',1 FROM prices WHERE market<>'emerging';
+		INSERT INTO shares(symbol,date,issued,source,revision) SELECT symbol,'2026-05-01',100000000,'test',1 FROM instruments;
+		INSERT INTO institutional(symbol,date,foreign_buy,foreign_sell,trust_buy,trust_sell,dealer_buy,dealer_sell,source,revision) SELECT symbol,date,5000,1000,0,0,0,0,'test',1 FROM prices WHERE market<>'emerging'`)
+	d.Symbols, d.HoldDays = []string{"7734"}, 3
+	d.Entry = research.Condition{Op: "and", Children: []research.Condition{
+		{Op: "gt", Left: research.Operand{Field: "per"}, Right: research.Operand{Value: 0.}},
+		{Op: "gt", Left: research.Operand{Field: "foreign_net_lots5"}, Right: research.Operand{Value: 0.}}}}
+	d.Exit = research.Condition{Op: "lt", Left: research.Operand{Field: "foreign_net_lots5"}, Right: research.Operand{Value: 0.}}
+	if err := f.app.S.DB.QueryRow(ctx, `INSERT INTO strategy_versions(strategy_id,version,definition) SELECT strategy_id,2,$2 FROM strategy_versions WHERE id=$1 RETURNING id`, version, d).Scan(&version); err != nil {
+		t.Fatal(err)
+	}
+	if pf, err = research.InspectVersion(ctx, f.app.S, d, "2026-09-01", "2026-12-11", research.EngineVersion); err != nil || !pf.Ready {
+		t.Fatal("emerging days without figures", err, pf.Missing)
+	}
+	if state, _, _ := run(research.EngineVersion); state != "completed" {
+		t.Fatal("a stock listed from the emerging market", state)
+	}
+	var first string
+	f.app.S.DB.QueryRow(ctx, `SELECT min(t->>'signal') FROM backtest_steps s JOIN backtests b ON b.id=s.run_id, jsonb_array_elements(s.trades) t WHERE b.version_id=$1 AND t->>'side'='buy'`, version).Scan(&first)
+	if first != "2026-10-26" {
+		t.Fatal("the first day with five listed days before it is 2026-10-26", first)
+	}
+	f.sql(t, `DELETE FROM institutional WHERE symbol='7734' AND date='2026-11-10'; DELETE FROM dataset_records WHERE dataset='TaiwanStockPER' AND symbol='7734' AND date='2026-11-11'`)
+	if pf, err = research.InspectVersion(ctx, f.app.S, d, "2026-09-01", "2026-12-11", research.EngineVersion); err != nil || len(pf.Missing) != 2 {
+		t.Fatal("listed days without figures", err, pf.Missing)
+	}
 }

@@ -35,6 +35,18 @@ func chipFieldByID(id string) (chipField, bool) {
 	return chipField{}, false
 }
 
+// chipPeriod is how many days a chip field counts, its own day included.
+func chipPeriod(id string) int {
+	if f, ok := chipFieldByID(id); ok {
+		return f.Period
+	}
+	if f, ok := wholeChipFieldByID(id); ok {
+		return f.Period
+	}
+	n, _, _ := intervalField(id)
+	return max(n, 1)
+}
+
 func supportedEngine(version string) bool {
 	return usesChartVolume(version) || version == IntervalEngineVersion || version == HolderEngineVersion || version == ChipEngineVersion || version == LegacyEngineVersion
 }
@@ -240,7 +252,11 @@ func inspectChipFields(ctx context.Context, s *store.Store, d Definition, stocks
 		for _, id := range fields {
 			f, _ := FieldByID(id)
 			miss := Missing{Symbol: inst.Symbol, Dataset: "每日籌碼指標"}
+			period, emerging := chipPeriod(id), -1
 			for i, b := range bars {
+				if text(rows[i]["market"]) == "emerging" {
+					emerging = i
+				}
 				if b.Date < start || b.Date > end || (inst.Listed != "" && b.Date < inst.Listed) {
 					continue
 				}
@@ -249,6 +265,11 @@ func inspectChipFields(ctx context.Context, s *store.Store, d Definition, stocks
 					j--
 				}
 				if j >= 0 && bars[j].Values[id] != nil {
+					continue
+				}
+				// Before its listing a stock is not traded, and the first days
+				// after it count the days before: it is not entered on them.
+				if emerging >= 0 && j-emerging < period {
 					continue
 				}
 				if miss.Count == 0 {

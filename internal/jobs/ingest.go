@@ -67,7 +67,13 @@ func (w *Worker) syncMaster(ctx context.Context, c *provider.Client, start, end 
 			return e
 		}
 		if !official {
-			for _, p := range finmindMarketPeriods(rs) {
+			// The list gives a stock's market as it is now for all of its past;
+			// where the company's own listing date is known, it stands.
+			var listed *string
+			if e = tx.QueryRow(ctx, `SELECT max(to_date+1)::text FROM market_periods WHERE symbol=$1 AND market='emerging' AND source='company-listing'`, symbol).Scan(&listed); e != nil {
+				return e
+			}
+			for _, p := range periodsSinceListing(finmindMarketPeriods(rs), listed) {
 				_, e = tx.Exec(ctx, `INSERT INTO market_periods(symbol,market,from_date,to_date,source) VALUES($1,$2,$3,$4,'finmind')
    ON CONFLICT(symbol,market,from_date) DO UPDATE SET to_date=excluded.to_date`, symbol, p.market, p.from, p.until)
 				if e != nil {
@@ -234,6 +240,25 @@ func marshal(v any) []byte { b, _ := json.Marshal(v); return b }
 type marketPeriod struct {
 	market, from string
 	until        *string
+}
+
+// periodsSinceListing leaves out what the list says of a stock's market before
+// the day it was listed; nil when that day is not known.
+func periodsSinceListing(periods []marketPeriod, listed *string) []marketPeriod {
+	if listed == nil {
+		return periods
+	}
+	out := []marketPeriod{}
+	for _, p := range periods {
+		if p.market == "emerging" && p.from < *listed || p.until != nil && *p.until < *listed {
+			continue
+		}
+		if p.from < *listed {
+			p.from = *listed
+		}
+		out = append(out, p)
+	}
+	return out
 }
 
 // finmindMarketPeriods turns a symbol's TaiwanStockInfo rows, sorted by date,
