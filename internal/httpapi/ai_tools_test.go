@@ -208,6 +208,34 @@ func TestAITools(t *testing.T) {
 	if got := f.call(amy, "GET", fmt.Sprintf("/backtests/%.0f", own["回測編號"]), nil, 200); got["version_id"] != strategy["版本編號"] {
 		t.Fatal(got["version_id"], strategy["版本編號"])
 	}
+	// What a backtest lacks is said by the data, not a row for each stock.
+	f.sql(t, `DELETE FROM dataset_records WHERE dataset='TaiwanStockPriceLimit' AND date='2026-10-20'`)
+	chosen := f.answer(s, "save_strategy", map[string]any{"name": "指定股票", "publish": true, "settings": map[string]any{"entry": condition, "exit": map[string]any{"op": "lt", "left": map[string]any{"field": "close"}, "right": map[string]any{"value": 1}},
+		"hold_days": 4, "markets": []string{"twse"}, "symbols": []string{"2330", "2331"}}})
+	short := f.answer(s, "run_backtest", map[string]any{"strategy": chosen["策略編號"], "start": "2026-09-06", "end": "2026-10-30"})
+	lacks := func(got map[string]any) {
+		t.Helper()
+		gaps, _ := got["缺少的資料"].([]any)
+		if len(gaps) != 1 {
+			t.Fatal(got)
+		}
+		if gap := gaps[0].(map[string]any); gap["資料"] != "漲跌停價" || gap["檔數"] != 2.0 || gap["股票"] != "2330、2331" || gap["期間"] != "2026-10-20～2026-10-20" || gap["可以補抓"] != true {
+			t.Fatal(gap)
+		}
+	}
+	lacks(short)
+	if !strings.Contains(short["下一步"].(string), "需要處理") {
+		t.Fatal(short)
+	}
+	worker, stop = context.WithCancel(ctx)
+	go func() { done <- (research.Worker{S: f.app.S}).Run(worker) }()
+	stopped := f.answer(s, "backtest_result", map[string]any{"id": short["回測編號"]})
+	stop()
+	<-done
+	lacks(stopped)
+	if stopped["狀態"] != "需要處理" || !strings.Contains(stopped["怎麼補"].(string), "重試") {
+		t.Fatal(stopped)
+	}
 	refused(f.use(other, "backtest_result", map[string]any{"batch": compared["組合比較編號"]}))("找不到")
 	for _, kind := range []string{"選股範本", "策略", "Pine腳本", "自選股", "個股提醒", "通知規則", "腳本通知", "規則組合", "任務通知", "通知紀錄"} {
 		f.answer(s, "my_items", map[string]any{"kind": kind})

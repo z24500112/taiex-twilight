@@ -484,6 +484,9 @@ func aiBacktestResult(c *aiCall) (any, error) {
 	}
 	if run["result"] == nil {
 		head["說明"] = run["message"]
+		if gaps := aiGaps(aiMap(run["preflight"])["missing"]); len(gaps) > 0 {
+			head["缺少的資料"], head["怎麼補"] = gaps, aiGapHelp
+		}
 		return head, nil
 	}
 	page := strconv.Itoa(c.number("page", 1, 1, 10000))

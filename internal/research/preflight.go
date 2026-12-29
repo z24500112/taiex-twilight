@@ -178,7 +178,14 @@ func InspectVersion(ctx context.Context, s *store.Store, d Definition, start, en
 		if fieldPublished {
 			continue
 		}
-		rows, e := s.JSON(ctx, `SELECT jsonb_build_object('symbol',p.symbol,'start',min(p.date),'end',max(p.date),'count',count(*)) FROM prices p WHERE p.symbol=ANY($1) AND p.date BETWEEN $2::date AND $3::date AND p.volume>0 AND NOT EXISTS(SELECT 1 FROM dataset_records r WHERE r.symbol=p.symbol AND r.dataset=$4 AND r.date=p.date) GROUP BY p.symbol`, symbols, start, end, dataset)
+		// A daily backtest does not trade a stock on a day outside its markets
+		// (one still on the emerging market), and so never reads that day's
+		// price limits, which no source has: they are not asked for.
+		var markets []string
+		if dataset == "TaiwanStockPriceLimit" && d.Type != "intraday" {
+			markets = d.Markets
+		}
+		rows, e := s.JSON(ctx, `SELECT jsonb_build_object('symbol',p.symbol,'start',min(p.date),'end',max(p.date),'count',count(*)) FROM prices p WHERE p.symbol=ANY($1) AND p.date BETWEEN $2::date AND $3::date AND p.volume>0 AND ($5::text[] IS NULL OR p.market=ANY($5)) AND NOT EXISTS(SELECT 1 FROM dataset_records r WHERE r.symbol=p.symbol AND r.dataset=$4 AND r.date=p.date) GROUP BY p.symbol`, symbols, start, end, dataset, markets)
 		if e != nil {
 			return out, e
 		}

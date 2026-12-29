@@ -632,7 +632,11 @@ func aiRunBacktest(c *aiCall) (any, error) {
 		return nil, err
 	}
 	c.detail = "#" + aiID(m["id"]) + " " + c.detail
-	return map[string]any{"回測編號": m["id"], "任務編號": m["job_id"], "缺少的資料": ready["missing"], "下一步": "用 backtest_result 加上回測編號看進度與結果；長期間可能要幾小時，不用一直查"}, nil
+	out := map[string]any{"回測編號": m["id"], "任務編號": m["job_id"], "下一步": "用 backtest_result 加上回測編號看進度與結果；長期間可能要幾小時，不用一直查"}
+	if gaps := aiGaps(ready["missing"]); len(gaps) > 0 {
+		out["缺少的資料"], out["下一步"] = gaps, "資料不齊，這次回測會停在「需要處理」，不會有成績。"+aiGapHelp
+	}
+	return out, nil
 }
 
 func aiSaveRule(c *aiCall) (any, error) {

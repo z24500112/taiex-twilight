@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"slices"
 	"sort"
+	"strings"
+	"twstock/internal/provider"
 )
 
 // The answers of the tools are the pages' own, with less around them: rows of
@@ -172,6 +174,62 @@ func aiPickRows(v any, fields ...string) []any {
 		if m, ok := row.(map[string]any); ok {
 			out = append(out, aiPick(m, fields...))
 		}
+	}
+	return out
+}
+
+// aiGapHelp: an AI calls as a member, who cannot download data.
+const aiGapHelp = "AI 不能補抓資料：股利每晚 22:00 後會自動查到最新的交易日，其他的請系統管理員在資料中心補抓。補齊後重新執行回測，或請會員在資料中心對這個回測按重試；補齊前不要重複送出"
+
+// aiGaps says what data a backtest lacks, a line for each dataset and
+// reason: the report's own list has a row for every stock.
+func aiGaps(missing any) []any {
+	names := map[string]string{}
+	for _, d := range provider.Catalog {
+		names[d.ID] = d.Name
+	}
+	type gap struct {
+		dataset, reason, start, end string
+		stocks                      []string
+		download                    bool
+	}
+	gaps, at := []*gap{}, map[string]*gap{}
+	for _, row := range aiRows(missing) {
+		r := aiMap(row)
+		dataset, reason, start, end := aiString(r["dataset"]), aiString(r["reason"]), aiString(r["start"]), aiString(r["end"])
+		g := at[dataset+"\x00"+reason]
+		if g == nil {
+			g = &gap{dataset: dataset, reason: reason, start: start, end: end}
+			gaps, at[dataset+"\x00"+reason] = append(gaps, g), g
+		}
+		if start < g.start {
+			g.start = start
+		}
+		if end > g.end {
+			g.end = end
+		}
+		if symbol := aiString(r["symbol"]); symbol != "" {
+			g.stocks = append(g.stocks, symbol)
+		}
+		g.download = g.download || r["downloadable"] == true
+	}
+	out := []any{}
+	for _, g := range gaps {
+		line := map[string]any{"原因": g.reason}
+		if g.dataset != "" {
+			line["資料"] = g.dataset
+			if name := names[g.dataset]; name != "" {
+				line["資料"] = name
+			}
+		}
+		if n := len(g.stocks); n > 0 {
+			line["檔數"], line["股票"] = n, strings.Join(g.stocks[:min(n, 10)], "、")
+		}
+		if g.start != "" {
+			line["期間"] = g.start + "～" + g.end
+		}
+		line["可以補抓"] = g.download
+		out = append(out, line)
 	}
 	return out
 }

@@ -347,7 +347,7 @@ func TestBacktestWaitsOutANewListing(t *testing.T) {
 		WHERE i.symbol='2330' OR c.date>='2026-09-15';
 		UPDATE prices SET market='emerging' WHERE symbol='7734' AND date<'2026-10-20';
 		INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
-		SELECT 'TaiwanStockPriceLimit',symbol,date,'test',jsonb_build_object('limit_up',1000,'limit_down',1),1 FROM prices;
+		SELECT 'TaiwanStockPriceLimit',symbol,date,'test',jsonb_build_object('limit_up',1000,'limit_down',1),1 FROM prices WHERE market<>'emerging';
 		INSERT INTO coverage(symbol,dataset,start_date,end_date,source,status) SELECT s,ds,'2026-05-01','2026-12-11','test','no_data'
 		FROM unnest(ARRAY['3715','2330','7734']) s, unnest(ARRAY['TaiwanStockDividend','TaiwanStockSplitPrice','TaiwanStockCapitalReductionReferencePrice']) ds;`)
 	d := research.DefaultDefinition()
@@ -365,6 +365,16 @@ func TestBacktestWaitsOutANewListing(t *testing.T) {
 	if err != nil || len(pf.Listings) != 1 || pf.Listings[0]["symbol"] != "3715" || !strings.Contains(strings.Join(pf.Warnings, "\n"), "期間內上市") {
 		t.Fatal("preflight", err, pf.Listings, pf.Warnings)
 	}
+	// 7734's days on the emerging market have no price limits, and need none:
+	// the backtest does not trade there. A listed day without them is missing.
+	if !pf.Ready {
+		t.Fatal("emerging days without price limits", pf.Missing)
+	}
+	f.sql(t, `DELETE FROM dataset_records WHERE symbol='7734' AND date='2026-10-20'`)
+	if pf, err = research.InspectVersion(ctx, f.app.S, d, "2026-09-01", "2026-12-11", research.EngineVersion); err != nil || len(pf.Missing) != 1 || pf.Missing[0].Symbol != "7734" || pf.Missing[0].Start != "2026-10-20" || pf.Missing[0].Count != 1 {
+		t.Fatal("a listed day without price limits", err, pf.Missing)
+	}
+	f.sql(t, `INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) VALUES('TaiwanStockPriceLimit','7734','2026-10-20','test','{"limit_up":1000,"limit_down":1}',1)`)
 	worker, stop := context.WithCancel(ctx)
 	done := make(chan error, 1)
 	go func() { done <- (research.Worker{S: f.app.S}).Run(worker) }()
