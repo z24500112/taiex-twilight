@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { api,today } from '../api'
+import type { MarketSession } from '../realtime'
 export function useResource<T = any>(path: string | null, interval = 0, scope = '') {
   const key = path == null ? null : `${scope}\u0000${path}`
   const [resource, setResource] = useState<{ key: string; value: T } | null>(null), [error, setError] = useState(''), [loading, setLoading] = useState(false)
@@ -24,9 +25,9 @@ export function useResource<T = any>(path: string | null, interval = 0, scope = 
 }
 
 // Whether TWSE's regular session (09:00 to 13:30 on a trading day) is under
-// way, by the server's clock and trading calendar; checked every minute.
+// way or over, by the server's clock and trading calendar; checked every minute.
 export function useMarketSession(enabled = true) {
- return useResource<{ open: boolean; date: string }>(enabled ? '/market-session' : null, 60000)
+ return useResource<MarketSession>(enabled ? '/market-session' : null, 60000)
 }
 
 // A tab kept open across midnight must drop the old day even if a refresh fails.

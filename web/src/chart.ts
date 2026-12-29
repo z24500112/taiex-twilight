@@ -149,7 +149,7 @@ export function quoteFields(row: CandleRow): QuoteField[] {
     { key: 'change_percent', label: '漲跌幅', value: formatSigned(percent), unit: '%', tone: changeTone(percent) },
   ]
   if (row.market === 'emerging') fields.push({ key: 'previous_average', label: '前日均價', value: formatPrice(row.previous_average), unit: '元' })
-  if (row.provisional) fields.push({key:'source',label:'來源',value:'即時暫存／未校正',unit:''})
+  if (row.provisional) fields.push({key:'source',label:'來源',value:'即時暫存',unit:''})
   return fields
 }
 /** A view-only candle. Official history always wins; this never enters SOP data. */

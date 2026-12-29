@@ -158,7 +158,9 @@ function InteractivePriceChart({ strategyLink,holdingByDate = new Map(),holderBa
   const plot = { width, height: 300, ...chartHorizontalBounds(settings.value.showVolumeRatio), top: 20, bottom: 28 }
   const selectedIndex = selectedCandleIndex(rows, selection)
   const selected = rows[selectedIndex]
-  useStrategyChartDate(strategyLink,selection.pinnedDate || rows[rows.length-1].date,requested=>{
+  // The day's own candle is not judged before its official prices are in: until
+  // it is picked, the panels beside the chart stay on the last judged day.
+  useStrategyChartDate(strategyLink,selection.pinnedDate || (rows.filter(row=>!row.provisional).at(-1)??rows[rows.length-1]).date,requested=>{
     const next=firstDateIndex(allRows,requested)
     const target=allRows[allRows[next]?.date===requested ? next : next-1]
     if (!target) return {message:'最早可選日期為 '+allRows[0].date+'。'}
