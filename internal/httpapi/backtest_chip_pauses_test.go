@@ -160,4 +160,9 @@ func TestBacktestChipWindowsOverPauses(t *testing.T) {
 			t.Error(id, missing)
 		}
 	}
+	// So is a day whose price is: its close is not 0 but not there.
+	f.sql(t, `UPDATE prices SET open=NULL,high=NULL,low=NULL,close=NULL WHERE symbol='1472' AND date='2026-10-08'`)
+	if out := inspect(both("broker_capital5")); !strings.Contains(fmt.Sprint(out.Missing), "1472") {
+		t.Error("a day without its price", out.Missing)
+	}
 }

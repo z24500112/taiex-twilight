@@ -224,14 +224,19 @@ type pauseWindows struct {
 	listed string
 }
 
-func loadPauseWindows(ctx context.Context, s *store.Store, d Definition, inst Instrument, start, end, version string) (pauseWindows, error) {
-	out := pauseWindows{days: map[string]bool{}}
+// loadPauseWindows reads the marks of the stock whose price rows are rows. A
+// day of odd lots alone has a close of 0; one without a close lacks its price.
+func loadPauseWindows(ctx context.Context, s *store.Store, d Definition, inst Instrument, rows []map[string]any, start, end, version string) (pauseWindows, error) {
+	out, priced := pauseWindows{days: map[string]bool{}}, map[string]bool{}
+	for _, r := range rows {
+		priced[text(r["date"])] = r["close"] != nil
+	}
 	in, err := LoadVersion(ctx, s, d, inst, start, end, version)
 	if err != nil {
 		return out, err
 	}
 	for _, b := range in.Daily {
-		if b.Values["suspended"] == true || b.Values[pausedMark] == true || b.Values["terminated"] == true || untraded(b) {
+		if b.Values["suspended"] == true || b.Values[pausedMark] == true || b.Values["terminated"] == true || untraded(b) && priced[b.Date] {
 			out.days[b.Date] = true
 		}
 	}
@@ -313,7 +318,7 @@ func inspectChipFields(ctx context.Context, s *store.Store, d Definition, stocks
 				}
 				if j >= 0 && corporateTerms(version) && d.Type != "intraday" {
 					if pauses == nil {
-						p, err := loadPauseWindows(ctx, s, d, inst, start, end, version)
+						p, err := loadPauseWindows(ctx, s, d, inst, rows, start, end, version)
 						if err != nil {
 							return nil, err
 						}
