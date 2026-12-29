@@ -230,6 +230,11 @@ const scenes = [
     await page.locator('.research-table').getByRole('button', {name: /驗收兩套回測/}).click()
     await page.locator('.backtest-result figcaption', {hasText: '各套進出場條件'}).waitFor(); await settle(page)
   }},
+  {name: '回測結果-刪除', open: async page => {
+    await openPage(page, '回測結果')
+    await page.locator('.backtest-records').getByRole('button', exact('刪除舊回測')).click()
+    await page.getByRole('group', exact('刪除舊回測')).getByRole('button', exact('選本頁全部')).click()
+  }},
   {name: '回測結果-等待補資料', open: async page => {
     await openPage(page, '回測結果')
     await page.locator('.research-table').getByRole('button', {name: /驗收補資料回測/}).click()

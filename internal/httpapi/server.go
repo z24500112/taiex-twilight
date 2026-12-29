@@ -175,6 +175,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/v1/backtests", s.protect(s.backtests))
 	mux.HandleFunc("GET /api/v1/backtests/{id}", s.protect(s.backtestResult))
 	mux.HandleFunc("GET /api/v1/backtests/{id}/{section}", s.protect(s.backtestResult))
+	mux.HandleFunc("DELETE /api/v1/backtests/{id}", s.protect(s.deleteBacktest))
 	mux.HandleFunc("PUT /api/v1/backtests/{id}/sharing", s.protect(s.shareItem(sharedBacktests)))
 	mux.HandleFunc("POST /api/v1/backtests/{id}/copy-strategy", s.protect(s.copyBacktestStrategy))
 	mux.HandleFunc("GET /api/v1/backtests/{id}/comments", s.protect(s.backtestComments))

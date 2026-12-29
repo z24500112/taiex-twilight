@@ -16,6 +16,7 @@ import { ReportBar, useReportPage } from './ReportBar'
 import { useModules } from '../modules'
 import { StrategyModulesButton } from './StrategyModules'
 import { ReminderForm } from './PositionReminders'
+import { useConfirm } from './ConfirmDialog'
 import { ConditionAnalysis, OverallMetrics, overall, perDayText, type Focus } from './ConditionAnalysis'
 import './Backtests.css'
 
@@ -30,9 +31,9 @@ const diagnosticText: Record<string, [string, string]> = {
   liquidity: ['流動性不足', '前一期成交量不足以平倉，不假設全部成交'],
   slippage_limit: ['滑價超過限制', '加上滑價後超過當日漲跌停價'],
   not_tradable: ['無法交易', '停牌、無成交或行情不完整'],
-  suspension_entry: ['停牌／無成交後不進場', '停牌或一般交易時段無成交後計算範圍不足，當天不進場'],
+  suspension_entry: ['停牌／無成交後不進場', '停牌、無成交或剛從興櫃上市櫃，計算範圍還不夠，當天不進場'],
   suspension_exit: ['停牌／無成交後暫不判斷出場', '出場條件算不出來，只依停損、停利與持有天數出場'],
-  untraded_day: ['一般交易時段無成交', '當天只有零股成交、沒有收盤價，當天不交易'],
+  untraded_day: ['一般交易時段無成交', '當天沒有成交或只有零股成交、沒有收盤價，當天不交易'],
   listing_entry: ['新上市暖機中不進場', '期間內才上市，上市後的 K 棒還不夠條件所需長度，當天不進場'],
   listing_exit: ['新上市暖機中暫不判斷出場', '出場條件算不出來，只依停損、停利與持有天數出場'],
   market_ineligible: ['市場不在股票池', '該日期的市場不在回測股票池內'],
@@ -45,7 +46,7 @@ const diagnosticText: Record<string, [string, string]> = {
   delisted_held: ['持股終止上市', '終止上市後無法賣出，持股以最後收盤價計算到回測結束'],
   minute_gap: ['分鐘資料缺段', '分鐘資料含未確認缺段，回測因此停止'],
   corporate_action: ['公司行動無法調整', '配股、分割或減資缺資料或比例驗證不過，回測因此停止'],
-  corporate_action_applied: ['公司行動已調整', '配股、面額變更或現金減資，已依比例調整持股與現金'],
+  corporate_action_applied: ['公司行動已調整', '配股、分割、面額變更或減資，已依比例調整持股與現金'],
   fractional_action: ['分割產生零股', '分割產生不足一股，回測因此停止'],
   unclosed_intraday: ['當沖未平倉', '當沖未能在收盤前平倉'],
 }
@@ -96,6 +97,38 @@ export function Backtests({ initialID, initialBatch, openStock, onStrategy }: { 
     return () => { active = false }
   }, [compare.join(',')])
   const onShared = () => { void list.reload(); void shared.reload() }
+  // 刪除: the rows picked, a comparison's row as all of its backtests. They go
+  // one at a time, so a long list shows how far it is.
+  const [tidy, setTidy] = useState(false), [picked, setPicked] = useState<string[]>([]), [removing, setRemoving] = useState<{ done: number; all: number } | null>(null), [removeNote, setRemoveNote] = useState('')
+  const [ask, confirmDialog] = useConfirm()
+  const rows: Row[] = list.data?.items || [], keyOf = (r: Row) => r.batch ? 'b' + r.batch : String(r.id)
+  const removable = (r: Row) => r.batch ? !!r.completed || !!r.cancelled : !['queued', 'running', 'waiting'].includes(r.state)
+  const unfinished = (r: Row) => !r.batch && removable(r) && r.state !== 'completed'
+  const pick = (test: (r: Row) => boolean) => setPicked([...new Set([...picked, ...rows.filter(r => removable(r) && test(r)).map(keyOf)])])
+  const endTidy = () => { setTidy(false); setPicked([]) }
+  const pickBox = (r: Row, label: string) => <input aria-label={label} type="checkbox" checked={picked.includes(keyOf(r))} disabled={!!removing || !removable(r)}
+    title={removable(r) ? undefined : '還在計算，等它結束後才能刪除'} onChange={e => setPicked(e.target.checked ? [...picked, keyOf(r)] : picked.filter(k => k !== keyOf(r)))} />
+  async function remove() {
+    const batches = picked.filter(k => k.startsWith('b')).length, shares = rows.filter(r => picked.includes(keyOf(r)) && r.shared_at).length
+    if (!await ask({ title: `刪除 ${fmt(picked.length)} 筆回測？`, danger: true, confirm: '刪除', message: <>交易明細、每日淨值與留言會一起刪除，<b>無法復原</b>。策略與選股範本不受影響。
+      {batches > 0 && <><br />其中 {fmt(batches)} 份是組合比較報告，裡面的每個回測都會刪除。</>}{shares > 0 && <><br />其中有已分享的回測，其他會員也會看不到。</>}</> })) return
+    setRemoveNote(''); setRemoving({ done: 0, all: picked.length })
+    const failed: string[] = []
+    let gone: string[] = []
+    for (const key of picked) {
+      try {
+        const runs = key.startsWith('b') ? ((await api<Row>(`/backtest-batches/${key.slice(1)}`)).items as Row[]).map(i => i.run).filter(Boolean) : [Number(key)]
+        for (const run of runs) await post(`/backtests/${run}`, {}, 'DELETE')
+        gone = [...gone, key]
+      } catch (e) { failed.push(`${key.startsWith('b') ? '組合比較報告' : '#' + key}：${e instanceof Error ? e.message : '刪除失敗'}`) }
+      setRemoving({ done: gone.length + failed.length, all: picked.length })
+    }
+    setCompare(current => current.filter(id => !gone.includes(String(id))))
+    setPicked(picked.filter(k => !gone.includes(k))); setRemoving(null)
+    setRemoveNote(failed.length ? `已刪除 ${fmt(gone.length)} 筆；${failed.length} 筆沒有刪除。${failed.join('；')}` : `已刪除 ${fmt(gone.length)} 筆回測`)
+    // The last page may be gone with its rows.
+    if (page > 1 && gone.length >= rows.length) setPage(page - 1); else await list.reload()
+  }
   const compared = compare.length > 0 && <button type="button" onClick={() => leave('.backtest-compare')}>版本比較（{compare.length}）</button>
   if (batch > 0) return <BatchReport key={batch} id={batch} pick={selected} compared={compared} onBack={() => leave()} onPick={run => setShown({ run, batch })} onShared={onShared} onStrategy={onStrategy}
     result={(run, led) => <BacktestResult key={run} id={run} within={{ compared: compare.includes(run), full: compare.length >= 4, onCompare: () => toggleCompare(run) }} reveal={led} openStock={openStock} onStrategy={onStrategy} onShared={onShared} />} />
@@ -107,18 +140,27 @@ export function Backtests({ initialID, initialBatch, openStock, onStrategy }: { 
         <button type="button" role="tab" aria-selected={tab === 'shared'} onClick={() => { setTab('shared'); void shared.reload() }}>
           他人分享{shared.data ? `（${shared.data.items.length}）` : ''}{sharedUnread > 0 && <b className="comment-unread">{sharedUnread}</b>}</button>
       </div>
-      <span>{tab === 'mine' ? '勾選最多4筆比較' : '其他會員打開分享的回測'}</span><StrategyModulesButton /></div>
+      <span>{tab !== 'mine' ? '其他會員打開分享的回測' : tidy ? '勾選要刪除的回測' : '勾選最多4筆比較'}</span><StrategyModulesButton />
+      {tab === 'mine' && !tidy && rows.length > 0 && <button type="button" onClick={() => { setTidy(true); setRemoveNote('') }}>刪除舊回測</button>}</div>
+      {tab === 'mine' && tidy && <div className="backtest-tidy" role="group" aria-label="刪除舊回測">
+        <button type="button" disabled={!!removing} onClick={() => pick(() => true)}>選本頁全部</button>
+        <button type="button" disabled={!!removing || !rows.some(unfinished)} onClick={() => pick(unfinished)}>選本頁沒跑完的</button>
+        {picked.length > 0 && <button type="button" disabled={!!removing} onClick={() => setPicked([])}>全部不選</button>}
+        <span aria-live="polite">{removing ? `刪除中 ${fmt(removing.done)}／${fmt(removing.all)}` : `已選 ${fmt(picked.length)} 筆`}</span>
+        <button type="button" className="danger" disabled={!!removing || !picked.length} onClick={() => void remove()}>刪除所選</button>
+        <button type="button" disabled={!!removing} onClick={endTidy}>完成</button></div>}
+      {tab === 'mine' && removeNote && <p className="notice" role="status">{removeNote}</p>}{confirmDialog}
       {tab === 'shared' ? <SharedBacktestList list={shared} onSelect={setSelected} onBatch={openBatch} /> : <>
-      <div className="table-scroll"><table className="research-table"><thead><tr><th>比較</th><th>策略／版本</th><th>類型／期間</th><th>狀態</th><th>進度</th><th>分享／留言</th></tr></thead>
+      <div className="table-scroll"><table className="research-table"><thead><tr><th>{tidy ? '刪除' : '比較'}</th><th>策略／版本</th><th>類型／期間</th><th>狀態</th><th>進度</th><th>分享／留言</th></tr></thead>
         <tbody>{list.data?.items?.map((r: Row) => r.batch ? <tr key={'b' + r.batch}>
-          <td><span className="quiet-label" title="打開報告，就能比較裡面的所有組合">—</span></td>
+          <td>{tidy ? pickBox(r, `刪除組合比較報告${r.batch}`) : <span className="quiet-label" title="打開報告，就能比較裡面的所有組合">—</span>}</td>
           <td><button className="link-button" data-report={'b' + r.batch} onClick={() => openBatch(r.batch)}>{r.name}<small>組合比較報告 · {fmt(r.total)} 個組合{r.strategy_deleted ? ' · 策略已刪除' : ''}</small></button></td>
           <td>{types[r.type]}<small>{r.start}～{r.end}</small></td>
           <td>{batchState(r)}<small>{batchBest(r)}</small></td><td>{fmt(r.ended)}／{fmt(r.total)} 組</td>
           <td>{r.shared_at ? <span className="backtest-shared-tag">已分享</span> : <span className="quiet-label">未分享</span>}<small><CommentCount comments={r.comments} unread={r.unread} /></small></td></tr>
         : <tr key={r.id}>
-          <td><input aria-label={`比較回測${r.id}`} type="checkbox" checked={compare.includes(r.id)} disabled={compare.length >= 4 && !compare.includes(r.id)}
-            onChange={e => setCompare(e.target.checked ? [...compare, r.id] : compare.filter(v => v !== r.id))} /></td>
+          <td>{tidy ? pickBox(r, `刪除回測${r.id}`) : <input aria-label={`比較回測${r.id}`} type="checkbox" checked={compare.includes(r.id)} disabled={compare.length >= 4 && !compare.includes(r.id)}
+            onChange={e => setCompare(e.target.checked ? [...compare, r.id] : compare.filter(v => v !== r.id))} />}</td>
           <td><button className="link-button" data-report={r.id} onClick={() => setSelected(r.id)}>{r.name} · v{r.version}<small>#{r.id}{r.combo ? ` · 組合：${r.combo}` : ''}{r.strategy_deleted ? ' · 策略已刪除' : ''}</small></button></td>
           <td>{types[r.type]}<small>{r.start}～{r.end}</small></td>
           <td>{jobStateText(r)}<small>{publicText(r.message)}</small>{waitingOnFills(r) && <FillProgress fill={r.fill} compact />}</td><td>{r.done}／{r.total}</td>
