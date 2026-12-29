@@ -21,9 +21,9 @@ const history={...workerFiles,view:workspaceProof,
 // worker run. The run before the fix stays the 2026-12-03 one, verified with
 // that capture by the history report.
 export const currentReplayFiles={before:workerFiles.before,
-  after:['pine-site-taiwan-week-replay-20261208-after.json','10d83aef41ac8e773c35881f609cbb76f1f00b5c1f6f3851047bbf5c2c616d98'],
-  view:{file:'pine-site-taiwan-week-replay-20261208-workspace.json',sha256:'b45689ee2fe329dd7bc4c49ddb09dcf3604a7791b51dee3841f67fd43b79d491'},
-  plots:['pine-site-taiwan-adjusted-weeks-20261208-after.json.gz','3815445df363848a1e9205cafc5f939f13ea2be5824811d0830922e185590a02']}
+  after:['pine-site-taiwan-week-replay-20261208-after.json','e05e406481ba0b40b29ce9c9ac7fc1d7e9d16855a79a0ebe16ceaa737d90d8e4'],
+  view:{file:'pine-site-taiwan-week-replay-20261208-workspace.json',sha256:'83ab72cc96e2b5231e715fac9e20f034d8107bafcea961b9950ce001e258e570'},
+  plots:['pine-site-taiwan-adjusted-weeks-20261208-after.json.gz','5d4c09deec82efe16dbfa9ffd849d3e22488cc9a15d43c6f39cd987687b0285c']}
 const digest=data=>createHash('sha256').update(data).digest('hex')
 const editorHashes={
   values:'0985c019c71b745613d71724b748a3d234d7c104c519c2f48c1c528f698dc29f',
