@@ -703,6 +703,9 @@ const (
 	entryWindowMark   = "suspension_entry_window"
 	exitWindowMark    = "suspension_exit_window"
 	listingWindowMark = "listing_window"
+	// pausedMark is on a day of the whole history (markPauses), not in the
+	// snapshot.
+	pausedMark = "paused"
 )
 
 // suspensionReach is how far back to look for a suspension: twice the
@@ -720,7 +723,7 @@ func suspensionReach(d Definition, conditions ...Condition) int {
 // the n bars to bars[i].
 func pausedWithin(bars []Bar, i, n int, untradedDays bool) bool {
 	for j := i; j >= 0 && j > i-n; j-- {
-		if bars[j].Values["suspended"] == true || untradedDays && untraded(bars[j]) {
+		if bars[j].Values["suspended"] == true || bars[j].Values[pausedMark] == true || untradedDays && untraded(bars[j]) {
 			return true
 		}
 	}
@@ -791,6 +794,9 @@ func DailyStep(p *Portfolio, d Definition, inputs map[string]Input, date string)
 			} else if b.Gap && b.Values["suspended"] != true && hasMarket(d, b.Market) {
 				if p.UntradedDays && untraded(b) {
 					s.Diagnostics = append(s.Diagnostics, Diagnostic{symbol, date, "untraded_day", "一般交易時段無成交（只有零股），當天不交易"})
+				} else if p.CorporateTerms && !b.MissingPriceRow {
+					// The day's row says that nothing traded.
+					s.Diagnostics = append(s.Diagnostics, Diagnostic{symbol, date, "untraded_day", "當天沒有成交，不交易"})
 				} else {
 					p.Failed = true
 					s.Diagnostics = append(s.Diagnostics, Diagnostic{symbol, date, "daily_gap", "市場交易日缺有效行情且沒有停牌證據；停止而不縮短區間"})

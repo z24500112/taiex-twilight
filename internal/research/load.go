@@ -343,6 +343,9 @@ func load(ctx context.Context, s *store.Store, src loadSource, d Definition, ins
 		}
 	}
 	TechnicalVersion(input.Daily, d, version)
+	if !screen && corporateTerms(version) {
+		markPauses(input.Daily, ds)
+	}
 	if d.Type == "intraday" {
 		mins, e := s.JSON(ctx, `SELECT to_jsonb(m) FROM official_minutes m WHERE symbol=$1 AND date BETWEEN $2::date AND $3::date AND session='regular' ORDER BY minute`, inst.Symbol, from.AddDate(0, 0, -90).Format("2006-01-02"), end)
 		if e != nil {
@@ -490,6 +493,41 @@ func closedDayLimits(bars []Bar, records []map[string]any) {
 		}
 		if previous := lastClose(bars, i); previous > 0 && math.Abs(previous-number(p["before_price"])) < .005 {
 			bars[i].Values["limit_up"], bars[i].Values["limit_down"] = up, down
+		}
+	}
+}
+
+// markPauses marks the days without a price that are no gap in the data,
+// besides the suspensions and days of odd lots a backtest knows: those before
+// a stock's first price, those before a reduction or a split, for which the
+// exchange stops its trading, and those whose row says that nothing traded.
+// The site's record of suspensions begins later than its prices, so a
+// condition that read back over such a day in 2021 stopped a backtest.
+func markPauses(bars []Bar, records []map[string]any) {
+	mark := func(i int, suspended bool) {
+		if bars[i].Values == nil {
+			bars[i].Values = map[string]any{}
+		}
+		bars[i].Values[pausedMark] = true
+		if suspended {
+			bars[i].Values["suspended"] = true
+		}
+	}
+	for i := 0; i < len(bars) && bars[i].MissingPriceRow; i++ {
+		mark(i, false)
+	}
+	for _, r := range records {
+		if name := text(r["dataset"]); name != "TaiwanStockCapitalReductionReferencePrice" && name != "TaiwanStockSplitPrice" {
+			continue
+		}
+		date := text(r["date"])
+		for i := sort.Search(len(bars), func(i int) bool { return bars[i].Date >= date }) - 1; i >= 0 && bars[i].MissingPriceRow; i-- {
+			mark(i, true)
+		}
+	}
+	for i := range bars {
+		if bars[i].Gap && !bars[i].MissingPriceRow {
+			mark(i, false)
 		}
 	}
 }

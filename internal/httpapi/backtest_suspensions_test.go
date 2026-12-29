@@ -359,6 +359,74 @@ func TestBacktestAppliesAStockDividend(t *testing.T) {
 	}
 }
 
+// The backtest worker over conditions that read back past days without a price
+// of which the site has no record: 1618 stopped trading for a reduction, 3447
+// has no prices before its first day, and 1472's row of a day says that
+// nothing traded. research-v22 stops on each, research-v23 goes on.
+func TestBacktestGoesOnPastAnUnrecordedPause(t *testing.T) {
+	f := recoverySetup(t)
+	ctx := context.Background()
+	f.sql(t, `INSERT INTO instruments(symbol,name,market,kind) VALUES('1618','減資驗收','twse','stock'),('3447','首日驗收','twse','stock'),('1472','無成交驗收','twse','stock');
+		INSERT INTO calendar(market,date,is_open,source) SELECT 'all',d,extract(isodow from d)<6,'test' FROM generate_series('2026-01-01'::date,'2026-10-30','1 day')d;
+		INSERT INTO prices(symbol,date,open,high,low,close,volume,amount,market,source,revision)
+		SELECT i.symbol,c.date,50+n%5,51+n%5,49+n%5,50+n%5,10000000,500000000,'twse','test',1
+		FROM instruments i CROSS JOIN (SELECT date,row_number() OVER (ORDER BY date) n FROM calendar WHERE is_open) c
+		WHERE i.symbol IN ('1618','3447','1472') AND NOT (i.symbol='1618' AND c.date BETWEEN '2026-08-12' AND '2026-08-19') AND NOT (i.symbol='3447' AND c.date<'2026-07-20');
+		UPDATE prices SET open=0,high=0,low=0,close=0,volume=0,amount=0 WHERE symbol='1472' AND date='2026-10-08';
+		INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
+		SELECT 'TaiwanStockPriceLimit',symbol,date,'test',jsonb_build_object('limit_up',1000,'limit_down',1),1 FROM prices;
+		INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) VALUES('TaiwanStockCapitalReductionReferencePrice','1618','2026-08-20','test',
+			'{"date":"2026-08-20","ReasonforCapitalReduction":"Cash refund","ClosingPriceonTheLastTradingDay":50,"PostReductionReferencePrice":54.44,"OpeningReferencePrice":54.4}',1);
+		INSERT INTO coverage(symbol,dataset,start_date,end_date,source,status) SELECT s,ds,'2026-01-01','2026-10-30','test','fetched'
+		FROM unnest(ARRAY['1618','3447','1472']) s, unnest(ARRAY['TaiwanStockDividend','TaiwanStockSplitPrice','TaiwanStockCapitalReductionReferencePrice']) ds;`)
+	worker, stop := context.WithCancel(ctx)
+	done := make(chan error, 1)
+	go func() { done <- (research.Worker{S: f.app.S}).Run(worker) }()
+	defer func() { stop(); <-done }()
+	run := func(symbol, engine string) (state string, codes map[string]int) {
+		t.Helper()
+		d := research.DefaultDefinition()
+		d.Markets, d.Symbols, d.HoldDays = []string{"twse"}, []string{symbol}, 1000
+		d.Entry = research.Condition{Op: "gt", Left: research.Operand{Field: "close"}, Right: research.Operand{Value: 0.}}
+		d.Exit = research.Condition{Op: "lt", Left: research.Operand{Field: "sma", Period: 60}, Right: research.Operand{Value: 0.}}
+		var rid, jid int64
+		if err := f.app.S.DB.QueryRow(ctx, `WITH s AS (INSERT INTO strategies(user_id,name,draft) SELECT min(id),'未記錄停牌驗收 '||$2||$3,$1 FROM users RETURNING id,user_id),
+			v AS (INSERT INTO strategy_versions(strategy_id,version,definition) SELECT id,1,$1 FROM s RETURNING id)
+			INSERT INTO backtests(user_id,version_id,start_date,end_date,engine_version) SELECT s.user_id,v.id,'2026-09-01','2026-10-30',$3 FROM s,v RETURNING id`, d, symbol, engine).Scan(&rid); err != nil {
+			t.Fatal(err)
+		}
+		if err := f.app.S.DB.QueryRow(ctx, `INSERT INTO jobs(kind,params,created_by,message,state) SELECT 'backtest',
+			jsonb_build_object('run_id',$1::bigint,'fill_missing',false,'start','2026-09-01','end','2026-10-30'),min(id),'等待資料檢查與回測','paused' FROM users RETURNING id`, rid).Scan(&jid); err != nil {
+			t.Fatal(err)
+		}
+		f.sql(t, `UPDATE backtests SET job_id=$1 WHERE id=$2`, jid, rid)
+		f.sql(t, `UPDATE jobs SET state='queued' WHERE id=$1`, jid)
+		for deadline := time.Now().Add(60 * time.Second); time.Now().Before(deadline); time.Sleep(100 * time.Millisecond) {
+			f.app.S.DB.QueryRow(ctx, `SELECT state FROM jobs WHERE id=$1`, jid).Scan(&state)
+			if state == "completed" || state == "completed_with_errors" || state == "needs_input" {
+				break
+			}
+		}
+		codes = map[string]int{}
+		rows, _ := f.app.S.DB.Query(ctx, `SELECT d->>'code' FROM backtest_steps s, jsonb_array_elements(s.diagnostics) d WHERE s.run_id=$1`, rid)
+		for rows.Next() {
+			var code string
+			rows.Scan(&code)
+			codes[code]++
+		}
+		rows.Close()
+		return state, codes
+	}
+	for _, c := range []struct{ symbol, stop, past string }{{"1618", "unknown_exit", "suspension_exit"}, {"3447", "unknown_exit", "suspension_exit"}, {"1472", "daily_gap", "untraded_day"}} {
+		if state, codes := run(c.symbol, research.OddLotDaysEngineVersion); state != "completed_with_errors" || codes[c.stop] != 1 {
+			t.Error(c.symbol, "research-v22", state, codes)
+		}
+		if state, codes := run(c.symbol, research.EngineVersion); state != "completed" || codes[c.past] == 0 || codes["unknown_exit"]+codes["unknown_condition"]+codes["daily_gap"] != 0 {
+			t.Error(c.symbol, "research-v23", state, codes)
+		}
+	}
+}
+
 // The backtest worker over a stock listed within its range, with no prices
 // before: research-v11 stops on its first day, research-v12 does not enter
 // it while its bars are fewer than the conditions read back, then does.
