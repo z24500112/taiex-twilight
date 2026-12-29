@@ -397,6 +397,25 @@ func TestInstitutionZeros(t *testing.T) {
 	if r = check("2026-06-08", list(), other, true); r.Empty != 0 || zeros("2026-06-08") != "0099,1203,1204,1206,1207" {
 		t.Fatal(r, zeros("2026-06-08"))
 	}
+	// Without limits on 06-08 it was not yet listed, or its trading resumed
+	// that day: it did if it had limits the time before.
+	exec(`INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) VALUES('TaiwanStockPriceLimit','2471','2026-05-20','x','{"limit_up":0,"limit_down":0}',1)`)
+	if r = check("2026-06-08", list(), other, true); r.Empty != 0 {
+		t.Fatal(r, zeros("2026-06-08"))
+	}
+	exec(`UPDATE dataset_records SET payload='{"limit_up":12,"limit_down":10}' WHERE symbol='2471' AND date='2026-05-20'`)
+	if r = check("2026-06-08", list(), other, true); r.Empty != 1 || zeros("2026-06-08") != "0099,1203,1204,1206,1207,2471" {
+		t.Fatal(r, zeros("2026-06-08"))
+	}
+	// Or, before the limits' first day, if the institutions had traded it.
+	exec(`DELETE FROM institutional WHERE symbol='2471' AND date='2026-06-08'; DELETE FROM dataset_records WHERE symbol='2471' AND date='2026-05-20'`)
+	if r = check("2026-06-08", list(), other, true); r.Empty != 0 {
+		t.Fatal(r, zeros("2026-06-08"))
+	}
+	exec(`INSERT INTO institutional(symbol,date,foreign_buy,foreign_sell,trust_buy,trust_sell,dealer_buy,dealer_sell,source,revision) VALUES('2471','2026-05-20',1000,0,0,0,0,0,'finmind',1)`)
+	if r = check("2026-06-08", list(), other, true); r.Empty != 1 || zeros("2026-06-08") != "0099,1203,1204,1206,1207,2471" {
+		t.Fatal(r, zeros("2026-06-08"))
+	}
 }
 
 // The newest day is checked by itself as soon as its foreign holdings are in, and again

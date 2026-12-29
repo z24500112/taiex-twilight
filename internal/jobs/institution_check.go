@@ -450,7 +450,9 @@ type institutionDay struct {
 // it is one with a price on an exchange that day, known to be listed by then
 // (the exchange's listing date, or its price limits for the stock that day,
 // which a stock of the emerging market has none of: the listing dates are
-// those of the stocks still listed), in neither report. The reports have to be
+// those of the stocks still listed; a stock whose trading resumes has no
+// limits on that day, and is listed if it has them on the next, and had them
+// or institutions trading it before), in neither report. The reports have to be
 // whole for that: each lists at least half of its market's stocks that traded, nothing listed that the site
 // has trading of is missing from them, and the site had its own source's rows
 // of nine in ten of what they list to tell so. Until 2026-12-30 the foreign
@@ -467,6 +469,9 @@ func institutionBlanks(ctx context.Context, q interface {
  COALESCE(n.foreign_buy,0)+COALESCE(n.foreign_sell,0)+COALESCE(n.trust_buy,0)+COALESCE(n.trust_sell,0)+COALESCE(n.dealer_buy,0)+COALESCE(n.dealer_sell,0)>0,
  l.since IS NOT NULL AND NOT EXISTS(SELECT 1 FROM instrument_events d WHERE d.symbol=p.symbol AND d.kind='delisting' AND d.start_date>l.since AND d.start_date<=p.date)
   OR n.symbol IS NULL AND EXISTS(SELECT 1 FROM dataset_records u WHERE u.dataset='TaiwanStockPriceLimit' AND u.symbol=p.symbol AND u.date=p.date AND (u.payload->>'limit_up')::numeric>0)
+  OR n.symbol IS NULL AND (SELECT (u.payload->>'limit_up')::numeric FROM dataset_records u WHERE u.dataset='TaiwanStockPriceLimit' AND u.symbol=p.symbol AND u.date>p.date AND u.date<=p.date+30 ORDER BY u.date LIMIT 1)>0
+   AND COALESCE((SELECT (u.payload->>'limit_up')::numeric>0 FROM dataset_records u WHERE u.dataset='TaiwanStockPriceLimit' AND u.symbol=p.symbol AND u.date<p.date ORDER BY u.date DESC LIMIT 1),
+    EXISTS(SELECT 1 FROM institutional x WHERE x.symbol=p.symbol AND x.date<p.date AND x.foreign_buy+x.foreign_sell+x.trust_buy+x.trust_sell+x.dealer_buy+x.dealer_sell>0))
  FROM prices p JOIN instruments i ON i.symbol=p.symbol AND i.kind IN ('stock','etf') LEFT JOIN institutional n ON n.symbol=p.symbol AND n.date=p.date
  CROSS JOIN LATERAL(SELECT max(e.start_date) since FROM instrument_events e WHERE e.symbol=p.symbol AND e.kind='listing' AND e.source=ANY($2::text[]) AND e.start_date<=p.date) l
  WHERE p.date=$1::date AND p.market IN ('twse','tpex') ORDER BY p.symbol`, date, institutionListingSources)
