@@ -3,6 +3,7 @@ package httpapi
 import (
 	"context"
 	"fmt"
+	"strings"
 	"testing"
 	"twstock/internal/research"
 )
@@ -65,6 +66,38 @@ func TestResearchAllSymbolsHandlesNullEmptyAndExplicitLists(t *testing.T) {
 		// diagnostics by the existing screen contract; check the all-stock case.
 		if len(tc.symbols) == 0 && (e != nil || len(got) != 2) {
 			t.Fatal("screen all symbols", got, e)
+		}
+	}
+}
+
+// The last price is read only for a stock without a market period or a listing
+// date; what the universe says of the others must not depend on it.
+func TestScreenUniverseMarketAndListingFallbacks(t *testing.T) {
+	f := recoverySetup(t)
+	f.sql(t, `INSERT INTO instruments(symbol,name,market,kind,listed_on) VALUES('9781','period','twse','stock','2020-01-01'),('9782','price','twse','stock','2020-01-01'),
+ ('9783','neither','twse','stock','2020-01-01'),('9784','undated','twse','stock',NULL),('9785','undated later','twse','stock',NULL),('9786','undated price','twse','stock',NULL);
+ DELETE FROM market_periods WHERE symbol LIKE '978_';
+ INSERT INTO market_periods(symbol,market,from_date,source) VALUES('9781','tpex','2020-01-01','fixture'),('9784','tpex','2020-01-01','fixture'),('9785','tpex','2020-01-01','fixture');
+ INSERT INTO prices(symbol,date,open,high,low,close,volume,amount,market,source,revision)
+ SELECT v.symbol,v.date::date,100,101,99,100,1000,100000,v.market,'fixture',1 FROM (VALUES('9781','2026-11-09','twse'),('9782','2026-11-06','emerging'),('9782','2026-11-09','tpex'),
+ ('9784','2026-11-09','twse'),('9785','2026-11-11','twse'),('9786','2026-11-09','tpex'),('9781','2026-11-12','twse')) v(symbol,date,market)`)
+	for _, tc := range []struct{ date, want string }{
+		{"2026-11-10", "9781 tpex,9782 tpex,9783 twse,9784 tpex,9786 tpex"},
+		{"2026-11-06", "9781 tpex,9783 twse"},
+		{"2026-11-11", "9781 tpex,9782 tpex,9783 twse,9784 tpex,9785 tpex,9786 tpex"},
+	} {
+		got, err := research.ScreenUniverse(context.Background(), f.app.S.DB, research.ScreenDefinition{Markets: []string{"twse", "tpex"}}, tc.date, 1, nil)
+		if err != nil {
+			t.Fatal(tc.date, err)
+		}
+		list := []string{}
+		for _, stock := range got {
+			if strings.HasPrefix(stock.Symbol, "978") {
+				list = append(list, stock.Symbol+" "+stock.Market)
+			}
+		}
+		if have := strings.Join(list, ","); have != tc.want {
+			t.Fatalf("%s: %s, want %s", tc.date, have, tc.want)
 		}
 	}
 }

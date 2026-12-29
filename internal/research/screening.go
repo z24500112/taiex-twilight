@@ -293,6 +293,9 @@ func ScreenDates(ctx context.Context, s *store.Store, start, end string) ([]stri
 	return dates, err
 }
 
+// ScreenUniverse lists the stocks a day's screening goes through. A range asks
+// for every one of its days, so the last price is looked up only where it
+// decides something: the market without a period, or a listing without a date.
 func ScreenUniverse(ctx context.Context, db screenQuery, d ScreenDefinition, date string, uid int64, parentRunID *int64) ([]Instrument, error) {
 	if d.Symbols == nil {
 		d.Symbols = []string{}
@@ -300,7 +303,7 @@ func ScreenUniverse(ctx context.Context, db screenQuery, d ScreenDefinition, dat
 	rows, e := db.Query(ctx, `SELECT jsonb_build_object('symbol',i.symbol,'name',i.name,'market',coalesce(mp.market,p.market,i.market),'paid_capital',c.paid_capital,'capital_tier',c.capital_tier,'capital_date',c.capital_date,'kind',i.kind,'listed',coalesce(i.listed_on::text,''),'delisted',coalesce(i.delisted_on::text,'')) FROM instruments i
  LEFT JOIN LATERAL capital_at(i.symbol,i.kind,$1::date) c ON true
  LEFT JOIN LATERAL(SELECT market FROM market_periods WHERE symbol=i.symbol AND from_date<=$1::date AND (to_date IS NULL OR to_date>=$1::date) ORDER BY from_date DESC LIMIT 1)mp ON true
- LEFT JOIN LATERAL(SELECT market FROM prices WHERE symbol=i.symbol AND date<=$1::date ORDER BY date DESC LIMIT 1)p ON true
+ LEFT JOIN LATERAL(SELECT market FROM prices WHERE (mp.market IS NULL OR i.listed_on IS NULL) AND symbol=i.symbol AND date<=$1::date ORDER BY date DESC LIMIT 1)p ON true
  WHERE i.kind IN ('stock','etf') AND (cardinality($2::text[])=0 OR i.symbol=ANY($2)) AND ($3 OR i.kind<>'etf')
  AND ($8::bigint IS NULL OR EXISTS (SELECT 1 FROM screening_results parent WHERE parent.run_id=$8 AND parent.date=$1::date AND parent.status='matched' AND parent.symbol=i.symbol))
  AND (coalesce(mp.market,p.market,i.market)=ANY($4) OR ($3 AND i.kind='etf' AND coalesce(mp.market,p.market,i.market)='etf'))
