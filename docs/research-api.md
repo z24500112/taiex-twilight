@@ -557,8 +557,13 @@ A linked backtest has its own stages:
 
 1. **Screening.** The template is screened over the range, as the screening
    page screens it: `ScreenUniverse` gives each day's scope, and each stock
-   is loaded and judged day by day with `NewScreenLoader` and
-   `ScreenEvaluate`. Eight stocks are screened at once.
+   is judged on each of its days, eight stocks at once. `poolJudge`
+   (`internal/research/pool_range.go`) computes a stock's whole range once
+   and answers from it the days whose own window holds only days of ordinary
+   trading. The other days, and templates that read a field with a memory
+   (KD, MACD, EMA, RSI, ATR, streaks, the horns), are loaded and judged one
+   by one with `NewScreenLoader` and `ScreenEvaluate`. The answers are the
+   same either way (`TestPoolJudgeAnswersAsEachDayAlone`).
    `backtest_screen_stocks` keeps, for each stock, the days it was selected
    (`matched`) and the days it could not be judged (`unknown`).
    `backtest_pools` keeps each day's scope. The screening resumes at the
