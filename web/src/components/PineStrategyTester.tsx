@@ -99,10 +99,10 @@ export function StrategyTester({ run, handle, symbol, timeframe }: { run: Script
   const [tab, setTab] = useState<Tab>('trades')
   useEffect(() => {
     let current = true
-    setTrades(null)
-    setError('')
-    run.trades().then(items => { if (current) setTrades(items) })
-      .catch(e => { if (current) setError(e.message) })
+    // A live chart reports a new run every few seconds. The list shown stays until the
+    // new one is read: taken away in between, it blinks and the page jumps back up.
+    run.trades().then(items => { if (current) { setTrades(items); setError('') } })
+      .catch(e => { if (current) { setTrades(null); setError(e.message) } })
     return () => { current = false }
   }, [run])
   const points = useMemo(() => trades && run.strategy ? equityCurve(trades, run.strategy.initialCapital) : [], [trades, run.strategy])
