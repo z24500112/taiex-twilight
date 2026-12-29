@@ -25,8 +25,9 @@ func TestValuationCheck(t *testing.T) {
  INSERT INTO prices(symbol,date,close,volume,market,source,revision) SELECT symbol,d::date,10,5000,'tpex','test',1 FROM instruments,unnest(ARRAY['2024-01-02','2024-01-03','2024-01-04','2024-01-05']) d WHERE symbol<>'3718' OR d>'2024-01-02';
  INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) SELECT 'TaiwanStockPER',symbol,date,'0','{"PER":9}',1 FROM prices WHERE symbol='5000' OR symbol='4442' AND date='2024-01-04';
  INSERT INTO dataset_schedule_runs(dataset,target_date,due_at,state) VALUES('TaiwanStockPER','2024-01-04',now(),'completed'),('TaiwanStockPER','2024-01-05',now(),'scheduled')`)
-	read, whole := valuationList, true
-	defer func() { valuationList = read }()
+	read, moved, whole, twse := valuationList, valuationMoved, true, map[string]bool{"1101": true}
+	defer func() { valuationList, valuationMoved = read, moved }()
+	valuationMoved = func(context.Context, *provider.Official, time.Time) (map[string]bool, error) { return twse, nil }
 	valuationList = func(_ context.Context, _ *provider.Official, day time.Time) (map[string]provider.Valuation, bool, error) {
 		out := map[string]provider.Valuation{"5001": {PER: 1}}
 		if whole {
@@ -88,7 +89,9 @@ func TestValuationCheck(t *testing.T) {
 	if s.DB.QueryRow(ctx, `SELECT count(*) FROM jobs WHERE params->>'purpose'='valuation-check'`).Scan(&n); n != 2 {
 		t.Fatal(n)
 	}
+	// 5000 is on 證交所's list by now: 櫃買中心's is whole without it.
 	exec(`UPDATE dataset_schedule_runs SET state='completed'`)
+	whole, twse = false, map[string]bool{"1101": true, "5000": true}
 	run(3, "2024-01-05", "2024-01-05", "completed")
 	if _, none := have(); none != "4442 2024-01-02; 3718 2024-01-03; 3718 2024-01-04; 3718 2024-01-05; 4442 2024-01-05" {
 		t.Fatal(none)

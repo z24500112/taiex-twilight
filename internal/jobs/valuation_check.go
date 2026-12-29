@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -32,6 +33,11 @@ const valuationCheckSource = "tpex_valuations"
 // valuationList reads the list of a day; tests replace it.
 var valuationList = func(ctx context.Context, o *provider.Official, day time.Time) (map[string]provider.Valuation, bool, error) {
 	return o.TPExValuations(ctx, day)
+}
+
+// valuationMoved reads the stocks of 證交所's list of a day; tests replace it.
+var valuationMoved = func(ctx context.Context, o *provider.Official, day time.Time) (map[string]bool, error) {
+	return o.TWSEValuationCodes(ctx, day)
 }
 
 // valuationMissing are the stocks' days up to $3 without a 本益比 that the
@@ -96,7 +102,7 @@ func (w *Worker) valuationCheckStep(ctx context.Context, j job) error {
 	var message string
 	found := 0
 	if err == nil {
-		found, message, err = w.saveValuation(ctx, symbol, date, list, ok)
+		found, message, err = w.saveValuation(ctx, symbol, date, list, ok, func() (map[string]bool, error) { return valuationMoved(ctx, official, day) })
 	}
 	if err != nil {
 		if attempts >= 2 {
@@ -109,8 +115,10 @@ func (w *Worker) valuationCheckStep(ctx context.Context, j job) error {
 }
 
 // saveValuation keeps what the list says of the stock. A list without a stock
-// the site has the day's 本益比 of is not whole, and tells nothing.
-func (w *Worker) saveValuation(ctx context.Context, symbol, date string, list map[string]provider.Valuation, ok bool) (int, string, error) {
+// the site has the day's 本益比 of is not whole, and tells nothing, unless
+// 證交所's has it: one about to be listed there is on its list some days before
+// (6472 from 2023-12-19, listed on 12-22).
+func (w *Worker) saveValuation(ctx context.Context, symbol, date string, list map[string]provider.Valuation, ok bool, moved func() (map[string]bool, error)) (int, string, error) {
 	if !ok {
 		return 0, "", fmt.Errorf("櫃買中心還沒有 %s 的本益比日報", date)
 	}
@@ -132,6 +140,16 @@ func (w *Worker) saveValuation(ctx context.Context, symbol, date string, list ma
 		if _, has := list[s]; !has {
 			stray = append(stray, s)
 		}
+	}
+	if len(stray) > 0 {
+		twse, err := moved()
+		if err != nil {
+			return 0, "", err
+		}
+		if twse[symbol] {
+			return 0, "", fmt.Errorf("%s 列在證交所的本益比日報，不能當作沒有公布", symbol)
+		}
+		stray = slices.DeleteFunc(stray, func(s string) bool { return twse[s] })
 	}
 	if len(held) == 0 || len(stray) > 0 {
 		return 0, "", fmt.Errorf("櫃買中心本益比日報可能不完整：本站有 %d 檔的資料，日報沒列 %d 檔（%s）", len(held), len(stray), sample(stray, 5))

@@ -7,6 +7,21 @@ import (
 	"time"
 )
 
+func TestParseTWSEValuationCodes(t *testing.T) {
+	day := time.Date(2023, 12, 19, 0, 0, 0, 0, time.UTC)
+	page := `{"stat":"OK","date":"20231219","fields":["證券代號","證券名稱","收盤價"],"data":[["1101","台泥","34.85"],["6472 ","保瑞","700"]]}`
+	for text, want := range map[string]int{page: 2, strings.Replace(page, "20231219", "20231218", 1): 0, strings.Replace(page, "證券代號", "代號", 1): 0, `{"stat":"很抱歉，沒有符合條件的資料!"}`: 0} {
+		var body map[string]any
+		if err := json.Unmarshal([]byte(text), &body); err != nil {
+			t.Fatal(err)
+		}
+		codes, err := ParseTWSEValuationCodes(body, day)
+		if len(codes) != want || (err == nil) != (want > 0) || want > 0 && !codes["6472"] {
+			t.Fatal(text, codes, err)
+		}
+	}
+}
+
 func TestParseTPExValuations(t *testing.T) {
 	day := time.Date(2024, 3, 12, 0, 0, 0, 0, time.UTC)
 	parse := func(text string) (map[string]Valuation, bool, error) {

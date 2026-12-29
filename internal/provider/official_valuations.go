@@ -12,6 +12,40 @@ import (
 // and 股價淨值比.
 const TPExValuationsURL = "https://www.tpex.org.tw/www/zh-tw/afterTrading/peQryDate"
 
+// TWSEValuationsURL is 證交所's list of the same figures of the listed stocks.
+const TWSEValuationsURL = "https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU_d"
+
+// TWSEValuationCodes are the stocks 證交所's list of a day has.
+func (o *Official) TWSEValuationCodes(ctx context.Context, day time.Time) (map[string]bool, error) {
+	body, err := o.get(ctx, TWSEValuationsURL+"?date="+day.Format("20060102")+"&selectType=ALL&response=json")
+	if err != nil {
+		return nil, err
+	}
+	return ParseTWSEValuationCodes(body, day)
+}
+
+// ParseTWSEValuationCodes reads the list's answer, whose own date is the day's.
+func ParseTWSEValuationCodes(body map[string]any, day time.Time) (map[string]bool, error) {
+	if stat := S(body, "stat"); !strings.EqualFold(stat, "ok") {
+		return nil, fmt.Errorf("證交所本益比日報：%s", stat)
+	}
+	if S(body, "date") != day.Format("20060102") {
+		return nil, fmt.Errorf("證交所本益比日報日期不符：%s", S(body, "date"))
+	}
+	fields, _ := body["fields"].([]any)
+	data, _ := body["data"].([]any)
+	if len(fields) == 0 || strings.TrimSpace(fmt.Sprint(fields[0])) != "證券代號" || len(data) == 0 {
+		return nil, fmt.Errorf("證交所本益比日報欄位不符")
+	}
+	out := make(map[string]bool, len(data))
+	for _, r := range data {
+		if row, _ := r.([]any); len(row) == len(fields) {
+			out[strings.TrimSpace(fmt.Sprint(row[0]))] = true
+		}
+	}
+	return out, nil
+}
+
 // Valuation is a stock's row of the list. PER is 0 where the list says N/A,
 // as FinMind has it.
 type Valuation struct{ PER, PBR, Yield float64 }
