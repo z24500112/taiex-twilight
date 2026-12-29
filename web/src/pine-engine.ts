@@ -6,6 +6,7 @@ import type { WatchPineSeries } from './pine-feed'
 import { scriptInputs, styleInputs, withStyleSettings } from './pine-style-settings'
 import { withLegendPricescale } from './pine-legend-args'
 import { canSuspend, UNSUPPORTED } from './pine-wasm'
+import { scriptWindow } from './pine-script-window'
 
 export type LibraryLookup = (author:string,name:string,version:number)=>Promise<string|null>
 export type PineEventSample = PineEventPoint
@@ -593,11 +594,20 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
         return {...prepared,token:{source,instanceId}}
       } finally {give(worker,source)}
     },
-    execute(request,handlers): ExecutionSession {
-      const {source} = request.prepared.token as {source:string,instanceId:string}
+    execute(asked,handlers): ExecutionSession {
+      const {source} = asked.prepared.token as {source:string,instanceId:string}
+      // Where it begins is known once the chart has all of its history.
+      const window=scriptWindow(asked.market.timeframe), {getBars}=asked
+      let settled=asked.historyState!=='backfill'
+      const cut=(bars:Bars)=>{if(!settled)window.reset();return window.bars(bars)}
+      const request:ExecutionRequest={...asked,bars:cut(asked.bars),...getBars&&{getBars:()=>cut(getBars())}}
       const hit=request.mode==='static'&&request.historyState!=='backfill'
         ? keptResult(resultKey(source,request,request.inputs,request.props),barsKey(request.getBars?.()??request.bars)) : undefined
-      return hit?replayKept(request,handlers,hit):calculate(request,handlers)
+      const session=hit?replayKept(request,handlers,hit):calculate(request,handlers)
+      return {...session,notifyBars(reason?:PineBarChangeReason){
+        if(reason==='complete'||reason==='stockReplay'||reason==='stockReset'||!settled&&reason!=='backfill'){settled=true;window.reset()}
+        session.notifyBars(reason as Parameters<ExecutionSession['notifyBars']>[0])
+      }}
     },
     terminate() {disposed=true; keptResults.length=0; for (const {timer} of idle.splice(0)) clearTimeout(timer); for (const worker of workers) close(worker)}
   }

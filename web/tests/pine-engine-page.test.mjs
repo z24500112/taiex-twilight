@@ -468,3 +468,19 @@ test('a clock that is set does not end a calculation', async t => {
   await settled()
   assert.deepEqual(chart.shown, ['one'])
 })
+
+test('a script on a chart of minutes gets the bars TradingView gives it, and goes on with those that come', async () => {
+  const minute = 60_000, start = Date.parse('2026-11-01T09:00:00+08:00')
+  // A bar every minute, day and night: the 10,000th from the end is of Thursday 2026-11-05.
+  const all = Array.from({length: 16_000}, (_, i) => bar(start+i*minute)), from = Date.parse('2026-11-02T00:00:00+08:00')
+  const chart = apply('live', all, {market: {symbol: '2330', timeframe: '1', symbolInfo: {}}})
+  await settled()
+  const worker = workers.at(-1), {bars: given} = worker.got.find(m => m.kind === 'execute').request
+  assert.equal(given[0].time, from)
+  assert.equal(given.at(-1).time, all.at(-1).time)
+  worker.say(model('a'), done)
+  await settled()
+  await chart.change([...all, bar(all.at(-1).time+minute, 7)])
+  const on = worker.got.at(-1)
+  assert.deepEqual([on.kind, on.tail, on.bars.map(b => b.time)], ['bars', true, [all.at(-1).time, all.at(-1).time+minute]])
+})
