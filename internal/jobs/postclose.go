@@ -180,6 +180,9 @@ func (w *Worker) runSchedules(ctx context.Context) {
 			if err := w.scheduleInstitutionCheck(ctx); err != nil {
 				log.Printf("institution check: %v", err)
 			}
+			if err := w.scheduleMarginCheck(ctx); err != nil {
+				log.Printf("margin check: %v", err)
+			}
 			if err := w.scheduleInsiderHistory(ctx); err != nil {
 				log.Printf("insider history: %v", err)
 			}

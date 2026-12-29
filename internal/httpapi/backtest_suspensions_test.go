@@ -541,4 +541,43 @@ func TestBacktestWaitsOutANewListing(t *testing.T) {
 	if pf, err = research.InspectVersion(ctx, f.app.S, d, "2026-09-01", "2026-12-11", research.EngineVersion); err != nil || len(pf.Missing) != 2 {
 		t.Fatal("listed days without figures", err, pf.Missing)
 	}
+
+	// 7734 has no margin trading before 2026-11-02: the exchanges' lists leave
+	// it out, and its balances of those days are 0. A day they have it and the
+	// site does not is missing, as is one whose lists are not known.
+	f.sql(t, `INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) SELECT 'TaiwanStockMarginPurchaseShortSale',symbol,date,'0','{"MarginPurchaseTodayBalance":500,"MarginPurchaseYesterdayBalance":400,"ShortSaleTodayBalance":5,"ShortSaleYesterdayBalance":5}',1 FROM prices WHERE symbol='7734' AND date>='2026-11-02';
+		INSERT INTO margin_days(date,twse,tpex) SELECT date,1000,800 FROM calendar WHERE is_open AND date<='2026-12-11'`)
+	d.Entry = research.Condition{Op: "and", Children: []research.Condition{
+		{Op: "eq", Left: research.Operand{Field: "margin_balance"}, Right: research.Operand{Value: 0.}},
+		{Op: "eq", Left: research.Operand{Field: "short_change"}, Right: research.Operand{Value: 0.}}}}
+	d.Exit = research.Condition{Op: "gt", Left: research.Operand{Field: "margin_balance"}, Right: research.Operand{Value: 100.}}
+	margins := func() research.Preflight {
+		t.Helper()
+		out, err := research.InspectVersion(ctx, f.app.S, d, "2026-09-01", "2026-12-11", research.EngineVersion)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return out
+	}
+	if out := margins(); !out.Ready {
+		t.Fatal("days without margin trading", out.Missing)
+	}
+	if out, _ := research.InspectVersion(ctx, f.app.S, d, "2026-09-01", "2026-12-11", research.OddLotDaysEngineVersion); out.Ready || len(out.Missing) != 1 {
+		t.Fatal("research-v22 does not know them", out.Missing)
+	}
+	if err := f.app.S.DB.QueryRow(ctx, `INSERT INTO strategy_versions(strategy_id,version,definition) SELECT strategy_id,3,$2 FROM strategy_versions WHERE id=$1 RETURNING id`, version, d).Scan(&version); err != nil {
+		t.Fatal(err)
+	}
+	if state, _, _ := run(research.EngineVersion); state != "completed" {
+		t.Fatal("a backtest on margin balances", state)
+	}
+	var signals string
+	f.app.S.DB.QueryRow(ctx, `SELECT string_agg((t->>'side')||' '||(t->>'signal'),',' ORDER BY t->>'key') FROM backtest_steps s JOIN backtests b ON b.id=s.run_id, jsonb_array_elements(s.trades) t WHERE b.version_id=$1`, version).Scan(&signals)
+	if !strings.HasPrefix(signals, "buy 2026-10-20,") || strings.Contains(signals, "buy 2026-11") || strings.Contains(signals, "buy 2026-12") || !strings.Contains(signals, "sell 2026-11-02") {
+		t.Fatal("bought while the balance is 0, sold when it is not", signals)
+	}
+	f.sql(t, `UPDATE margin_days SET gaps='{7734}' WHERE date='2026-10-27'; DELETE FROM margin_days WHERE date='2026-10-28'`)
+	if out := margins(); out.Ready || len(out.Missing) != 1 || out.Missing[0].Count != 2 || out.Missing[0].Start != "2026-10-27" || out.Missing[0].End != "2026-10-28" {
+		t.Fatal("a listed day without its balance, and one without lists", out.Missing)
+	}
 }

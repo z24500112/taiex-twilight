@@ -250,6 +250,20 @@ func TestScheduleInstitutionCheck(t *testing.T) {
 	if count != 2 || start != "2026-12-01" || end != "2026-12-11" {
 		t.Fatal(count, start, end)
 	}
+	// Checked before the rule of 2026-12-30: the site's days once more, though
+	// the newest one is covered.
+	if _, err := s.DB.Exec(ctx, `UPDATE jobs SET params=params-'profile'`); err != nil {
+		t.Fatal(err)
+	}
+	for range 2 {
+		if err := w.scheduleInstitutionCheck(ctx); err != nil {
+			t.Fatal(err)
+		}
+	}
+	s.DB.QueryRow(ctx, `SELECT count(*),max(params->>'start') FILTER (WHERE params->>'profile'='unlisted-zero'),max(params->>'end') FROM jobs WHERE kind='official' AND params->>'purpose'=$1`, InstitutionCheckPurpose).Scan(&count, &start, &end)
+	if count != 3 || start != "2021-08-02" || end != "2026-12-11" {
+		t.Fatal("the rule's own check", count, start, end)
+	}
 }
 
 // Neither the provider nor the reports have a row for a stock the institutions
@@ -268,7 +282,7 @@ func TestInstitutionZeros(t *testing.T) {
 	// lots, 0099 an ETF, 1204 with a price row and no volume. 1205 has no price
 	// row, 6805 was emerging then, 2471's listing is unknown, 2303 was delisted
 	// before and 1260 is emerging. The foreign holding of 1206 changes every
-	// day and that of 1207 is not known.
+	// day and that of 1207 is not known: neither tells of the institutions.
 	exec(`INSERT INTO instruments(symbol,name,market,kind) SELECT s,s,CASE s WHEN '1260' THEN 'emerging' ELSE 'twse' END,CASE s WHEN '0099' THEN 'etf' ELSE 'stock' END FROM unnest(array['1101','1102','1103','1104','1105','1106','1107','1108','1109','1110','1203','0099','1204','1205','1206','1207','6805','2471','2303','1260']) s;
  INSERT INTO instrument_events(symbol,kind,start_date,observed_on,source,source_key,reason) SELECT symbol,'listing',CASE symbol WHEN '6805' THEN '2026-07-01' ELSE '2000-01-04' END::date,'2026-11-05',CASE symbol WHEN '0099' THEN 'isin-etf-listing' ELSE 'twse-companies' END,symbol,'官方公司掛牌日期' FROM instruments WHERE symbol NOT IN ('2471','1260');
  INSERT INTO instrument_events(symbol,kind,start_date,observed_on,source,source_key,reason) VALUES('2303','delisting','2015-01-05','2026-11-05','test','2303','測試下市');
@@ -309,10 +323,10 @@ func TestInstitutionZeros(t *testing.T) {
 		t.Fatal(r, zeros("2026-06-10"))
 	}
 	r := check("2026-06-10", list(), other, true)
-	if r.Empty != 3 || r.changed() != 3 || r.Doubt != "" || zeros("2026-06-10") != "0099,1203,1204" {
+	if r.Empty != 5 || r.changed() != 5 || r.Doubt != "" || zeros("2026-06-10") != "0099,1203,1204,1206,1207" {
 		t.Fatal(r, zeros("2026-06-10"))
 	}
-	if msg := r.message(true, true); msg != "已依官方日報核對：修正 0 筆、歸零 0 筆、補上 0 筆、補齊自營商 0 筆；當天沒有法人買賣的 3 檔記為 0；日報沒列、但外資持股有變動或還沒公布的 2 檔維持空白" {
+	if msg := r.message(true, true); msg != "已依官方日報核對：修正 0 筆、歸零 0 筆、補上 0 筆、補齊自營商 0 筆；當天沒有法人買賣的 5 檔記為 0" {
 		t.Fatal(msg)
 	}
 	// 外投本比 already counts such a day as zero: nothing to compute again.
@@ -327,7 +341,7 @@ func TestInstitutionZeros(t *testing.T) {
 	// The exchange lists the stock after all.
 	late := list()
 	late["1203"] = provider.InstitutionFlow{TrustBuy: 2000}
-	if r = check("2026-06-10", late, other, true); r.Fixed != 1 || zeros("2026-06-10") != "0099,1204" {
+	if r = check("2026-06-10", late, other, true); r.Fixed != 1 || zeros("2026-06-10") != "0099,1204,1206,1207" {
 		t.Fatal(r, zeros("2026-06-10"))
 	}
 	// A report cut short: 7 of the 17 stocks that traded.
@@ -341,7 +355,7 @@ func TestInstitutionZeros(t *testing.T) {
 	if r = check("2026-06-12", list("1110"), other, true); r.Zeroed != 1 || r.Empty != 0 || zeros("2026-06-12") != "1110" || !strings.Contains(r.Doubt, "兩個來源不一致") {
 		t.Fatal(r, zeros("2026-06-12"))
 	}
-	if r = check("2026-06-12", list("1110"), other, true); r.Empty != 3 || zeros("2026-06-12") != "0099,1110,1203,1204" {
+	if r = check("2026-06-12", list("1110"), other, true); r.Empty != 5 || zeros("2026-06-12") != "0099,1110,1203,1204,1206,1207" {
 		t.Fatal(r, zeros("2026-06-12"))
 	}
 	// The provider's rows are still coming: only one source would speak.
@@ -364,11 +378,11 @@ func TestInstitutionZeros(t *testing.T) {
 		t.Fatal(err)
 	}
 	if strings.Join(asked, ",") != "2026-06-11,2026-06-10,2026-06-09,2026-06-08" || zeros("2026-06-10") != "" || strings.Count(file.String(), "\n") != 4 ||
-		!strings.Contains(file.String(), `{"date":"2026-06-10","twse":11,"tpex":1,"blanks":["0099","1204"],"unknown":3,"moved":2}`) {
+		!strings.Contains(file.String(), `{"date":"2026-06-10","twse":11,"tpex":1,"blanks":["0099","1204","1206","1207"],"unknown":3}`) {
 		t.Fatal(asked, file.String())
 	}
 	days, doubtful, filled, err := ApplyInstitutionZeros(ctx, s, bytes.NewReader(file.Bytes()))
-	if err != nil || days != 2 || doubtful != 2 || filled != 5 || zeros("2026-06-10") != "0099,1204" || zeros("2026-06-08") != "0099,1203,1204" || zeros("2026-06-09") != "" || zeros("2026-06-11") != "" {
+	if err != nil || days != 2 || doubtful != 2 || filled != 9 || zeros("2026-06-10") != "0099,1204,1206,1207" || zeros("2026-06-08") != "0099,1203,1204,1206,1207" || zeros("2026-06-09") != "" || zeros("2026-06-11") != "" {
 		t.Fatal(days, doubtful, filled, err, zeros("2026-06-10"), zeros("2026-06-08"))
 	}
 
@@ -377,10 +391,10 @@ func TestInstitutionZeros(t *testing.T) {
 	// market, is not one of the day's even if a record gives it some.
 	exec(`INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) VALUES('TaiwanStockPriceLimit','2471','2026-06-10','x','{"limit_up":11,"limit_down":9}',1),
  ('TaiwanStockPriceLimit','1260','2026-06-10','x','{"limit_up":11,"limit_down":9}',1),('TaiwanStockPriceLimit','2471','2026-06-08','x','{"limit_up":0,"limit_down":0}',1)`)
-	if r = check("2026-06-10", late, other, true); r.Empty != 1 || zeros("2026-06-10") != "0099,1204,2471" {
+	if r = check("2026-06-10", late, other, true); r.Empty != 1 || zeros("2026-06-10") != "0099,1204,1206,1207,2471" {
 		t.Fatal(r, zeros("2026-06-10"))
 	}
-	if r = check("2026-06-08", list(), other, true); r.Empty != 0 || zeros("2026-06-08") != "0099,1203,1204" {
+	if r = check("2026-06-08", list(), other, true); r.Empty != 0 || zeros("2026-06-08") != "0099,1203,1204,1206,1207" {
 		t.Fatal(r, zeros("2026-06-08"))
 	}
 }
@@ -417,7 +431,7 @@ func TestScheduleInstitutionCheckOfTheEvening(t *testing.T) {
 		}
 	}
 	exec(`INSERT INTO instruments(symbol,name,market) VALUES('2330','台積電','twse');
- INSERT INTO jobs(kind,params,state) VALUES('official','{"purpose":"institution-check","start":"2012-05-02","end":"2020-01-02"}','completed');
+ INSERT INTO jobs(kind,params,state) VALUES('official','{"purpose":"institution-check","start":"2012-05-02","end":"2020-01-02","profile":"unlisted-zero"}','completed');
  INSERT INTO postclose_days(day,starts_at) VALUES(CURRENT_DATE,now());
  INSERT INTO dataset_schedule_runs(dataset,target_date,due_at,state) VALUES('TaiwanStockInstitutionalInvestorsBuySell',CURRENT_DATE,now(),'completed'),('TaiwanStockShareholding',CURRENT_DATE,now(),'running')`)
 	check("")

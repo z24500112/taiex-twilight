@@ -298,6 +298,11 @@ func load(ctx context.Context, s *store.Store, src loadSource, d Definition, ins
 			applyDataset(b, text(r["dataset"]), p)
 		}
 	}
+	if corporateTerms(version) && needsMargin(d) {
+		if err := applyNoMargin(ctx, src, input.Daily, inst); err != nil {
+			return input, err
+		}
+	}
 	if screen && (usesChartVolume(version) || version == IntervalEngineVersion || version == HolderEngineVersion) {
 		for key := range NeededFields(d) {
 			if holderField(key) {
@@ -385,6 +390,43 @@ func text(v any) string {
 	return fmt.Sprint(v)
 }
 func number(v any) float64 { n, _ := num(v); return n }
+
+// marginFields are read off a day's margin balances.
+var marginFields = []string{"margin_balance", "margin_change", "short_balance", "short_change"}
+
+func needsMargin(d Definition) bool {
+	needed := NeededFields(d)
+	for _, id := range marginFields {
+		if needed[id] {
+			return true
+		}
+	}
+	return false
+}
+
+// applyNoMargin gives a stock that could not be traded on margin its balances
+// of 0: on a day whose lists of both exchanges are known it is in neither, and
+// the site has no balance of it (margin_days; user, 2026-12-30).
+func applyNoMargin(ctx context.Context, src loadSource, bars []Bar, inst Instrument) error {
+	if len(bars) == 0 {
+		return nil
+	}
+	days, err := src.marginDays(ctx, inst.Symbol, bars[0].Date, bars[len(bars)-1].Date)
+	if err != nil {
+		return err
+	}
+	for i := range bars {
+		b := &bars[i]
+		if !days[b.Date] || b.MissingPriceRow || b.Market != "twse" && b.Market != "tpex" || b.Values["margin_balance"] != nil || b.Values["short_balance"] != nil {
+			continue
+		}
+		for _, id := range marginFields {
+			b.Values[id] = 0.
+		}
+	}
+	return nil
+}
+
 func applyDataset(b *Bar, d string, p map[string]any) {
 	m := b.Values
 	copyValue := func(dst, src string, scale float64) {

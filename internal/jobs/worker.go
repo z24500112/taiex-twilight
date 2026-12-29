@@ -294,6 +294,9 @@ func (w *Worker) step(ctx context.Context, j job) error {
 		if j.Params.Purpose == "history-gaps" {
 			return w.officialHistoryGapStep(ctx, j)
 		}
+		if j.Params.Purpose == MarginCheckPurpose {
+			return w.marginCheckStep(ctx, j)
+		}
 		if j.Params.Purpose == InstitutionCheckPurpose {
 			return w.institutionCheckStep(ctx, j)
 		}

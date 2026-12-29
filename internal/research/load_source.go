@@ -5,6 +5,9 @@ import (
 	"encoding/json"
 	"slices"
 	"sort"
+
+	"github.com/jackc/pgx/v5"
+
 	"twstock/internal/analysis"
 	"twstock/internal/industryflow"
 	"twstock/internal/store"
@@ -27,6 +30,10 @@ type loadSource interface {
 	industryPlaces(ctx context.Context, symbol, start, end string) (map[string]industryflow.Place, error)
 	branchDays(ctx context.Context, symbol, start, end string) (map[string]analysis.BranchDay, error)
 	datasetRecords(ctx context.Context, symbol, end string, datasets []string) ([]map[string]any, error)
+	// marginDays are the days the exchanges' lists of the securities with
+	// margin trading are known and leave the stock out, or have it with a
+	// balance on the site.
+	marginDays(ctx context.Context, symbol, start, end string) (map[string]bool, error)
 	instrumentEvents(ctx context.Context, symbol string) ([]map[string]any, error)
 	publications(ctx context.Context, symbol string) ([]map[string]any, error)
 	filings(ctx context.Context, symbol string) ([]map[string]any, error)
@@ -100,6 +107,36 @@ const datasetRecordsSQL = `SELECT jsonb_build_object('dataset',dataset,'date',da
 
 func (d dbSource) datasetRecords(ctx context.Context, symbol, end string, datasets []string) ([]map[string]any, error) {
 	return d.s.JSON(ctx, datasetRecordsSQL, symbol, end, datasets)
+}
+
+func (d dbSource) marginDays(ctx context.Context, symbol, start, end string) (map[string]bool, error) {
+	rows, err := d.s.DB.Query(ctx, `SELECT date::text FROM margin_days WHERE date BETWEEN $2::date AND $3::date AND NOT $1=ANY(gaps)`, symbol, start, end)
+	if err != nil {
+		return nil, err
+	}
+	days, err := pgx.CollectRows(rows, pgx.RowTo[string])
+	out := make(map[string]bool, len(days))
+	for _, day := range days {
+		out[day] = true
+	}
+	return out, err
+}
+
+func (c *screenCache) marginDays(ctx context.Context, symbol, start, end string) (map[string]bool, error) {
+	if symbol != c.symbol || end > c.end {
+		return c.db.marginDays(ctx, symbol, start, end)
+	}
+	if c.margins == nil {
+		days, err := c.db.marginDays(ctx, symbol, start, c.end)
+		if err != nil {
+			return nil, err
+		}
+		c.margins, c.marginLo = days, start
+	}
+	if start < c.marginLo {
+		return c.db.marginDays(ctx, symbol, start, end)
+	}
+	return c.margins, nil
 }
 
 const instrumentEventsSQL = `SELECT to_jsonb(e) FROM instrument_events e WHERE symbol=$1 ORDER BY start_date`
@@ -209,6 +246,8 @@ type screenCache struct {
 	pubs      *cachedRows
 	filed     *cachedRows
 	indices   map[string][]indexClose
+	margins   map[string]bool
+	marginLo  string
 }
 
 // ScreenLoader reads one stock on the dates of a screening run up to end,

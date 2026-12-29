@@ -759,4 +759,14 @@ From research-v11 a backtest applies a held stock's stock dividend, change of pa
 
 The record of suspensions (`instrument_events`) begins later than the prices, so a condition that read back over a day without a price in 2021 stopped a backtest (`unknown_exit`): 11 of the 990 stocks of one template had such days until 2022-02-08. `markPauses` tells the days that are no gap in the data: those before a stock's first price, those before a reduction or a split, for which its trading stops, and those whose row says that nothing traded. A condition that reads back over one is not judged, as after a suspension (`suspension_entry`, `suspension_exit`). A day within the range whose row says that nothing traded is an `untraded_day`; a day without a row is still a `daily_gap`.
 
+### Days that are not missing data (2026-12-30)
+
+A strategy's figures are never passed over: a day without one stops the run at the preflight until it is filled (user, 2026-12-30: 「不能放寬 有缺就補資料 因為那是條件」). Three kinds of days had no figure because there is none.
+
+- **Before a stock's listing.** 29,979 days of 121 stocks still on the emerging market were marked as the TWSE's or the TPEx's (migration 094). The preflight asks for no figures of an emerging day, on which no strategy trades, and a stock is not entered while its conditions count such days.
+- **No institutional trading.** A listed stock in neither exchange's daily report had none that day, and gets a row of zeros (`institutionBlanks`). A change of the foreign holding says nothing against it: the holding also changed on 1.5 % of the days the reports give a stock's foreign buying and selling as 0. The price limits of the day tell that a stock delisted since was listed.
+- **No margin trading.** The exchanges list every security that has it. The job `margin-check` reads the two lists of each day; `margin_days` keeps the days on which they hold every stock the site has a balance of, and the listed ones it still lacks (`gaps`). On such a day a stock in neither list has margin and short balances and changes of 0, in a screening too (`applyNoMargin`).
+
+What no source has stays empty and stops a run that reads it: 876 stock-days of the main brokers since 2021-12-14, of which FinMind has nothing. The ranking other brokers show for a past day leaves out branches closed since, and is wrong on about one day in twenty.
+
 Earlier versions keep their results: the event's par value and the flag `corporate_terms` are only there from research-v23.

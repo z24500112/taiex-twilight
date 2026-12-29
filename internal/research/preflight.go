@@ -186,7 +186,13 @@ func InspectVersion(ctx context.Context, s *store.Store, d Definition, start, en
 		if dataset == "TaiwanStockPriceLimit" && d.Type != "intraday" {
 			markets = d.Markets
 		}
-		rows, e := s.JSON(ctx, `SELECT jsonb_build_object('symbol',p.symbol,'start',min(p.date),'end',max(p.date),'count',count(*)) FROM prices p WHERE p.symbol=ANY($1) AND p.date BETWEEN $2::date AND $3::date AND p.volume>0 AND p.market<>'emerging' AND ($5::text[] IS NULL OR p.market=ANY($5)) AND NOT EXISTS(SELECT 1 FROM dataset_records r WHERE r.symbol=p.symbol AND r.dataset=$4 AND r.date=p.date) GROUP BY p.symbol`, symbols, start, end, dataset, markets)
+		// A stock the exchanges' lists leave out has no margin trading: its
+		// balances are 0 (applyNoMargin).
+		none := ""
+		if dataset == "TaiwanStockMarginPurchaseShortSale" && corporateTerms(version) {
+			none = " AND NOT EXISTS(SELECT 1 FROM margin_days m WHERE m.date=p.date AND NOT p.symbol=ANY(m.gaps))"
+		}
+		rows, e := s.JSON(ctx, `SELECT jsonb_build_object('symbol',p.symbol,'start',min(p.date),'end',max(p.date),'count',count(*)) FROM prices p WHERE p.symbol=ANY($1) AND p.date BETWEEN $2::date AND $3::date AND p.volume>0 AND p.market<>'emerging' AND ($5::text[] IS NULL OR p.market=ANY($5)) AND NOT EXISTS(SELECT 1 FROM dataset_records r WHERE r.symbol=p.symbol AND r.dataset=$4 AND r.date=p.date)`+none+` GROUP BY p.symbol`, symbols, start, end, dataset, markets)
 		if e != nil {
 			return out, e
 		}
