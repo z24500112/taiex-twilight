@@ -23,7 +23,7 @@ import { chipLineKey, chipLineModes, holdingLots, holdingRange, holdingRatio, ru
 import { ChipReadout } from './ChipReadout'
 import { chipDayNet, type ChipHistory } from '../chip-history'
 import { layoutTags } from '../chart-tag-layout'
-import { ChartTagBar, TagList, TagShapes, TagTexts, useChartTags, useTagSettings, type TagRun } from './ChartTags'
+import { ChartTagBar, TagList, TagShapes, TagTexts, useChartTags, type TagRun } from './ChartTags'
 
 // The chip panels' bars under a holdings or running-sum line: at .45 they
 // read 2.0–2.7:1 on the page, under the 3:1 a chart's marks need (user,
@@ -127,7 +127,7 @@ interface InteractiveProps {
   chipsError?: string
 }
 function InteractivePriceChart({ tags,strategyLink,holdingByDate = new Map(),holderBasis = 'site',technical, marginHighs = [], marginLevels, settings, rows: allRows, averages, visibleCount, availableFrom, availableTo, total, rangeVersion = 0, onCustomRange, institutionRounding, onInstitutionRounding, brokerMethod, onBrokerMethod, brokerRounding, onBrokerRounding, chips, chipsLoading, chipsError }: InteractiveProps) {
- const panelLayout=usePanelLayout(), { listed } = useTagSettings()
+ const panelLayout=usePanelLayout()
   const [selection, dispatch] = useReducer(candleSelectionReducer, emptySelection)
   const [enabledAverages, setEnabledAverages] = useState<Set<number>>(() => new Set(MOVING_AVERAGES.map(ma => ma.period)))
   const [viewport, setViewport] = useState(() => latestViewport(allRows, visibleCount))
@@ -483,7 +483,7 @@ function InteractivePriceChart({ tags,strategyLink,holdingByDate = new Map(),hol
         {selected.market === 'emerging' && <div className="candle-tooltip-note">興櫃無開盤價</div>}
       </div>}
     </div>
-    {pinned && !listed && <TagTexts marks={tags.on(globalSelectedIndex)} title={dateText(selected.date) + ' 的 K 線標籤'}/>}
+    {pinned && <TagTexts marks={tags.on(globalSelectedIndex)} title={dateText(selected.date) + ' 的 K 線標籤'}/>}
     <TagList run={tags} current={pinned ? globalSelectedIndex : undefined} onPick={showCandle} candle={index => {
       const row = allRows[index], change = finiteNumber(row?.change), before = row && change != null ? row.close - change : 0
       return { when: dateText(row?.date), close: formatPrice(row?.close), change: before > 0 ? formatSigned(change! / before * 100) + '%' : undefined, tone: !change ? 'muted' : change > 0 ? 'up' : 'down' }

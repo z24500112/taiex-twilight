@@ -146,9 +146,11 @@ const scenes = [
   }},
   {name: '個股頁-K線標籤-清單', open: async page => {
     await openTagged(page, 'daily')
-    if (!await page.locator('.chart-tag-list').count()) await page.locator('.chart-tags').getByRole('button', exact('標籤清單')).click()
+    const list = page.locator('.chart-tags').getByRole('button', exact('標籤清單'))
+    await list.click()
     await page.locator('.chart-tag-list ol button').nth(2).click()
-    await page.locator('.chart-tags').scrollIntoViewIfNeeded(); await settle(page)
+    await list.click()
+    await page.locator('.chart-tag-list ol button[aria-current]').first().waitFor(); await settle(page)
   }},
   {name: '個股頁-K線標籤-設定', open: async page => {
     await openTagged(page, 'daily')

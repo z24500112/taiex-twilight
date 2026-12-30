@@ -19,44 +19,6 @@
 .chart-tag-texts[data-testid=chart-tag-held]{margin:0 0 12px;padding:10px 12px;max-height:220px;overflow:auto;border:1px solid var(--n-34b);border-radius:7px;background:var(--n-22b);font-size:12px}
 .chart-tag-texts h4{margin:0;font-size:12px;font-weight:550}
 
-.chart-tags-open.selected{border-color:var(--gold-50);background:var(--gray-26)}
-/* Every tag in a list, under the chart. */
-.chart-tag-list{display:grid;gap:10px;min-width:0;margin:0 0 14px;padding:12px 14px;border:1px solid var(--n-34b);border-radius:8px;background:var(--n-22b)}
-.chart-tag-list header{display:flex;align-items:center;gap:12px}
-.chart-tag-list h4{margin:0;font-size:13px}
-.chart-tag-list header span{flex:1;font-size:11px;color:var(--muted)}
-.chart-tag-list header button{padding:4px 10px;font-size:11px}
-.chart-tag-filter{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
-.chart-tag-filter>div{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 260px;min-width:0}
-.chart-tag-filter button{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-width:0;padding:5px 8px;font-size:11px;opacity:.65}
-.chart-tag-filter button.is-enabled{opacity:1;border-color:var(--gold-50)}
-.chart-tag-filter button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chart-tag-filter button strong{font-weight:500;font-variant-numeric:tabular-nums}
-.chart-tag-filter input{flex:0 1 200px;box-sizing:border-box;min-width:0;padding:6px 10px;font-size:12px}
-.chart-tag-list i{flex-shrink:0;width:9px;height:9px;border-radius:50%}
-.chart-tag-list ol{list-style:none;margin:0;padding:0;max-height:340px;overflow:auto;border-top:1px solid var(--n-34b)}
-.chart-tag-list li{border-bottom:1px solid var(--n-34b)}
-.chart-tag-list li button{display:grid;grid-template-columns:92px minmax(90px,170px) minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;width:100%;padding:8px 6px;border:0;border-radius:0;background:none;text-align:left;font-size:12px}
-.chart-tag-list li button:hover{background:var(--gray-26)}
-.chart-tag-list li button[aria-current]{background:var(--gray-26);box-shadow:inset 3px 0 var(--gold-50)}
-.chart-tag-list time{font-variant-numeric:tabular-nums;color:var(--n-80b)}
-.chart-tag-list b{display:flex;align-items:center;gap:6px;min-width:0;font-weight:500;color:var(--n-80b)}
-.chart-tag-list b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chart-tag-words{white-space:pre-line;overflow-wrap:anywhere;color:var(--n-92c)}
-.chart-tag-words em{margin-left:8px;font-size:10px;font-style:normal;color:var(--gold-77)}
-.chart-tag-price{font-variant-numeric:tabular-nums;white-space:nowrap}
-.chart-tag-price small{margin-left:8px;font-size:11px}
-.chart-tag-list>button{justify-self:start;font-size:11px}
-.chart-tag-list p{margin:0}
-@media(max-width:560px){
- .chart-tag-list{padding:10px}
- .chart-tag-list li button{grid-template-columns:minmax(0,1fr) auto}
- .chart-tag-list li time{grid-column:1;grid-row:1}
- .chart-tag-price{grid-column:2;grid-row:1}
- .chart-tag-list li b{grid-column:1/-1;grid-row:2}
- .chart-tag-words{grid-column:1/-1;grid-row:3}
-}
-
 .chart-tag-dialog{box-sizing:border-box;width:min(960px,calc(100vw - 32px));height:min(820px,calc(100dvh - 32px));max-height:none;padding:0;border:1px solid var(--n-38);border-radius:14px;background:var(--n-22);color:var(--n-92);box-shadow:0 24px 90px var(--shade-00-a60);overflow:hidden}
 .chart-tag-dialog[open]{display:flex;flex-direction:column}
 .chart-tag-dialog::backdrop{background:var(--shade-00-a60)}
@@ -114,4 +76,42 @@
  .chart-tag-body nav{flex-direction:row;padding:10px 14px;border-right:0;border-bottom:1px solid var(--n-34b)}
  .chart-tag-body nav button{flex:0 0 auto;max-width:180px}
  .chart-tag-dialog header,.chart-tag-dialog footer,.chart-tag-form{padding:14px}
+}
+/* Every tag of the chart in a dialog. */
+.chart-tag-list header span{flex:1;font-size:12px;color:var(--muted)}
+.chart-tag-list i{flex-shrink:0;width:9px;height:9px;border-radius:50%}
+.chart-tag-filter{flex-shrink:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:14px 22px}
+.chart-tag-filter>div{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 260px;min-width:0}
+.chart-tag-filter button{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-width:0;padding:6px 10px;font-size:12px;opacity:.65}
+.chart-tag-filter button.is-enabled{opacity:1;border-color:var(--gold-50)}
+.chart-tag-filter button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chart-tag-filter button strong{font-weight:500;font-variant-numeric:tabular-nums}
+.chart-tag-filter input{flex:0 1 220px;box-sizing:border-box;min-width:0;padding:8px 12px;font-size:12px}
+.chart-tag-rows{flex:1;min-height:0;overflow:auto;padding:0 22px 14px}
+.chart-tag-rows ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--n-34b)}
+.chart-tag-rows li{border-bottom:1px solid var(--n-34b)}
+.chart-tag-rows li button{display:grid;grid-template-columns:96px minmax(100px,190px) minmax(0,1fr) auto;gap:4px 14px;align-items:baseline;width:100%;padding:10px 8px;border:0;border-radius:0;background:none;text-align:left;font-size:13px}
+.chart-tag-rows li button:hover{background:var(--gray-26)}
+.chart-tag-rows li button[aria-current]{background:var(--gray-26);box-shadow:inset 3px 0 var(--gold-50)}
+.chart-tag-rows time{font-variant-numeric:tabular-nums;color:var(--n-80b)}
+.chart-tag-rows b{display:flex;align-items:center;gap:6px;min-width:0;font-weight:500;color:var(--n-80b)}
+.chart-tag-rows b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chart-tag-words{overflow-wrap:anywhere;color:var(--n-92c)}
+.chart-tag-words em{margin-left:8px;font-size:10px;font-style:normal;color:var(--gold-77)}
+/* The rest of what the script wrote there. */
+.chart-tag-words small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:3px;font-size:11px;line-height:1.5;color:var(--muted)}
+.chart-tag-price{font-variant-numeric:tabular-nums;white-space:nowrap}
+.chart-tag-price small{margin-left:8px;font-size:11px}
+.chart-tag-rows>button{margin-top:12px;font-size:12px}
+.chart-tag-dialog.chart-tag-list footer{display:block;padding:12px 22px;font-size:12px;color:var(--muted)}
+@media(max-width:700px){
+ .chart-tag-filter{padding:12px 14px}
+ .chart-tag-filter input{flex:1 1 100%}
+ .chart-tag-rows{padding:0 14px 14px}
+ .chart-tag-dialog.chart-tag-list footer{padding:10px 14px}
+ .chart-tag-rows li button{grid-template-columns:minmax(0,1fr) auto}
+ .chart-tag-rows li time{grid-column:1;grid-row:1}
+ .chart-tag-price{grid-column:2;grid-row:1}
+ .chart-tag-rows li b{grid-column:1/-1;grid-row:2}
+ .chart-tag-words{grid-column:1/-1;grid-row:3}
 }

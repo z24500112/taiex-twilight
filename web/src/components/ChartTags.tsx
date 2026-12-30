@@ -1,4 +1,5 @@
 import {createContext,lazy,Suspense,useCallback,useContext,useEffect,useMemo,useRef,useState,type ReactNode} from 'react'
+import {createPortal} from 'react-dom'
 import {api,post,today} from '../api'
 import {screenTexts} from '../chart-tag-screens'
 import {candleFinder,listedMarks,scriptKey,tagColors,tagMarks,tagOrigin,tagTimeframes,type ChartTag,type TagMark,type TagOrigin,type TagText} from '../chart-tags'
@@ -15,10 +16,9 @@ export type TagSettings = {items:ChartTag[]|null;limit:number;error:string;reloa
   turn(tag:ChartTag,enabled:boolean):Promise<void>
   /** One being set up: the charts work it out ahead of saving, to show what it says. */
   trial:TagOrigin|null;setTrial(origin:TagOrigin|null):void
-  /** Whether the tags are listed under the chart as well (user, 2026-12-31). */
+  /** Whether the dialog that lists every tag is open (user, 2026-12-31). */
   listed:boolean;setListed(on:boolean):void
   live:boolean;paused:boolean}
-const listedKey = 'twstock:chart-tag-list'
 const none:TagSettings = {items:null,limit:5,error:'',reload:async()=>{},turn:async()=>{},trial:null,setTrial(){},listed:false,setListed(){},live:false,paused:false}
 const Settings = createContext(none)
 
@@ -26,8 +26,7 @@ const Settings = createContext(none)
  *  market is open and the page follows the newest data. `paused`: 進階分析 covers the page. */
 export function ChartTagScope({live,paused,children}:{live:boolean;paused:boolean;children:ReactNode}) {
   const [list,setList]=useState<{items:ChartTag[];limit:number}|null>(null),[error,setError]=useState(''),[trial,setTrial]=useState<TagOrigin|null>(null)
-  const [listed,setListedState]=useState(()=>{try{return localStorage.getItem(listedKey)==='1'}catch{return false}})
-  const setListed=useCallback((on:boolean)=>{setListedState(on);try{localStorage.setItem(listedKey,on?'1':'0')}catch{/* private mode: this page only */}},[])
+  const [listed,setListed]=useState(false)
   const reload=useCallback(async()=>{
     if(!pinePreviewEnabled)return
     try{setList(await api<{items:ChartTag[];limit:number}>('/chart-tags'));setError('')}
@@ -43,7 +42,7 @@ export function ChartTagScope({live,paused,children}:{live:boolean;paused:boolea
       setError('')
     }catch(e){put(!enabled);setError('標籤開關沒有存成功：'+(e as Error).message)}
   },[])
-  const value=useMemo(()=>({items:list?.items??null,limit:list?.limit??5,error,reload,turn,trial,setTrial,listed,setListed,live,paused}),[list,error,reload,turn,trial,listed,setListed,live,paused])
+  const value=useMemo(()=>({items:list?.items??null,limit:list?.limit??5,error,reload,turn,trial,setTrial,listed,setListed,live,paused}),[list,error,reload,turn,trial,listed,live,paused])
   return <Settings.Provider value={value}>{children}</Settings.Provider>
 }
 
@@ -137,14 +136,15 @@ export function useChartTags({symbol,timeframe,date,starts,days,revision}:{symbo
  *  its candles have it; pressing one shows or hides it. */
 export function ChartTagBar({run}:{run:TagRun}) {
   const {items,error,turn,listed,setListed}=useContext(Settings),[open,setOpen]=useState(false)
-  const button=useRef<HTMLButtonElement>(null)
+  const button=useRef<HTMLButtonElement>(null),listButton=useRef<HTMLButtonElement>(null),wasListed=useRef(false)
+  useEffect(()=>{if(wasListed.current&&!listed)listButton.current?.focus({preventScroll:true});wasListed.current=listed},[listed])
   if(!pinePreviewEnabled)return null
   const here=(items??[]).filter(tag=>tag.timeframes.includes(run.timeframe))
   const failures=[...new Set(here.filter(tag=>tag.enabled).flatMap(tag=>{const message=tag.problem??run.errors.get(tagOrigin(tag).key);return message?[`${tag.name}：${message}`]:[]}))]
   return <section className="chart-tags" aria-label="K線標籤">
     <div className="chart-tags-bar">
       <button ref={button} type="button" className="chart-tags-open" aria-haspopup="dialog" onClick={()=>setOpen(true)}>K線標籤</button>
-      {here.length>0&&<button type="button" className={'chart-tags-open'+(listed?' selected':'')} aria-expanded={listed} onClick={()=>setListed(!listed)}>標籤清單</button>}
+      {here.length>0&&<button ref={listButton} type="button" className="chart-tags-open" aria-haspopup="dialog" onClick={()=>setListed(true)}>標籤清單</button>}
       {here.map(tag=>{
         const {key}=tagOrigin(tag),wrong=tag.enabled&&(!!tag.problem||run.errors.has(key)),busy=tag.enabled&&!tag.problem&&run.busy(key)
         const count=run.marks.filter(mark=>mark.tag===tag.id).length
@@ -162,34 +162,48 @@ export function ChartTagBar({run}:{run:TagRun}) {
   </section>
 }
 const listPage = 100
-/** Every tag of the chart in a list, for a chart with more of them than it has room for
- *  (user, 2026-12-31). `candle`: what a row says of its candle; `current`: the one held on the chart. */
-export function TagList({run,candle,current,onPick}:{run:TagRun;candle:(index:number)=>{when:string;close?:string;change?:string;tone?:string}
-  current?:number;onPick:(index:number)=>void}) {
-  const {items,listed,setListed}=useContext(Settings)
-  const [only,setOnly]=useState(0),[find,setFind]=useState(''),[most,setMost]=useState(listPage)
+type TagListProps = {run:TagRun
+  /** What a row says of its candle. */
+  candle:(index:number)=>{when:string;close?:string;change?:string;tone?:string}
+  /** The candle held on the chart. */
+  current?:number;onPick:(index:number)=>void}
+/** Every tag of the chart in a dialog, for a chart with more of them than it has room for
+ *  (user, 2026-12-31). What was looked for is kept, to go on from the row picked last. */
+export function TagList(props:TagListProps) {
+  const {listed}=useContext(Settings),[only,setOnly]=useState(0),[find,setFind]=useState(''),[most,setMost]=useState(listPage)
+  return listed?<TagListDialog {...props} only={only} find={find} most={most} setOnly={id=>{setOnly(id);setMost(listPage)}} setFind={text=>{setFind(text);setMost(listPage)}} more={()=>setMost(most+listPage)}/>:null
+}
+function TagListDialog({run,candle,current,onPick,only,find,most,setOnly,setFind,more}:TagListProps&{only:number;find:string;most:number
+  setOnly(id:number):void;setFind(text:string):void;more():void}) {
+  const {items,setListed}=useContext(Settings),ref=useRef<HTMLDialogElement>(null),close=()=>setListed(false)
+  useEffect(()=>{const dialog=ref.current!;dialog.showModal();dialog.querySelector('ol [aria-current]')?.scrollIntoView({block:'center'});return()=>dialog.close()},[])
   const counts=useMemo(()=>{const map=new Map<number,number>();for(const mark of run.marks)map.set(mark.tag,(map.get(mark.tag)??0)+1);return map},[run.marks])
   const shown=(items??[]).filter(tag=>tag.enabled&&!tag.problem&&tag.timeframes.includes(run.timeframe)),tag=shown.some(tag=>tag.id===only)?only:0
-  const rows=useMemo(()=>listed?listedMarks(run.marks,tag,find):[],[listed,run.marks,tag,find])
-  if(!listed||!shown.length)return null
+  const rows=useMemo(()=>listedMarks(run.marks,tag,find),[run.marks,tag,find])
   const working=shown.some(tag=>run.busy(tagOrigin(tag).key))
-  return <section className="chart-tag-list" aria-label="標籤清單">
-    <header><h4>標籤清單</h4><span role="status">{working?'還在計算…':''}共 {rows.length} 筆</span><button type="button" onClick={()=>setListed(false)}>收起</button></header>
+  return createPortal(<dialog ref={ref} className="chart-tag-dialog chart-tag-list" aria-labelledby="chart-tag-list-title"
+    // The stock page behind closes on Esc too: it is this dialog's here.
+    onKeyDown={e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();if(!e.nativeEvent.isComposing)close()}}}
+    onCancel={e=>{e.preventDefault();close()}} onClick={e=>{e.stopPropagation();if(e.target===ref.current)close()}}>
+    <header><h2 id="chart-tag-list-title">標籤清單</h2><span role="status">{timeframeName(run.timeframe)}・共 {rows.length} 筆{working?'，還在計算…':''}</span><button type="button" onClick={close}>關閉</button></header>
     <div className="chart-tag-filter">
-      <div role="group" aria-label="只看哪一組">{shown.length>1&&<button type="button" aria-pressed={!tag} className={!tag?'is-enabled':''} onClick={()=>{setOnly(0);setMost(listPage)}}>全部</button>}
-        {shown.map(item=><button key={item.id} type="button" aria-pressed={tag===item.id} className={tag===item.id||shown.length===1?'is-enabled':''} onClick={()=>{setOnly(item.id);setMost(listPage)}}>
+      <div role="group" aria-label="只看哪一組">{shown.length>1&&<button type="button" aria-pressed={!tag} className={!tag?'is-enabled':''} onClick={()=>setOnly(0)}>全部</button>}
+        {shown.map(item=><button key={item.id} type="button" aria-pressed={tag===item.id} className={tag===item.id||shown.length===1?'is-enabled':''} onClick={()=>setOnly(item.id)}>
           <i style={{backgroundColor:tagColors[item.color]}}/><span>{item.name}</span><strong>{counts.get(item.id)??0}</strong></button>)}</div>
-      <input type="search" aria-label="搜尋標籤文字" placeholder="搜尋標籤文字" value={find} onChange={e=>{setFind(e.target.value);setMost(listPage)}}/>
+      <input type="search" aria-label="搜尋標籤文字" placeholder="搜尋標籤文字" value={find} onChange={e=>setFind(e.target.value)}/>
     </div>
-    {rows.length?<ol>{rows.slice(0,most).map(mark=>{
-      const {when,close,change,tone}=candle(mark.index),held=current===mark.index
-      return <li key={mark.tag+'/'+mark.index+mark.side}><button type="button" aria-current={held||undefined} data-tag={mark.tag} title="在圖上看這一根" onClick={()=>onPick(mark.index)}>
-        <time>{when}</time><b><i style={{backgroundColor:tagColors[mark.color]}}/><span>{mark.name}</span></b>
-        <span className="chart-tag-words">{held?mark.full.join('\n'):mark.lines.join('、')}{mark.forming&&<em>尚未定案</em>}</span>
-        <span className={'chart-tag-price '+(tone??'')}>{close}{change&&<small>{change}</small>}</span></button></li>})}</ol>
-      :<p className="small-note">{working?'正在計算標籤…':find.trim()?'沒有符合的標籤，換個文字找找看。':'這檔股票在這個週期沒有標籤。'}</p>}
-    {rows.length>most&&<button type="button" onClick={()=>setMost(most+listPage)}>再顯示 {Math.min(listPage,rows.length-most)} 筆</button>}
-  </section>
+    <div className="chart-tag-rows">
+      {rows.length?<ol>{rows.slice(0,most).map(mark=>{
+        const {when,close:price,change,tone}=candle(mark.index),said=mark.lines.join('、'),rest=mark.full.join('\n').split('\n').map(line=>line.trim()).filter(line=>line&&!mark.lines.includes(line)).join('　')
+        return <li key={mark.tag+'/'+mark.index+mark.side}><button type="button" aria-current={current===mark.index||undefined} data-tag={mark.tag} title="在圖上看這一根" onClick={()=>{onPick(mark.index);close()}}>
+          <time>{when}</time><b><i style={{backgroundColor:tagColors[mark.color]}}/><span>{mark.name}</span></b>
+          <span className="chart-tag-words">{said}{mark.forming&&<em>尚未定案</em>}{rest&&<small>{rest}</small>}</span>
+          <span className={'chart-tag-price '+(tone??'')}>{price}{change&&<small>{change}</small>}</span></button></li>})}</ol>
+        :<p className="small-note">{working?'正在計算標籤…':find.trim()?'沒有符合的標籤，換個文字找找看。':'這檔股票在這個週期沒有標籤。'}</p>}
+      {rows.length>most&&<button type="button" onClick={more}>再顯示 {Math.min(listPage,rows.length-most)} 筆</button>}
+    </div>
+    <footer>點一筆，圖會移到那一根 K 棒。</footer>
+  </dialog>,document.body)
 }
 export const useTagSettings = () => useContext(Settings)
 export const timeframeName = (timeframe:string) => tagTimeframes.find(([value])=>value===timeframe)?.[1]??timeframe

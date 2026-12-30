@@ -23,7 +23,7 @@ import { TechnicalPanels } from './TechnicalPanels'
 import { visibleExtrema } from '../chart-extrema'
 import { extremaSeries } from '../echart-extrema'
 import { tagSeries } from '../echart-tags'
-import { ChartTagBar, TagList, TagTexts, tagTooltip, useChartTags, useTagSettings } from './ChartTags'
+import { ChartTagBar, TagList, TagTexts, tagTooltip, useChartTags } from './ChartTags'
 
 export function QuoteStrip({ quote }: { quote?: Row }) {
   const date=useTaipeiDate()
@@ -118,7 +118,6 @@ export function IntradayChart({ symbol,initialDate,cutoff=today(),strategyLink }
   const lastBar=rows.at(-1)
   const tags=useChartTags({symbol:line?undefined:symbol,timeframe:String(interval),date,starts:tagStarts,days:tagDays,
     revision:lastBar?[lastBar.start,lastBar.source,lastBar.close,rows.length].join('/'):''})
-  const {listed}=useTagSettings()
   const visibleTags=useMemo(()=>tags.marks.filter(mark=>mark.index>=pointStart&&mark.index<=pointEnd),[tags.marks,pointStart,pointEnd])
   const visibleVolume=points.slice(pointStart,pointEnd+1).map(p=>technical.get(p.start))
   const volumeMaximum=Math.max(1,...visibleVolume.flatMap(p=>[p?.volume??0,p?.volumeMean??0,p?.volumeMean20??0]))*1.12
@@ -187,7 +186,7 @@ export function IntradayChart({ symbol,initialDate,cutoff=today(),strategyLink }
     {!line && <div className="moving-average-legend">{averages.map(m => <button key={m.period} aria-pressed={enabled[`MA${m.period}`]} className={enabled[`MA${m.period}`] ? 'is-enabled' : ''} onClick={() => setEnabled({ ...enabled, [`MA${m.period}`]: !enabled[`MA${m.period}`] })}><i style={{ background: m.color }}/><Term term={"MA"+m.period}/><strong>{fmt(current?m.data[(pin||hover)?selectedIndex:end]:undefined, 2)}</strong></button>)}</div>}
     {current && <div className="minute-info"><b>{minuteLabel(current.start)}—{minuteLabel(current.end)}</b><span>開 {fmt(current.open, 2)}</span><span>高 {fmt(current.high, 2)}</span><span>低 {fmt(current.low, 2)}</span><span>收 {fmt(current.close, 2)}</span><span>量 {formatLots(current.volume)} 張</span><span>相對前根 {formatSigned(current.change_rate)}%</span><span className="badge">{pin ? '已固定' : hover ? '游標日期' : '可見區間末日'}</span>{pin && <button onClick={() => setPin(null)}>取消固定</button>}</div>}
     {!current&&(pin||hover)&&<div className="minute-info">{minuteLabel(pin||hover||'')} · 此區間未提供 K 棒，價格、成交量與指標為 — <button onClick={()=>{setPin(null);setHover(null)}}>取消固定</button></div>}
-    {!line&&pin&&!listed&&<TagTexts marks={tags.on(points.findIndex(p=>p.start===current?.start))} title={minuteLabel(pin)+' 的 K 線標籤'}/>}
+    {!line&&pin&&<TagTexts marks={tags.on(points.findIndex(p=>p.start===current?.start))} title={minuteLabel(pin)+' 的 K 線標籤'}/>}
     {data.error && <p className="notice error">{data.error}</p>}
     <RecoveryNotice items={data.data?.recovery?.filter((r:any)=>r.trading_date===date)}/>
     {hasSelectedDate ? <div ref={chartRef} className={"intraday-chart-wrap "+(!line?"navigable-candles":"")} data-testid="minute-chart" data-plot-left={layout.left} data-plot-right={layout.right} data-volume-top={layout.volumeTop} data-volume-height={layout.volumeHeight} data-price-height={layout.priceHeight} data-visible-from={points[pointStart]?.start} data-visible-to={points[pointEnd]?.start} onPointerMoveCapture={e=>{
