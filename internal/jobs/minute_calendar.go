@@ -6,6 +6,7 @@ import (
 	"encoding/hex"
 	"sort"
 	"strings"
+	"time"
 	"twstock/internal/provider"
 	"twstock/internal/store"
 )
@@ -130,6 +131,29 @@ func (w *Worker) scheduleMinuteCorrections(ctx context.Context, published string
 	// A day that has left the ten above takes its job's end.
 	_, err = w.S.DB.Exec(ctx, `UPDATE dataset_schedule_runs r SET state=j.state,started_at=COALESCE(r.started_at,j.started_at),finished_at=j.updated_at,next_retry=NULL,checked_at=now() FROM jobs j
  WHERE r.dataset='TaiwanStockKBar' AND r.state IN ('queued','running','waiting') AND r.target_date<$1::date-10 AND j.id=r.job_id AND j.state IN ('completed','completed_with_errors')`, published)
+	return err
+}
+
+// scheduleMinuteHistory asks for the official minute K the day's corrections
+// leave out: those take the stocks watched, looked at or with a gap, some 400
+// of 2,300, while a condition on 盤中價 needs every stock's of every day. One
+// job a day, once its daily prices are in and the evening's full-market script
+// run is over; it gives way to the daily imports (downloadBatch). The days of
+// the last three weeks without such a job are made up for.
+func (w *Worker) scheduleMinuteHistory(ctx context.Context, now time.Time) error {
+	if now.Hour() < 19 {
+		return nil
+	}
+	_, err := w.S.DB.Exec(ctx, `WITH days AS MATERIALIZED (SELECT DISTINCT c.date FROM calendar c WHERE c.is_open AND c.date BETWEEN $1::date-21 AND $1::date
+  AND EXISTS(SELECT 1 FROM dataset_schedule_runs r WHERE r.dataset='TaiwanStockPrice' AND r.target_date=c.date AND r.state IN ('completed','completed_with_errors'))
+  AND NOT EXISTS(SELECT 1 FROM jobs j WHERE j.kind='datasets' AND j.params->>'purpose'='minute-history' AND c.date BETWEEN (j.params->>'start')::date AND (j.params->>'end')::date))
+ INSERT INTO jobs(kind,params,message)
+ SELECT 'datasets',jsonb_build_object('start',d.date::text,'end',d.date::text,'market','','profile','','purpose','minute-history','rule_id',0,'datasets',jsonb_build_array('TaiwanStockKBar'),'symbols',g.symbols),
+  '分鐘 K 補洞：'||d.date||' 全市場官方分鐘 K'
+ FROM days d CROSS JOIN LATERAL (SELECT jsonb_agg(p.symbol ORDER BY p.symbol) symbols FROM prices p JOIN instruments i ON i.symbol=p.symbol AND i.kind IN ('stock','etf')
+  WHERE p.date=d.date AND p.market IN ('twse','tpex') AND p.volume>0 AND p.close>0
+  AND NOT EXISTS(SELECT 1 FROM official_minute_days m WHERE m.symbol=p.symbol AND m.date=p.date AND m.row_count>0)) g
+ WHERE g.symbols IS NOT NULL ORDER BY d.date DESC`, now.Format(time.DateOnly))
 	return err
 }
 

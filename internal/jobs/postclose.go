@@ -189,6 +189,9 @@ func (w *Worker) runSchedules(ctx context.Context) {
 			if err := w.scheduleValuationCheck(ctx); err != nil {
 				log.Printf("valuation check: %v", err)
 			}
+			if err := w.scheduleMinuteHistory(ctx, now); err != nil {
+				log.Printf("minute history: %v", err)
+			}
 			if err := w.syncBankDays(ctx, now, 20*time.Second); err != nil {
 				log.Printf("bank days: %v", err)
 			}
