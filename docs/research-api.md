@@ -718,6 +718,7 @@ Monthly revenue (月營收 and its 月增率／年增率) and the statements' fi
 - From research-v20 a figure counts from the day by which it must be filed: monthly revenue on the 10th of the month after; the first three quarters' reports on May 15, August 14 and November 14 (financial companies May 30, August 31 and November 29); annual reports on March 31.
 - A figure the site had earlier counts from that day (revenue: FinMind's `create_time`; reports: when they were imported), as on the stock page's 估值. One with a row in `research_publications` counts from its `available_at`.
 - The figures are the latest filed. A report restated later stands for the one it replaced, in earlier days too: the provider keeps no earlier version.
+- The source has a company's monthly revenue from about its listing on, and none from its time on the emerging market, so its 月營收年增率 was unknown for a year and stopped a backtest (231 stocks since November 2021). `revenue-check` reads MOPS's tables of each month from the 16th of the next one, the emerging market's too, and saves the months the site lacks, the month a year before included (`revenue_months`). A company without revenue in that month still has no growth to compare.
 - 月營收年增率 compares the same month a year before, the statements' figures are the latest quarter's; an intraday or live condition reads the trading day before, as for every daily field.
 - The preflight reports a field as missing only when none of the stocks has any of its data.
 

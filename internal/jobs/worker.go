@@ -303,6 +303,9 @@ func (w *Worker) step(ctx context.Context, j job) error {
 		if j.Params.Purpose == LendingCheckPurpose {
 			return w.lendingCheckStep(ctx, j)
 		}
+		if j.Params.Purpose == RevenueCheckPurpose {
+			return w.revenueCheckStep(ctx, j)
+		}
 		if j.Params.Purpose == InstitutionCheckPurpose {
 			return w.institutionCheckStep(ctx, j)
 		}
