@@ -25,7 +25,7 @@ func TestWholeChipCatalogAndChartParity(t *testing.T) {
 	for i, d := range fixture.Days {
 		bars[i] = Bar{Date: d.Date, Key: d.Date, Values: map[string]any{}, Volume: *d.Volume, Close: 100, High: 101, Low: 99}
 	}
-	applyChipFields(bars, fixture.Days, inst)
+	applyChipFields(bars, fixture.Days, inst, nil)
 	applyIntervalFields(bars, fixture.Days, fixture.Branches, inst)
 	exact, _ := json.Marshal(bars)
 	applyWholeInstitutionFields(bars, fixture.Days, inst)

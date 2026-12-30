@@ -132,6 +132,8 @@ func (l liveSource) coreRows(ctx context.Context, inst Instrument, start, end st
 		rows = append(rows, map[string]any{"date": l.date, "market": inst.Market, "has_price": false, "confirmed_zero": false})
 		i = len(rows) - 1
 	}
+	// The cache keeps the row as it was read.
+	rows[i] = maps.Clone(rows[i])
 	LiveRow(rows[i], l.quote)
 	return rows, nil
 }

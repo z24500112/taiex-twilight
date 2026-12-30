@@ -12,7 +12,7 @@ func TestIntervalFieldChartParityAndUnknown(t *testing.T) {
 		details[d.Date] = analysis.BranchDay{Date: d.Date, Complete: true, Branches: []analysis.BranchNet{{ID: "x", Buy: 1234.567}, {ID: "y", Sell: 500}}}
 	}
 	inst := Instrument{Kind: "stock"}
-	applyChipFields(bars, days, inst)
+	applyChipFields(bars, days, inst, nil)
 	old := bars[24].Values["broker_capital5"]
 	applyIntervalFields(bars, days, details, inst)
 	count := 0

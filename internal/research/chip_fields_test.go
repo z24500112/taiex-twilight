@@ -23,7 +23,7 @@ func chipFixture() ([]Bar, []analysis.ChipDay) {
 
 func TestChipFieldsUnitsAndPeriodParity(t *testing.T) {
 	bars, days := chipFixture()
-	applyChipFields(bars, days, Instrument{Kind: "stock", Listed: "2000-01-01"})
+	applyChipFields(bars, days, Instrument{Kind: "stock", Listed: "2000-01-01"}, nil)
 	seen := map[string]bool{}
 	count := 0
 	for _, f := range Fields {
@@ -78,7 +78,7 @@ func TestChipFieldsMissingAndThreeState(t *testing.T) {
 	bars, days := chipFixture()
 	days[21].Trust = nil
 	days[24].Issued = nil
-	applyChipFields(bars, days, Instrument{Kind: "stock", Listed: "2000-01-01"})
+	applyChipFields(bars, days, Instrument{Kind: "stock", Listed: "2000-01-01"}, nil)
 	if bars[24].Values["foreign_net_lots20"] == nil || bars[24].Values["foreign_capital20"] != nil {
 		t.Fatal("shares dependency leaked into lots")
 	}
@@ -96,16 +96,16 @@ func TestChipFieldsMissingAndThreeState(t *testing.T) {
 	}
 	days[21].Trust = ptr(1000)
 	days[21].HasPrice = false
-	applyChipFields(bars, days, Instrument{Kind: "stock"})
+	applyChipFields(bars, days, Instrument{Kind: "stock"}, nil)
 	if bars[24].Values["trust_net_lots5"] != nil {
 		t.Fatal("accepted missing formal price")
 	}
 	days[21].HasPrice = true
-	applyChipFields(bars, days, Instrument{Kind: "etf"})
+	applyChipFields(bars, days, Instrument{Kind: "etf"}, nil)
 	if bars[24].Values["trust_net_lots5"] != 5. || bars[24].Values["trust_capital5"] != nil || bars[24].FieldInfo["trust_capital5"].Status != "not_applicable" {
 		t.Fatal("ETF")
 	}
-	applyChipFields(bars, days, Instrument{Kind: "stock", Listed: "2026-10-24"})
+	applyChipFields(bars, days, Instrument{Kind: "stock", Listed: "2026-10-24"}, nil)
 	if bars[24].FieldInfo["trust_net_lots5"].Status != "new_listing" {
 		t.Fatal("listing")
 	}

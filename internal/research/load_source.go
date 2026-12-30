@@ -44,7 +44,7 @@ type loadSource interface {
 	unpublished(ctx context.Context, symbol, start, end string) (map[string]bool, error)
 	instrumentEvents(ctx context.Context, symbol string) ([]map[string]any, error)
 	publications(ctx context.Context, symbol string) ([]map[string]any, error)
-	filings(ctx context.Context, symbol string) ([]map[string]any, error)
+	filings(ctx context.Context, symbol string) (*filings, error)
 	// indexCloses is an index's official daily closes up to end, in order.
 	indexCloses(ctx context.Context, product, end string) ([]indexClose, error)
 }
@@ -238,16 +238,22 @@ const filingsSQL = `SELECT jsonb_build_object('dataset',r.dataset,'date',r.date,
  JOIN instruments i ON i.symbol=r.symbol LEFT JOIN research_publications p ON p.dataset=r.dataset AND p.symbol=r.symbol AND p.period=r.date AND p.record_key=r.record_key AND p.revision=r.revision AND p.available_at>=p.published_at AND p.source_url<>''
  ORDER BY r.date,r.record_key`
 
-func (d dbSource) filings(ctx context.Context, symbol string) ([]map[string]any, error) {
-	return d.s.JSON(ctx, filingsSQL, symbol)
+func (d dbSource) filings(ctx context.Context, symbol string) (*filings, error) {
+	rows, err := d.s.JSON(ctx, filingsSQL, symbol)
+	if err != nil {
+		return nil, err
+	}
+	return newFilings(rows), nil
 }
 
-// cachedRows are the JSON rows of one query, undecoded, with each row's date.
-// Each answer decodes them afresh, so no two dates share a map.
+// cachedRows are the rows of one query with each row's date, decoded as
+// store.JSON would. Every answer is a list of its own of the same rows: load
+// writes on none of them (TestLoadLeavesItsRowsAsTheyWere), and one that has
+// to takes a copy (liveSource).
 type cachedRows struct {
 	start string
 	dates []string
-	rows  [][]byte
+	rows  []map[string]any
 }
 
 func (d dbSource) raw(ctx context.Context, start, q string, args ...any) (*cachedRows, error) {
@@ -262,33 +268,27 @@ func (d dbSource) raw(ctx context.Context, start, q string, args ...any) (*cache
 		if err = rows.Scan(&b); err != nil {
 			return nil, err
 		}
-		var row struct {
-			Date string `json:"date"`
-		}
+		var row map[string]any
 		if err = json.Unmarshal(b, &row); err != nil {
 			return nil, err
 		}
-		out.dates = append(out.dates, row.Date)
-		out.rows = append(out.rows, slices.Clone(b))
+		date, _ := row["date"].(string)
+		out.dates = append(out.dates, date)
+		out.rows = append(out.rows, row)
 	}
 	return out, rows.Err()
 }
 
-// between decodes the rows dated from start to end, as store.JSON would:
-// an empty start has no lower bound.
-func (c *cachedRows) between(start, end string) ([]map[string]any, error) {
+// between are the rows dated from start to end; an empty start has no lower
+// bound.
+func (c *cachedRows) between(start, end string) []map[string]any {
 	out := []map[string]any{}
 	for i, date := range c.dates {
-		if date < start || date > end {
-			continue
+		if date >= start && date <= end {
+			out = append(out, c.rows[i])
 		}
-		var m map[string]any
-		if err := json.Unmarshal(c.rows[i], &m); err != nil {
-			return nil, err
-		}
-		out = append(out, m)
 	}
-	return out, nil
+	return out
 }
 
 // screenCache serves load for one stock on the dates of a screening run up to
@@ -314,7 +314,7 @@ type screenCache struct {
 	records   *cachedRows
 	events    *cachedRows
 	pubs      *cachedRows
-	filed     *cachedRows
+	filed     *filings
 	indices   map[string][]indexClose
 	margins   map[string]bool
 	marginLo  string
@@ -380,7 +380,7 @@ func (c *screenCache) coreRows(ctx context.Context, inst Instrument, start, end 
 	if coreKey(inst) != c.coreKey || start < c.core.start {
 		return c.db.coreRows(ctx, inst, start, end)
 	}
-	return c.core.between(start, end)
+	return c.core.between(start, end), nil
 }
 
 func (c *screenCache) foreignTrustRows(ctx context.Context, symbol, start, end string) ([]map[string]any, error) {
@@ -397,7 +397,7 @@ func (c *screenCache) foreignTrustRows(ctx context.Context, symbol, start, end s
 	if start < c.foreign.start {
 		return c.db.foreignTrustRows(ctx, symbol, start, end)
 	}
-	return c.foreign.between(start, end)
+	return c.foreign.between(start, end), nil
 }
 
 func (c *screenCache) branchDays(ctx context.Context, symbol, start, end string) (map[string]analysis.BranchDay, error) {
@@ -439,7 +439,7 @@ func (c *screenCache) datasetRecords(ctx context.Context, symbol, end string, da
 	if !slices.Equal(slices.Sorted(slices.Values(datasets)), c.names) {
 		return c.db.datasetRecords(ctx, symbol, end, datasets)
 	}
-	return c.records.between("", end)
+	return c.records.between("", end), nil
 }
 
 func (c *screenCache) instrumentEvents(ctx context.Context, symbol string) ([]map[string]any, error) {
@@ -453,21 +453,21 @@ func (c *screenCache) instrumentEvents(ctx context.Context, symbol string) ([]ma
 		}
 		c.events = rows
 	}
-	return c.events.all()
+	return slices.Clone(c.events.rows), nil
 }
 
-func (c *screenCache) filings(ctx context.Context, symbol string) ([]map[string]any, error) {
+func (c *screenCache) filings(ctx context.Context, symbol string) (*filings, error) {
 	if symbol != c.symbol {
 		return c.db.filings(ctx, symbol)
 	}
 	if c.filed == nil {
-		rows, err := c.db.rawUndated(ctx, filingsSQL, symbol)
+		filed, err := c.db.filings(ctx, symbol)
 		if err != nil {
 			return nil, err
 		}
-		c.filed = rows
+		c.filed = filed
 	}
-	return c.filed.all()
+	return c.filed, nil
 }
 
 func (c *screenCache) publications(ctx context.Context, symbol string) ([]map[string]any, error) {
@@ -481,7 +481,7 @@ func (c *screenCache) publications(ctx context.Context, symbol string) ([]map[st
 		}
 		c.pubs = rows
 	}
-	return c.pubs.all()
+	return slices.Clone(c.pubs.rows), nil
 }
 
 // rawUndated keeps rows that are answered whole, whatever their dates.
@@ -497,19 +497,11 @@ func (d dbSource) rawUndated(ctx context.Context, q string, args ...any) (*cache
 		if err = rows.Scan(&b); err != nil {
 			return nil, err
 		}
-		out.rows = append(out.rows, slices.Clone(b))
-	}
-	return out, rows.Err()
-}
-
-func (c *cachedRows) all() ([]map[string]any, error) {
-	out := []map[string]any{}
-	for _, b := range c.rows {
-		var m map[string]any
-		if err := json.Unmarshal(b, &m); err != nil {
+		var row map[string]any
+		if err = json.Unmarshal(b, &row); err != nil {
 			return nil, err
 		}
-		out = append(out, m)
+		out.rows = append(out.rows, row)
 	}
-	return out, nil
+	return out, rows.Err()
 }

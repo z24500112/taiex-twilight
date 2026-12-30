@@ -189,7 +189,16 @@ func load(ctx context.Context, s *store.Store, src loadSource, d Definition, ins
 	for _, source := range slices.Sorted(maps.Keys(sourceDates)) {
 		input.Sources = append(input.Sources, map[string]any{"dataset": "正式日行情", "source": source, "dates": sourceDates[source]})
 	}
+	// One day of a screening reads little of the days before it.
+	var want *wanted
+	if screen && start == end {
+		want = wantedOf(d, len(input.Daily))
+	}
+	volumeShares := want.before("foreign_capital5", "trust_capital5", "dealer_capital5", "broker_capital5", "m1", "m5", "m10", "m20", "trust_volume3")
 	for i := range input.Daily {
+		if !volumeShares && i < want.day() {
+			continue
+		}
 		b := &input.Daily[i]
 		for _, n := range []int{1, 3, 5, 10, 20} {
 			if i < n-1 {
@@ -222,7 +231,7 @@ func load(ctx context.Context, s *store.Store, src loadSource, d Definition, ins
 					}
 				}
 				if validVol && name == "broker" && (n == 1 || n == 5 || n == 10 || n == 20) {
-					b.Values[fmt.Sprintf("m%d", n)] = ratio(total, vol)
+					b.Values[numbered("m", n)] = ratio(total, vol)
 				}
 				if validVol && name == "trust" && n == 3 {
 					b.Values["trust_volume3"] = ratio(total, vol)
@@ -231,14 +240,14 @@ func load(ctx context.Context, s *store.Store, src loadSource, d Definition, ins
 		}
 	}
 	if version != LegacyEngineVersion {
-		applyChipFields(input.Daily, chipDays(rows), inst)
+		applyChipFields(input.Daily, chipDays(rows), inst, want)
 	}
 	if usesWholeChips(version) && needsWholeChips(d, false) {
 		applyWholeInstitutionFields(input.Daily, chipDays(rows), inst)
 		input.Sources = append(input.Sources, map[string]any{"dataset": "institution_daily_lots", "algorithm": analysis.InstitutionLotVersion, "days": chipDays(rows)})
 	}
 	if needsForeignTrust(d) {
-		if err := applyForeignTrustFields(ctx, src, input.Daily, inst); err != nil {
+		if err := applyForeignTrustFields(ctx, src, input.Daily, inst, want); err != nil {
 			return input, err
 		}
 	}
@@ -333,7 +342,7 @@ func load(ctx context.Context, s *store.Store, src loadSource, d Definition, ins
 	}
 	if filingDeadlines(version) {
 		if needsPublications(d) {
-			if e = applyFilings(ctx, src, &input); e != nil {
+			if e = applyFilings(ctx, src, &input, want); e != nil {
 				return input, e
 			}
 		}
@@ -347,7 +356,7 @@ func load(ctx context.Context, s *store.Store, src loadSource, d Definition, ins
 			return input, e
 		}
 	}
-	TechnicalVersion(input.Daily, d, version)
+	technicalFields(input.Daily, d, version, want)
 	if !screen && corporateTerms(version) {
 		markPauses(input.Daily, ds)
 	}

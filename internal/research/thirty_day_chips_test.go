@@ -26,7 +26,7 @@ func TestThirtyDayResearchFieldsAndMissing(t *testing.T) {
 	}
 	apply := func(kind, listed string) {
 		inst := Instrument{Kind: kind, Listed: listed}
-		applyChipFields(bars, days, inst)
+		applyChipFields(bars, days, inst, nil)
 		applyWholeInstitutionFields(bars, days, inst)
 		applyIntervalFields(bars, days, branches, inst)
 		applyIntervalFieldsRounded(bars, days, branches, inst, true)

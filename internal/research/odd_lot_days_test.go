@@ -27,8 +27,10 @@ func oddLotRows() []map[string]any {
 func loadOddLots(t *testing.T, rows []map[string]any, screen bool, version string) []Bar {
 	t.Helper()
 	d := Definition{Type: "daily", Entry: Condition{Op: "gt", Left: Operand{Field: "ema", Period: 20}, Right: Operand{Value: 0.}}, HornLookback: 60}
-	end := text(rows[len(rows)-1]["date"])
-	input, err := load(context.Background(), nil, rowSource{rows}, d, liveInstrument, end, end, screen, version)
+	// Two days, so that every bar has every field: one alone works out of the
+	// days before it only what its condition reads (wanted).
+	start, end := text(rows[len(rows)-2]["date"]), text(rows[len(rows)-1]["date"])
+	input, err := load(context.Background(), nil, rowSource{rows}, d, liveInstrument, start, end, screen, version)
 	if err != nil {
 		t.Fatal(err)
 	}

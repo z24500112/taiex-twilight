@@ -2,6 +2,7 @@ package research
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"github.com/jackc/pgx/v5"
 	"log"
@@ -252,7 +253,11 @@ func (w ScreenWorker) stepPine(ctx context.Context, jid, rid int64, d ScreenDefi
 				}
 			}
 			result["status"], result["sort_value"] = status, nil
-			if running, err := w.save(ctx, jid, rid, []screenResult{{date: date, symbol: inst.Symbol, payload: result}}); err != nil || !running {
+			held := screenResult{date: date, symbol: inst.Symbol}
+			if err = held.hold(result); err != nil {
+				return false, err
+			}
+			if running, err := w.save(ctx, jid, rid, []screenResult{held}); err != nil || !running {
 				return false, err
 			}
 		}
@@ -271,10 +276,32 @@ type screenItem struct {
 }
 type screenResult struct {
 	date, symbol string
-	payload      map[string]any
+	status       string
+	sort         *float64
+	// payload is the result as it is stored.
+	payload string
 	// waits are the scripts the stock's result waits for instead: it has no
 	// payload yet.
 	waits []string
+}
+
+// hold makes the payload ready to store: by whoever computed it, as one
+// goroutine saves for all of them.
+func (r *screenResult) hold(payload map[string]any) error {
+	r.status, _ = payload["status"].(string)
+	switch v := payload["sort_value"].(type) {
+	case nil:
+	case float64:
+		r.sort = &v
+	case int64: // by paid-in capital
+		n := float64(v)
+		r.sort = &n
+	default:
+		return fmt.Errorf("排序值不是數字：%v", v)
+	}
+	b, err := json.Marshal(payload)
+	r.payload = string(b)
+	return err
 }
 
 // screenStocks computes every result the run still lacks, a stock at a time
@@ -421,9 +448,13 @@ func (w ScreenWorker) screenStocks(ctx context.Context, jid, rid int64, d Screen
 					}
 					input.Intraday, input.IntradayInfo = values, info
 					input.Texts = texts[[2]string{it.date, it.inst.Symbol}]
-					result := screenResult{date: it.date, symbol: it.inst.Symbol, payload: ScreenEvaluate(d, input, it.date)}
-					if waits, _ := result.payload["waits"].([]string); len(waits) > 0 {
-						result.payload, result.waits = nil, waits
+					result := screenResult{date: it.date, symbol: it.inst.Symbol}
+					payload := ScreenEvaluate(d, input, it.date)
+					if waits, _ := payload["waits"].([]string); len(waits) > 0 {
+						result.waits = waits
+					} else if err := result.hold(payload); err != nil {
+						fail(err)
+						return
 					}
 					select {
 					case results <- result:
@@ -493,30 +524,28 @@ func (w ScreenWorker) save(ctx context.Context, jid, rid int64, results []screen
 	} else if err != nil {
 		return false, err
 	}
-	batch := &pgx.Batch{}
+	var dates, symbols, statuses, payloads []string
+	var sorts []*float64
 	for _, r := range results {
 		if r.waits != nil {
-			batch.Queue(`INSERT INTO screening_texts(run_id,date,symbol,script) SELECT $1,$2::date,$3,s FROM unnest($4::text[]) s ON CONFLICT DO NOTHING`,
-				rid, r.date, r.symbol, r.waits)
+			if _, err = tx.Exec(ctx, `INSERT INTO screening_texts(run_id,date,symbol,script) SELECT $1,$2::date,$3,s FROM unnest($4::text[]) s ON CONFLICT DO NOTHING`,
+				rid, r.date, r.symbol, r.waits); err != nil {
+				return false, err
+			}
 			continue
 		}
-		batch.Queue(`INSERT INTO screening_results(run_id,date,symbol,status,sort_value,payload) VALUES($1,$2::date,$3,$4,$5,$6) ON CONFLICT DO NOTHING`,
-			rid, r.date, r.symbol, r.payload["status"], r.payload["sort_value"], r.payload)
+		dates, symbols, statuses = append(dates, r.date), append(symbols, r.symbol), append(statuses, r.status)
+		sorts, payloads = append(sorts, r.sort), append(payloads, r.payload)
 	}
-	sent := tx.SendBatch(ctx, batch)
 	saved := int64(0)
-	for _, r := range results {
-		tag, err := sent.Exec()
+	if len(dates) > 0 {
+		tag, err := tx.Exec(ctx, `INSERT INTO screening_results(run_id,date,symbol,status,sort_value,payload)
+			SELECT $1,r.date,r.symbol,r.status,r.sort_value,r.payload::jsonb FROM unnest($2::date[],$3::text[],$4::text[],$5::float8[],$6::text[]) AS r(date,symbol,status,sort_value,payload)
+			ON CONFLICT DO NOTHING`, rid, dates, symbols, statuses, sorts, payloads)
 		if err != nil {
-			sent.Close()
 			return false, err
 		}
-		if r.waits == nil {
-			saved += tag.RowsAffected()
-		}
-	}
-	if err = sent.Close(); err != nil {
-		return false, err
+		saved = tag.RowsAffected()
 	}
 	last := results[len(results)-1]
 	if _, err = tx.Exec(ctx, `UPDATE jobs SET done=done+$2,checkpoint=jsonb_build_object('date',$3::date,'last_symbol',$4::text),

@@ -122,16 +122,17 @@ func chipReason(status string, dates []string) string {
 	return ""
 }
 
-func applyChipFields(bars []Bar, days []analysis.ChipDay, inst Instrument) {
-	byDate := map[string]*Bar{}
+func applyChipFields(bars []Bar, days []analysis.ChipDay, inst Instrument, want *wanted) {
+	byDate := make(map[string]int, len(bars))
 	for i := range bars {
-		byDate[bars[i].Date] = &bars[i]
+		byDate[bars[i].Date] = i
 	}
 	for _, p := range analysis.DeriveChipHistoryPeriods(days, inst.Kind, inst.Listed, chipPeriods) {
-		b := byDate[p.Date]
-		if b == nil {
+		i, ok := byDate[p.Date]
+		if !ok {
 			continue
 		}
+		b := &bars[i]
 		b.FieldInfo = map[string]ChipFieldInfo{}
 		for _, actor := range []struct {
 			name    string
@@ -139,10 +140,15 @@ func applyChipFields(bars []Bar, days []analysis.ChipDay, inst Instrument) {
 		}{{"foreign", p.Foreign}, {"trust", p.Trust}, {"broker", p.Broker}} {
 			for _, w := range actor.windows {
 				for _, capital := range []bool{false, true} {
-					id := fmt.Sprintf("%s_net_lots%d", actor.name, w.Period)
+					id := numbered(actor.name+"_net_lots", w.Period)
+					if capital {
+						id = numbered(actor.name+"_capital", w.Period)
+					}
+					if !want.has(i, id) {
+						continue
+					}
 					value, status := w.NetShares, w.Status
 					if capital {
-						id = fmt.Sprintf("%s_capital%d", actor.name, w.Period)
 						value = w.Ratio
 						if inst.Kind != "stock" {
 							status = "not_applicable"
@@ -289,7 +295,7 @@ func inspectChipFields(ctx context.Context, s *store.Store, d Definition, stocks
 		for i, day := range days {
 			bars[i] = Bar{Date: day.Date, Values: map[string]any{}}
 		}
-		applyChipFields(bars, days, inst)
+		applyChipFields(bars, days, inst, nil)
 		if needsWholeChips(d, false) {
 			applyWholeInstitutionFields(bars, days, inst)
 		}

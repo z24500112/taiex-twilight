@@ -174,7 +174,7 @@ func (c *screenCache) valuationRows(ctx context.Context, symbol, start, end stri
 	if start < c.valued.start {
 		return c.db.valuationRows(ctx, symbol, start, end)
 	}
-	return c.valued.between(start, end)
+	return c.valued.between(start, end), nil
 }
 
 func (c *screenCache) valuationOn(ctx context.Context, symbol, date string) (map[string]any, error) {

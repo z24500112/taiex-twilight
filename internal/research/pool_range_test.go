@@ -8,20 +8,11 @@ import (
 	"testing"
 )
 
-// A backtest's pool computes a stock's range once and answers from it the
-// days it can prove; every day's answer is the one of the day screened alone,
-// on random templates over stocks with a suspension, days of odd lots only,
-// confirmed days without trades, a day missing its price, a listing within
-// the range, a delisting and a change of market.
-func TestPoolJudgeAnswersAsEachDayAlone(t *testing.T) {
-	s := intradayStore(t)
-	ctx := context.Background()
-	exec := func(sql string, args ...any) {
-		t.Helper()
-		if _, err := s.DB.Exec(ctx, sql, args...); err != nil {
-			t.Fatal(err)
-		}
-	}
+// seedPoolStocks are the year of nine stocks these tests screen: with a
+// suspension, days of odd lots only, confirmed days without trades, a day
+// missing its price, a listing within the range, a delisting and a change of
+// market; and a fund.
+func seedPoolStocks(exec func(sql string, args ...any)) {
 	exec(`INSERT INTO instruments(symbol,name,market,kind,listed_on,delisted_on) VALUES('1001','平順','twse','stock','2000-01-04',NULL),('1002','停牌','twse','stock','2000-01-04',NULL),
 		('1003','零股日','tpex','stock','2000-01-04',NULL),('1004','無成交','tpex','stock','2000-01-04',NULL),('1005','缺價','twse','stock','2000-01-04',NULL),
 		('1006','新上市','twse','stock','2025-09-01',NULL),('1007','下市','twse','stock','2000-01-04','2025-11-03'),('1008','轉上市','twse','stock','2000-01-04',NULL),('0099','基金','twse','etf','2000-01-04',NULL)`)
@@ -47,6 +38,23 @@ func TestPoolJudgeAnswersAsEachDayAlone(t *testing.T) {
 	exec(`INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) SELECT 'TaiwanStockMonthRevenue',i.symbol,m::date,'x',
 		jsonb_build_object('revenue',1000+abs(hashtext(i.symbol||m::date))%500,'revenue_year',extract(year from m-interval '1 month'),'revenue_month',extract(month from m-interval '1 month')),1
 		FROM instruments i CROSS JOIN generate_series('2024-02-01'::date,'2025-12-01','1 month') m WHERE i.kind='stock'`)
+}
+
+// A backtest's pool computes a stock's range once and answers from it the
+// days it can prove; every day's answer is the one of the day screened alone,
+// on random templates over stocks with a suspension, days of odd lots only,
+// confirmed days without trades, a day missing its price, a listing within
+// the range, a delisting and a change of market.
+func TestPoolJudgeAnswersAsEachDayAlone(t *testing.T) {
+	s := intradayStore(t)
+	ctx := context.Background()
+	exec := func(sql string, args ...any) {
+		t.Helper()
+		if _, err := s.DB.Exec(ctx, sql, args...); err != nil {
+			t.Fatal(err)
+		}
+	}
+	seedPoolStocks(exec)
 
 	base := ScreenDefinition{Markets: []string{"twse", "tpex"}, IncludeETF: true, Sort: Operand{Field: "amount"}}
 	dates, err := ScreenDates(ctx, s, "2025-06-02", "2025-12-31")

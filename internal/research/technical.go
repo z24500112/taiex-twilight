@@ -1,12 +1,11 @@
 package research
 
 import (
-	"fmt"
 	"math"
 	"sort"
 )
 
-func periodKey(k string, n int) string { return fmt.Sprintf("%s_%d", k, n) }
+func periodKey(k string, n int) string { return numbered(k+"_", n) }
 
 type ema struct {
 	n     int
@@ -58,13 +57,17 @@ func Technical(bars []Bar, d Definition) {
 }
 
 func TechnicalVersion(bars []Bar, d Definition, version string) {
+	technicalFields(bars, d, version, nil)
+}
+
+func technicalFields(bars []Bar, d Definition, version string, want *wanted) {
 	p2 := p2Horns(version) && d.HornLookback > 0
-	computeTechnical(bars, d, version == LegacyHornEngineVersion || (p2Horns(version) && !p2))
+	computeTechnical(bars, d, version == LegacyHornEngineVersion || (p2Horns(version) && !p2), want)
 	if p2 {
 		applyP2Horns(bars, d.HornLookback)
 	}
 	if usesChartVolume(version) {
-		applyChartVolume(bars)
+		applyChartVolume(bars, want)
 	}
 }
 
@@ -125,7 +128,7 @@ func applyP2Horns(bars []Bar, lookback int) {
 	}
 }
 
-func computeTechnical(bars []Bar, d Definition, includeHorns bool) {
+func computeTechnical(bars []Bar, d Definition, includeHorns bool, want *wanted) {
 	periods := map[int]bool{5: true, 10: true, 12: true, 14: true, 20: true, 26: true, 60: true, 120: true, 240: true}
 	var walk func(Condition)
 	walk = func(c Condition) {
@@ -152,6 +155,9 @@ func computeTechnical(bars []Bar, d Definition, includeHorns bool) {
 	if d.Sort.Period > 0 {
 		periods[d.Sort.Period] = true
 	}
+	// The bands of the days before count for the horns and for the squeeze,
+	// which ranks 120 of them.
+	bands := includeHorns || len(bars) >= 139 || want.before("boll_middle", "boll_upper", "boll_lower", "boll_position", "ma20_slope", "boll_bull_horn", "boll_bear_horn", "bandwidth", "bandwidth_lower", "squeeze")
 	closes, highs, lows, volumes, widths := []float64{}, []float64{}, []float64{}, []float64{}, []float64{}
 	emas := map[int]*ema{}
 	gains, losses, trs := map[int]*ema{}, map[int]*ema{}, map[int]*ema{}
@@ -202,12 +208,12 @@ func computeTechnical(bars []Bar, d Definition, includeHorns bool) {
 		if len(closes) > 0 {
 			previous = closes[len(closes)-1]
 		}
-		if len(volumes) >= 20 {
+		if len(volumes) >= 20 && (want.has(i, "volume_ratio") || want.has(i, "volume_ratio_pct")) {
 			m["volume_ratio"] = ratio(b.Volume, mean(volumes[len(volumes)-20:]))
 		}
 		for n := range periods {
-			if len(volumes) >= n {
-				m[periodKey("volume_ratio_pct", n)] = ratio(b.Volume, mean(volumes[len(volumes)-n:]))
+			if key := periodKey("volume_ratio_pct", n); len(volumes) >= n && want.has(i, key) {
+				m[key] = ratio(b.Volume, mean(volumes[len(volumes)-n:]))
 			}
 		}
 		m["volume_ratio_pct"] = m["volume_ratio"]
@@ -216,12 +222,15 @@ func computeTechnical(bars []Bar, d Definition, includeHorns bool) {
 		lows = append(lows, b.Low)
 		volumes = append(volumes, b.Volume)
 		for n := range periods {
-			if len(closes) >= n {
+			if sma, bias := periodKey("sma", n), periodKey("bias", n); len(closes) >= n && (want.has(i, sma) || want.has(i, bias)) {
 				v := mean(closes[len(closes)-n:])
-				m[periodKey("sma", n)] = v
-				m[periodKey("bias", n)] = b.Close/v - 1
+				m[sma] = v
+				m[bias] = b.Close/v - 1
 			}
-			put(m, periodKey("ema", n), emas[n].next(b.Close))
+			// MACD reads the 12 and the 26 days' of every bar.
+			if v, key := emas[n].next(b.Close), periodKey("ema", n); n == 12 || n == 26 || want.has(i, key) {
+				put(m, key, v)
+			}
 			// Wilder smoothing: SMA seed, then alpha=1/n (EMA equivalent period 2n-1).
 			if previous > 0 {
 				g := math.Max(0, b.Close-previous)
@@ -236,22 +245,26 @@ func computeTechnical(bars []Bar, d Definition, includeHorns bool) {
 				}
 				ag := wilder(gains[n], g)
 				al := wilder(losses[n], l)
-				put(m, periodKey("atr", n), wilder(trs[n], tr))
-				if ag != nil && al != nil {
+				if v, key := wilder(trs[n], tr), periodKey("atr", n); want.has(i, key) {
+					put(m, key, v)
+				}
+				if key := periodKey("rsi", n); ag != nil && al != nil && want.has(i, key) {
 					r := 50.
 					if *ag+*al > 0 {
 						r = 100 * *ag / (*ag + *al)
 					}
-					m[periodKey("rsi", n)] = r
+					m[key] = r
 				}
 			}
 		}
-		for _, key := range []string{"sma", "ema", "bias"} {
-			m[key] = m[periodKey(key, 20)]
+		if i >= want.day() || want.before("sma", "ema", "bias", "rsi", "atr") {
+			for _, key := range []string{"sma", "ema", "bias"} {
+				m[key] = m[periodKey(key, 20)]
+			}
+			m["rsi"] = m[periodKey("rsi", 14)]
+			m["atr"] = m[periodKey("atr", 14)]
 		}
-		m["rsi"] = m[periodKey("rsi", 14)]
-		m["atr"] = m[periodKey("atr", 14)]
-		if len(closes) >= 20 {
+		if len(closes) >= 20 && (bands || i >= want.day()) {
 			mid, dev := bollinger20(closes)
 			m["boll_middle"] = mid
 			upper, lower := mid+2*dev, mid-2*dev

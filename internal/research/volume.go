@@ -20,7 +20,7 @@ func chartVolumePeriod(id string) int {
 // Mirrors web/src/volume.ts, independent of price validity and the legacy
 // prior-period volume ratio. Each session keeps its own inclusive volume window.
 // Only completed bars are eligible for research signals.
-func applyChartVolume(bars []Bar) {
+func applyChartVolume(bars []Bar, want *wanted) {
 	type observation struct {
 		volume   float64
 		key      string
@@ -60,6 +60,9 @@ func applyChartVolume(bars []Bar) {
 		states[session] = window
 		for _, id := range []string{"volume_sma5_pct", "volume_sma5_lots", "volume_sma20_lots"} {
 			delete(b.Values, id)
+			if !want.has(i, id) {
+				continue
+			}
 			n := chartVolumePeriod(id)
 			info := ChipFieldInfo{Date: b.Key, Period: n, Status: "insufficient_history", Reason: fmt.Sprintf("未滿%d根有效成交量（含當根）", n), MissingDates: []string{}, Sources: []string{"正式行情"}, Algorithm: ChartVolumeAlgorithm, Note: "包含當根成交量；缺漏不補零"}
 			if b.Session != "" {

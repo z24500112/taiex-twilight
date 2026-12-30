@@ -11,9 +11,9 @@ import (
 // with rank its place in the market.
 func ForeignTrustID(period int, rank bool) string {
 	if rank {
-		return fmt.Sprintf("foreign_trust_rank%d", period)
+		return numbered("foreign_trust_rank", period)
 	}
-	return fmt.Sprintf("foreign_trust_capital%d", period)
+	return numbered("foreign_trust_capital", period)
 }
 
 func foreignTrustField(id string) (period int, rank, ok bool) {
@@ -38,7 +38,7 @@ func needsForeignTrust(d Definition) bool {
 
 // applyForeignTrustFields sets the eight fields of every bar from the stored
 // rows; a bar without a value carries the reason.
-func applyForeignTrustFields(ctx context.Context, src loadSource, bars []Bar, inst Instrument) error {
+func applyForeignTrustFields(ctx context.Context, src loadSource, bars []Bar, inst Instrument, want *wanted) error {
 	if len(bars) == 0 {
 		return nil
 	}
@@ -57,9 +57,12 @@ func applyForeignTrustFields(ctx context.Context, src loadSource, bars []Bar, in
 		}
 		row := byDate[b.Date]
 		for _, n := range foreigntrust.Periods {
+			if !want.has(i, ForeignTrustID(n, false)) && !want.has(i, ForeignTrustID(n, true)) {
+				continue
+			}
 			info := ChipFieldInfo{Date: b.Date, Period: n, Status: "complete", MissingDates: []string{}, Sources: []string{"institutional", "shares"}, Algorithm: foreigntrust.Algorithm, Rounding: "daily_lots"}
-			ratio, hasRatio := num(row[fmt.Sprintf("ratio%d", n)])
-			place, hasRank := num(row[fmt.Sprintf("rank%d", n)])
+			ratio, hasRatio := num(row[numbered("ratio", n)])
+			place, hasRank := num(row[numbered("rank", n)])
 			switch {
 			case inst.Kind != "stock":
 				info.Status, info.Reason = "not_applicable", chipReason("not_applicable", nil)
