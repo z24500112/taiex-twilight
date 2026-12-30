@@ -606,6 +606,9 @@ func snapshotRows(ctx context.Context, s *store.Store, rid int64, d Definition, 
 				v["previous_volume"] = bars[i-1].Volume
 				v["previous_amount"] = bars[i-1].Amount
 			}
+			if calculate && b.Rank == nil && operandNoBase(bars, i, d.Sort) {
+				v[rankNoBaseMark] = true
+			}
 			// The steps read this day alone: mark a suspension in the
 			// conditions' reach from the whole history.
 			if calculate && suspensionWindows(version) {
@@ -662,7 +665,7 @@ func snapshotRows(ctx context.Context, s *store.Store, rid int64, d Definition, 
 						}
 					}
 				}
-				b.FieldInfo = nil
+				b.FieldInfo = growthInfo(b.FieldInfo)
 			}
 			payload, _ := json.Marshal(b)
 			data = append(data, []any{rid, b.Symbol, row, b.Date, b.Key, payload})

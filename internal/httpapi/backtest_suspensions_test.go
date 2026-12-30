@@ -734,4 +734,67 @@ func TestBacktestWaitsOutANewListing(t *testing.T) {
 	if out := margins(); out.Ready || len(out.Missing) != 1 || out.Missing[0].Count != 1 {
 		t.Fatal("a day the list has not been asked about", out.Missing)
 	}
+
+	// 月營收年增率 without a revenue to compare with: 2330's of 2026-10, known on
+	// 2026-11-10, has none of the year before, and that of 2025-11 is 0. Until
+	// MOPS's tables of the month have been read it may only be missing.
+	f.sql(t, `INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
+		SELECT 'TaiwanStockMonthRevenue','2330',(m+interval '1 month')::date,'0',jsonb_build_object('revenue',CASE WHEN m>='2026-01-01' THEN 100 WHEN m='2025-11-01' THEN 0 ELSE 50 END,'revenue_year',extract(year FROM m)::int,'revenue_month',extract(month FROM m)::int),1
+		FROM generate_series('2025-05-01'::date,'2026-11-01','1 month') m WHERE m NOT IN ('2025-10-01','2025-12-01');
+		INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) VALUES('TaiwanStockFinancialStatements','2330','2026-09-30','EPS','{"type":"EPS","value":5}',1)`)
+	growth := func(op string, value float64) research.Condition {
+		return research.Condition{Op: op, Left: research.Operand{Field: "revenue_yoy"}, Right: research.Operand{Value: value}}
+	}
+	d.Symbols, d.Exit = []string{"2330"}, growth("lt", 0)
+	eps := research.Condition{Op: "gt", Left: research.Operand{Field: "eps"}, Right: research.Operand{Value: 9.}}
+	const absent = "營收成長率無法計算"
+	for i, tc := range []struct {
+		read          bool
+		entry         research.Condition
+		sort          string
+		hold          int
+		state         string
+		warned        bool
+		code, first   string
+		days, stopped int
+	}{
+		// Held on the day, it stops at its exit condition.
+		{false, growth("gt", 0.5), "", 3, "completed_with_errors", true, "unknown_exit", "2026-11-10", 1, 1},
+		{true, growth("gt", 0.5), "", 3, "completed", true, absent, "2026-11-10", 24, 0},
+		// A held one is not sold by its exit condition.
+		{true, growth("gt", 0.5), "", 1000, "completed", true, absent + "（出場）", "2026-11-10", 24, 0},
+		// Nor is a stock entered whose sort value it is.
+		{true, research.Condition{Op: "gt", Left: research.Operand{Field: "close"}, Right: research.Operand{Value: 0.}}, "revenue_yoy", 3, "completed", true, absent, "2026-11-10", 24, 0},
+		// A figure that is missing as well stops it, once the held one is sold:
+		// the report comes on 11-14.
+		{true, research.Condition{Op: "or", Children: []research.Condition{growth("gt", 0.5), eps}}, "", 3, "completed_with_errors", true, "unknown_condition", "2026-11-12", 3, 1},
+	} {
+		if tc.read {
+			f.sql(t, `INSERT INTO revenue_months(month,companies,filled) VALUES('2026-10-01',1900,0) ON CONFLICT DO NOTHING`)
+		}
+		s := d
+		s.Entry, s.HoldDays = tc.entry, tc.hold
+		if tc.sort != "" {
+			s.Sort = research.Operand{Field: tc.sort}
+		}
+		out, err := research.InspectVersion(ctx, f.app.S, s, "2026-09-01", "2026-12-11", research.EngineVersion)
+		months := "1 檔股票共 1 個月算不出月營收年增率"
+		if tc.read {
+			months = "1 檔股票共 2 個月算不出月營收年增率"
+		}
+		if err != nil || !out.Ready || strings.Contains(strings.Join(out.Warnings, "\n"), months) != tc.warned {
+			t.Fatal(i, err, out.Missing, out.Warnings)
+		}
+		if err := f.app.S.DB.QueryRow(ctx, `INSERT INTO strategy_versions(strategy_id,version,definition) SELECT strategy_id,$3,$2 FROM strategy_versions WHERE id=$1 RETURNING id`, version, s, 60+i).Scan(&version); err != nil {
+			t.Fatal(err)
+		}
+		state, _, _ := run(research.EngineVersion)
+		var first string
+		var days, stopped, late int
+		f.app.S.DB.QueryRow(ctx, `SELECT coalesce(min(left(t->>'key',10)) FILTER(WHERE t->>'code'=$2),''),count(*) FILTER(WHERE t->>'code' LIKE $3||'%' OR t->>'code'=$2),count(*) FILTER(WHERE t->>'code' LIKE 'unknown%') FROM backtest_steps s JOIN backtests b ON b.id=s.run_id, jsonb_array_elements(s.diagnostics) t WHERE b.version_id=$1`, version, tc.code, absent).Scan(&first, &days, &stopped)
+		f.app.S.DB.QueryRow(ctx, `SELECT count(*) FROM backtest_steps s JOIN backtests b ON b.id=s.run_id, jsonb_array_elements(s.trades) t WHERE b.version_id=$1 AND t->>'side'='buy' AND t->>'signal'>='2026-11-10'`, version).Scan(&late)
+		if state != tc.state || days != tc.days || stopped != tc.stopped || late != 0 || first < tc.first || first > "2026-11-13" {
+			t.Fatal(i, state, first, days, stopped, late)
+		}
+	}
 }

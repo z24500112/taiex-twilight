@@ -421,12 +421,16 @@ func (p *Portfolio) signal(d Definition, bars []Bar, i int, s *Step, allowEntry 
 			ex = Explanation{Op: set.Exit.Op, Result: truth(false)}
 		}
 		if ex.Result == nil {
-			if !p.suspensionWindow(d, bars, i, exitWindowMark, set.Exit) {
+			switch {
+			case p.suspensionWindow(d, bars, i, exitWindowMark, set.Exit):
+				s.Diagnostics = append(s.Diagnostics, p.window(b, "exit", "計算範圍不足，出場條件暫不判斷；停損、停利與持有天數照常"))
+			case ex.NoBase:
+				s.Diagnostics = append(s.Diagnostics, noBase(b, b.Key, "exit"))
+			default:
 				p.Failed = true
 				s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "unknown_exit", setLabel(sets, k) + "出場條件含缺漏或暖機不足；不能把未知當作不出場"})
 				return
 			}
-			s.Diagnostics = append(s.Diagnostics, p.window(b, "exit", "計算範圍不足，出場條件暫不判斷；停損、停利與持有天數照常"))
 		}
 		reason := "出場條件"
 		exit := ex.Result != nil && *ex.Result
@@ -517,6 +521,10 @@ func (p *Portfolio) signal(d Definition, bars []Bar, i int, s *Step, allowEntry 
 				s.Diagnostics = append(s.Diagnostics, p.window(b, "entry", "計算範圍不足，當天不進場"))
 				return
 			}
+			if entry.NoBase {
+				s.Diagnostics = append(s.Diagnostics, noBase(b, b.Key, "entry"))
+				return
+			}
 			p.Failed = true
 			s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "unknown_condition", setLabel(sets, k) + entry.Reason})
 			return
@@ -532,6 +540,10 @@ func (p *Portfolio) signal(d Definition, bars []Bar, i int, s *Step, allowEntry 
 		if !ok {
 			if p.suspensionWindow(d, bars, i, entryWindowMark, set.Entry, Condition{Left: d.Sort}) {
 				s.Diagnostics = append(s.Diagnostics, p.window(b, "entry", "排序值無法計算，當天不進場"))
+				return
+			}
+			if b.Values[rankNoBaseMark] == true || operandNoBase(bars, i, d.Sort) {
+				s.Diagnostics = append(s.Diagnostics, noBase(b, b.Key, "entry"))
 				return
 			}
 			p.Failed = true
@@ -572,7 +584,7 @@ func (p *Portfolio) riskExit(d Definition, set ResolvedSet, bars []Bar, i int, p
 	for _, rc := range conditions {
 		x := Evaluate(rc.Condition, view, len(view)-1)
 		if x.Result == nil {
-			if p.suspensionWindow(d, bars, i, exitWindowMark, rc.Condition) {
+			if x.NoBase || p.suspensionWindow(d, bars, i, exitWindowMark, rc.Condition) {
 				continue
 			}
 			p.Failed = true
@@ -621,7 +633,7 @@ func (p *Portfolio) positionCondition(d Definition, c Condition, reason string, 
 	if x.Result != nil {
 		return x, true, true
 	}
-	if p.suspensionWindow(d, bars, i, exitWindowMark, c) {
+	if x.NoBase || p.suspensionWindow(d, bars, i, exitWindowMark, c) {
 		return x, false, true
 	}
 	p.Failed = true
@@ -691,6 +703,15 @@ func (p *Portfolio) window(b Bar, side, text string) Diagnostic {
 	return Diagnostic{b.Symbol, b.Key, "suspension_" + side, p.pauses() + "後" + text}
 }
 
+// noBase is the diagnostic of a condition without a value because a growth of
+// revenue cannot be worked out: it does not hold (Explanation.NoBase).
+func noBase(b Bar, key, side string) Diagnostic {
+	if side == "entry" {
+		return Diagnostic{b.Symbol, key, "營收成長率無法計算", growthAbsent + "，條件不成立，當天不進場"}
+	}
+	return Diagnostic{b.Symbol, key, "營收成長率無法計算（出場）", growthAbsent + "，出場條件不成立；停損、停利與持有天數照常"}
+}
+
 // listedAt: whether bars begin at the stock's listing, within a week of its
 // listing date; a stock listed before the range begins at the warm-up.
 func listedAt(listed string, bars []Bar) bool {
@@ -735,6 +756,9 @@ const (
 	// banklessMark is the same of 八大行庫淨買賣超, which is added up from the
 	// same branch reports (user, 2026-12-31).
 	banklessMark = "bank_none"
+	// rankNoBaseMark is on a snapshot's day whose sort value is a growth of
+	// revenue that cannot be worked out (operandNoBase).
+	rankNoBaseMark = "rank_no_base"
 )
 
 // suspensionReach is how far back to look for a suspension: twice the

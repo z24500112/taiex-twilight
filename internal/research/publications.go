@@ -24,8 +24,9 @@ func applyPublications(ctx context.Context, src loadSource, in *Input) error {
 }
 
 // applyFilings gives the days the figures their company had to have filed by
-// then (newFilings).
-func applyFilings(ctx context.Context, src loadSource, in *Input, want *wanted) error {
+// then (newFilings), and with growth says which have no growth of revenue
+// because there is nothing to work it out from (noGrowth).
+func applyFilings(ctx context.Context, src loadSource, in *Input, want *wanted, growth bool) error {
 	filed, err := src.filings(ctx, in.Instrument.Symbol)
 	if err != nil {
 		return err
@@ -38,6 +39,44 @@ func applyFilings(ctx context.Context, src loadSource, in *Input, want *wanted) 
 		}
 	}
 	filed.days.apply(in, want)
+	if growth {
+		return noGrowth(ctx, src, in, filed.days)
+	}
+	return nil
+}
+
+// growthAbsent is why a day has no growth of revenue though nothing is
+// missing. A condition reading it does not hold (Explanation.NoBase).
+const growthAbsent = "比較月份的營收是 0、負數或官方沒有公布，算不出成長率"
+
+// growthFields are the growths of revenue, by how many months back they compare.
+var growthFields = map[string]int{"revenue_mom": 1, "revenue_yoy": 12}
+
+// noGrowth marks the days whose growth of revenue cannot be worked out: the
+// revenue compared with is 0 or less, or neither the site nor MOPS's tables
+// have one, of a company new to the market. The tables of the month itself
+// (which give the ones compared with beside it) or of the month compared with
+// must have been read (revenue_months); until then the revenue is missing.
+func noGrowth(ctx context.Context, src loadSource, in *Input, filed *announcements) error {
+	if len(filed.unbased) == 0 {
+		return nil
+	}
+	read, err := src.revenueMonths(ctx)
+	if err != nil {
+		return err
+	}
+	for i := range in.Daily {
+		b := &in.Daily[i]
+		for field, base := range filed.unbased[b.Date] {
+			if !base.stated && !read[base.month] && !read[base.of] {
+				continue
+			}
+			if b.FieldInfo == nil {
+				b.FieldInfo = map[string]ChipFieldInfo{}
+			}
+			b.FieldInfo[field] = ChipFieldInfo{Date: b.Date, Status: "no_base", Reason: growthAbsent, MissingDates: []string{}, Sources: []string{"月營收"}}
+		}
+	}
 	return nil
 }
 
@@ -99,6 +138,21 @@ func newFilings(rows []map[string]any) *filings {
 	return out
 }
 
+// growthInfo keeps of a day's field details those of a growth of revenue that
+// cannot be worked out: a held stock's conditions are judged by them.
+func growthInfo(info map[string]ChipFieldInfo) map[string]ChipFieldInfo {
+	var out map[string]ChipFieldInfo
+	for field := range growthFields {
+		if absent, ok := info[field]; ok {
+			if out == nil {
+				out = map[string]ChipFieldInfo{}
+			}
+			out[field] = absent
+		}
+	}
+	return out
+}
+
 // announced fills the days' fields from rows in the order they came out.
 func announced(in *Input, rows []map[string]any) error {
 	newAnnouncements(rows).apply(in, nil)
@@ -116,10 +170,20 @@ type announcements struct {
 	cursor  int
 	last    string
 	values  map[string]map[string]any
+	// unbased are the days' growths of revenue without a revenue to compare
+	// with, by date and field.
+	unbased map[string]map[string]growthBase
+}
+
+// growthBase is the month a revenue of the month of is compared with; stated:
+// its revenue is known, and 0 or less.
+type growthBase struct {
+	month, of string
+	stated    bool
 }
 
 func newAnnouncements(rows []map[string]any) *announcements {
-	a := &announcements{rows: rows, at: make([]time.Time, len(rows)), periods: map[string]map[string]map[string]float64{}, values: map[string]map[string]any{}}
+	a := &announcements{rows: rows, at: make([]time.Time, len(rows)), periods: map[string]map[string]map[string]float64{}, values: map[string]map[string]any{}, unbased: map[string]map[string]growthBase{}}
 	for i, r := range rows {
 		if at, err := time.Parse(time.RFC3339, text(r["available_at"])); err == nil {
 			a.at[i] = at
@@ -206,11 +270,17 @@ func (a *announcements) on(date string) map[string]any {
 	if m != nil {
 		values["revenue"] = m["revenue"]
 		t, _ := time.Parse("2006-01-02", month)
-		for field, n := range map[string]int{"revenue_mom": 1, "revenue_yoy": 12} {
-			previous := periods["TaiwanStockMonthRevenue"][t.AddDate(0, -n, 0).Format("2006-01-02")]
-			if v, ok := previous["revenue"]; ok && v > 0 {
+		for field, n := range growthFields {
+			compared := t.AddDate(0, -n, 0).Format("2006-01-02")
+			v, ok := periods["TaiwanStockMonthRevenue"][compared]["revenue"]
+			if ok && v > 0 {
 				values[field] = m["revenue"]/v - 1
+				continue
 			}
+			if a.unbased[date] == nil {
+				a.unbased[date] = map[string]growthBase{}
+			}
+			a.unbased[date][field] = growthBase{compared, month, ok}
 		}
 	}
 	quarter, f := latest("TaiwanStockFinancialStatements")

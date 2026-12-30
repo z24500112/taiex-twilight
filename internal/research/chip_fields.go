@@ -180,7 +180,8 @@ func applyChipFields(bars []Bar, days []analysis.ChipDay, inst Instrument, want 
 
 func operandInfo(bars []Bar, i int, o Operand) *ChipFieldInfo {
 	i -= o.Lag
-	if i < 0 || i >= len(bars) {
+	if i < 0 || i >= len(bars) || growthFields[o.Field] > 0 {
+		// What a growth of revenue has is why it has none, the Reason.
 		return nil
 	}
 	if info, ok := bars[i].FieldInfo[operandKey(o)]; ok {

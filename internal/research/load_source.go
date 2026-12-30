@@ -48,6 +48,9 @@ type loadSource interface {
 	instrumentEvents(ctx context.Context, symbol string) ([]map[string]any, error)
 	publications(ctx context.Context, symbol string) ([]map[string]any, error)
 	filings(ctx context.Context, symbol string) (*filings, error)
+	// revenueMonths are the months whose tables of every company's revenue
+	// have been read from MOPS.
+	revenueMonths(ctx context.Context) (map[string]bool, error)
 	// indexCloses is an index's official daily closes up to end, in order.
 	indexCloses(ctx context.Context, product, end string) ([]indexClose, error)
 }
@@ -247,6 +250,23 @@ func (d dbSource) filings(ctx context.Context, symbol string) (*filings, error) 
 		return nil, err
 	}
 	return newFilings(rows), nil
+}
+
+func (d dbSource) revenueMonths(ctx context.Context) (map[string]bool, error) {
+	rows, err := d.s.DB.Query(ctx, `SELECT month::text FROM revenue_months`)
+	if err != nil {
+		return nil, err
+	}
+	months, err := pgx.CollectRows(rows, pgx.RowTo[string])
+	out := make(map[string]bool, len(months))
+	for _, month := range months {
+		out[month] = true
+	}
+	return out, err
+}
+
+func (c *screenCache) revenueMonths(ctx context.Context) (map[string]bool, error) {
+	return c.db.revenueMonths(ctx)
 }
 
 // cachedRows are the rows of one query with each row's date, decoded as

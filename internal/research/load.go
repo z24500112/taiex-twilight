@@ -347,7 +347,7 @@ func load(ctx context.Context, s *store.Store, src loadSource, d Definition, ins
 	}
 	if filingDeadlines(version) {
 		if needsPublications(d) {
-			if e = applyFilings(ctx, src, &input, want); e != nil {
+			if e = applyFilings(ctx, src, &input, want, !screen && corporateTerms(version) && d.Type != "intraday"); e != nil {
 				return input, e
 			}
 		}

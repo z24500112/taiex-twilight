@@ -89,7 +89,7 @@ func Evaluate(c Condition, bars []Bar, i int) Explanation {
 		if (c.Op == "and" && !result) || (c.Op == "or" && result) || known {
 			x.Result = truth(result)
 		} else {
-			x.Reason = "必要欄位缺漏"
+			x.Reason, x.NoBase = "必要欄位缺漏", groupNoBase(c.Op, x.Children)
 		}
 		return x
 	case "consecutive", "count":
@@ -111,6 +111,7 @@ func Evaluate(c Condition, bars []Bar, i int) Explanation {
 			}
 		}
 		if missing {
+			x.NoBase = groupNoBase(c.Op, x.Children)
 			return unknown("觀察期間含未知值或缺段")
 		}
 		target := c.Count
@@ -132,6 +133,7 @@ func Evaluate(c Condition, bars []Bar, i int) Explanation {
 	x.Left = Value(bars, i, c.Left)
 	x.Right = Value(bars, i, c.Right)
 	if x.Left == nil || x.Right == nil {
+		x.NoBase = (x.Left != nil || operandNoBase(bars, i, c.Left)) && (x.Right != nil || operandNoBase(bars, i, c.Right))
 		reasons := []string{}
 		if x.Left == nil {
 			reasons = append(reasons, operandMissingReason(bars, i, c.Left))
@@ -195,6 +197,7 @@ func Evaluate(c Condition, bars []Bar, i int) Explanation {
 		pa, ok := num(Value(bars, i-1, c.Left))
 		pb, ok2 := num(Value(bars, i-1, c.Right))
 		if !ok || !ok2 {
+			x.NoBase = (ok || operandNoBase(bars, i-1, c.Left)) && (ok2 || operandNoBase(bars, i-1, c.Right))
 			return unknown("前一期缺漏")
 		}
 		if c.Op == "cross_up" {
@@ -207,6 +210,47 @@ func Evaluate(c Condition, bars []Bar, i int) Explanation {
 	}
 	x.Result = truth(result)
 	return x
+}
+
+// operandNoBase: the operand has no value for want of nothing but growths of
+// revenue that cannot be worked out (noGrowth).
+func operandNoBase(bars []Bar, i int, o Operand) bool {
+	if growthFields[o.Field] == 0 {
+		return false
+	}
+	end := i - o.Lag
+	start := end
+	if o.Aggregate != "" {
+		start = end - max(1, o.Window) + 1
+	}
+	if start < 0 || i >= len(bars) {
+		return false
+	}
+	for j := start; j <= i; j++ {
+		if j > start && bars[j].Gap {
+			return false
+		}
+		if _, ok := num(bars[j].Values[o.Field]); j <= end && !ok && bars[j].FieldInfo[o.Field].Reason != growthAbsent {
+			return false
+		}
+	}
+	return true
+}
+
+// groupNoBase: a group of conditions without a result that has one once those
+// without a base (Explanation.NoBase) are taken not to hold: one of them is
+// enough for all of a group to hold not to, while one of a group that may each
+// make it hold leaves the rest to be known.
+func groupNoBase(op string, children []Explanation) bool {
+	none := false
+	for _, x := range children {
+		if x.NoBase {
+			none = true
+		} else if x.Result == nil && op != "and" && op != "consecutive" {
+			return false
+		}
+	}
+	return none
 }
 
 // operandKey is the bar value a field operand reads: a period's own for the

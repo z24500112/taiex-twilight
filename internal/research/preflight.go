@@ -266,6 +266,11 @@ func InspectVersion(ctx context.Context, s *store.Store, d Definition, start, en
 			return out, err
 		}
 	}
+	if corporateTerms(version) && d.Type != "intraday" {
+		if err := warnNoGrowth(ctx, s, &out, symbols, needed, start, end); err != nil {
+			return out, err
+		}
+	}
 	if version != LegacyEngineVersion {
 		missing, err := inspectChipFields(ctx, s, d, inst, start, end, version)
 		if err != nil {
@@ -373,6 +378,29 @@ func warnUnpublished(ctx context.Context, s *store.Store, out *Preflight, symbol
 		listed = append(listed, fmt.Sprintf("%s %s %d 天", text(r["symbol"]), text(r["name"]), int(number(r["days"]))))
 	}
 	out.Warnings = append(out.Warnings, "區間內櫃買中心沒有公布本益比、股價淨值比與殖利率："+strings.Join(listed, "、")+"。這些日子用到這三項的條件不成立，不進場；持有中的股票只依停損、停利與持有天數出場。")
+	return nil
+}
+
+// warnNoGrowth counts the stocks' months in the range whose growth of revenue
+// cannot be worked out (noGrowth), of those they traded in.
+func warnNoGrowth(ctx context.Context, s *store.Store, out *Preflight, symbols []string, needed map[string]bool, start, end string) error {
+	for _, field := range []string{"revenue_yoy", "revenue_mom"} {
+		if !needed[field] {
+			continue
+		}
+		var months, stocks int
+		if err := s.DB.QueryRow(ctx, `WITH m AS MATERIALIZED(SELECT DISTINCT ON(symbol,date) symbol,date,CASE WHEN jsonb_typeof(payload->'revenue')='number' THEN (payload->>'revenue')::float8 END v FROM dataset_records
+ WHERE dataset='TaiwanStockMonthRevenue' AND symbol=ANY($1) AND date BETWEEN $2::date-interval '15 months' AND $3::date ORDER BY symbol,date,revision DESC)
+ SELECT count(*),count(DISTINCT t.symbol) FROM m t LEFT JOIN m b ON b.symbol=t.symbol AND b.date=(t.date-make_interval(months=>$4))::date
+ WHERE t.date>$2::date-interval '1 month' AND t.v IS NOT NULL AND (b.v<=0 OR b.v IS NULL AND EXISTS(SELECT 1 FROM revenue_months r WHERE r.month IN ((t.date-interval '1 month')::date,(t.date-make_interval(months=>$4+1))::date)))
+ AND EXISTS(SELECT 1 FROM prices p WHERE p.symbol=t.symbol AND p.date BETWEEN greatest(t.date,$2::date) AND least((t.date+interval '1 month')::date,$3::date) AND p.market IN ('twse','tpex'))`, symbols, start, end, growthFields[field]).Scan(&months, &stocks); err != nil {
+			return err
+		}
+		if months > 0 {
+			f, _ := FieldByID(field)
+			out.Warnings = append(out.Warnings, fmt.Sprintf("區間內有 %d 檔股票共 %d 個月算不出%s（比較月份的營收是 0、負數或官方沒有公布）。這些月份條件不成立，不進場；持有中的股票只依停損、停利與持有天數出場。", stocks, months, f.Name))
+		}
+	}
 	return nil
 }
 

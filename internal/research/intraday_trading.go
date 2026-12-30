@@ -147,6 +147,9 @@ type TimedResult struct {
 	At     string       `json:"at"`
 	Result *Explanation `json:"result"`
 	Rank   *float64     `json:"rank,omitempty"`
+	// RankNoBase: no rank for want of nothing but a growth of revenue that
+	// cannot be worked out (operandNoBase).
+	RankNoBase bool `json:"rank_no_base,omitempty"`
 	// NoTrade: no value because the stock had not traded by its time.
 	NoTrade bool `json:"no_trade,omitempty"`
 }
@@ -219,7 +222,9 @@ func (p *Portfolio) intradayPhase(d Definition, inputs map[string]Input, indices
 			label := setLabel(sets, k)
 			if p.intradayTimed(&set.Exit) {
 				r := b.timed(k, "exit")
-				if r == nil || r.Result == nil || r.Result.Result == nil {
+				if r != nil && r.Result != nil && r.Result.Result == nil && r.Result.NoBase && !r.NoTrade {
+					s.Diagnostics = append(s.Diagnostics, noBase(b, date+"T"+r.At, "exit"))
+				} else if r == nil || r.Result == nil || r.Result.Result == nil {
 					if !p.intradayUnknown(d, bars, i, r != nil && r.NoTrade, label+"出場條件", s) {
 						return
 					}
@@ -293,6 +298,10 @@ func (p *Portfolio) intradayPhase(d Definition, inputs map[string]Input, indices
 					s.Diagnostics = append(s.Diagnostics, p.window(b, "entry", "計算範圍不足，當天不進場"))
 					break
 				}
+				if r != nil && r.Result != nil && r.Result.NoBase {
+					s.Diagnostics = append(s.Diagnostics, noBase(b, date+"T"+r.At, "entry"))
+					break
+				}
 				p.Failed = true
 				reason := "盤中進場條件缺少快照結果"
 				if r != nil && r.Result != nil {
@@ -307,6 +316,10 @@ func (p *Portfolio) intradayPhase(d Definition, inputs map[string]Input, indices
 			if r.Rank == nil {
 				if p.suspensionWindow(d, bars, i, entryWindowMark, set.Entry, Condition{Left: d.Sort}) {
 					s.Diagnostics = append(s.Diagnostics, p.window(b, "entry", "排序值無法計算，當天不進場"))
+					break
+				}
+				if r.RankNoBase {
+					s.Diagnostics = append(s.Diagnostics, noBase(b, date+"T"+r.At, "entry"))
 					break
 				}
 				p.Failed = true
@@ -424,6 +437,9 @@ func (p *Portfolio) intradayPosition(d Definition, c Condition, reason string, b
 	if x.Result != nil {
 		return x, true, true
 	}
+	if x.NoBase {
+		return x, false, true
+	}
 	return x, false, p.intradayUnknown(d, bars, i, noTradeBefore(c, b.Values), reason, s)
 }
 
@@ -479,6 +495,8 @@ func judgeIntraday(d Definition, sets []ResolvedSet, bars []Bar, i int, values m
 			if c.kind == "entry" {
 				if rank, ok := num(Value(view, j, d.Sort)); ok {
 					r.Rank = &rank
+				} else {
+					r.RankNoBase = operandNoBase(view, j, d.Sort)
 				}
 			}
 			out = append(out, r)

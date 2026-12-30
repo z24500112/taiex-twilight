@@ -639,6 +639,9 @@ type Explanation struct {
 	Left      any            `json:"left,omitempty"`
 	Right     any            `json:"right,omitempty"`
 	Reason    string         `json:"reason,omitempty"`
+	// NoBase: without a result for want of nothing but a growth of revenue
+	// that cannot be worked out (growthAbsent). The condition does not hold.
+	NoBase bool `json:"no_base,omitempty"`
 	// Lines are what a script wrote on the candle, Found the phrases in them
 	// (PineText).
 	Lines    []string      `json:"lines,omitempty"`
