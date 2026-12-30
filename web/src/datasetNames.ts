@@ -56,5 +56,7 @@ export const datasetNames:Record<string,string> = {
   "TaiwanStockIndustryChainMoneyFlow": "產業鏈資金流向",
   "TaiwanStockNews": "相關新聞",
   "TaiwanStockKBar": "官方分鐘行情",
-  "TaiwanStockPriceTick": "歷史逐筆成交"
+  "TaiwanStockPriceTick": "歷史逐筆成交",
+  "lending": "借券成交明細（證交所）",
+  "margin-list": "融資融券清單（官方）"
 }
