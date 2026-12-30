@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"math"
 	"net/http"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -31,6 +32,9 @@ const (
 	// pineMOPSFunction terms read the report notes of expenses by function
 	// (jobs.MOPSFunctionDataset); the key is "<nature>:<cost|expense|value>".
 	pineMOPSFunction = "MOPSFunctionExpense"
+	// pineMOPSPreferred terms read the preference share capital of the same
+	// statements (jobs.MOPSPreferredDataset), which most companies lack.
+	pineMOPSPreferred = "MOPSPreferredCapital"
 )
 
 // The depreciation and amortization charged to operating expenses, which
@@ -140,11 +144,15 @@ var pineGenericFieldDefinitions = map[string]pineDerivedFinancial{
 	"OPERATING_MARGIN":   pineRatioOf([]pineTerm{pineFieldOf("OPER_INCOME")}, []pineTerm{pineFieldOf("TOTAL_REVENUE")}, 100, "percent"),
 	"NET_MARGIN":         pineRatioOf([]pineTerm{pineFieldOf("NET_INCOME")}, []pineTerm{pineFieldOf("TOTAL_REVENUE")}, 100, "percent"),
 	"DILUTED_NET_INCOME": pineSumOf(pineFieldOf("NET_INCOME")),
-	// Common equity is the equity of the parent's owners, and its ratio to
-	// total assets divides the two amounts in millions: both hold on all 32
-	// quarters of TSMC and MediaTek from 2018 to 2026.
-	"COMMON_EQUITY_TOTAL": pineSumOf(pineCommonEquity...),
-	"EQUITY_TO_ASSET": {numerator: pineCommonEquity, denominator: []pineTerm{pineLine(pineBalance, "TotalAssets")},
+	// Common equity is the equity of the parent's owners less the preference
+	// share capital, and the ratio of equity to total assets divides the two
+	// amounts in millions with the preference shares in: both hold on all 32
+	// quarters of TSMC and MediaTek from 2018 to 2026, and the first on those
+	// of 1101, 2002, 2881, 2882, 2887, 8112 and 9941 from 2021 Q4 to 2026 Q3,
+	// but for 2025 Q3 of the three financial companies, which TradingView has
+	// as restated for IFRS 17 a year later.
+	"COMMON_EQUITY_TOTAL": pineSumOf(append(slices.Clip(pineParentEquity), pineTerm{pineMOPSPreferred, "", -1, true})...),
+	"EQUITY_TO_ASSET": {numerator: pineParentEquity, denominator: []pineTerm{pineLine(pineBalance, "TotalAssets")},
 		scale: 1, unit: "ratio", rounding: pineMillionsRatio},
 	// Shares outstanding and basic earnings per share are restated for the
 	// share actions after the period (pine_share_restatement.go). The
@@ -158,7 +166,7 @@ var pineGenericFieldDefinitions = map[string]pineDerivedFinancial{
 }
 
 var (
-	pineCommonEquity = []pineTerm{pineLine(pineBalance, "Equity"),
+	pineParentEquity = []pineTerm{pineLine(pineBalance, "Equity"),
 		pineNegatedOptionalLine(pineBalance, "NoncontrollingInterests")}
 	pineIssued        = pineTerm{pineIssuedShares, "NumberOfSharesIssued", 1, false}
 	pineEquityPeriods = pineLine(pineBalance, "Equity")
@@ -252,8 +260,8 @@ var pineDerivedFinancials = map[string]pineDerivedFinancial{
 func (s *Server) pineDerivedComponent(ctx context.Context, code, end, exchange string, term pineTerm, period string) (map[string]float64, error) {
 	var query string
 	switch term.dataset {
-	case pineField, pineTrailingField, pineMOPSIncome, pineMOPSFunction, pineOutstandingShares, pineEarningsShare:
-		return nil, nil // read by pineFieldComponent, pineMOPSIncomeComponent and pineRestatementTerm
+	case pineField, pineTrailingField, pineMOPSIncome, pineMOPSFunction, pineMOPSPreferred, pineOutstandingShares, pineEarningsShare:
+		return nil, nil // read by pineFieldComponent, pineMOPSIncomeComponent, pinePreferredComponent and pineRestatementTerm
 	case pineIssuedShares:
 		rows, err := s.S.DB.Query(ctx, `SELECT date::text,(payload->>$3)::float8 FROM dataset_records
 			WHERE dataset=$1 AND symbol=$2 AND date<=$4::date AND jsonb_typeof(payload->$3)='number'`, term.dataset, code, term.key, end)
@@ -365,6 +373,8 @@ func (s *Server) pineDerivedItems(r *http.Request, key pineSeriesKey, exchange, 
 		case pineMOPSFunction:
 			nature, column, _ := strings.Cut(term.key, ":")
 			values, err = s.pineMOPSIncomeComponent(r, pineMOPSFunction, code, end, nature, column, key.Period)
+		case pineMOPSPreferred:
+			values, err = s.pinePreferredComponent(r.Context(), code, end, exchange, key.Period)
 		}
 		if err != nil {
 			return nil, err
@@ -506,6 +516,38 @@ func (s *Server) pineFieldPoints(r *http.Request, field, period string) ([]pineE
 		}
 	}
 	return points, nil
+}
+
+// pinePreferredComponent is the preference share capital at the end of each
+// period, on the dates of the equity that it is part of.
+func (s *Server) pinePreferredComponent(ctx context.Context, code, end, exchange, period string) (map[string]float64, error) {
+	rows, err := s.S.DB.Query(ctx, `SELECT date::text,(payload->>'value')::float8 FROM dataset_records
+		WHERE dataset=$1 AND symbol=$2 AND date<$3::date AND jsonb_typeof(payload->'value')='number'`, pineMOPSPreferred, code, end)
+	if err != nil {
+		return nil, err
+	}
+	stated := map[string]float64{}
+	for rows.Next() {
+		var date string
+		var value float64
+		if err := rows.Scan(&date, &value); err != nil {
+			rows.Close()
+			return nil, err
+		}
+		stated[date] = value
+	}
+	rows.Close()
+	if err := rows.Err(); err != nil || len(stated) == 0 {
+		return nil, err
+	}
+	equity, err := s.pineDerivedComponent(ctx, code, end, exchange, pineEquityPeriods, period)
+	values := map[string]float64{}
+	for date := range equity {
+		if value, ok := stated[pinePeriodOfBar(date)]; ok {
+			values[date] = value
+		}
+	}
+	return values, err
 }
 
 // pineMOPSIncomeComponent is an account of the MOPS income statements, or a

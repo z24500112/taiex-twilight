@@ -53,6 +53,25 @@ func TestParseMOPSIncome(t *testing.T) {
 	}
 }
 
+// The preference share capital is line 3120 (8112), or 31103 of a financial
+// holding company, which can carry other preference shares as a liability
+// (2887). MediaTek has none.
+func TestParseMOPSPreferred(t *testing.T) {
+	for name, want := range map[string]*MOPSPreferred{
+		"mops-t164sb01-8112-2026Q3.html": {"3120", 300000},
+		"mops-t164sb01-2887-2026Q3.html": {"31103", 13946680},
+		"mops-t164sb01-2454-2024Q3.html": nil,
+	} {
+		page, err := os.ReadFile("testdata/" + name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got, err := ParseMOPSPreferred(page); err != nil || !reflect.DeepEqual(got, want) {
+			t.Errorf("%s: %+v, %v, want %+v", name, got, err, want)
+		}
+	}
+}
+
 func TestMOPSAmount(t *testing.T) {
 	for cell, want := range map[string]float64{"1,234": 1234, "(52,535)": -52535, "-7": -7, "0": 0} {
 		if got := mopsAmount(cell); got == nil || *got != want {

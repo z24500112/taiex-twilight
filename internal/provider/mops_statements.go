@@ -40,16 +40,16 @@ func MOPSStatementURL(symbol string, year, season int) string {
 	return fmt.Sprintf("https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=%s&SYEAR=%d&SSEASON=%d&REPORT_ID=C", symbol, year, season)
 }
 
-// ParseMOPSIncome reads the comprehensive income statement of a t164sb01 page
-// for the given season. It reports no lines when the page has no statement.
-func ParseMOPSIncome(page []byte, season int) ([]MOPSLine, error) {
+// mopsStatementRows are the cells of each coded line of one statement of a
+// t164sb01 page: its account code, its label and its columns.
+func mopsStatementRows(page []byte, statement string) ([][]string, error) {
 	decoded, err := traditionalchinese.Big5.NewDecoder().Bytes(page)
 	if err != nil {
 		return nil, err
 	}
 	text := string(decoded)
 	sections := mopsSection.FindAllStringIndex(text, -1)
-	var lines []MOPSLine
+	var rows [][]string
 	for _, row := range mopsRow.FindAllStringSubmatchIndex(text, -1) {
 		// The statement a row belongs to is the last title before it.
 		section := ""
@@ -58,7 +58,7 @@ func ParseMOPSIncome(page []byte, season int) ([]MOPSLine, error) {
 				section = text[s[0]:s[1]]
 			}
 		}
-		if section != "Statement of Comprehensive Income" {
+		if section != statement {
 			continue
 		}
 		var cells []string
@@ -68,6 +68,47 @@ func ParseMOPSIncome(page []byte, season int) ([]MOPSLine, error) {
 		if len(cells) < 3 || !mopsCode.MatchString(cells[0]) {
 			continue
 		}
+		rows = append(rows, cells)
+	}
+	return rows, nil
+}
+
+// MOPSPreferred is the preference share capital in thousands of TWD on the
+// balance sheet of a t164sb01 page at the end of its quarter: line 3120, or
+// 31103 for financial companies. Preference shares carried as a liability are
+// another line and no equity.
+type MOPSPreferred struct {
+	Code   string
+	Amount float64
+}
+
+// ParseMOPSPreferred reads the preference share capital of a t164sb01 page.
+// Most companies have no such line, and it reports nil.
+func ParseMOPSPreferred(page []byte) (*MOPSPreferred, error) {
+	rows, err := mopsStatementRows(page, "Balance Sheet")
+	if err != nil {
+		return nil, err
+	}
+	for _, cells := range rows {
+		if !strings.HasPrefix(strings.TrimLeft(cells[1], "　 "), "特別股股本") {
+			continue
+		}
+		if amount := mopsAmount(cells[2]); amount != nil {
+			return &MOPSPreferred{cells[0], *amount}, nil
+		}
+	}
+	return nil, nil
+}
+
+// ParseMOPSIncome reads the comprehensive income statement of a t164sb01 page
+// for the given season. It reports no lines when the page has no statement.
+func ParseMOPSIncome(page []byte, season int) ([]MOPSLine, error) {
+	rows, err := mopsStatementRows(page, "Statement of Comprehensive Income")
+	if err != nil {
+		return nil, err
+	}
+	var lines []MOPSLine
+	for _, cells := range rows {
 		label := cells[1]
 		if i := strings.LastIndex(label, "　"); i >= 0 {
 			label = strings.TrimSpace(label[i+len("　"):])

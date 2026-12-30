@@ -2,8 +2,12 @@ package jobs
 
 import (
 	"context"
+	"fmt"
 	"os"
+	"slices"
 	"testing"
+
+	"github.com/jackc/pgx/v5"
 
 	"twstock/internal/provider"
 )
@@ -87,6 +91,77 @@ func TestMOPSIncomeJobReadsFiledQuarters(t *testing.T) {
 	s.DB.QueryRow(ctx, `SELECT count(*) FROM job_items WHERE job_id=$1`, again).Scan(&items)
 	if items != 0 {
 		t.Fatalf("requeued %d items", items)
+	}
+}
+
+// The nightly import keeps the preference share capital of the pages it reads,
+// and the backfill reads only the quarters that lack it.
+func TestMOPSPreferredCapitalIsKept(t *testing.T) {
+	s := testStore(t)
+	ctx := context.Background()
+	w := Worker{S: s}
+	pages := map[string][]byte{}
+	for symbol, name := range map[string]string{"2454": "2454-2024Q3", "2887": "2887-2026Q3", "8112": "8112-2026Q3"} {
+		page, err := os.ReadFile("../provider/testdata/mops-t164sb01-" + name + ".html")
+		if err != nil {
+			t.Fatal(err)
+		}
+		pages[symbol] = page
+	}
+	var asked []string
+	defer func(previous func(context.Context, *provider.Official, string, int, int) ([]byte, error)) {
+		mopsStatementPage = previous
+	}(mopsStatementPage)
+	mopsStatementPage = func(_ context.Context, _ *provider.Official, symbol string, year, season int) ([]byte, error) {
+		asked = append(asked, fmt.Sprintf("%s %dQ%d", symbol, year, season))
+		return pages[symbol], nil
+	}
+	if _, err := s.DB.Exec(ctx, `INSERT INTO instruments(symbol,name,market,kind) VALUES('2454','聯發科','twse','stock'),('8112','至上','twse','stock');
+		INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
+		SELECT 'TaiwanStockFinancialStatements',s,'2026-09-30','Revenue','{"type":"Revenue","value":1}',1 FROM unnest(ARRAY['2454','8112']) s`); err != nil {
+		t.Fatal(err)
+	}
+	var id int64
+	if err := s.DB.QueryRow(ctx, `INSERT INTO jobs(kind,params,state) VALUES('mops-income',$1,'running') RETURNING id`,
+		marshal(Params{Start: "2026-06-30", End: "2026-12-31"})).Scan(&id); err != nil {
+		t.Fatal(err)
+	}
+	j := job{ID: id, Kind: "mops-income", Params: Params{Start: "2026-06-30", End: "2026-12-31"}}
+	for step := range 3 {
+		j.Prepared = step > 0
+		s.DB.Exec(ctx, "UPDATE jobs SET state='running' WHERE id=$1", id)
+		if err := w.mopsIncomeStep(ctx, j); err != nil {
+			t.Fatal(err)
+		}
+	}
+	stored := func() (out []string) {
+		rows, err := s.DB.Query(ctx, `SELECT symbol||' '||date||' '||record_key||' '||(payload->>'type')||' '||(payload->>'value') FROM dataset_records
+			WHERE dataset='MOPSPreferredCapital' ORDER BY symbol,date`)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if out, err = pgx.CollectRows(rows, pgx.RowTo[string]); err != nil {
+			t.Fatal(err)
+		}
+		return out
+	}
+	if got, want := stored(), []string{"8112 2026-09-30 preferred 3120 300000000"}; !slices.Equal(got, want) {
+		t.Fatalf("the nightly import kept %v, want %v", got, want)
+	}
+	asked = nil
+	quiet := func(string) {}
+	if err := ImportMOPSPreferred(ctx, s, nil, []string{"8112", "2887"}, "2025Q4", "2026Q1", 0, quiet); err != nil {
+		t.Fatal(err)
+	}
+	if err := ImportMOPSPreferred(ctx, s, nil, []string{"2887"}, "2025Q4", "2026Q2", 0, quiet); err != nil {
+		t.Fatal(err)
+	}
+	if want := []string{"8112 2025Q4", "8112 2026Q1", "2887 2025Q4", "2887 2026Q1", "2887 2026Q2"}; !slices.Equal(asked, want) {
+		t.Fatalf("the backfill asked %v, want %v", asked, want)
+	}
+	if got, want := stored(), []string{"2887 2025-12-31 preferred 31103 13946680000", "2887 2026-03-31 preferred 31103 13946680000", "2887 2026-06-30 preferred 31103 13946680000",
+		"8112 2025-12-31 preferred 3120 300000000", "8112 2026-03-31 preferred 3120 300000000", "8112 2026-09-30 preferred 3120 300000000"}; !slices.Equal(got, want) {
+		t.Fatalf("stored %v, want %v", got, want)
 	}
 }
 

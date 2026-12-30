@@ -149,6 +149,42 @@ func TestPinePerShareAmountsAreRestatedForLaterShareActions(t *testing.T) {
 	checkRestated(t, "2884", readRestated(t, f, "TWSE:2884", field("BOOK_VALUE_PER_SHARE", "2026-12-24")), []restatedPoint{{"2026-03-31", 17.60456}, {"2026-06-30", 17.402}}, 1e-9)
 }
 
+// The ordinary shares' equity leaves out the preference share capital of its
+// quarter, and the ratio of equity to assets does not. The amounts of common
+// equity are TradingView's of TWSE:2887, read on 2026-12-31.
+func TestPineCommonEquityLeavesOutPreferenceShares(t *testing.T) {
+	f := recoverySetup(t)
+	f.sql(t, `INSERT INTO instruments(symbol,name,market,kind) VALUES('2887','台新新光金','twse','stock');
+		INSERT INTO prices(symbol,date,close,volume,market,source,revision) VALUES
+			('2887','2026-03-31',19,1000,'twse','test',1),('2887','2026-06-30',20,1000,'twse','test',1),('2887','2026-09-30',21,1000,'twse','test',1);
+		INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
+		SELECT 'TaiwanStockBalanceSheet','2887',d::date,type,jsonb_build_object('date',d,'stock_id','2887','type',type,'value',value),1 FROM (VALUES
+			('2026-03-31','Equity',599197547000),('2026-03-31','NoncontrollingInterests',481205000),('2026-03-31','OrdinaryShare',248663992000),
+			('2026-03-31','NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries',1927518),('2026-03-31','TotalAssets',9064708955000),
+			('2026-06-30','Equity',713610328000),('2026-06-30','NoncontrollingInterests',448199000),('2026-06-30','OrdinaryShare',248663992000),
+			('2026-06-30','NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries',1927518),('2026-06-30','TotalAssets',9394799713000),
+			('2026-09-30','Equity',718151162000),('2026-09-30','NoncontrollingInterests',469392000),('2026-09-30','OrdinaryShare',251150620000),
+			('2026-09-30','NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries',1927518),('2026-09-30','TotalAssets',9352853956000)) l(d,type,value);
+		INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) VALUES
+			('TaiwanStockShareholding','2887','2026-03-31','','{"NumberOfSharesIssued":24866399230}',1),
+			('TaiwanStockShareholding','2887','2026-06-30','','{"NumberOfSharesIssued":24866399230}',1),
+			('TaiwanStockShareholding','2887','2026-09-30','','{"NumberOfSharesIssued":25115061997}',1)`)
+	field := func(name string) []restatedPoint {
+		return readRestated(t, f, "TWSE:2887", "function=financial&period=FQ&field="+name+"&end=2026-12-24")
+	}
+	const june, september = 24866399000 - 1927518., 25115062000 - 1927518.
+	ratio := []restatedPoint{{"2026-03-31", 598716.342 / 9064708.955}, {"2026-06-30", 713162.129 / 9394799.713}, {"2026-09-30", 717681.77 / 9352853.956}}
+	checkRestated(t, "common equity without a record", field("COMMON_EQUITY_TOTAL"), []restatedPoint{{"2026-03-31", 598716342000}, {"2026-06-30", 713162129000}, {"2026-09-30", 717681770000}}, .01)
+	checkRestated(t, "equity to assets", field("EQUITY_TO_ASSET"), ratio, 1e-15)
+	f.sql(t, `INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) VALUES
+		('MOPSPreferredCapital','2887','2026-03-31','preferred','{"type":"31103","value":13946680000,"unit":"TWD"}',1),
+		('MOPSPreferredCapital','2887','2026-06-30','preferred','{"type":"31103","value":13946680000,"unit":"TWD"}',1),
+		('MOPSPreferredCapital','2887','2026-09-30','preferred','{"type":"31103","value":13946680000,"unit":"TWD"}',1)`)
+	checkRestated(t, "common equity", field("COMMON_EQUITY_TOTAL"), []restatedPoint{{"2026-03-31", 584769662000}, {"2026-06-30", 699215449000}, {"2026-09-30", 703735090000}}, .01)
+	checkRestated(t, "book value", field("BOOK_VALUE_PER_SHARE"), []restatedPoint{{"2026-03-31", 584769662000 / june}, {"2026-06-30", 699215449000 / june}, {"2026-09-30", 703735090000 / september}}, 2e-5)
+	checkRestated(t, "equity to assets with preference shares", field("EQUITY_TO_ASSET"), ratio, 1e-15)
+}
+
 func TestPineCuratedIssuersReadEarlierQuartersFromTheProvider(t *testing.T) {
 	f := recoverySetup(t)
 	seedRestatement(t, f)

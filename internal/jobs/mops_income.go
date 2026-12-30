@@ -20,6 +20,12 @@ import (
 // development expenses.
 const MOPSIncomeDataset = "MOPSIncomeStatement"
 
+// MOPSPreferredDataset holds the preference share capital on the balance sheet
+// of the same pages, one record on the quarter end of a company that has any.
+// FinMind's balance sheets have no such line, and the equity of the ordinary
+// shares is the parent's equity without it.
+const MOPSPreferredDataset = "MOPSPreferredCapital"
+
 // MOPSQuarter reads "2024Q3" as a fiscal year and quarter.
 func MOPSQuarter(text string) (year, season int, err error) {
 	if len(text) != 6 || text[4] != 'Q' {
@@ -91,6 +97,9 @@ func ImportMOPSIncome(ctx context.Context, s *store.Store, o *provider.Official,
 				if err := saveMOPSIncome(ctx, s, symbol, end, provider.MOPSStatementURL(symbol, year, season), lines); err != nil {
 					return err
 				}
+				if err := saveMOPSPreferred(ctx, s, symbol, end, provider.MOPSStatementURL(symbol, year, season), page); err != nil {
+					return fmt.Errorf("%s %dQ%d: %w", symbol, year, season, err)
+				}
 				progress(fmt.Sprintf("%s %dQ%d: %d lines", symbol, year, season, len(lines)))
 				select {
 				case <-ctx.Done():
@@ -129,6 +138,75 @@ func saveMOPSIncome(ctx context.Context, s *store.Store, symbol, end, source str
 		}
 	}
 	return tx.Commit(ctx)
+}
+
+// saveMOPSPreferred stores the preference share capital that a page states.
+func saveMOPSPreferred(ctx context.Context, s *store.Store, symbol, end, source string, page []byte) error {
+	preferred, err := provider.ParseMOPSPreferred(page)
+	if err != nil || preferred == nil {
+		return err
+	}
+	payload, err := json.Marshal(map[string]any{"type": preferred.Code, "value": preferred.Amount * 1000, "unit": "TWD", "source": source})
+	if err != nil {
+		return err
+	}
+	_, err = s.DB.Exec(ctx, `INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) VALUES($1,$2,$3,'preferred',$4,$5)
+		ON CONFLICT (dataset,symbol,date,record_key) DO UPDATE SET payload=EXCLUDED.payload,revision=EXCLUDED.revision,fetched_at=now()
+		WHERE dataset_records.payload IS DISTINCT FROM EXCLUDED.payload`, MOPSPreferredDataset, symbol, end, payload, time.Now().UnixMicro())
+	return err
+}
+
+// ImportMOPSPreferred reads the pages of companies with preference shares for
+// every quarter from `from` to `to`, for the quarters whose income statements
+// were stored before the site kept their preference share capital. A quarter
+// stored already is skipped, and one without a page or the line stores nothing.
+func ImportMOPSPreferred(ctx context.Context, s *store.Store, o *provider.Official, symbols []string, from, to string, pause time.Duration, progress func(string)) error {
+	startYear, startSeason, err := MOPSQuarter(from)
+	if err != nil {
+		return err
+	}
+	endYear, endSeason, err := MOPSQuarter(to)
+	if err != nil {
+		return err
+	}
+	for _, symbol := range symbols {
+		for quarter := startYear*4 + startSeason - 1; quarter < endYear*4+endSeason; quarter++ {
+			year, season := quarter/4, quarter%4+1
+			end := quarterEnd(year, season)
+			var stored bool
+			if err := s.DB.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM dataset_records WHERE dataset=$1 AND symbol=$2 AND date=$3)`,
+				MOPSPreferredDataset, symbol, end).Scan(&stored); err != nil {
+				return err
+			}
+			for attempt := 0; !stored; attempt++ {
+				wait := pause
+				page, err := mopsStatementPage(ctx, o, symbol, year, season)
+				if err == nil {
+					err = saveMOPSPreferred(ctx, s, symbol, end, provider.MOPSStatementURL(symbol, year, season), page)
+				}
+				var cooldown *store.SourceCooldownError
+				switch {
+				case err == nil:
+					stored = true
+					progress(fmt.Sprintf("%s %dQ%d", symbol, year, season))
+				case errors.As(err, &cooldown):
+					wait = cooldown.RetryAfter
+				case attempt < 3:
+					// MOPS answers 502 now and then; wait and ask again.
+					wait = time.Duration(attempt+1) * 30 * time.Second
+					progress(fmt.Sprintf("%s %dQ%d: %v, retrying", symbol, year, season, err))
+				default:
+					return fmt.Errorf("%s %dQ%d: %w", symbol, year, season, err)
+				}
+				select {
+				case <-ctx.Done():
+					return ctx.Err()
+				case <-time.After(wait):
+				}
+			}
+		}
+	}
+	return nil
 }
 
 // mopsStatementPage reads one t164sb01 page; tests replace it.
@@ -236,6 +314,9 @@ func (w *Worker) mopsIncomeStep(ctx context.Context, j job) error {
 	}
 	if err == nil {
 		err = saveMOPSIncome(ctx, w.S, symbol, date, provider.MOPSStatementURL(symbol, year, season), lines)
+	}
+	if err == nil {
+		err = saveMOPSPreferred(ctx, w.S, symbol, date, provider.MOPSStatementURL(symbol, year, season), page)
 	}
 	if err != nil {
 		if attempts >= 2 {

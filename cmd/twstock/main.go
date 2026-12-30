@@ -206,6 +206,18 @@ func main() {
 		}
 		return
 	}
+	if mode == "mops-preferred" {
+		// The preference share capital of past quarters from the same pages, for
+		// the companies named: the nightly import keeps it from now on.
+		if len(os.Args) != 5 {
+			log.Fatal("usage: twstock mops-preferred SYMBOL[,SYMBOL...] FROM TO   (quarters as YYYYQn)")
+		}
+		if err := jobs.ImportMOPSPreferred(ctx, s, provider.NewOfficialWithStore(s), strings.Split(os.Args[2], ","), os.Args[3], os.Args[4], 2*time.Second,
+			func(message string) { log.Println(message) }); err != nil {
+			log.Fatal(err)
+		}
+		return
+	}
 	if mode == "mops-function" {
 		// The notes of employee benefits, depreciation and amortization by
 		// function from the financial report PDFs on the TWSE document server,
