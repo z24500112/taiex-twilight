@@ -29,7 +29,7 @@ func TestRevenueCheck(t *testing.T) {
 	t.Cleanup(func() { revenueTable = before })
 	amount := func(thousands float64) *float64 { v := thousands * 1000; return &v }
 	var asked []string
-	broken := true
+	broken, empty := true, ""
 	revenueTable = func(_ context.Context, _ *provider.Official, board string, year, month int) (map[string]provider.MonthRevenue, error) {
 		if board == "sii/0" {
 			asked = append(asked, fmt.Sprintf("%d-%02d", year, month))
@@ -46,7 +46,10 @@ func TestRevenueCheck(t *testing.T) {
 			return map[string]provider.MonthRevenue{"6831": {Month: amount(index), Previous: amount(index - 1), LastYear: amount(index - 12 + .5)},
 				"3718": {Month: amount(index), Previous: amount(0), LastYear: amount(0)}, "9999": {Month: amount(1)}}, nil
 		}
-		return map[string]provider.MonthRevenue{}, nil
+		if board == "rotc/1" || board == empty {
+			return map[string]provider.MonthRevenue{}, nil
+		}
+		return map[string]provider.MonthRevenue{"9998": {Month: amount(1)}}, nil
 	}
 	exec(`INSERT INTO instruments(symbol,name,market,kind) VALUES('2330','台積電','twse','stock'),('6831','邁科','emerging','stock'),('3718','中光電投控','tpex','stock');
 		INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
@@ -117,6 +120,23 @@ func TestRevenueCheck(t *testing.T) {
 	}
 	if got := read(`SELECT count(*)::text FROM jobs WHERE params->>'purpose'='revenue-check'`); got != "2" {
 		t.Fatal("a month read already was queued again", got)
+	}
+	// A table that is empty is not a month without companies, but for the
+	// foreign ones of the emerging market.
+	empty = "otc/0"
+	exec(`DELETE FROM revenue_months WHERE month='2026-11-01'; UPDATE jobs SET updated_at=now()-interval '7 hours'`)
+	if err := w.scheduleRevenueCheck(ctx, time.Date(2026, 12, 31, 8, 0, 0, 0, time.UTC)); err != nil {
+		t.Fatal(err)
+	}
+	var id int64
+	s.DB.QueryRow(ctx, `SELECT max(id) FROM jobs WHERE params->>'purpose'='revenue-check'`).Scan(&id)
+	var failure error
+	for _, prepared := range []bool{false, true} {
+		exec(`UPDATE jobs SET state='running' WHERE id=$1`, id)
+		failure = w.revenueCheckStep(ctx, job{ID: id, Kind: "official", Prepared: prepared, Params: Params{Purpose: RevenueCheckPurpose, Start: "2026-11-01", End: "2026-11-01"}})
+	}
+	if failure == nil || !strings.Contains(failure.Error(), "是空的（otc/0）") {
+		t.Fatal(failure)
 	}
 	// Tables that differ from the site on more than one company in twenty are
 	// not the month's.

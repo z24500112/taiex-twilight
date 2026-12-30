@@ -42,15 +42,17 @@ var (
 )
 
 // ParseMOPSRevenue reads a table by company. Its amounts are in thousands of
-// TWD. A page without the columns it is known by is an error, not a month
-// without companies.
+// TWD. A page without the columns it is known by is an error, unless it is the
+// table's own page that says it has none (查無資料), as that of the foreign
+// companies on the emerging market in 2021.
 func ParseMOPSRevenue(page []byte) (map[string]MonthRevenue, error) {
 	decoded, err := traditionalchinese.Big5.NewDecoder().Bytes(page)
 	if err != nil {
 		return nil, err
 	}
-	known, out := false, map[string]MonthRevenue{}
-	for _, row := range mopsRow.FindAllStringSubmatch(string(decoded), -1) {
+	text := string(decoded)
+	known, out := strings.Contains(text, "營業收入統計表") && strings.Contains(text, "查無資料"), map[string]MonthRevenue{}
+	for _, row := range mopsRow.FindAllStringSubmatch(text, -1) {
 		var cells []string
 		for _, cell := range mopsCell.FindAllStringSubmatch(row[1], -1) {
 			cells = append(cells, strings.Join(strings.Fields(html.UnescapeString(mopsTag.ReplaceAllString(cell[1], ""))), ""))

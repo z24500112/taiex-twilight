@@ -93,6 +93,10 @@ func (w *Worker) revenueCheckStep(ctx context.Context, j job) error {
 		if table, err = revenueTable(ctx, official, board, month.Year(), int(month.Month())); err != nil {
 			break
 		}
+		if len(table) == 0 && board != "rotc/1" {
+			err = fmt.Errorf("觀測站 %s 的月營收彙總表是空的（%s）", start[:7], board)
+			break
+		}
 		for symbol, revenue := range table {
 			stated[symbol] = revenue
 		}

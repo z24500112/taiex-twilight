@@ -22,6 +22,13 @@ func TestParseMOPSRevenue(t *testing.T) {
 			t.Errorf("%s: %+v, want %v", symbol, got, want)
 		}
 	}
+	page, err = os.ReadFile("testdata/mops-t21sc03-rotc-110-10-foreign.html")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if none, err := ParseMOPSRevenue(page); err != nil || len(none) != 0 {
+		t.Errorf("a month without foreign companies: %v, %v", none, err)
+	}
 	if _, err := ParseMOPSRevenue([]byte("<html><body>404</body></html>")); err == nil {
 		t.Error("a page without the table was read as a month without companies")
 	}
