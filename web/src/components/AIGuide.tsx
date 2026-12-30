@@ -49,18 +49,20 @@ function Choose({onPick}:{onPick:(g:Guide)=>void}) {
   return <><p className="small-note">選你平常用的 AI。接上之後，直接用說的就能查股票、建選股、跑回測。</p>
     <div className="ai-choices">{guides.map(g=><button key={g.id} type="button" className="ai-choice" data-guide={g.id} onClick={()=>onPick(g)}>
       <AIMark software={g.id}/><span><b>{g.name}</b><small>{g.summary}</small></span>
-      {!g.plugin&&<><small className="ai-choice-note">方案：{g.plan}</small><small className="ai-choice-note">手機：{g.phone}</small></>}<small className="ai-choice-note"><b>{g.plugin?'外掛程式、MCP 都可以':g.by==='key'?'用金鑰接 MCP':'只能用 MCP'}</b></small></button>)}</div>
+      {!g.plugin&&<><small className="ai-choice-note">方案：{g.plan}</small><small className="ai-choice-note">手機：{g.phone}</small></>}<small className="ai-choice-note"><b>{g.plugin?.only?'MCP；桌面版也可以用外掛程式':g.plugin?'外掛程式、MCP 都可以':g.by==='key'?'用金鑰接 MCP':'只能用 MCP'}</b></small></button>)}</div>
     <WaysCompared level={3}/></>
 }
 
-/** 外掛程式 or MCP (user, 2026-12-29): the member's own choice. */
+/** 外掛程式 or MCP (user, 2026-12-29): the member's own choice, the one that
+ *  works everywhere in that AI first. */
 function ChooseWay({guide,data,onPick,onBack}:{guide:Guide;data:AIConnections;onPick:(w:Way)=>void;onBack:()=>void}) {
   const about=(x:{plan:string;phone:string})=><><small>方案：{x.plan}</small><small>手機：{x.phone}</small></>
-  return <><div className="ai-way-choices">
-    <section aria-label="外掛程式"><h3>外掛程式 <span className="badge completed">建議</span></h3><p>連線以外，它還會自己翻暮盤的操作手冊，說一句話就知道整件事怎麼做。手冊會自動更新。</p>
-      <Manuals plugin={data.plugin}/>{about(guide.plugin!)}<button type="button" className="primary" onClick={()=>onPick('plugin')}>用外掛程式</button></section>
-    <section aria-label="MCP"><h3>MCP</h3><p>只有連線，最快接好。手冊也讀得到，但有時要提醒它「照暮盤的手冊做」。</p>
-      {about(guide)}<button type="button" onClick={()=>onPick('mcp')}>用 MCP</button></section></div>
+  const only=guide.plugin!.only,best=<span className="badge completed">建議</span>
+  const plugin=<section key="plugin" aria-label="外掛程式"><h3>外掛程式 {only?<span className="badge">只限桌面版</span>:best}</h3><p>{only??'連線以外，它還會自己翻暮盤的操作手冊，說一句話就知道整件事怎麼做。手冊會自動更新。'}</p>
+      <Manuals plugin={data.plugin}/>{about(guide.plugin!)}<button type="button" className={only?undefined:'primary'} onClick={()=>onPick('plugin')}>用外掛程式</button></section>
+  const mcp=<section key="mcp" aria-label="MCP"><h3>MCP {only&&best}</h3><p>{guide.about??'只有連線，最快接好。手冊也讀得到，但有時要提醒它「照暮盤的手冊做」。'}</p>
+      {about(guide)}<button type="button" className={only?'primary':undefined} onClick={()=>onPick('mcp')}>用 MCP</button></section>
+  return <><div className="ai-way-choices">{only?[mcp,plugin]:[plugin,mcp]}</div>
     <WaysCompared level={3}/>
     <div className="ai-foot"><button type="button" onClick={onBack}>上一步</button></div></>
 }

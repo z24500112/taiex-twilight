@@ -65,6 +65,13 @@ test('the AIs that take a plugin have its steps, and the page tells both ways ap
     assert.ok(!lines.includes(c.url), g.id)
     for (const line of [...lines, ...p.renewCopy ?? []]) assert.ok(!line.includes('&&') && !line.includes('\n'), line)
   }
+  // A file with a connection in it is 「僅限桌面版」 to ChatGPT (user, 2026-12-30):
+  // there the page advises the connection, and says so beside the plugin.
+  assert.deepEqual(guides.filter(g => g.plugin?.only).map(g => g.id), ['chatgpt'])
+  assert.match(guideOf('chatgpt').plugin.only, /僅限桌面版/)
+  assert.match(guideOf('chatgpt').about, /網頁版和應用程式都能用/)
+  assert.match(wayWords.choose, /用 ChatGPT.*選 MCP/)
+  assert.match(guideOf('chatgpt').steps[0].detail, /先移除/)
   assert.ok(wayWords.mcp && wayWords.plugin && wayWords.choose)
   assert.equal(new Set(wayRows.map(r => r.name)).size, wayRows.length)
   const row = wayRows.find(r => r.name === '哪些 AI 能用')

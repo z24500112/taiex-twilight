@@ -18,6 +18,7 @@
 
 - 使用者決定只從本站提供，不公開到 GitHub，也不送官方目錄。`/plugins/marketplace.json` 給 Claude Code，`/plugins/mupan-<claude|chatgpt|antigravity>-<版本>.zip` 給其他；不用登入就能下載（安裝指令無法登入），裡面只有網址與手冊。
 - 程式在 `internal/aiplugin/`：手冊是 `manuals/<代號>/SKILL.md`，加上共同規則 `common.md`；三家的包法不同（Claude `.claude-plugin/plugin.json` 與 `.mcp.json`；ChatGPT `plugin.json` 與 `mcp.json`，登入方式宣告為 `cimd`；Antigravity `plugin.json` 與 `mcp_config.json`）。
+- **ChatGPT 的壓縮檔只能在桌面版使用**（使用者 2026-12-30 回報網頁版顯示「僅限桌面版」）：官方說明，匯入的外掛只要在 `mcp.json` 宣告連線，就算是網路上的伺服器也會這樣標示，加上 `.app.json` 也不會取消（help.openai.com/articles/20001504）。網頁版要用「新增自訂 MCP 伺服器 › 建立為外掛程式」，網頁版與應用程式都能用（使用者 2026-12-28 實測），所以導覽在 ChatGPT 建議 MCP（`ai-guides.ts` 的 `only`、`about`）。
 - **手冊會自動更新**（使用者 2026-12-29 核准）：外掛裡只有每份手冊的名稱、使用時機，以及「先用 `read_manual` 讀手冊」；內容由網站提供，所以改 `SKILL.md` 的內文上線後，所有人下一次使用就是新版。只用 MCP 的 AI 也讀得到，伺服器給 AI 的說明會提醒它先讀。
 - 外掛另有一份 `more-manuals`：先問網站目前有哪些手冊，所以之後新增的手冊，已經安裝的人也用得到。
 - **只有改到外掛本身（手冊的 `description`、`plugin.md`、`more-manuals.md`、各家的設定檔）才要把 `Version` 與 `Updated` 往上加**，會員也才需要重裝；`TestPinned` 會擋下忘記改版本的情況。1.1.0 以前的外掛把內容包在裡面，要重裝最後一次。`TestAIManuals` 核對手冊提到的每個工具、參數與選項都還存在，改工具時要一起改手冊。

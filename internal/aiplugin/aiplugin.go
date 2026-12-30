@@ -157,7 +157,10 @@ func around(kind, origin string) ([]file, error) {
 		}, nil
 	case ChatGPT:
 		// developers.openai.com/plugins/build/plugins. It introduces itself by a
-		// description of its own (chatgpt.com/oauth/client.json).
+		// description of its own (chatgpt.com/oauth/client.json). A plugin that
+		// brings its own connection is 「僅限桌面版」 there, a remote one too
+		// (help.openai.com/articles/20001504); on the web a member adds the
+		// address itself, which ChatGPT makes a plugin of.
 		face := object{"displayName": Title, "shortDescription": "台股盤後研究、選股與回測", "longDescription": detail, "developerName": Title, "category": "Finance", "websiteURL": origin, "defaultPrompt": tries(3), "logo": "./assets/icon.png", "composerIcon": "./assets/icon.png"}
 		return []file{
 			{"plugin.json", text(object{"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json", "name": Name, "version": Version, "description": about, "author": author, "homepage": origin,

@@ -1,7 +1,7 @@
 // 安裝導覽 (user, 2026-12-28): how each AI is connected, a step at a time.
 // Where a service moves its buttons, this file alone changes. The steps follow
 // the services' own documentation as read on 2026-12-28, those of the plugins
-// (user, 2026-12-29) on 2026-12-29.
+// (user, 2026-12-29) on 2026-12-29, and ChatGPT's as its pages stood on 2026-12-30.
 import type {AIPlugin,AIPluginKind} from './ai-connections'
 
 export type GuideContext = {url:string;key:string;plugin:AIPlugin}
@@ -11,12 +11,16 @@ export type Guide = {id:string;name:string;summary:string
   /** How it is let in: by the member signing in here, or with a key. */
   by:'login'|'key'
   plan:string;phone:string
+  /** What the bare connection is there, where the usual words do not fit. */
+  about?:string
   steps:GuideStep[];after:string;notes?:string[]
   /** With the plugin instead of the bare connection, where the AI takes one. */
   plugin?:PluginGuide}
 export type PluginGuide = {plan:string;phone:string;steps:GuideStep[];after:string;
   /** What to do about a newer version; `twice`: about the connection there is already. */
-  renew:string;renewCopy?:string[];twice:string;notes?:string[]}
+  renew:string;renewCopy?:string[];twice:string;notes?:string[]
+  /** Where it does not run everywhere the connection does: the connection is then the one advised. */
+  only?:string}
 export type Way = 'plugin'|'mcp'
 
 export const siteName='暮盤'
@@ -31,7 +35,7 @@ const address=(label='連線網址')=>[{label,value:(c:GuideContext)=>c.url}]
 export const wayWords={
   mcp:'MCP 就像一條線，把 AI 接到暮盤。接上以後，它查得到資料、也能幫你動手。它也讀得到暮盤的操作手冊，只是不一定會主動去翻，有時要你提醒一句「照暮盤的手冊做」。',
   plugin:'外掛程式是同一條線，再幫 AI 記住什麼時候該翻哪一份手冊。你只要說「幫我健檢 2330」，它就會自己去讀手冊，照著查、照著整理。手冊放在暮盤，隨時都是最新的。',
-  choose:'不知道選哪個，就選外掛程式。你的 AI 不支援，或想最快接好，就選 MCP。之後想換，隨時都可以換。',
+  choose:'不知道選哪個，就選外掛程式。用 ChatGPT，或你的 AI 不支援外掛程式，就選 MCP。之後想換，隨時都可以換。',
 }
 export const wayRows:{name:string;plugin:string;mcp:string}[]=[
   {name:'簡單說',plugin:'連線＋會自己翻手冊',mcp:'只有連線，手冊要提醒它看'},
@@ -40,7 +44,7 @@ export const wayRows:{name:string;plugin:string;mcp:string}[]=[
   {name:'能做的事',plugin:'一樣，看你勾了哪些權限',mcp:'一樣，看你勾了哪些權限'},
   {name:'怎麼裝',plugin:'下載一個檔案再放進 AI，或貼兩行指令',mcp:'貼上一個網址'},
   {name:'要不要更新',plugin:'手冊會自動更新，平常不用管',mcp:'不用'},
-  {name:'哪些 AI 能用',plugin:'Claude、Claude Code、ChatGPT、Antigravity',mcp:'左邊這些，再加 Gemini、Grok、Muse、地端 AI'},
+  {name:'哪些 AI 能用',plugin:'Claude、Claude Code、Antigravity，還有 ChatGPT 的桌面版',mcp:'左邊這些，再加 ChatGPT 網頁版、Gemini、Grok、Muse、地端 AI'},
   {name:'帳號安全',plugin:'要登入暮盤並按同意，AI 拿不到你的密碼',mcp:'一樣要登入並按同意；地端 AI 改用金鑰'},
 ]
 
@@ -64,20 +68,21 @@ export const guides:Guide[]=[
         {text:'點開「暮盤」，在「Connectors」按「Connect」。',picture:()=>({title:'暮盤',rows:[{kind:'item',label:'Skills　4'},{kind:'item',label:'Connectors　mupan',focus:true},{kind:'button',label:'Connect',focus:true}]})},
         agree,
       ],after:'開一個新對話，直接說就可以。',renew:'手冊會自動更新，不用重裝。只有「AI 連線」頁寫著要重裝時，才需要重新下載、上傳一次。',twice:'先到 Claude 的連接器頁面移除原本的「暮盤」，免得同一組工具出現兩次。'}},
-  {id:'chatgpt',name:'ChatGPT',summary:'網頁版、應用程式',by:'login',plan:'官方目前只寫明 Business、Enterprise 與 Edu 可以加入，Business 要由管理員建立。個人的 Plus、Pro 沒有寫明，可以先試試看。',phone:'在網頁版加入一次，應用程式用同一個帳號也能用。',
+  {id:'chatgpt',name:'ChatGPT',summary:'網頁版、應用程式',by:'login',plan:'個人帳號的免費版就看得到加入的按鈕。Business 要由管理員建立；Enterprise、Edu 要看管理員有沒有開放。',phone:'在網頁版加入一次，應用程式用同一個帳號也能用。',
+    about:'貼上網址，ChatGPT 就會自己建立一個叫「暮盤」的外掛程式，網頁版和應用程式都能用。操作手冊也讀得到，說「照暮盤的手冊做」就可以。',
     steps:[
-      {text:'打開 ChatGPT 的外掛頁面，按加號，選「Add custom MCP server」。',link:{label:'開啟 ChatGPT 外掛頁面',url:'https://chatgpt.com/plugins'},picture:()=>({title:'ChatGPT › Plugins',rows:[{kind:'button',label:'+',focus:true},{kind:'item',label:'Add custom MCP server',focus:true}]})},
-      {text:'名稱填「暮盤」，在「Server URL」貼上連線網址，驗證方式選「OAuth」。',copy:address(),picture:c=>({title:'Add custom MCP server',rows:[{kind:'field',label:'Name',value:siteName},{kind:'field',label:'Server URL',value:c.url,focus:true},{kind:'field',label:'Authentication',value:'OAuth',focus:true}]})},
-      {text:'勾選「I understand and want to continue」，按「Create as a plugin」，再安裝這個外掛。',picture:()=>({title:'Add custom MCP server',rows:[{kind:'item',label:'☑ I understand and want to continue',focus:true},{kind:'button',label:'Create as a plugin',focus:true}]})},
+      {text:'打開 ChatGPT 的外掛程式頁面，按右上角的「新增」，選「新增自訂 MCP 伺服器」。',detail:'之前上傳過外掛程式檔案的，先移除那一個「暮盤」，免得同一組工具出現兩次。英文介面的按鈕是「Add custom MCP server」。',link:{label:'開啟 ChatGPT 外掛程式頁面',url:'https://chatgpt.com/plugins'},picture:()=>({title:'ChatGPT › 外掛程式',rows:[{kind:'button',label:'新增',focus:true},{kind:'item',label:'建立外掛程式'},{kind:'item',label:'上傳外掛程式封存檔'},{kind:'item',label:'新增自訂 MCP 伺服器',focus:true}]})},
+      {text:'名稱填「暮盤」，在「連線」貼上連線網址，「身分驗證」選「OAuth」。其他欄位不用填。',copy:address(),picture:c=>({title:'新增自訂 MCP 伺服器',rows:[{kind:'field',label:'名稱',value:siteName,focus:true},{kind:'field',label:'連線（伺服器 URL）',value:c.url,focus:true},{kind:'field',label:'身分驗證',value:'OAuth'}]})},
+      {text:'勾選「我已瞭解並希望繼續」，按「建立為外掛程式」，再安裝這個外掛程式。',detail:'那段提醒是 ChatGPT 對每一個自訂連線都會顯示的。',picture:()=>({title:'新增自訂 MCP 伺服器',rows:[{kind:'item',label:'☑ 我已瞭解並希望繼續',focus:true},{kind:'button',label:'建立為外掛程式',focus:true}]})},
       agree,
-    ],after:'在對話框輸入 @，選「暮盤」後再問。每則訊息都要選一次。',notes:['看不到加入的按鈕，通常是方案或公司設定不支援。'],
-    plugin:{plan:'官方只寫「有開放時才看得到上傳」，沒有列出哪些個人方案。看不到就改用 MCP。',phone:'官方沒有說明，建議先在網頁版安裝。',
+    ],after:'在對話框輸入 @，選「暮盤」後再問。每則訊息都要選一次。想照固定格式整理，就加一句「照暮盤的手冊」。',notes:['如果還是顯示「僅限桌面版」，代表用到的是上傳檔案的那一個。移除它，再照上面的步驟做。','看不到加入的按鈕，通常是方案或公司設定不支援。'],
+    plugin:{only:'這個檔案只能在 ChatGPT 的桌面版應用程式使用。網頁版讀得到內容，但會標示「僅限桌面版」，要你打開應用程式。這是 ChatGPT 的規定。',plan:'官方只寫「有開放時才看得到上傳」，沒有列出哪些個人方案。看不到就改用 MCP。',phone:'不能用，請改用 MCP。',
       steps:[
         {text:'下載外掛程式，不用解壓縮。',download:'chatgpt',detail:'如果電腦自動把它解壓縮成資料夾，請換一個瀏覽器再下載一次。'},
-        {text:'打開 ChatGPT 的外掛頁面，選「Add ZIP file」，再選剛剛下載的檔案。',link:{label:'開啟 ChatGPT 外掛頁面',url:'https://chatgpt.com/plugins'},picture:()=>({title:'ChatGPT › Plugins',rows:[{kind:'button',label:'+',focus:true},{kind:'item',label:'Add custom MCP server'},{kind:'item',label:'Add ZIP file',focus:true}]})},
-        {text:'點開「暮盤」安裝，出現連線的畫面時按下去。'},
+        {text:'打開 ChatGPT 的外掛程式頁面，按「新增」，選「上傳外掛程式封存檔」，再選剛剛下載的檔案。',detail:'英文介面的按鈕是「Add ZIP file」。',link:{label:'開啟 ChatGPT 外掛程式頁面',url:'https://chatgpt.com/plugins'},picture:()=>({title:'ChatGPT › 外掛程式',rows:[{kind:'button',label:'新增',focus:true},{kind:'item',label:'建立外掛程式'},{kind:'item',label:'上傳外掛程式封存檔',focus:true},{kind:'item',label:'新增自訂 MCP 伺服器'}]})},
+        {text:'網頁版會標示「僅限桌面版」。照它的提示打開 ChatGPT 桌面版應用程式，在那裡點開「暮盤」安裝，出現連線的畫面時按下去。'},
         agree,
-      ],after:'在對話框輸入 @，選「暮盤」後再說。',renew:'手冊會自動更新，不用重裝。只有「AI 連線」頁寫著要重裝時，才需要重新下載、上傳一次。',twice:'先移除原本加入的「暮盤」，免得同一組工具出現兩次。'}},
+      ],after:'在 ChatGPT 桌面版應用程式的對話框輸入 @，選「暮盤」後再說。',renew:'手冊會自動更新，不用重裝。只有「AI 連線」頁寫著要重裝時，才需要重新下載、上傳一次。',twice:'先移除原本加入的「暮盤」，免得同一組工具出現兩次。'}},
   {id:'gemini',name:'Gemini',summary:'Google 的網頁版，加入後手機也能用',by:'login',plan:'Google 官方寫明的條件：滿 18 歲、人在美國、個人 Google 帳號、介面用英文，並打開「History」。其他地區的帳號不一定看得到加入的地方。',phone:'只能在網頁版加入，之後手機版也能用。',
     steps:[
       {text:'打開 Gemini 的設定，進入「Connected Apps」。',link:{label:'開啟 Gemini 的設定',url:'https://gemini.google.com/apps'},detail:'沒看到「Connected Apps」時，先點「Personal Intelligence」，再點「Connected Apps」。',picture:()=>({title:'Gemini › Settings',rows:[{kind:'item',label:'Personal Intelligence'},{kind:'item',label:'Connected Apps',focus:true}]})},
