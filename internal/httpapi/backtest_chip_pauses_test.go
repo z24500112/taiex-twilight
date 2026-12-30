@@ -160,6 +160,40 @@ func TestBacktestChipWindowsOverPauses(t *testing.T) {
 			t.Error(id, missing)
 		}
 	}
+	// 主力 the source was asked for and has none of does not hold instead
+	// (user, 2026-12-30); one it was asked for too early, or not at all, and
+	// the other figures of the day, are missing as before.
+	f.sql(t, `INSERT INTO coverage(symbol,dataset,start_date,end_date,source,status,checked_at) VALUES('6174','TaiwanStockTradingDailyReport','2026-10-20','2026-10-20','test','source_missing','2026-10-28'),
+		('6173','TaiwanStockTradingDailyReport','2026-10-20','2026-10-20','test','no_data','2026-10-21')`)
+	for _, id := range []string{"broker_capital5", "broker_net_lots10", "broker_interval_lots5", "broker_interval_whole_capital10", "trust_capital5"} {
+		out, missing := inspect(both(id)), map[string]bool{}
+		for _, m := range out.Missing {
+			missing[m.Symbol] = true
+		}
+		trust := id == "trust_capital5"
+		if missing["6174"] != trust || !missing["6173"] || !trust && !strings.Contains(strings.Join(out.Warnings, "\n"), "1 檔股票共 1 天來源沒有主力資料") {
+			t.Error(id, missing, out.Warnings)
+		}
+	}
+	f.sql(t, `UPDATE coverage SET checked_at='2026-10-28' WHERE dataset='TaiwanStockTradingDailyReport'`)
+	for side, d := range map[string]research.Definition{"entry": base, "exit": base} {
+		code := "主力資料缺漏"
+		any := research.Condition{Op: "or"}
+		for i := 0; i < len(groups["broker"]); i += 20 {
+			group := research.Condition{Op: "or"}
+			for _, id := range groups["broker"][i:min(i+20, len(groups["broker"]))] {
+				group.Children = append(group.Children, never(id))
+			}
+			any.Children = append(any.Children, group)
+		}
+		d.Entry, d.Exit = any, never("close")
+		if side == "exit" {
+			d.Entry, d.Exit, code = research.Condition{Op: "gt", Left: research.Operand{Field: "close"}, Right: research.Operand{Value: 0.}}, any, "主力資料缺漏（出場）"
+		}
+		if state, codes := run("主力缺漏驗收 "+side, d); state != "completed" || codes[code] == 0 || codes["unknown_condition"]+codes["unknown_exit"] != 0 {
+			t.Error("主力 without a source", side, state, codes)
+		}
+	}
 	// So is a day whose price is: its close is not 0 but not there.
 	f.sql(t, `UPDATE prices SET open=NULL,high=NULL,low=NULL,close=NULL WHERE symbol='1472' AND date='2026-10-08'`)
 	if out := inspect(both("broker_capital5")); !strings.Contains(fmt.Sprint(out.Missing), "1472") {

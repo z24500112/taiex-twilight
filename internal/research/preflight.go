@@ -253,6 +253,11 @@ func InspectVersion(ctx context.Context, s *store.Store, d Definition, start, en
 			out.Warnings = append(out.Warnings, "盤中價條件需要每檔每天的官方 1 分鐘 K；這些股票最早自 "+from+" 起才有，起日早於此的日期會列為缺漏")
 		}
 	}
+	if corporateTerms(version) && d.Type != "intraday" && readsBrokers(needed) {
+		if err := warnBrokerless(ctx, s, &out, symbols, start, end); err != nil {
+			return out, err
+		}
+	}
 	if version != LegacyEngineVersion {
 		missing, err := inspectChipFields(ctx, s, d, inst, start, end, version)
 		if err != nil {
@@ -360,6 +365,17 @@ func warnUnpublished(ctx context.Context, s *store.Store, out *Preflight, symbol
 		listed = append(listed, fmt.Sprintf("%s %s %d 天", text(r["symbol"]), text(r["name"]), int(number(r["days"]))))
 	}
 	out.Warnings = append(out.Warnings, "區間內櫃買中心沒有公布本益比、股價淨值比與殖利率："+strings.Join(listed, "、")+"。這些日子用到這三項的條件不成立，不進場；持有中的股票只依停損、停利與持有天數出場。")
+	return nil
+}
+
+// warnBrokerless counts the days the source has no 主力 of the stocks.
+func warnBrokerless(ctx context.Context, s *store.Store, out *Preflight, symbols []string, start, end string) error {
+	var days, stocks int
+	if err := s.DB.QueryRow(ctx, `SELECT count(*),count(DISTINCT c.symbol) FROM coverage c JOIN prices p ON p.symbol=c.symbol AND p.date=c.start_date AND p.close>0 AND p.volume>0 AND p.market IN ('twse','tpex')
+ WHERE c.symbol=ANY($1) AND `+brokerlessDay+` AND c.start_date BETWEEN $2::date AND $3::date AND NOT EXISTS(SELECT 1 FROM broker_daily b WHERE b.symbol=c.symbol AND b.date=c.start_date)`, symbols, start, end).Scan(&days, &stocks); err != nil || days == 0 {
+		return err
+	}
+	out.Warnings = append(out.Warnings, fmt.Sprintf("區間內有 %d 檔股票共 %d 天來源沒有主力資料。計算期間包含這些日子時，主力條件不成立，不進場；持有中的股票只依停損、停利與持有天數出場。", stocks, days))
 	return nil
 }
 

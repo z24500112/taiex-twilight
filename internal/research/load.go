@@ -299,7 +299,7 @@ func load(ctx context.Context, s *store.Store, src loadSource, d Definition, ins
 		}
 	}
 	if corporateTerms(version) {
-		if err := applyOfficialChips(ctx, src, input.Daily, byDate, d, inst); err != nil {
+		if err := applyOfficialChips(ctx, src, input.Daily, byDate, d, inst, screen); err != nil {
 			return input, err
 		}
 	}
@@ -394,6 +394,20 @@ func number(v any) float64 { n, _ := num(v); return n }
 // marginFields are read off a day's margin balances.
 var marginFields = []string{"margin_balance", "margin_change", "short_balance", "short_change"}
 
+// brokerField: a figure of the brokers' trading, 主力 or 區間主力.
+func brokerField(id string) bool {
+	return strings.HasPrefix(id, "broker_") || id == "m1" || id == "m5" || id == "m10" || id == "m20"
+}
+
+func readsBrokers(needed map[string]bool) bool {
+	for id := range needed {
+		if brokerField(id) {
+			return true
+		}
+	}
+	return false
+}
+
 // publishedValuations are the figures of the exchanges' daily list of 本益比.
 var publishedValuations = []string{"per", "pbr", "dividend_yield"}
 
@@ -408,9 +422,11 @@ var publishedValuations = []string{"per", "pbr", "dividend_yield"}
 //   - 本益比, 股價淨值比, 殖利率: a day the exchange published none of the
 //     stock is marked (unpublishedMark): its conditions do not hold (user,
 //     2026-12-30).
+//   - 主力: a day the source has none of the stock is marked
+//     (brokerlessMark): its conditions do not hold either (user, 2026-12-30).
 //   - 市值: the close times the shares issued that day where the source has
 //     left a day out, as it did nine times in five years.
-func applyOfficialChips(ctx context.Context, src loadSource, bars []Bar, byDate map[string][]map[string]any, d Definition, inst Instrument) error {
+func applyOfficialChips(ctx context.Context, src loadSource, bars []Bar, byDate map[string][]map[string]any, d Definition, inst Instrument, screen bool) error {
 	if len(bars) == 0 {
 		return nil
 	}
@@ -430,6 +446,18 @@ func applyOfficialChips(ctx context.Context, src loadSource, bars []Bar, byDate 
 			delete(b.Values, "lending")
 			if n, ok := lots[b.Date]; ok && !b.MissingPriceRow && (b.Market == "twse" || b.Market == "tpex") {
 				b.Values["lending"] = n * 1000
+			}
+		}
+	}
+	// A screening's condition without a value does not hold as it is.
+	if !screen && readsBrokers(needed) {
+		days, err := src.brokerless(ctx, inst.Symbol, bars[0].Date, bars[len(bars)-1].Date)
+		if err != nil {
+			return err
+		}
+		for i := range bars {
+			if days[bars[i].Date] && !bars[i].MissingPriceRow {
+				bars[i].Values[brokerlessMark] = true
 			}
 		}
 	}

@@ -53,6 +53,21 @@ func (w *Worker) syncBankDays(ctx context.Context, now time.Time, budget time.Du
 
 func (w *Worker) fillBankDay(ctx context.Context, day string) error {
 	return pgx.BeginFunc(ctx, w.S.DB, func(tx pgx.Tx) error {
+		// 主力 is the fifteen branches that bought the most, net, and the
+		// fifteen that sold the most. A stock-day the source has none of gets
+		// it from its branch report, where that has come from elsewhere: they
+		// agree to the share on all 7,217 stock-days of 2022-04-20,
+		// 2024-06-18 and 2026-12-24. The day itself waits for the source.
+		if _, err := tx.Exec(ctx, `WITH m AS MATERIALIZED (SELECT p.symbol,p.date FROM prices p JOIN instruments i ON i.symbol=p.symbol AND i.kind IN ('stock','etf')
+  WHERE p.date=$1::date AND p.date<CURRENT_DATE-2 AND p.market IN ('twse','tpex') AND p.volume>0 AND NOT EXISTS(SELECT 1 FROM broker_daily b WHERE b.symbol=p.symbol AND b.date=p.date))
+ INSERT INTO broker_daily(symbol,date,top_buy,top_sell,top_k,source,revision)
+ SELECT m.symbol,m.date,COALESCE(c.buy,0)::bigint,COALESCE(c.sell,0)::bigint,15,'branches',$2
+ FROM m CROSS JOIN LATERAL (SELECT sum(r.net) FILTER (WHERE r.b<=15 AND r.net>0) buy,-sum(r.net) FILTER (WHERE r.s<=15 AND r.net<0) sell
+  FROM (SELECT n.net,row_number() OVER (ORDER BY n.net DESC) b,row_number() OVER (ORDER BY n.net) s
+   FROM (SELECT e.buy-e.sell net FROM effective_broker_branch_daily e WHERE e.symbol=m.symbol AND e.date=$1::date) n) r) c
+ WHERE EXISTS(SELECT 1 FROM effective_broker_branch_days k WHERE k.symbol=m.symbol AND k.date=$1::date) ON CONFLICT DO NOTHING`, day, time.Now().UnixMicro()); err != nil {
+			return err
+		}
 		// The few stocks without a row first, then the branches of each: the
 		// whole day's branches together take fifty times as long.
 		tag, err := tx.Exec(ctx, `WITH m AS MATERIALIZED (SELECT p.symbol,p.date FROM prices p JOIN instruments i ON i.symbol=p.symbol AND i.kind IN ('stock','etf')

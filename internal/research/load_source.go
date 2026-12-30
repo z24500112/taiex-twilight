@@ -37,6 +37,9 @@ type loadSource interface {
 	// lending are the lots of the stock lent on each day whose trades are all
 	// known, 0 where it is in none of them.
 	lending(ctx context.Context, symbol, start, end string) (map[string]float64, error)
+	// brokerless are the days the source was asked for the stock's branch
+	// report and had none, and so no 主力 either.
+	brokerless(ctx context.Context, symbol, start, end string) (map[string]bool, error)
 	// unpublished are the days the exchange published no 本益比 of the stock.
 	unpublished(ctx context.Context, symbol, start, end string) (map[string]bool, error)
 	instrumentEvents(ctx context.Context, symbol string) ([]map[string]any, error)
@@ -127,8 +130,24 @@ func (d dbSource) marginDays(ctx context.Context, symbol, start, end string) (ma
 	return out, err
 }
 
+func (d dbSource) brokerless(ctx context.Context, symbol, start, end string) (map[string]bool, error) {
+	return d.days(ctx, `SELECT c.start_date::text FROM coverage c WHERE c.symbol=$1 AND `+brokerlessDay+` AND c.start_date BETWEEN $2::date AND $3::date`, symbol, start, end)
+}
+
+func (c *screenCache) brokerless(ctx context.Context, symbol, start, end string) (map[string]bool, error) {
+	return c.db.brokerless(ctx, symbol, start, end)
+}
+
+// brokerlessDay is the answer to a question for that very day, two days after
+// it at the least: until then the source may be late.
+const brokerlessDay = `c.dataset='TaiwanStockTradingDailyReport' AND c.start_date=c.end_date AND c.status IN ('source_missing','no_data') AND c.checked_at>c.start_date+interval '2 days'`
+
 func (d dbSource) unpublished(ctx context.Context, symbol, start, end string) (map[string]bool, error) {
-	rows, err := d.s.DB.Query(ctx, `SELECT date::text FROM valuation_unpublished WHERE symbol=$1 AND date BETWEEN $2::date AND $3::date`, symbol, start, end)
+	return d.days(ctx, `SELECT date::text FROM valuation_unpublished WHERE symbol=$1 AND date BETWEEN $2::date AND $3::date`, symbol, start, end)
+}
+
+func (d dbSource) days(ctx context.Context, sql, symbol, start, end string) (map[string]bool, error) {
+	rows, err := d.s.DB.Query(ctx, sql, symbol, start, end)
 	if err != nil {
 		return nil, err
 	}

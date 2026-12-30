@@ -673,6 +673,12 @@ func (p *Portfolio) window(b Bar, side, text string) Diagnostic {
 		}
 		return Diagnostic{b.Symbol, b.Key, "估值未公布（出場）", "櫃買中心當天沒有公布本益比、股價淨值比與殖利率，出場條件不成立；停損、停利與持有天數照常"}
 	}
+	if b.Values[brokerlessMark] == true {
+		if side == "entry" {
+			return Diagnostic{b.Symbol, b.Key, "主力資料缺漏", "計算期間內有來源沒有主力資料的日子，條件不成立，當天不進場"}
+		}
+		return Diagnostic{b.Symbol, b.Key, "主力資料缺漏（出場）", "計算期間內有來源沒有主力資料的日子，出場條件不成立；停損、停利與持有天數照常"}
+	}
 	if b.Values[listingWindowMark] == true {
 		return Diagnostic{b.Symbol, b.Key, "listing_" + side, "上市後" + text}
 	}
@@ -716,6 +722,10 @@ const (
 	// unpublishedMark is on a day without a published 本益比, 股價淨值比 and
 	// 殖利率 of the stock (applyOfficialChips), if the strategy reads one.
 	unpublishedMark = "valuation_unpublished"
+	// brokerlessMark is on a day the source has no 主力 of the stock
+	// (applyOfficialChips), if the strategy reads it; in a snapshot, on a day
+	// whose conditions read back over one.
+	brokerlessMark = "broker_none"
 )
 
 // suspensionReach is how far back to look for a suspension: twice the
@@ -729,11 +739,21 @@ func suspensionReach(d Definition, conditions ...Condition) int {
 	return max(2*n, 40)
 }
 
-// pausedWithin: a suspended day, one without a published 本益比, or with
-// untradedDays an untraded one, among the n bars to bars[i].
+// pausedWithin: a suspended day, one without a published 本益比 or a 主力, or
+// with untradedDays an untraded one, among the n bars to bars[i].
 func pausedWithin(bars []Bar, i, n int, untradedDays bool) bool {
 	for j := i; j >= 0 && j > i-n; j-- {
-		if bars[j].Values["suspended"] == true || bars[j].Values[pausedMark] == true || bars[j].Values[unpublishedMark] == true || untradedDays && untraded(bars[j]) {
+		if bars[j].Values["suspended"] == true || bars[j].Values[pausedMark] == true || bars[j].Values[unpublishedMark] == true || bars[j].Values[brokerlessMark] == true || untradedDays && untraded(bars[j]) {
+			return true
+		}
+	}
+	return false
+}
+
+// brokerlessWithin: a day without a 主力 among the n bars to bars[i].
+func brokerlessWithin(bars []Bar, i, n int) bool {
+	for j := i; j >= 0 && j > i-n; j-- {
+		if bars[j].Values[brokerlessMark] == true {
 			return true
 		}
 	}

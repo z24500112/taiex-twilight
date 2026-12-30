@@ -126,6 +126,11 @@ func TestBankDays(t *testing.T) {
 	branch("1102", "2023-01-12", "111A", "企銀民雄", 100, 0)
 	branch("1102", "2023-01-12", "9A00", "永豐金", 0, 900)
 	branch("2330", "2023-01-11", "5380", "第一金證券", 700, 200)
+	exec(`INSERT INTO broker_daily(symbol,date,top_buy,top_sell,top_k,source,revision) VALUES('2330','2023-01-11',1,1,15,'finmind',1)`)
+	brokers := func() (out string) {
+		s.DB.QueryRow(ctx, `SELECT string_agg(symbol||' '||date||' '||top_buy||' '||top_sell||' '||source,'; ' ORDER BY date,symbol) FROM broker_daily WHERE symbol<>'1104' AND top_buy+top_sell>0`).Scan(&out)
+		return
+	}
 	now := time.Date(2026, 12, 30, 3, 0, 0, 0, time.UTC)
 	rows := func() (out string) {
 		s.DB.QueryRow(ctx, `SELECT string_agg(symbol||' '||date||' '||(payload->>'buy')||' '||(payload->>'sell'),'; ' ORDER BY date,symbol) FROM dataset_records WHERE dataset='TaiwanStockGovernmentBankBuySell' AND payload->>'bank_name'='八大官股'`).Scan(&out)
@@ -142,6 +147,14 @@ func TestBankDays(t *testing.T) {
 		if got := rows(); got != "1101 2023-01-11 0 0; 1102 2023-01-11 0 0; 2330 2023-01-11 700 200; 1101 2023-01-12 0 0; 1102 2023-01-12 2100 500; 2330 2023-01-12 9000 1000" || days() != "2023-01-11 3 1; 2023-01-12 2 1" {
 			t.Fatal(got, days())
 		}
+	}
+	// 主力 comes from the same reports, and what the source has stands.
+	if got := brokers(); got != "2330 2023-01-11 1 1 finmind; 1101 2023-01-12 5000 3000 branches; 1102 2023-01-12 1600 900 branches" {
+		t.Fatal(got)
+	}
+	var unreported int
+	if s.DB.QueryRow(ctx, `SELECT count(*) FROM broker_daily WHERE symbol='1103'`).Scan(&unreported); unreported != 0 {
+		t.Fatal("主力 without a report", unreported)
 	}
 	// A day of odd lots alone without a report is not one to wait for.
 	exec(`UPDATE prices SET close=0 WHERE symbol='1103' AND date='2023-01-11'; UPDATE bank_days SET checked_at=now()-interval '13 hours'`)

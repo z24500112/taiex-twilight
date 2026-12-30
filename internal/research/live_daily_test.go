@@ -34,6 +34,9 @@ func (r rowSource) marginDays(context.Context, string, string, string) (map[stri
 func (r rowSource) lending(context.Context, string, string, string) (map[string]float64, error) {
 	return nil, nil
 }
+func (r rowSource) brokerless(context.Context, string, string, string) (map[string]bool, error) {
+	return nil, nil
+}
 func (r rowSource) unpublished(context.Context, string, string, string) (map[string]bool, error) {
 	return nil, nil
 }

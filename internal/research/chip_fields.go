@@ -220,6 +220,9 @@ func operandMissingReason(bars []Bar, i int, o Operand) string {
 // with any other day missing is a gap.
 type pauseWindows struct {
 	days map[string]bool
+	// brokerless are the days the source has no 主力 of the stock, which a
+	// backtest goes on past as well.
+	brokerless map[string]bool
 	// listed is the listing date of a stock listed within the range.
 	listed string
 }
@@ -227,7 +230,7 @@ type pauseWindows struct {
 // loadPauseWindows reads the marks of the stock whose price rows are rows. A
 // day of odd lots alone has a close of 0; one without a close lacks its price.
 func loadPauseWindows(ctx context.Context, s *store.Store, d Definition, inst Instrument, rows []map[string]any, start, end, version string) (pauseWindows, error) {
-	out, priced := pauseWindows{days: map[string]bool{}}, map[string]bool{}
+	out, priced := pauseWindows{days: map[string]bool{}, brokerless: map[string]bool{}}, map[string]bool{}
 	for _, r := range rows {
 		priced[text(r["date"])] = r["close"] != nil
 	}
@@ -239,6 +242,9 @@ func loadPauseWindows(ctx context.Context, s *store.Store, d Definition, inst In
 		if b.Values["suspended"] == true || b.Values[pausedMark] == true || b.Values["terminated"] == true || untraded(b) && priced[b.Date] {
 			out.days[b.Date] = true
 		}
+		if b.Values[brokerlessMark] == true && priced[b.Date] {
+			out.brokerless[b.Date] = true
+		}
 	}
 	if newListings(version) && listedAt(inst.Listed, in.Daily) {
 		out.listed = inst.Listed
@@ -246,10 +252,10 @@ func loadPauseWindows(ctx context.Context, s *store.Store, d Definition, inst In
 	return out, nil
 }
 
-func (p pauseWindows) covers(info ChipFieldInfo) bool {
+func (p pauseWindows) covers(id string, info ChipFieldInfo) bool {
 	listing := info.Status == "new_listing" && p.listed != ""
 	for _, date := range info.MissingDates {
-		if !p.days[date] && !(listing && date < p.listed) {
+		if !p.days[date] && !(listing && date < p.listed) && !(p.brokerless[date] && brokerField(id)) {
 			return false
 		}
 	}
@@ -324,7 +330,7 @@ func inspectChipFields(ctx context.Context, s *store.Store, d Definition, stocks
 						}
 						pauses = &p
 					}
-					if pauses.covers(bars[j].FieldInfo[id]) {
+					if pauses.covers(id, bars[j].FieldInfo[id]) {
 						continue
 					}
 				}
