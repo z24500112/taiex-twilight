@@ -120,11 +120,21 @@ func withoutQuarterlyHalves(result, prior pineBalanceQuery) bool {
 
 // withNewlyMappedField reports whether a request the archive answered as an
 // unmapped field now reads a field computed from other fields
-// (pineGenericFieldDefinitions).
+// (pineIssuerFieldDefinition), or whether an issuer without curated statements
+// has the fiscal years of basic earnings per share that the archive had none of.
 func withNewlyMappedField(result, prior pineBalanceQuery) bool {
-	_, computed := pineGenericFieldDefinitions[result.Field]
+	_, computed := pineIssuerFieldDefinition(result.Field, result.Period)
+	if !computed || result.Status != 200 {
+		return false
+	}
+	if prior.Status == 200 {
+		archived, _ := prior.Body["items"].([]any)
+		current, _ := result.Body["items"].([]any)
+		return result.Ticker == "TPEX:5425" && result.Field == "EARNINGS_PER_SHARE_BASIC" && result.Period == "FY" &&
+			len(archived) == 0 && len(current) > 0 && result.Body["unit"] == prior.Body["unit"]
+	}
 	message, _ := prior.Body["error"].(string)
-	return computed && result.Status == 200 && prior.Status == 422 &&
+	return prior.Status == 422 &&
 		(message == "此財報欄位或會計期間尚未對應本站資料" || message == "此商品的普通股權益與期末股本尚未對應本站財報")
 }
 
