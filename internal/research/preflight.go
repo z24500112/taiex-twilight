@@ -201,6 +201,14 @@ func InspectVersion(ctx context.Context, s *store.Store, d Definition, start, en
 				// alone. The stock is not traded on them, and not entered
 				// while a condition reads back over one (listUntraded).
 				none = " AND p.close>0"
+				// A condition on a day the source has none of does not hold and
+				// the stock is not entered, on a daily backtest.
+				if d.Type != "intraday" {
+					none += " AND NOT EXISTS(SELECT 1 FROM coverage c WHERE c.symbol=p.symbol AND c.start_date=p.date AND " + brokerlessDay + ")"
+					if err := warnBrokerless(ctx, s, &out, symbols, start, end, "八大行庫", bankRow); err != nil {
+						return out, err
+					}
+				}
 			case "TaiwanStockPER":
 				// A condition on what the exchange did not publish does not
 				// hold and the stock is not entered, on a daily backtest.
@@ -254,7 +262,7 @@ func InspectVersion(ctx context.Context, s *store.Store, d Definition, start, en
 		}
 	}
 	if corporateTerms(version) && d.Type != "intraday" && readsBrokers(needed) {
-		if err := warnBrokerless(ctx, s, &out, symbols, start, end); err != nil {
+		if err := warnBrokerless(ctx, s, &out, symbols, start, end, "主力", brokerRow); err != nil {
 			return out, err
 		}
 	}
@@ -368,14 +376,21 @@ func warnUnpublished(ctx context.Context, s *store.Store, out *Preflight, symbol
 	return nil
 }
 
-// warnBrokerless counts the days the source has no 主力 of the stocks.
-func warnBrokerless(ctx context.Context, s *store.Store, out *Preflight, symbols []string, start, end string) error {
+// The rows a day has 主力 and 八大行庫 in.
+const (
+	brokerRow = `SELECT 1 FROM broker_daily b WHERE b.symbol=c.symbol AND b.date=c.start_date`
+	bankRow   = `SELECT 1 FROM dataset_records b WHERE b.dataset='TaiwanStockGovernmentBankBuySell' AND b.symbol=c.symbol AND b.date=c.start_date`
+)
+
+// warnBrokerless counts the days the source has no branch report of the stocks
+// and so no figure, 主力 or 八大行庫, whose rows are row.
+func warnBrokerless(ctx context.Context, s *store.Store, out *Preflight, symbols []string, start, end, figure, row string) error {
 	var days, stocks int
 	if err := s.DB.QueryRow(ctx, `SELECT count(*),count(DISTINCT c.symbol) FROM coverage c JOIN prices p ON p.symbol=c.symbol AND p.date=c.start_date AND p.close>0 AND p.volume>0 AND p.market IN ('twse','tpex')
- WHERE c.symbol=ANY($1) AND `+brokerlessDay+` AND c.start_date BETWEEN $2::date AND $3::date AND NOT EXISTS(SELECT 1 FROM broker_daily b WHERE b.symbol=c.symbol AND b.date=c.start_date)`, symbols, start, end).Scan(&days, &stocks); err != nil || days == 0 {
+ WHERE c.symbol=ANY($1) AND `+brokerlessDay+` AND c.start_date BETWEEN $2::date AND $3::date AND NOT EXISTS(`+row+`)`, symbols, start, end).Scan(&days, &stocks); err != nil || days == 0 {
 		return err
 	}
-	out.Warnings = append(out.Warnings, fmt.Sprintf("區間內有 %d 檔股票共 %d 天來源沒有主力資料。計算期間包含這些日子時，主力條件不成立，不進場；持有中的股票只依停損、停利與持有天數出場。", stocks, days))
+	out.Warnings = append(out.Warnings, fmt.Sprintf("區間內有 %d 檔股票共 %d 天來源沒有%s資料。計算期間包含這些日子時，%s條件不成立，不進場；持有中的股票只依停損、停利與持有天數出場。", stocks, days, figure, figure))
 	return nil
 }
 

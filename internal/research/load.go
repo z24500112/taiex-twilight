@@ -441,6 +441,8 @@ var publishedValuations = []string{"per", "pbr", "dividend_yield"}
 //     2026-12-30).
 //   - 主力: a day the source has none of the stock is marked
 //     (brokerlessMark): its conditions do not hold either (user, 2026-12-30).
+//     So is one without the 八大行庫 (banklessMark; user, 2026-12-31), which
+//     are added up from the same branch reports.
 //   - 市值: the close times the shares issued that day where the source has
 //     left a day out, as it did nine times in five years.
 func applyOfficialChips(ctx context.Context, src loadSource, bars []Bar, byDate map[string][]map[string]any, d Definition, inst Instrument, screen bool) error {
@@ -467,13 +469,16 @@ func applyOfficialChips(ctx context.Context, src loadSource, bars []Bar, byDate 
 		}
 	}
 	// A screening's condition without a value does not hold as it is.
-	if !screen && readsBrokers(needed) {
-		days, err := src.brokerless(ctx, inst.Symbol, bars[0].Date, bars[len(bars)-1].Date)
-		if err != nil {
+	var brokerless map[string]bool
+	if !screen && (readsBrokers(needed) || needed["bank_net"]) {
+		var err error
+		if brokerless, err = src.brokerless(ctx, inst.Symbol, bars[0].Date, bars[len(bars)-1].Date); err != nil {
 			return err
 		}
+	}
+	if readsBrokers(needed) {
 		for i := range bars {
-			if days[bars[i].Date] && !bars[i].MissingPriceRow {
+			if brokerless[bars[i].Date] && !bars[i].MissingPriceRow {
 				bars[i].Values[brokerlessMark] = true
 			}
 		}
@@ -513,6 +518,9 @@ func applyOfficialChips(ctx context.Context, src loadSource, bars []Bar, byDate 
 				if sell, ok2 := num(p["sell"]); ok && ok2 {
 					b.Values["bank_net"] = buy - sell
 				}
+			}
+			if brokerless[b.Date] && b.Values["bank_net"] == nil && !b.MissingPriceRow {
+				b.Values[banklessMark] = true
 			}
 		}
 	}

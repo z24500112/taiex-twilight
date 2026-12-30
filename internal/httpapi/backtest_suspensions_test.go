@@ -609,9 +609,50 @@ func TestBacktestWaitsOutANewListing(t *testing.T) {
 	if out := margins(); out.Ready || len(out.Missing) != 2 {
 		t.Fatal("a day whose trades are not known, and one without the banks", out.Missing)
 	}
+	// The banks' figures the source was asked for on that very day and has none
+	// of do not hold instead (user, 2026-12-31): the day is not entered, and an
+	// exit condition does not sell on it. An answer of the next day is too early.
+	f.sql(t, `INSERT INTO lending_days(date,trades,lots) VALUES('2026-11-05',10,1000); INSERT INTO lending_lots(symbol,date,lots) VALUES('7734','2026-11-06',77);
+		INSERT INTO coverage(symbol,dataset,start_date,end_date,source,status,checked_at) VALUES('7734','TaiwanStockTradingDailyReport','2026-11-06','2026-11-06','test','source_missing','2026-11-07')`)
+	if out := margins(); out.Ready || len(out.Missing) != 1 || out.Missing[0].Dataset != "TaiwanStockGovernmentBankBuySell" || out.Missing[0].Count != 1 {
+		t.Fatal("a day without the banks that may still come", out.Missing)
+	}
+	f.sql(t, `UPDATE coverage SET checked_at='2026-11-20' WHERE symbol='7734' AND dataset='TaiwanStockTradingDailyReport'`)
+	if out := margins(); !out.Ready || !strings.Contains(strings.Join(out.Warnings, "\n"), "1 檔股票共 1 天來源沒有八大行庫資料") {
+		t.Fatal("a day the source has no banks of", out.Missing, out.Warnings)
+	}
+	bank := func(op string, value float64) research.Condition {
+		return research.Condition{Op: op, Left: research.Operand{Field: "bank_net"}, Right: research.Operand{Value: value}}
+	}
+	lent := func(shares float64) research.Condition {
+		return research.Condition{Op: "eq", Left: research.Operand{Field: "lending"}, Right: research.Operand{Value: shares}}
+	}
+	for i, tc := range []struct {
+		entry, exit    research.Condition
+		signals, notes string
+	}{
+		{research.Condition{Op: "and", Children: []research.Condition{lent(77000), bank("eq", 8000)}}, bank("lt", 0), "", "八大行庫資料缺漏 2026-11-06"},
+		{research.Condition{Op: "and", Children: []research.Condition{lent(5000), bank("eq", 8000)}}, bank("lt", 0), "buy 2026-11-04,sell 2026-11-09", "八大行庫資料缺漏（出場） 2026-11-06"},
+	} {
+		banks := d
+		banks.Entry, banks.Exit = tc.entry, tc.exit
+		if err := f.app.S.DB.QueryRow(ctx, `INSERT INTO strategy_versions(strategy_id,version,definition) SELECT strategy_id,$3,$2 FROM strategy_versions WHERE id=$1 RETURNING id`, version, banks, 40+i).Scan(&version); err != nil {
+			t.Fatal(err)
+		}
+		if state, _, _ := run(research.EngineVersion); state != "completed" {
+			t.Fatal("a backtest over a day without the banks", i, state)
+		}
+		var traded, noted string
+		f.app.S.DB.QueryRow(ctx, `SELECT COALESCE(string_agg((t->>'side')||' '||(t->>'signal'),',' ORDER BY t->>'key'),'') FROM backtest_steps s JOIN backtests b ON b.id=s.run_id, jsonb_array_elements(s.trades) t WHERE b.version_id=$1`, version).Scan(&traded)
+		f.app.S.DB.QueryRow(ctx, `SELECT COALESCE(string_agg((t->>'code')||' '||(t->>'key'),',' ORDER BY t->>'key'),'') FROM backtest_steps s JOIN backtests b ON b.id=s.run_id, jsonb_array_elements(s.diagnostics) t WHERE b.version_id=$1 AND t->>'code' LIKE '%缺漏%'`, version).Scan(&noted)
+		if traded != tc.signals || noted != tc.notes {
+			t.Fatal(i, traded, noted)
+		}
+	}
+	f.sql(t, `DELETE FROM coverage WHERE symbol='7734' AND dataset='TaiwanStockTradingDailyReport'; DELETE FROM lending_lots WHERE date='2026-11-06'`)
 	// Nothing but odd lots traded on the day without the banks: the backtest
 	// does not read it.
-	f.sql(t, `INSERT INTO lending_days(date,trades,lots) VALUES('2026-11-05',10,1000); UPDATE prices SET open=0,high=0,low=0,close=0,volume=300 WHERE symbol='7734' AND date='2026-11-06'`)
+	f.sql(t, `UPDATE prices SET open=0,high=0,low=0,close=0,volume=300 WHERE symbol='7734' AND date='2026-11-06'`)
 	if out := margins(); !out.Ready {
 		t.Fatal("a day of odd lots alone without the banks", out.Missing)
 	}

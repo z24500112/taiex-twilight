@@ -41,7 +41,7 @@ type loadSource interface {
 	// known, 0 where it is in none of them.
 	lending(ctx context.Context, symbol, start, end string) (map[string]float64, error)
 	// brokerless are the days the source was asked for the stock's branch
-	// report and had none, and so no 主力 either.
+	// report and had none, and so no 主力 and no 八大行庫 either.
 	brokerless(ctx context.Context, symbol, start, end string) (map[string]bool, error)
 	// unpublished are the days the exchange published no 本益比 of the stock.
 	unpublished(ctx context.Context, symbol, start, end string) (map[string]bool, error)

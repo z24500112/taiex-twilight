@@ -612,8 +612,10 @@ func snapshotRows(ctx context.Context, s *store.Store, rid int64, d Definition, 
 				if b.Values[unpublishedMark] == true {
 					v[unpublishedMark] = true
 				}
-				if brokerlessWithin(bars, i, max(entryReach, exitReach)) {
-					v[brokerlessMark] = true
+				for _, mark := range []string{brokerlessMark, banklessMark} {
+					if markedWithin(bars, i, max(entryReach, exitReach), mark) {
+						v[mark] = true
+					}
 				}
 				if pausedWithin(bars, i, entryReach, untradedDays(version)) {
 					v[entryWindowMark] = true
