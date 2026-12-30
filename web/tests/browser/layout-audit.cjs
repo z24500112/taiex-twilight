@@ -49,6 +49,27 @@ async function openStock(page) {
   await page.locator('.workbench').waitFor()
   await settle(page)
 }
+// 2330 with two K線標籤 of one script, which the page itself calculates.
+async function openTagged(page, mode) {
+  await page.evaluate(async () => {
+    const me = await (await fetch('/api/v1/auth/me')).json(), headers = {'Content-Type': 'application/json', 'X-CSRF-Token': me.csrf}
+    if ((await (await fetch('/api/v1/chart-tags')).json()).items.length) return
+    const source = `//@version=6
+indicator("版面標籤", overlay=true, max_labels_count=500)
+if ta.crossover(close, ta.sma(close, 5))
+    label.new(bar_index, low, "買進 站上 5 日線\\n收 " + str.tostring(close), style=label.style_label_up)
+if ta.crossunder(close, ta.sma(close, 5))
+    label.new(bar_index, high, "賣出，這一行刻意寫得比較長，看截斷的樣子")
+if bar_index % 9 == 0
+    label.new(bar_index, high, "每九根")`
+    for (const body of [{name: '買進訊號', match: 'any', phrases: ['買進'], color: 'red'}, {name: '全部標籤名稱很長很長的一組', match: 'drawn', phrases: [], color: 'blue'}])
+      await fetch('/api/v1/chart-tags', {method: 'POST', headers, body: JSON.stringify({...body, script_id: null, source, timeframes: ['1D', '5'], enabled: true})})
+  })
+  await page.goto(base + '/?symbol=2330&mode=' + mode)
+  await page.locator('.workbench').waitFor()
+  await page.waitForFunction(() => { const chips = [...document.querySelectorAll('.chart-tag-chip strong')]; return chips.length > 1 && chips.every(c => /^\d+$/.test(c.textContent)) }, null, {timeout: 60000})
+  await settle(page)
+}
 async function sideTab(page, name) {
   // A narrow screen keeps the side column behind its header button.
   if (await page.evaluate(() => innerWidth <= 800)) await page.getByRole('button', exact('策略／籌碼')).click()
@@ -104,6 +125,20 @@ const scenes = [
   }},
   ...['缺漏追蹤', '資料覆蓋', '資料目錄'].map(name => ({name: '資料中心-' + name, open: async page => { await openPage(page, '資料中心'); await tab(page, name) }})),
   {name: '個股頁', open: openStock},
+  {name: '個股頁-K線標籤', open: async page => {
+    await openTagged(page, 'daily')
+    await page.locator('[data-testid=chart-tags] > g[data-shown=text]').first().waitFor()
+    // A day that is held lists all of its texts under the chart.
+    await page.getByTestId('candle-plot').focus(); await page.keyboard.press('End')
+    for (let i = 0; i < 40 && !await page.getByTestId('chart-tag-held').count(); i++) { await page.keyboard.press('ArrowLeft'); await page.keyboard.press('Enter'); if (!await page.getByTestId('chart-tag-held').count()) await page.keyboard.press('Enter') }
+    await page.locator('.chart-tags').scrollIntoViewIfNeeded(); await settle(page)
+  }},
+  {name: '個股頁-K線標籤-分鐘K', open: async page => { await openTagged(page, 'intraday&interval=5'); await page.locator('.chart-tags').scrollIntoViewIfNeeded(); await settle(page) }},
+  {name: '個股頁-K線標籤-設定', open: async page => {
+    await openTagged(page, 'daily')
+    await page.locator('.chart-tags').getByRole('button', exact('K線標籤')).click()
+    await page.locator('.chart-tag-dialog').getByText(/共有 \d+ 個標籤/).waitFor({timeout: 60000}); await settle(page)
+  }},
   ...['主力／分點', '財務營收', '行情估值', '股利事件', '更多資料', '歷史訊號', '資料缺口']
     .map(name => ({name: '個股頁-' + name, open: async page => { await openStock(page); await tab(page, name) }})),
   ...['任務完成', '通知方式', '通知紀錄'].map(name => ({name: '通知設定-' + name, open: async page => { await openPage(page, '通知設定'); await tab(page, name) }})),

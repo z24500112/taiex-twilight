@@ -22,6 +22,8 @@ import { bandwidthLevel, bandwidthOverLower, bandwidthText } from '../bandwidth'
 import { chipLineKey, chipLineModes, holdingLots, holdingRange, holdingRatio, runningSum, storedChipLine, trendPath, trendScale, type ChipLineMode } from '../chip-trend'
 import { ChipReadout } from './ChipReadout'
 import { chipDayNet, type ChipHistory } from '../chip-history'
+import { layoutTags } from '../chart-tag-layout'
+import { ChartTagBar, TagShapes, TagTexts, useChartTags, type TagRun } from './ChartTags'
 
 // The chip panels' bars under a holdings or running-sum line: at .45 they
 // read 2.0–2.7:1 on the page, under the 3:1 a chart's marks need (user,
@@ -80,16 +82,23 @@ export function PriceChart({ strategyLink,symbol,initialHornLookback, rows, visi
   const marginLevels=useMemo<MarginChartLevels|null>(()=>margin.data?.levels?{...margin.data.levels,tierName:margin.data.tier_name||'',count:margin.data.count}:null,[margin.data])
   const span = Number.isFinite(visibleCount) ? Math.max(1, Math.floor(visibleCount)) : 126
   const valid = useMemo(() => plottableCandles(rows), [rows])
+  // K線標籤 follow the candles: a day that gets its official prices is calculated again.
+  const tagDays = useMemo(() => valid.map(row => row.date), [valid])
+  const tagStarts = useMemo(() => tagDays.map(day => Date.parse(day + 'T00:00:00+08:00')), [tagDays])
+  const lastRow = valid.at(-1)
+  const tags = useChartTags({ symbol, timeframe: '1D', date: availableTo ?? lastRow?.date ?? '', starts: tagStarts, days: tagDays,
+    revision: lastRow ? [lastRow.date, lastRow.provisional ? 'live' : '', lastRow.close].join('/') : '' })
   // Include every source closing price, even when that day's high/low cannot be plotted.
   const averages = useMemo(() => new Map<number, Map<string, number | null>>(
     MOVING_AVERAGES.map(({ period }) => [period, candleAverages(rows, period)]),
   ), [rows,toneTheme()])
   if (!valid.length) return <div className="empty"><h3>行情尚未匯入</h3><p>可在資料中心查看這檔股票的下載狀態。</p></div>
-  return <>{holders.error&&(settings.value.showHolders||settings.value.showRetail)&&<p className="notice error">集保持股週資料讀取失敗：{holders.error}</p>}{margin.error&&wantMargin&&<p className="notice error">融資比例讀取失敗：{margin.error}</p>}{holders.loading&&(settings.value.showHolders||settings.value.showRetail)&&<p className="small-note">載入集保持股歷史週資料…</p>}<InteractivePriceChart strategyLink={strategyLink} holdingByDate={holdingByDate} holderBasis={holderBasis} technical={technical} marginHighs={settings.value.showMarginHighs?margin.data?.highs||[]:[]} marginLevels={marginLevels} settings={settings} rows={valid} averages={averages} visibleCount={span}
+  return <>{holders.error&&(settings.value.showHolders||settings.value.showRetail)&&<p className="notice error">集保持股週資料讀取失敗：{holders.error}</p>}{margin.error&&wantMargin&&<p className="notice error">融資比例讀取失敗：{margin.error}</p>}{holders.loading&&(settings.value.showHolders||settings.value.showRetail)&&<p className="small-note">載入集保持股歷史週資料…</p>}<InteractivePriceChart tags={tags} strategyLink={strategyLink} holdingByDate={holdingByDate} holderBasis={holderBasis} technical={technical} marginHighs={settings.value.showMarginHighs?margin.data?.highs||[]:[]} marginLevels={marginLevels} settings={settings} rows={valid} averages={averages} visibleCount={span}
     availableFrom={availableFrom ?? rows[0]?.date} availableTo={availableTo ?? rows.at(-1)?.date} total={total ?? rows.length}
     rangeVersion={rangeVersion} onCustomRange={onCustomRange} institutionRounding={institutionRounding} onInstitutionRounding={onInstitutionRounding} brokerMethod={brokerMethod} onBrokerMethod={onBrokerMethod} brokerRounding={brokerRounding} onBrokerRounding={onBrokerRounding} chips={chips} chipsLoading={chipsLoading} chipsError={chipsError}/></>
 }
 interface InteractiveProps {
+  tags: TagRun
   strategyLink?: StrategyChartLink
   // The 外資／投信／自營商 holdings and the dealers' split per day, and the
   // share count basis of their ratios.
@@ -117,7 +126,7 @@ interface InteractiveProps {
   chipsLoading?: boolean
   chipsError?: string
 }
-function InteractivePriceChart({ strategyLink,holdingByDate = new Map(),holderBasis = 'site',technical, marginHighs = [], marginLevels, settings, rows: allRows, averages, visibleCount, availableFrom, availableTo, total, rangeVersion = 0, onCustomRange, institutionRounding, onInstitutionRounding, brokerMethod, onBrokerMethod, brokerRounding, onBrokerRounding, chips, chipsLoading, chipsError }: InteractiveProps) {
+function InteractivePriceChart({ tags,strategyLink,holdingByDate = new Map(),holderBasis = 'site',technical, marginHighs = [], marginLevels, settings, rows: allRows, averages, visibleCount, availableFrom, availableTo, total, rangeVersion = 0, onCustomRange, institutionRounding, onInstitutionRounding, brokerMethod, onBrokerMethod, brokerRounding, onBrokerRounding, chips, chipsLoading, chipsError }: InteractiveProps) {
  const panelLayout=usePanelLayout()
   const [selection, dispatch] = useReducer(candleSelectionReducer, emptySelection)
   const [enabledAverages, setEnabledAverages] = useState<Set<number>>(() => new Set(MOVING_AVERAGES.map(ma => ma.period)))
@@ -152,6 +161,7 @@ function InteractivePriceChart({ strategyLink,holdingByDate = new Map(),holderBa
   const rows = useMemo(() => allRows.slice(view.start, view.end), [allRows, view.start, view.end])
   const rowIndex = useMemo(() => new Map(rows.map((r, i) => [r.date, i])), [rows])
   const extrema = useMemo(() => visibleExtrema(rows), [rows])
+  const visibleTags = useMemo(() => tags.marks.filter(mark => mark.index >= view.start && mark.index < view.end), [tags.marks, view.start, view.end])
   const visibleAverages = useMemo(() => MOVING_AVERAGES.filter(ma => enabledAverages.has(ma.period)).map(ma => ({
     ...ma, values: rows.map(row => averages.get(ma.period)?.get(row.date) ?? null),
   })), [rows, averages, enabledAverages,toneTheme()])
@@ -195,9 +205,10 @@ function InteractivePriceChart({ strategyLink,holdingByDate = new Map(),holderBa
     const bands = settings.value.showBoll ? rows.flatMap(r => [technical.get(r.date)?.upper, technical.get(r.date)?.lower]).filter((v): v is number => v != null) : []
     const ma = [...bands, ...visibleAverages.flatMap(series => series.values).filter((value): value is number => value != null && Number.isFinite(value))]
     const min = Math.min(...rows.map(row => row.low), ...ma), max = Math.max(...rows.map(row => row.high), ...ma)
-    const padding = (max - min) * .08 || Math.abs(max) * .02 || 1
+    // The highest and the lowest candle have room for a tag as well.
+    const padding = (max - min) * (visibleTags.length ? .2 : .08) || Math.abs(max) * .02 || 1
     return { min: min - padding, max: max + padding }
-  }, [rows, visibleAverages, technical, settings.value.showBoll])
+  }, [rows, visibleAverages, technical, settings.value.showBoll, visibleTags.length > 0])
   const y = (v: number) => plot.top + (bounds.max - v) / (bounds.max - bounds.min) * (plot.height - plot.top - plot.bottom)
 
   useEffect(() => { dispatch({ type: 'sync', dates: allRows.map(row => row.date) }) }, [allRows])
@@ -274,6 +285,11 @@ function InteractivePriceChart({ strategyLink,holdingByDate = new Map(),holderBa
     const x = (i: number) => left + step * (i + .5)
     const y = (value: number) => top + (bounds.max - value) / (bounds.max - bounds.min) * (chartHeight - top - bottom)
     const candleWidth = Math.min(10, Math.max(.35, step * .6))
+    const inner = { x: left, y: top, width: width - left - right, height: chartHeight - top - bottom }
+    const anchors = extrema.map(e => ({ ...e, x: x(e.index), y: y(e.price) })), extremaBoxes = layoutExtrema(anchors, inner).map(mark => mark.box)
+    const highLabels = marginHighs.length ? layoutHighLabels(marginHighs, date => { const i = rowIndex.get(date); return i == null ? null : x(i) }, y, { left, right: width - right, top }, extremaBoxes) : []
+    const placedTags = visibleTags.length ? layoutTags(visibleTags, rows.map((row, i) => { const open = finiteNumber(row.open) ?? row.close; return { x: x(i), high: y(row.high), low: y(row.low), top: y(Math.max(open, row.close)), bottom: y(Math.min(open, row.close)), half: candleWidth / 2 } }), view.start, inner,
+      [...extremaBoxes, ...highLabels.map(label => ({ x: label.x, y: label.y - 11, width: label.width, height: 14 }))]) : []
     const paths = visibleAverages.map(series => ({ ...series, path: series.values.map((value, i) => value == null ? '' : (i === 0 || series.values[i - 1] == null ? 'M' : 'L') + x(i) + ',' + y(value)).join(' ') }))
     return <>
       {settings.value.showBoll && <BollingerLines keys={rows.map(r=>r.date)} points={technical} x={x} y={y}/>}
@@ -295,14 +311,13 @@ function InteractivePriceChart({ strategyLink,holdingByDate = new Map(),holderBa
       })}
       {paths.map(series => <path key={series.period} d={series.path} fill="none" stroke={series.color} strokeWidth="1.2" data-testid={'visible-ma' + series.period} data-ma-period={series.period}/>)}
       {settings.value.showVolumeRatio && <VolumeRatioOverlay values={rows.map(r=>technical.get(r.date)?.volumeRatio??null)} x={x} plot={plot}/>}
-      {marginHighs.length > 0 && <g className="margin-high-labels" pointerEvents="none" aria-label="融資高點標籤">{layoutHighLabels(marginHighs, date => { const i = rowIndex.get(date); return i == null ? null : x(i) }, y, { left, right: width - right, top },
-        layoutExtrema(extrema.map(e => ({ ...e, x: x(e.index), y: y(e.price) })), { x: left, y: top, width: width - left - right, height: chartHeight - top - bottom }).map(mark => mark.box)).map(label =>
+      {marginHighs.length > 0 && <g className="margin-high-labels" pointerEvents="none" aria-label="融資高點標籤">{highLabels.map(label =>
         <text key={label.key} data-date={label.key} x={label.x} y={label.y} fontSize="10.5" fill={tone('#f2a65a')} aria-label={`${label.key} 高點 ${label.high.price} 元，${label.text}`}>{label.text}</text>)}</g>}
-      <ExtremaMarks anchors={extrema.map(e => ({ ...e, x: x(e.index), y: y(e.price) }))}
-        plot={{ x: left, y: top, width: width - left - right, height: chartHeight - top - bottom }}/>
+      {placedTags.length > 0 && <TagShapes placed={placedTags} keys={index => allRows[index].date}/>}
+      <ExtremaMarks anchors={anchors} plot={inner}/>
       {[...new Set([0, Math.floor(rows.length / 2), rows.length - 1])].map(i => <text key={i} x={x(i)} y={chartHeight - 5} textAnchor={i === 0 ? 'start' : i === rows.length - 1 ? 'end' : 'middle'} fill={tone('#7e8da2')} fontSize="11">{dateText(rows[i].date)}</text>)}
     </>
-  }, [rows, width, bounds, visibleAverages, technical, settings.value.showBoll, settings.value.showVolumeRatio, extrema, marginHighs, rowIndex, toneTheme()])
+  }, [rows, width, bounds, visibleAverages, technical, settings.value.showBoll, settings.value.showVolumeRatio, extrema, marginHighs, rowIndex, visibleTags, allRows, view.start, toneTheme()])
 
   function clearSelection() {
     userScrollPending.current = false
@@ -429,6 +444,7 @@ function InteractivePriceChart({ strategyLink,holdingByDate = new Map(),holderBa
     </section>
     <TechnicalControls settings={settings}/>
     <TechnicalReadout point={technical.get(selected.date)} settings={settings.value}/>
+    <ChartTagBar run={tags}/>
     <div className="moving-average-legend" aria-label="均線顯示設定">
       {MOVING_AVERAGES.map(ma => <button type="button" key={ma.period} aria-pressed={enabledAverages.has(ma.period)}
         aria-label={'MA' + ma.period + ' 均線'} className={enabledAverages.has(ma.period) ? 'is-enabled' : ''}
@@ -452,11 +468,13 @@ function InteractivePriceChart({ strategyLink,holdingByDate = new Map(),holderBa
       {showPriceTooltip && <div ref={tooltipRef} id={tooltipId} role="tooltip" className="candle-tooltip" data-testid="candle-tooltip"
         style={{ left: tipPosition.x, top: tipPosition.y }} data-selected-date={selected.date}>
         <div className="candle-tooltip-heading"><strong>{dateText(selected.date)}</strong><span>{pinned ? '已固定' : '點擊固定'}</span></div>
+        <TagTexts marks={tags.on(globalSelectedIndex)}/>
         <dl>{fields.map(field => <div key={field.key}><dt>{field.label}</dt><dd><FieldValue field={field}/></dd></div>)}</dl>
         <div className="candle-tooltip-volume">{volumeTooltip(technical.get(selected.date))}</div>
         {selected.market === 'emerging' && <div className="candle-tooltip-note">興櫃無開盤價</div>}
       </div>}
     </div>
+    {pinned && <TagTexts marks={tags.on(globalSelectedIndex)} title={dateText(selected.date) + ' 的 K 線標籤'}/>}
     <div className="chart-legend"><span>均線不足計算天數時顯示「—」</span><span>價格未還原 · 紅漲綠跌</span></div>
     <div className="history-scroll-controls">
       <button type="button" disabled={view.start === 0} onClick={() => shift(-1)} aria-label="查看較早行情">← 較早</button>

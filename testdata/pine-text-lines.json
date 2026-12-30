@@ -1,0 +1,8 @@
+[
+  {"text":"  🔥 帶量主攻 +3.2% \n\n量能 1.8 倍\n  \n量能 1.8 倍","phrases":["帶量主攻"],"lines":["🔥 帶量主攻 +3.2%","量能 1.8 倍"],"shown":["🔥 帶量主攻 +3.2%"]},
+  {"text":"買進\n賣出","phrases":["賣","買"],"lines":["買進","賣出"],"shown":["買進","賣出"]},
+  {"text":"Buy","phrases":["buy"],"lines":["Buy"],"shown":[]},
+  {"text":"突破 20 日高","phrases":["","跌破"],"lines":["突破 20 日高"],"shown":[]},
+  {"text":"\t站上 MA20\r\n跌破 MA5","phrases":["MA20"],"lines":["站上 MA20","跌破 MA5"],"shown":["站上 MA20"]},
+  {"text":" \n ","phrases":["買"],"lines":[],"shown":[]}
+]

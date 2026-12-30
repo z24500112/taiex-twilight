@@ -175,6 +175,11 @@ func (s *Server) savePineScript(w http.ResponseWriter, r *http.Request) {
 		s.pineError(w, err)
 		return
 	}
+	// The K線標籤 with this script show what it writes from now on.
+	if _, err = tx.Exec(ctx, `UPDATE chart_tags SET source=$2,updated_at=now() WHERE script_id=$1 AND source<>$2`, id, script.Source); err != nil {
+		s.dbError(w, err)
+		return
+	}
 	if err = tx.Commit(ctx); err != nil {
 		s.dbError(w, err)
 		return

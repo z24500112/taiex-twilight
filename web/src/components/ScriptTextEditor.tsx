@@ -1,12 +1,10 @@
 import {useEffect,useState} from 'react'
-import {api,post,dateText,type Row} from '../api'
+import {post,dateText} from '../api'
 import {textMatches,type TextRule} from '../conditions'
 import type {NotifyAnalysis,SeenPhrase} from '../pine-notify'
 import {useResource} from './DataHooks'
 import {PhrasePicker} from './PhrasePicker'
-import PineCodeEditor from './PineCodeEditor'
-// The Pine editor's styles live with the workspace that first used it.
-import './PineWorkspace.css'
+import {PineScriptPick} from './PineScriptPick'
 import './ScriptTextEditor.css'
 
 type Kept = {script:string;analysis?:NotifyAnalysis|null;analysis_state:'pending'|'done'|'failed'
@@ -19,9 +17,6 @@ const none:TextRule={script:'',name:'',match:'any',phrases:[]}
  *  (user, 2026-12-26): which script, and which phrases are to be there. The
  *  server keeps the script and reads its phrases; the condition holds its hash. */
 export default function ScriptTextEditor({value=none,onChange}:{value?:TextRule;onChange:(value:TextRule)=>void}) {
-  const [scripts,setScripts]=useState<Row[]|null>(null)
-  const [picking,setPicking]=useState(!value.script),[pasting,setPasting]=useState(false)
-  const [source,setSource]=useState(''),[name,setName]=useState('')
   const [busy,setBusy]=useState(false),[error,setError]=useState('')
   // A script that is still being read is asked for again.
   const [settled,setSettled]=useState('')
@@ -31,7 +26,6 @@ export default function ScriptTextEditor({value=none,onChange}:{value?:TextRule;
   // One pasted without a name takes the script's own title once that is read.
   const title=script?.analysis?.title
   useEffect(()=>{if(title&&value.name===unnamed)onChange({...value,name:title})},[title,value,onChange])
-  useEffect(()=>{if(!picking||scripts)return;api<{items:Row[]}>('/pine-scripts').then(found=>setScripts(found.items.filter(item=>!item.import_path))).catch(()=>setScripts([]))},[picking,scripts])
 
   const use=async (body:{script_id:number}|{source:string},title:string)=>{
     setBusy(true);setError('')
@@ -40,27 +34,13 @@ export default function ScriptTextEditor({value=none,onChange}:{value?:TextRule;
       setSettled('')
       // The phrases of another script are not this one's.
       onChange({...value,script:found.script,name:title.trim()||found.analysis?.title||unnamed,phrases:found.script===value.script?value.phrases:[]})
-      setPicking(false);setPasting(false);setSource('')
-    } catch (e) {setError((e as Error).message)}
+      return true
+    } catch (e) {setError((e as Error).message);return false}
     finally {setBusy(false)}
   }
 
   return <div className="script-text">
-    {!picking&&<div className="script-text-chosen"><span>腳本</span><b>{value.name||unnamed}</b>
-      <button type="button" onClick={()=>setPicking(true)}>換一份腳本</button></div>}
-    {picking&&<div className="script-text-pick">
-      <label>從我的腳本庫選擇<select value={0} disabled={busy} onChange={e=>{const item=scripts?.find(x=>x.id===Number(e.target.value));if(item)void use({script_id:item.id},item.name)}}>
-        <option value={0}>{scripts===null?'載入腳本庫…':scripts.length?'請選擇腳本…':'腳本庫還沒有腳本，請改用貼上'}</option>
-        {scripts?.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}
-      </select></label>
-      <button type="button" aria-expanded={pasting} onClick={()=>setPasting(!pasting)}>貼上腳本原始碼</button>
-      {value.script&&<button type="button" onClick={()=>{setPicking(false);setPasting(false)}}>不換了</button>}
-    </div>}
-    {picking&&pasting&&<div className="script-text-paste">
-      <label>腳本名稱<input value={name} maxLength={100} placeholder="例如：暮盤" onChange={e=>setName(e.target.value)}/></label>
-      <PineCodeEditor label="Pine Script 原始碼" value={source} placeholder="貼上 TradingView Pine Script v6 指標原始碼" onChange={setSource}/>
-      <button type="button" className="primary" disabled={busy||!source.trim()} onClick={()=>void use({source},name)}>{busy?'儲存中…':'使用這份腳本'}</button>
-    </div>}
+    <PineScriptPick name={value.script?value.name||unnamed:undefined} busy={busy} onLibrary={(id,name)=>use({script_id:id},name)} onPaste={(source,name)=>use({source},name)}/>
     {error&&<p className="notice error" role="alert">{error}</p>}
     {value.script&&kept.error&&<p className="notice error" role="alert">{kept.error}</p>}
     {script&&<>

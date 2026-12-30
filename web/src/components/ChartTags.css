@@ -1,0 +1,67 @@
+/* K線標籤 on the stock page: the tags' row above a chart, their texts and their settings. */
+.chart-tags{margin:0 0 12px;min-width:0}
+.chart-tags .notice{margin:8px 0 0;overflow-wrap:anywhere}
+.chart-tags-bar{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.chart-tags-bar small{font-size:11px;color:var(--muted)}
+.chart-tags-open{padding:5px 10px;font-size:11px}
+.chart-tag-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-width:0;padding:5px 8px;background:var(--n-22b);border:1px solid var(--n-35d);color:var(--n-63c);font-size:11px;opacity:.6}
+.chart-tag-chip.is-enabled{color:var(--n-80b);opacity:1}
+.chart-tag-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chart-tag-chip:not(.is-enabled) span{text-decoration:line-through}
+.chart-tag-chip strong{flex-shrink:0;font-weight:500;font-variant-numeric:tabular-nums;color:var(--n-92c)}
+.chart-tag-chip i,.chart-tag-texts i,.chart-tag-dialog nav i,.chart-tag-colors i{flex-shrink:0;width:9px;height:9px;border-radius:50%}
+.chart-tag-texts{display:grid;gap:6px;min-width:0;font-size:11px;line-height:1.5}
+.chart-tag-texts b{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:550;color:var(--n-92c);overflow-wrap:anywhere}
+.chart-tag-texts em{font-size:10px;font-style:normal;font-weight:400;color:var(--gold-77)}
+.chart-tag-texts p{margin:2px 0 0 15px;white-space:pre-line;overflow-wrap:anywhere;color:var(--n-80b)}
+.candle-tooltip:has(.chart-tag-texts){max-height:none}
+.candle-tooltip .chart-tag-texts{max-height:230px;overflow:hidden;margin-bottom:7px;padding-bottom:7px;border-bottom:1px solid var(--n-35b)}
+.chart-tag-texts[data-testid=chart-tag-held]{margin:0 0 12px;padding:10px 12px;max-height:220px;overflow:auto;border:1px solid var(--n-34b);border-radius:7px;background:var(--n-22b);font-size:12px}
+.chart-tag-texts h4{margin:0;font-size:12px;font-weight:550}
+
+.chart-tag-dialog{box-sizing:border-box;width:min(960px,calc(100vw - 32px));height:min(820px,calc(100dvh - 32px));max-height:none;padding:0;border:1px solid var(--n-38);border-radius:14px;background:var(--n-22);color:var(--n-92);box-shadow:0 24px 90px var(--shade-00-a60);overflow:hidden}
+.chart-tag-dialog[open]{display:flex;flex-direction:column}
+.chart-tag-dialog::backdrop{background:var(--shade-00-a60)}
+.chart-tag-dialog header,.chart-tag-dialog footer{flex-shrink:0;padding:16px 22px}
+.chart-tag-dialog header{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--n-34b)}
+.chart-tag-dialog h2{margin:0;font-size:18px}
+.chart-tag-dialog footer{display:grid;gap:10px;border-top:1px solid var(--n-34b)}
+.chart-tag-dialog footer>div:last-child{display:flex;align-items:center;gap:10px}
+.chart-tag-dialog footer .spacer{flex:1}
+.chart-tag-dialog footer .notice,.chart-tag-saved{margin:0}
+.chart-tag-saved{font-size:12px;color:var(--teal)}
+.chart-tag-body{flex:1;min-height:0;display:grid;grid-template-columns:200px minmax(0,1fr)}
+.chart-tag-body nav{display:flex;flex-direction:column;gap:6px;padding:16px;border-right:1px solid var(--n-34b);overflow:auto}
+.chart-tag-body nav button{display:flex;align-items:center;gap:8px;min-width:0;text-align:left;font-size:12px}
+.chart-tag-body nav button span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chart-tag-body nav button.selected{border-color:var(--gold-50);background:var(--gray-26)}
+.chart-tag-body nav small{flex-shrink:0;font-size:10px;color:var(--muted)}
+.chart-tag-body nav p{margin:4px 0 0}
+.chart-tag-form{display:grid;align-content:start;gap:18px;padding:18px 22px;overflow:auto;min-width:0}
+.chart-tag-form>label,.chart-tag-form .checkbox{margin:0}
+.chart-tag-form>label:not(.checkbox){max-width:420px}
+.chart-tag-form>label input:not([type=checkbox]){box-sizing:border-box;width:100%;margin-top:6px}
+.chart-tag-form h3{margin:0;font-size:13px}
+.chart-tag-form .notice{margin:0;overflow-wrap:anywhere}
+/* The part's heading says it already. */
+.chart-tag-form .script-text-chosen span{display:none}
+.chart-tag-form .notify-phrases{max-height:300px}
+.chart-tag-dialog .chart-tag-form .form-actions{align-items:stretch}
+.chart-tag-form .checkbox{display:flex;flex-direction:row;align-items:center;gap:8px;font-size:12px}
+.chart-tag-form .checkbox input{width:auto;margin:0;min-height:0}
+.chart-tag-match{display:flex;flex-wrap:wrap;gap:8px 20px}
+.chart-tag-form fieldset{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0;padding:0;border:0;min-width:0}
+.chart-tag-form legend{float:left;width:100%;margin-bottom:2px;padding:0;font-size:13px;font-weight:600}
+.chart-tag-form legend+*{clear:both}
+.chart-tag-colors label{display:inline-flex;align-items:center;gap:6px;margin:0;padding:6px 10px;border:1px solid var(--n-34b);border-radius:6px;font-size:12px;cursor:pointer}
+.chart-tag-colors label:has(input:checked){border-color:var(--gold-50);background:var(--gray-26)}
+.chart-tag-colors label:has(input:focus-visible){outline:2px solid var(--gold-77);outline-offset:2px}
+.chart-tag-colors input{position:absolute;opacity:0;width:1px;height:1px;padding:0;margin:0}
+.chart-tag-colors i{width:12px;height:12px}
+@media(max-width:700px){
+ .chart-tag-dialog{width:100vw;max-width:100vw;height:100dvh;border:0;border-radius:0}
+ .chart-tag-body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ .chart-tag-body nav{flex-direction:row;padding:10px 14px;border-right:0;border-bottom:1px solid var(--n-34b)}
+ .chart-tag-body nav button{flex:0 0 auto;max-width:180px}
+ .chart-tag-dialog header,.chart-tag-dialog footer,.chart-tag-form{padding:14px}
+}

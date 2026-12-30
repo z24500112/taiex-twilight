@@ -13,7 +13,8 @@ import (
 	"twstock/internal/research"
 )
 
-// The Pine scripts of 快速選股's 腳本文字 conditions (user, 2026-12-26). A
+// The Pine scripts of 快速選股's 腳本文字 conditions (user, 2026-12-26), whose
+// texts the settings of the stock page's K線標籤 are picked from too. A
 // condition names a script by its hash: whoever has a template with it, their
 // own or a shared one, can run it, and is never shown its source here.
 
@@ -43,7 +44,7 @@ func (s *Server) screeningScriptSave(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	if err := pinenotify.CheckSource(in.Source); err != nil {
-		fail(w, 400, strings.ReplaceAll(err.Error(), "Pine 腳本通知", "腳本文字條件"))
+		fail(w, 400, strings.ReplaceAll(err.Error(), "Pine 腳本通知", "這裡"))
 		return
 	}
 	script := pinenotify.SourceHash(in.Source)
