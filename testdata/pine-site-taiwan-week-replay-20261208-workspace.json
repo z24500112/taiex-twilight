@@ -6,7 +6,7 @@
     "bounds": "0641e7c663cf3af52f739d02e452d4ca6a3c78aeab446be44384f51d65a29a96"
   },
   "runtime_sha256": "16db01e893cf621babb74451ec2b40b0f1b9a88fb03b443966942b7134f4dee3",
-  "renderer_sha256": "b9ef23e2fe33f04ff54453c488d21f9cd1f0a509323d4c8bf5c3ca3f558d4987",
+  "renderer_sha256": "05b5c4953377cb9c17caa7473d852632740801a7e339ebfb5bae84b6909a0e34",
   "charts": {
     "2330/1D": {
       "bounds": [
