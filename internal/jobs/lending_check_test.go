@@ -152,6 +152,14 @@ func TestBankDays(t *testing.T) {
 	if got := brokers(); got != "2330 2023-01-11 1 1 finmind; 1101 2023-01-12 5000 3000 branches; 1102 2023-01-12 1600 900 branches" {
 		t.Fatal(got)
 	}
+	// Its report is asked for ahead of the rest of the branch history, once.
+	asked := func() (out string) {
+		s.DB.QueryRow(ctx, `SELECT string_agg(i.symbol||' '||i.start_date||' '||i.end_date||' '||i.state||' '||j.state||' '||j.total||' '||j.message,'; ' ORDER BY i.start_date,i.symbol) FROM jobs j JOIN job_items i ON i.job_id=j.id WHERE j.params->>'purpose'='chip-repair' AND i.dataset=$1`, branchReport).Scan(&out)
+		return
+	}
+	if got := asked(); got != "1103 2023-01-11 2023-01-11 pending queued 2 集中回補，依各項原訂時間重試; 1103 2023-01-12 2023-01-12 pending queued 2 集中回補，依各項原訂時間重試" {
+		t.Fatal(got)
+	}
 	var unreported int
 	if s.DB.QueryRow(ctx, `SELECT count(*) FROM broker_daily WHERE symbol='1103'`).Scan(&unreported); unreported != 0 {
 		t.Fatal("主力 without a report", unreported)
@@ -162,8 +170,13 @@ func TestBankDays(t *testing.T) {
 		t.Fatal(err, days())
 	}
 	exec(`UPDATE prices SET close=10 WHERE close=0; UPDATE bank_days SET missing=1`)
-	// 1103's report has come; an old day is looked at again twelve hours later.
-	exec(`INSERT INTO broker_branch_days(symbol,date,row_count,revision) SELECT '1103',date,1,1 FROM calendar; UPDATE bank_days SET checked_at=now()-interval '13 hours'`)
+	// 1103's report has come; an old day is looked at again twelve hours later,
+	// or an hour later where it was asked for first.
+	exec(`INSERT INTO broker_branch_days(symbol,date,row_count,revision) SELECT '1103',date,1,1 FROM calendar; UPDATE bank_days SET checked_at=now()-interval '2 hours'`)
+	if err := w.syncBankDays(ctx, now, time.Minute); err != nil || strings.Contains(rows(), "1103") {
+		t.Fatal(err, rows())
+	}
+	exec(`UPDATE job_items SET state='fetched',finished_at=now() WHERE start_date='2023-01-11'; UPDATE bank_days SET checked_at=now()-interval '13 hours' WHERE date='2023-01-12'`)
 	if err := w.syncBankDays(ctx, now, time.Minute); err != nil {
 		t.Fatal(err)
 	}
@@ -177,5 +190,19 @@ func TestBankDays(t *testing.T) {
  INSERT INTO broker_branch_days(symbol,date,row_count,revision) VALUES('1101','2023-01-13',1,1),('1101','2026-12-30',1,1)`)
 	if err := w.syncBankDays(ctx, now, time.Minute); err != nil || days() != "2023-01-11 4 0; 2023-01-12 3 0; 2023-01-13 1 1" {
 		t.Fatal(err, days())
+	}
+	// One the source has none of is not asked for again, nor is the last week's.
+	exec(`DELETE FROM job_items; UPDATE bank_days SET checked_at=now()-interval '13 hours'`)
+	exec(`INSERT INTO coverage(symbol,dataset,start_date,end_date,source,status,rows) VALUES('2330',$1,'2023-01-13','2023-01-13','finmind','source_missing',0)`, branchReport)
+	exec(`INSERT INTO prices(symbol,date,close,volume,market,source,revision) SELECT '1101',CURRENT_DATE-3,10,5000,'twse','test',1 ON CONFLICT DO NOTHING`)
+	if err := w.syncBankDays(ctx, now, time.Minute); err != nil || asked() != "" {
+		t.Fatal(err, asked())
+	}
+	if err := w.fillBankDay(ctx, time.Now().AddDate(0, 0, -3).Format(time.DateOnly)); err != nil || asked() != "" {
+		t.Fatal(err, asked())
+	}
+	exec(`DELETE FROM coverage; UPDATE bank_days SET checked_at=now()-interval '13 hours'`)
+	if err := w.syncBankDays(ctx, now, time.Minute); err != nil || !strings.HasPrefix(asked(), "2330 2023-01-13 2023-01-13 pending queued 1 ") {
+		t.Fatal(err, asked())
 	}
 }

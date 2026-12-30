@@ -28,13 +28,16 @@ const bankDaysFirst = "2021-11-04"
 // syncBankDays fills the days not done yet, the newest first, for as long as
 // budget lasts. A day is done over while stocks lack their branch report: the
 // last week's every hour, an older one twice a day, as reports still come in.
-// The day itself waits for the banks' own figures and the reports.
+// The day itself waits for the banks' own figures and the reports. A day whose
+// reports were asked for first (askBankReports) is done over once they are in.
 func (w *Worker) syncBankDays(ctx context.Context, now time.Time, budget time.Duration) error {
 	until := time.Now().Add(budget)
 	rows, err := w.S.DB.Query(ctx, `SELECT d.date::text FROM (SELECT DISTINCT date FROM calendar WHERE is_open AND date BETWEEN $1::date AND $2::date) d
  LEFT JOIN bank_days b ON b.date=d.date
+ LEFT JOIN (SELECT i.start_date date,max(i.finished_at) at FROM jobs j JOIN job_items i ON i.job_id=j.id
+  WHERE j.checkpoint @> '{"grouped":true}' AND j.params->>'purpose'='chip-repair' AND i.dataset='`+branchReport+`' AND i.state='fetched' GROUP BY 1) k ON k.date=d.date
  WHERE (d.date<$2::date OR EXISTS(SELECT 1 FROM broker_branch_days k WHERE k.date=d.date AND k.symbol='2330') AND EXISTS(SELECT 1 FROM dataset_schedule_runs r WHERE r.dataset=$3 AND r.target_date=d.date AND r.state IN ('completed','completed_with_errors')))
- AND (b.date IS NULL OR b.missing>0 AND b.checked_at<now()-CASE WHEN d.date>=$2::date-7 THEN interval '1 hour' ELSE interval '12 hours' END)
+ AND (b.date IS NULL OR b.missing>0 AND b.checked_at<now()-CASE WHEN d.date>=$2::date-7 OR k.at>b.checked_at THEN interval '1 hour' ELSE interval '12 hours' END)
  ORDER BY d.date DESC`, bankDaysFirst, now.Format(time.DateOnly), bankDataset)
 	if err != nil {
 		return err
@@ -84,6 +87,40 @@ func (w *Worker) fillBankDay(ctx context.Context, day string) error {
 		_, err = tx.Exec(ctx, `INSERT INTO bank_days(date,filled,missing) SELECT $1::date,$2,count(*) FROM prices p JOIN instruments i ON i.symbol=p.symbol AND i.kind IN ('stock','etf')
  WHERE p.date=$1::date AND p.market IN ('twse','tpex') AND p.volume>0 AND p.close>0 AND NOT EXISTS(SELECT 1 FROM dataset_records r WHERE r.dataset=$3 AND r.symbol=p.symbol AND r.date=p.date)
  ON CONFLICT(date) DO UPDATE SET filled=bank_days.filled+excluded.filled,missing=excluded.missing,checked_at=now()`, day, tag.RowsAffected(), bankDataset)
-		return err
+		if err != nil {
+			return err
+		}
+		return askBankReports(ctx, tx, day)
 	})
+}
+
+// askBankReports has the branch reports the banks' figures of a day's stocks
+// wait for asked for before the rest of the branch history, which takes days:
+// what a backtest needs comes first (user, 2026-12-29). The last week's are
+// asked for every evening as it is, and one the source has said it has none of
+// is not asked for again.
+func askBankReports(ctx context.Context, tx pgx.Tx, day string) error {
+	rows, err := tx.Query(ctx, `SELECT p.symbol FROM prices p JOIN instruments i ON i.symbol=p.symbol AND i.kind='stock'
+ WHERE p.date=$1::date AND p.date<CURRENT_DATE-7 AND p.market IN ('twse','tpex') AND p.volume>0 AND p.close>0
+ AND NOT EXISTS(SELECT 1 FROM dataset_records r WHERE r.dataset=$2 AND r.symbol=p.symbol AND r.date=p.date)
+ AND NOT EXISTS(SELECT 1 FROM coverage c WHERE c.symbol=p.symbol AND c.dataset=$3 AND c.start_date=p.date AND c.end_date=p.date AND c.status IN ('source_missing','no_data','no_trades','unavailable','partial') AND c.checked_at>p.date+interval '7 days')
+ AND NOT EXISTS(SELECT 1 FROM jobs j JOIN job_items i ON i.job_id=j.id WHERE j.checkpoint @> '{"grouped":true}' AND j.params->>'purpose'='chip-repair' AND i.symbol=p.symbol AND i.dataset=$3 AND i.start_date=p.date AND i.end_date=p.date AND i.state IN ('pending','running'))
+ ORDER BY p.symbol`, day, bankDataset, branchReport)
+	if err != nil {
+		return err
+	}
+	symbols, err := pgx.CollectRows(rows, pgx.RowTo[string])
+	if err != nil || len(symbols) == 0 {
+		return err
+	}
+	const message = "集中回補，依各項原訂時間重試"
+	pool, err := groupJob(ctx, tx, "datasets", Params{Purpose: "chip-repair"}, message)
+	if err != nil {
+		return err
+	}
+	if err = addGroupItems(ctx, tx, pool, branchReport, symbols, datesFor(symbols, day), datesFor(symbols, day)); err != nil {
+		return err
+	}
+	_, err = tx.Exec(ctx, `UPDATE jobs SET message=$2 WHERE id=$1`, pool, message)
+	return err
 }
