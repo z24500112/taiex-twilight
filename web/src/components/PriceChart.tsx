@@ -23,7 +23,7 @@ import { chipLineKey, chipLineModes, holdingLots, holdingRange, holdingRatio, ru
 import { ChipReadout } from './ChipReadout'
 import { chipDayNet, type ChipHistory } from '../chip-history'
 import { layoutTags } from '../chart-tag-layout'
-import { ChartTagBar, TagShapes, TagTexts, useChartTags, type TagRun } from './ChartTags'
+import { ChartTagBar, TagList, TagShapes, TagTexts, useChartTags, useTagSettings, type TagRun } from './ChartTags'
 
 // The chip panels' bars under a holdings or running-sum line: at .45 they
 // read 2.0–2.7:1 on the page, under the 3:1 a chart's marks need (user,
@@ -32,7 +32,7 @@ import { ChartTagBar, TagShapes, TagTexts, useChartTags, type TagRun } from './C
 const chipBarsUnderLine = .85
 import {
   candleAtPoint, candleAverages, candleSelectionReducer, emptySelection, finiteNumber,
-  formatLots, formatNetLots, formatInstitutionLots, formatPrice, MOVING_AVERAGES, placeTooltip, plottableCandles, quoteFields, selectedCandleIndex,
+  formatLots, formatNetLots, formatInstitutionLots, formatPrice, formatSigned, MOVING_AVERAGES, placeTooltip, plottableCandles, quoteFields, selectedCandleIndex,
   type CandleRow, type NullableNumber, type PlottableCandle, type QuoteField,
 } from '../chart'
 import {
@@ -127,7 +127,7 @@ interface InteractiveProps {
   chipsError?: string
 }
 function InteractivePriceChart({ tags,strategyLink,holdingByDate = new Map(),holderBasis = 'site',technical, marginHighs = [], marginLevels, settings, rows: allRows, averages, visibleCount, availableFrom, availableTo, total, rangeVersion = 0, onCustomRange, institutionRounding, onInstitutionRounding, brokerMethod, onBrokerMethod, brokerRounding, onBrokerRounding, chips, chipsLoading, chipsError }: InteractiveProps) {
- const panelLayout=usePanelLayout()
+ const panelLayout=usePanelLayout(), { listed } = useTagSettings()
   const [selection, dispatch] = useReducer(candleSelectionReducer, emptySelection)
   const [enabledAverages, setEnabledAverages] = useState<Set<number>>(() => new Set(MOVING_AVERAGES.map(ma => ma.period)))
   const [viewport, setViewport] = useState(() => latestViewport(allRows, visibleCount))
@@ -330,6 +330,15 @@ function InteractivePriceChart({ tags,strategyLink,holdingByDate = new Map(),hol
     dispatch({ type: 'clear' })
     setMonthMessage('')
   }
+  /** Holds a candle picked off the list of tags, in the middle where it was not on screen. */
+  function showCandle(index: number) {
+    const row = allRows[index]
+    if (!row) return
+    userScrollPending.current = false
+    if (index < view.start || index >= view.end) setViewport(viewportAtStart(allRows, viewport.count, Math.max(0, index - Math.floor(view.count / 2)), false))
+    dispatch({ type: 'focus', date: row.date })
+    setMonthMessage('')
+  }
   function shift(direction: -1 | 1) {
     userScrollPending.current = false
     setViewport(panViewport(allRows, viewport, direction, selection.pinnedDate))
@@ -474,7 +483,11 @@ function InteractivePriceChart({ tags,strategyLink,holdingByDate = new Map(),hol
         {selected.market === 'emerging' && <div className="candle-tooltip-note">興櫃無開盤價</div>}
       </div>}
     </div>
-    {pinned && <TagTexts marks={tags.on(globalSelectedIndex)} title={dateText(selected.date) + ' 的 K 線標籤'}/>}
+    {pinned && !listed && <TagTexts marks={tags.on(globalSelectedIndex)} title={dateText(selected.date) + ' 的 K 線標籤'}/>}
+    <TagList run={tags} current={pinned ? globalSelectedIndex : undefined} onPick={showCandle} candle={index => {
+      const row = allRows[index], change = finiteNumber(row?.change), before = row && change != null ? row.close - change : 0
+      return { when: dateText(row?.date), close: formatPrice(row?.close), change: before > 0 ? formatSigned(change! / before * 100) + '%' : undefined, tone: !change ? 'muted' : change > 0 ? 'up' : 'down' }
+    }}/>
     <div className="chart-legend"><span>均線不足計算天數時顯示「—」</span><span>價格未還原 · 紅漲綠跌</span></div>
     <div className="history-scroll-controls">
       <button type="button" disabled={view.start === 0} onClick={() => shift(-1)} aria-label="查看較早行情">← 較早</button>

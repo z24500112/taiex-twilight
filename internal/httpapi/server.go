@@ -100,6 +100,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/v1/screeners", s.protect(s.screeners))
 	mux.HandleFunc("POST /api/v1/screeners", s.protect(s.screeners))
 	mux.HandleFunc("GET /api/v1/screeners/{id}", s.protect(s.screeners))
+	mux.HandleFunc("GET /api/v1/screeners/{id}/days", s.protect(s.screenerDays))
 	mux.HandleFunc("PUT /api/v1/screeners/{id}", s.protect(s.screeners))
 	mux.HandleFunc("DELETE /api/v1/screeners/{id}", s.protect(s.deleteScreener))
 	mux.HandleFunc("GET /api/v1/screeners/{id}/auto", s.protect(s.screeningAuto))

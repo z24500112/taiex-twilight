@@ -59,6 +59,7 @@ var aiRoutes = map[string]string{
 	"DELETE /api/v1/strategies/{id}":                            "delete_item",
 	"GET /api/v1/strategies/{id}/versions":                      "my_items",
 	"POST /api/v1/strategies/{id}/versions":                     "save_strategy",
+	"GET /api/v1/screeners/{id}/days":                           "不提供：畫面設定，只影響網頁的樣子",
 	"GET /api/v1/chart-tags":                                    "不提供：畫面設定，只影響網頁的樣子",
 	"POST /api/v1/chart-tags":                                   "不提供：畫面設定，只影響網頁的樣子",
 	"PUT /api/v1/chart-tags/{id}":                               "不提供：畫面設定，只影響網頁的樣子",

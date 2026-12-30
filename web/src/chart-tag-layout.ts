@@ -41,6 +41,8 @@ export function layoutTags(marks:readonly TagMark[],candles:readonly (TagCandle|
   // On a phone a long line leaves no room for the others.
   const most = clamp(plot.width*.3,6*fontSize,maxChars*fontSize)
   const busy = [...taken], placed:PlacedTag[] = [], dots = new Map<string,number>()
+  // Where each tag has written each of its words.
+  const written = new Map<string,number[]>()
   const shown = marks.filter(mark => candles[mark.index-from]).slice().sort((a,b) => b.index-a.index)
   // The candles as a box meets them.
   const step = candles.length > 1 ? plot.width/candles.length : plot.width
@@ -64,18 +66,24 @@ export function layoutTags(marks:readonly TagMark[],candles:readonly (TagCandle|
     if (width <= right-left) {
       const xs = [candle.x-width/2,candle.x-width+12,candle.x-12,candle.x-width-8,candle.x+8].map(x => clamp(x,left,right-width))
       const spots:ExtremaRect[] = []
-      for (let far = near; far <= farthest; far += 11) for (const x of xs) {
+      // Days in a row say the same: a word close by is enough for them, and another one
+      // stands only right at its candle, clear of the others.
+      const word = mark.tag+'/'+mark.side+lines.join('\n'), said = written.get(word) ?? []
+      const again = said.some(x => Math.abs(x-candle.x) < width*1.6)
+      for (let far = near; far <= (again ? near+11 : farthest); far += 11) for (const x of xs) {
         const y = above ? wick-far-height : wick+far
         if (y >= top && y+height <= bottom) spots.push({x,y,width,height})
       }
       const free = spots.filter(spot => busy.every(other => !covers(spot,other)))
       // Over other candles only close to its own: a long line across them says little.
-      box = free.find(clear) ?? free.find(spot => Math.abs(above ? wick-spot.y-height : spot.y-wick) <= near+11)
+      box = free.find(clear)
+      if (!box && !again) box = free.find(spot => Math.abs(above ? wick-spot.y-height : spot.y-wick) <= near+11)
       // At the edge of the chart, or where the highest price is written: beside the wick.
-      if (!box) search: for (const aside of [10,26,46]) for (let down = 0; down <= height; down += 7) for (const x of [candle.x-width-aside,candle.x+aside]) {
+      if (!box && !again) search: for (const aside of [10,26,46]) for (let down = 0; down <= height; down += 7) for (const x of [candle.x-width-aside,candle.x+aside]) {
         const spot = {x,y:above ? wick-height/2+down : wick-height/2-down,width,height}
         if (x >= left && x+width <= right && spot.y >= top && spot.y+height <= bottom && clear(spot) && busy.every(other => !covers(spot,other))) {box = spot; break search}
       }
+      if (box) written.set(word,[...said,candle.x])
     }
     if (!box) {
       dots.set(mark.index+mark.side,level+1)

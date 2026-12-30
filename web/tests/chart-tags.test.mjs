@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {candleFinder,freeColor,linesOf,newTag,scriptKey,seenLines,shownLines,tagColorNames,tagMarks,tagProblem,tagTexts} from '../src/chart-tags.ts'
+import {addDays,candleFinder,freeColor,linesOf,listedMarks,newTag,scriptKey,seenLines,selectedTexts,shownLines,tagColorNames,tagMarks,tagOrigin,tagProblem,tagTexts,unusableScreen} from '../src/chart-tags.ts'
 import {layoutTags,tagShapes,textWidth} from '../src/chart-tag-layout.ts'
 import {tagSeries} from '../src/echart-tags.ts'
 import * as echarts from 'echarts/core'
@@ -91,6 +91,19 @@ test('where room is short the latest have it', () => {
   assert.ok(placed.at(-1).box && placed.at(-1).mark.index === 299)
   assert.ok(placed.some(p => !p.box))
 })
+test('days in a row that say the same have the word now and then, close to the candles, and a dot each', () => {
+  // A rise and a fall, selected all along.
+  const row = candles(120).map((c,i) => {const up = 60*Math.sin(i/12); return {...c,high:130-up,low:150-up,top:134-up,bottom:146-up}})
+  const placed = layoutTags(Array.from({length:120},(_,i) => mark(i,{side:'below',lines:['進場']})),row,0,plot), boxes = placed.filter(p => p.box)
+  assert.equal(placed.length,120)
+  assert.ok(boxes.length >= 6 && boxes.length < 30,String(boxes.length))
+  assert.equal(placed.at(-1).lines[0],'進場')
+  // Only the first of them, which has nothing beside it, may stand further off.
+  for (const {box,x,mark:{index}} of boxes.slice(0,-1)) {
+    assert.ok(box.y-row[index].low <= 21 && box.y > row[index].low,JSON.stringify([index,box,row[index]]))
+    assert.ok(x >= box.x-9 && x <= box.x+box.width+9)
+  }
+})
 test('two tags on one candle stand above each other, and their dots too', () => {
   const [a,b] = layoutTags([mark(5),mark(5,{tag:2,color:'blue'})],candles(20),0,plot)
   assert.ok(a.box && b.box && !meet(a.box,b.box))
@@ -137,6 +150,42 @@ test('the minute chart draws the tags on its candles after a zoom', () => {
   } finally { chart.dispose() }
 })
 
+test('the days a template selected say 進場 under their own candles, beside what a script says there', () => {
+  const days = ['2026-12-24','2026-12-25','2026-12-28'], find = candleFinder(days.map(day => open(day,'00:00')),days)
+  const screener = {id:3,kind:'screener',name:'突破',color:'gold',match:'drawn',phrases:[],source:'',screener_id:9,screener:'突破六十日高',version:'v1'}
+  const script = {id:4,kind:'script',name:'買',color:'red',match:'any',phrases:['買'],source:'a',screener_id:null}
+  assert.equal(tagOrigin(screener).key,'screener:9:v1')
+  assert.notEqual(tagOrigin({...screener,version:'v2'}).key,tagOrigin(screener).key)
+  assert.equal(tagOrigin(script).key,'a')
+  const said = {'screener:9:v1':selectedTexts(['2026-12-23','2026-12-24','2026-12-28'],'突破六十日高'),a:[{time:open('2026-12-28'),side:'below',text:'買進',forming:false}]}
+  const marks = tagMarks([screener,script],key => said[key],find)
+  assert.deepEqual(marks.map(m => [m.tag,m.index,m.side,m.lines,m.forming]),[[3,0,'below',['進場'],false],[4,2,'below',['買進'],false],[3,2,'below',['進場'],false]])
+  assert.deepEqual(marks[0].full,['進場\n選股範本「突破六十日高」選中'])
+  const [a,b] = layoutTags(marks.slice(1),candles(3),0,plot)
+  assert.ok(a.box && b.box && !meet(a.box,b.box) && a.box.y > 170 && b.box.y > 170)
+})
+test('the list has the newest first, of one tag or by its words', () => {
+  const marks = [mark(1,{full:['買進\nBreakout 5 日線']}),mark(4,{tag:2,name:'出場',lines:['賣出'],full:['賣出']}),mark(9)]
+  assert.deepEqual(listedMarks(marks,0,'').map(m => m.index),[9,4,1])
+  assert.deepEqual(listedMarks(marks,1,' ').map(m => m.index),[9,1])
+  assert.deepEqual(listedMarks(marks,0,'breakout').map(m => m.index),[1])
+  assert.deepEqual(listedMarks(marks,0,'出場').map(m => m.index),[4])
+  assert.deepEqual(listedMarks(marks,2,'買').map(m => m.index),[])
+  assert.equal(marks[0].index,1)
+})
+test('a template that reads a script or 盤中價 is not offered, and one is needed', () => {
+  const plain = {condition:{op:'and',children:[{op:'gt',left:{field:'close'},right:{value:1}}]},sort:{field:'close'}}
+  assert.equal(unusableScreen(plain),'')
+  assert.match(unusableScreen({...plain,pine:{}}),/Pine/)
+  assert.match(unusableScreen({condition:{op:'and',children:[{op:'pine_text',text:{script:'x',name:'x',match:'any',phrases:['x']}}]}}),/Pine/)
+  assert.match(unusableScreen({...plain,sort:{field:'intraday_price',at:'10:00'}}),/盤中價/)
+  const draft = newTag('red','5','screener')
+  assert.deepEqual([draft.timeframes,draft.match],[['1D'],'drawn'])
+  assert.equal(tagProblem(draft).field,'tag-screener')
+  assert.equal(tagProblem({...draft,screener_id:9}).field,'tag-name')
+  assert.equal(tagProblem({...draft,screener_id:9,name:'突破'}),null)
+  assert.equal(addDays('2026-03-01',-1),'2026-02-28')
+})
 test('a script has a short name of its own', () => {
   const long = 'plot(close)\n'.repeat(20_000)
   assert.ok(scriptKey(long).length < 30)

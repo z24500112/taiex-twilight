@@ -55,6 +55,20 @@ func (w *wanted) before(ids ...string) bool {
 	return false
 }
 
+// chips is whether a 籌碼 field of a number of days is read of the bars
+// before the day.
+func (w *wanted) chips() bool {
+	if w == nil {
+		return true
+	}
+	for id := range w.keys {
+		if _, ok := chipFieldByID(id); ok {
+			return true
+		}
+	}
+	return false
+}
+
 // numberedNames are the names of the fields with a number of days in them,
 // which a screening asks for some hundred times a day of a stock.
 var numberedNames = func() map[string][]string {

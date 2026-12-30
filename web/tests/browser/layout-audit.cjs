@@ -134,6 +134,22 @@ const scenes = [
     await page.locator('.chart-tags').scrollIntoViewIfNeeded(); await settle(page)
   }},
   {name: '個股頁-K線標籤-分鐘K', open: async page => { await openTagged(page, 'intraday&interval=5'); await page.locator('.chart-tags').scrollIntoViewIfNeeded(); await settle(page) }},
+  {name: '個股頁-K線標籤-快速選股', open: async page => {
+    await openTagged(page, 'daily')
+    await page.locator('.chart-tags').getByRole('button', exact('K線標籤')).click()
+    await page.locator('.chart-tag-dialog').getByRole('button', exact('＋ 新增一組')).click()
+    await page.locator('.chart-tag-dialog').getByText('快速選股', {exact: true}).click()
+    const choice = page.locator('.chart-tag-dialog').getByLabel('從我的快速選股範本選擇')
+    await page.waitForFunction(() => document.querySelector('.chart-tag-dialog section[data-field=tag-screener] select')?.options.length > 1)
+    await choice.selectOption({index: 1})
+    await page.locator('.chart-tag-dialog').getByText(/天被選中/).waitFor({timeout: 60000}); await settle(page)
+  }},
+  {name: '個股頁-K線標籤-清單', open: async page => {
+    await openTagged(page, 'daily')
+    if (!await page.locator('.chart-tag-list').count()) await page.locator('.chart-tags').getByRole('button', exact('標籤清單')).click()
+    await page.locator('.chart-tag-list ol button').nth(2).click()
+    await page.locator('.chart-tags').scrollIntoViewIfNeeded(); await settle(page)
+  }},
   {name: '個股頁-K線標籤-設定', open: async page => {
     await openTagged(page, 'daily')
     await page.locator('.chart-tags').getByRole('button', exact('K線標籤')).click()

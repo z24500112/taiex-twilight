@@ -155,6 +155,23 @@ func computeTechnical(bars []Bar, d Definition, includeHorns bool, want *wanted)
 	if d.Sort.Period > 0 {
 		periods[d.Sort.Period] = true
 	}
+	// The fields of each number of days, and which the condition reads of the
+	// bars before the day (wanted).
+	type period struct {
+		n                               int
+		sma, bias, ema, rsi, atr, ratio string
+		averages, emas, rsis, atrs, pct bool
+	}
+	named := []period{}
+	for n := range periods {
+		p := period{n: n, sma: periodKey("sma", n), bias: periodKey("bias", n), ema: periodKey("ema", n), rsi: periodKey("rsi", n), atr: periodKey("atr", n), ratio: periodKey("volume_ratio_pct", n)}
+		// MACD reads the averages of 12 and 26 days on every bar.
+		p.averages, p.emas, p.rsis = want.before(p.sma, p.bias), n == 12 || n == 26 || want.before(p.ema), want.before(p.rsi)
+		p.atrs, p.pct = want.before(p.atr), want.before(p.ratio)
+		named = append(named, p)
+	}
+	volumeRatio, defaults := want.before("volume_ratio", "volume_ratio_pct"), want.before("sma", "ema", "bias", "rsi", "atr")
+	squeezes := want.before("squeeze")
 	// The bands of the days before count for the horns and for the squeeze,
 	// which ranks 120 of them.
 	bands := includeHorns || len(bars) >= 139 || want.before("boll_middle", "boll_upper", "boll_lower", "boll_position", "ma20_slope", "boll_bull_horn", "boll_bear_horn", "bandwidth", "bandwidth_lower", "squeeze")
@@ -188,7 +205,7 @@ func computeTechnical(bars []Bar, d Definition, includeHorns bool, want *wanted)
 		if b.Values == nil {
 			b.Values = map[string]any{}
 		}
-		m := b.Values
+		m, day := b.Values, i >= want.day()
 		if b.Gap {
 			reset()
 		}
@@ -208,12 +225,12 @@ func computeTechnical(bars []Bar, d Definition, includeHorns bool, want *wanted)
 		if len(closes) > 0 {
 			previous = closes[len(closes)-1]
 		}
-		if len(volumes) >= 20 && (want.has(i, "volume_ratio") || want.has(i, "volume_ratio_pct")) {
+		if len(volumes) >= 20 && (day || volumeRatio) {
 			m["volume_ratio"] = ratio(b.Volume, mean(volumes[len(volumes)-20:]))
 		}
-		for n := range periods {
-			if key := periodKey("volume_ratio_pct", n); len(volumes) >= n && want.has(i, key) {
-				m[key] = ratio(b.Volume, mean(volumes[len(volumes)-n:]))
+		for _, p := range named {
+			if len(volumes) >= p.n && (day || p.pct) {
+				m[p.ratio] = ratio(b.Volume, mean(volumes[len(volumes)-p.n:]))
 			}
 		}
 		m["volume_ratio_pct"] = m["volume_ratio"]
@@ -221,15 +238,15 @@ func computeTechnical(bars []Bar, d Definition, includeHorns bool, want *wanted)
 		highs = append(highs, b.High)
 		lows = append(lows, b.Low)
 		volumes = append(volumes, b.Volume)
-		for n := range periods {
-			if sma, bias := periodKey("sma", n), periodKey("bias", n); len(closes) >= n && (want.has(i, sma) || want.has(i, bias)) {
+		for _, p := range named {
+			n := p.n
+			if len(closes) >= n && (day || p.averages) {
 				v := mean(closes[len(closes)-n:])
-				m[sma] = v
-				m[bias] = b.Close/v - 1
+				m[p.sma] = v
+				m[p.bias] = b.Close/v - 1
 			}
-			// MACD reads the 12 and the 26 days' of every bar.
-			if v, key := emas[n].next(b.Close), periodKey("ema", n); n == 12 || n == 26 || want.has(i, key) {
-				put(m, key, v)
+			if v := emas[n].next(b.Close); day || p.emas {
+				put(m, p.ema, v)
 			}
 			// Wilder smoothing: SMA seed, then alpha=1/n (EMA equivalent period 2n-1).
 			if previous > 0 {
@@ -245,26 +262,26 @@ func computeTechnical(bars []Bar, d Definition, includeHorns bool, want *wanted)
 				}
 				ag := wilder(gains[n], g)
 				al := wilder(losses[n], l)
-				if v, key := wilder(trs[n], tr), periodKey("atr", n); want.has(i, key) {
-					put(m, key, v)
+				if v := wilder(trs[n], tr); day || p.atrs {
+					put(m, p.atr, v)
 				}
-				if key := periodKey("rsi", n); ag != nil && al != nil && want.has(i, key) {
+				if ag != nil && al != nil && (day || p.rsis) {
 					r := 50.
 					if *ag+*al > 0 {
 						r = 100 * *ag / (*ag + *al)
 					}
-					m[key] = r
+					m[p.rsi] = r
 				}
 			}
 		}
-		if i >= want.day() || want.before("sma", "ema", "bias", "rsi", "atr") {
+		if day || defaults {
 			for _, key := range []string{"sma", "ema", "bias"} {
 				m[key] = m[periodKey(key, 20)]
 			}
 			m["rsi"] = m[periodKey("rsi", 14)]
 			m["atr"] = m[periodKey("atr", 14)]
 		}
-		if len(closes) >= 20 && (bands || i >= want.day()) {
+		if len(closes) >= 20 && (day || bands) {
 			mid, dev := bollinger20(closes)
 			m["boll_middle"] = mid
 			upper, lower := mid+2*dev, mid-2*dev
@@ -296,7 +313,7 @@ func computeTechnical(bars []Bar, d Definition, includeHorns bool, want *wanted)
 				m["bandwidth_lower"] = (upper - lower) / lower
 			}
 			widths = append(widths, width)
-			if len(widths) >= 120 {
+			if len(widths) >= 120 && (day || squeezes) {
 				w := append([]float64{}, widths[len(widths)-120:]...)
 				sort.Float64s(w)
 				m["squeeze"] = width <= w[23]

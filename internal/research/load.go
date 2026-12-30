@@ -240,7 +240,12 @@ func load(ctx context.Context, s *store.Store, src loadSource, d Definition, ins
 		}
 	}
 	if version != LegacyEngineVersion {
-		applyChipFields(input.Daily, chipDays(rows), inst, want)
+		// The day's own reach back over the longest of their periods alone.
+		counted := rows
+		if n := len(rows) - chipPeriods[len(chipPeriods)-1]; n > 0 && !want.chips() {
+			counted = rows[n:]
+		}
+		applyChipFields(input.Daily, chipDays(counted), inst, want)
 	}
 	if usesWholeChips(version) && needsWholeChips(d, false) {
 		applyWholeInstitutionFields(input.Daily, chipDays(rows), inst)

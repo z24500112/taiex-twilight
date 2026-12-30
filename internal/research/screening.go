@@ -278,6 +278,16 @@ func ScreenDates(ctx context.Context, s *store.Store, start, end string) ([]stri
 	if end > store.TaipeiNow().Format("2006-01-02") {
 		return nil, fmt.Errorf("選股迄日不可晚於今天")
 	}
+	dates, err := screenedDays(ctx, s, start, end)
+	if err == nil && len(dates) == 0 {
+		return nil, fmt.Errorf("所選區間沒有可用的交易日")
+	}
+	return dates, err
+}
+
+// screenedDays are the trading days from start to end that have official
+// prices or come before the last that has.
+func screenedDays(ctx context.Context, s *store.Store, start, end string) ([]string, error) {
 	rows, err := s.DB.Query(ctx, `SELECT date::text FROM (
 		SELECT date FROM calendar WHERE is_open AND date BETWEEN $1 AND $2
 		UNION SELECT date FROM prices p WHERE date BETWEEN $1 AND $2
@@ -286,12 +296,22 @@ func ScreenDates(ctx context.Context, s *store.Store, start, end string) ([]stri
 	if err != nil {
 		return nil, err
 	}
-	dates, err := pgx.CollectRows(rows, pgx.RowTo[string])
-	if err == nil && len(dates) == 0 {
-		return nil, fmt.Errorf("所選區間沒有可用的交易日")
-	}
-	return dates, err
+	return pgx.CollectRows(rows, pgx.RowTo[string])
 }
+
+// universeSQL are the stocks in the scope of a screening on a day ($1), or the
+// one of them asked for ($10; stockScope).
+const universeSQL = `SELECT jsonb_build_object('symbol',i.symbol,'name',i.name,'market',coalesce(mp.market,p.market,i.market),'paid_capital',c.paid_capital,'capital_tier',c.capital_tier,'capital_date',c.capital_date,'kind',i.kind,'listed',coalesce(i.listed_on::text,''),'delisted',coalesce(i.delisted_on::text,'')) FROM instruments i
+ LEFT JOIN LATERAL capital_at(i.symbol,i.kind,$1::date) c ON true
+ LEFT JOIN LATERAL(SELECT market FROM market_periods WHERE symbol=i.symbol AND from_date<=$1::date AND (to_date IS NULL OR to_date>=$1::date) ORDER BY from_date DESC LIMIT 1)mp ON true
+ LEFT JOIN LATERAL(SELECT market FROM prices WHERE (mp.market IS NULL OR i.listed_on IS NULL) AND symbol=i.symbol AND date<=$1::date ORDER BY date DESC LIMIT 1)p ON true
+ WHERE ($10::text IS NULL OR i.symbol=$10) AND i.kind IN ('stock','etf') AND (cardinality($2::text[])=0 OR i.symbol=ANY($2)) AND ($3 OR i.kind<>'etf')
+ AND ($8::bigint IS NULL OR EXISTS (SELECT 1 FROM screening_results parent WHERE parent.run_id=$8 AND parent.date=$1::date AND parent.status='matched' AND parent.symbol=i.symbol))
+ AND (coalesce(mp.market,p.market,i.market)=ANY($4) OR ($3 AND i.kind='etf' AND coalesce(mp.market,p.market,i.market)='etf'))
+ AND (coalesce(cardinality($7::text[]),0)=0 OR c.capital_tier=ANY($7))
+ AND (NOT $5 OR CASE WHEN $9::bigint[] IS NULL THEN EXISTS(SELECT 1 FROM watchlists w WHERE w.symbol=i.symbol AND w.user_id=$6)
+ ELSE EXISTS(SELECT 1 FROM watchlist_group_members m WHERE m.user_id=$6 AND m.symbol=i.symbol AND m.group_id=ANY($9)) END)
+ AND (cardinality($2::text[])>0 OR ((i.listed_on IS NULL OR i.listed_on<=$1::date) AND (i.delisted_on IS NULL OR i.delisted_on>$1::date) AND (i.listed_on IS NOT NULL OR p.market IS NOT NULL OR $1::date>=(SELECT max(date) FROM prices)))) ORDER BY i.symbol`
 
 // ScreenUniverse lists the stocks a day's screening goes through. A range asks
 // for every one of its days, so the last price is looked up only where it
@@ -300,17 +320,7 @@ func ScreenUniverse(ctx context.Context, db screenQuery, d ScreenDefinition, dat
 	if d.Symbols == nil {
 		d.Symbols = []string{}
 	}
-	rows, e := db.Query(ctx, `SELECT jsonb_build_object('symbol',i.symbol,'name',i.name,'market',coalesce(mp.market,p.market,i.market),'paid_capital',c.paid_capital,'capital_tier',c.capital_tier,'capital_date',c.capital_date,'kind',i.kind,'listed',coalesce(i.listed_on::text,''),'delisted',coalesce(i.delisted_on::text,'')) FROM instruments i
- LEFT JOIN LATERAL capital_at(i.symbol,i.kind,$1::date) c ON true
- LEFT JOIN LATERAL(SELECT market FROM market_periods WHERE symbol=i.symbol AND from_date<=$1::date AND (to_date IS NULL OR to_date>=$1::date) ORDER BY from_date DESC LIMIT 1)mp ON true
- LEFT JOIN LATERAL(SELECT market FROM prices WHERE (mp.market IS NULL OR i.listed_on IS NULL) AND symbol=i.symbol AND date<=$1::date ORDER BY date DESC LIMIT 1)p ON true
- WHERE i.kind IN ('stock','etf') AND (cardinality($2::text[])=0 OR i.symbol=ANY($2)) AND ($3 OR i.kind<>'etf')
- AND ($8::bigint IS NULL OR EXISTS (SELECT 1 FROM screening_results parent WHERE parent.run_id=$8 AND parent.date=$1::date AND parent.status='matched' AND parent.symbol=i.symbol))
- AND (coalesce(mp.market,p.market,i.market)=ANY($4) OR ($3 AND i.kind='etf' AND coalesce(mp.market,p.market,i.market)='etf'))
- AND (coalesce(cardinality($7::text[]),0)=0 OR c.capital_tier=ANY($7))
- AND (NOT $5 OR CASE WHEN $9::bigint[] IS NULL THEN EXISTS(SELECT 1 FROM watchlists w WHERE w.symbol=i.symbol AND w.user_id=$6)
- ELSE EXISTS(SELECT 1 FROM watchlist_group_members m WHERE m.user_id=$6 AND m.symbol=i.symbol AND m.group_id=ANY($9)) END)
- AND (cardinality($2::text[])>0 OR ((i.listed_on IS NULL OR i.listed_on<=$1::date) AND (i.delisted_on IS NULL OR i.delisted_on>$1::date) AND (i.listed_on IS NOT NULL OR p.market IS NOT NULL OR $1::date>=(SELECT max(date) FROM prices)))) ORDER BY i.symbol`, date, d.Symbols, d.IncludeETF, d.Markets, d.WatchOnly, uid, d.CapitalTiers, parentRunID, d.WatchGroupIDs)
+	rows, e := db.Query(ctx, universeSQL, date, d.Symbols, d.IncludeETF, d.Markets, d.WatchOnly, uid, d.CapitalTiers, parentRunID, d.WatchGroupIDs, nil)
 	if e != nil {
 		return nil, e
 	}

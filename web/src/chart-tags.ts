@@ -2,11 +2,41 @@
 // candles, shown on the stock page's own charts. From the script's model to
 // what is on which candle; the calculation is chart-tag-engine.ts, the
 // drawing chart-tag-layout.ts.
+import {textRules} from './conditions.ts'
 import {themed} from './theme-colors.ts'
 
-export type ChartTag = {id:number;name:string;script_id:number|null;source:string;match:'any'|'drawn';phrases:string[]
-  color:TagColor;timeframes:string[];enabled:boolean;problem?:string}
-export type TagDraft = Omit<ChartTag,'id'|'problem'>
+/** `script`: what a Pine script writes; `screener`: 進場 on the days a 快速選股 template
+ *  selects the stock (user, 2026-12-31). */
+export type TagKind = 'script'|'screener'
+export type ChartTag = {id:number;kind:TagKind;name:string;screener_id:number|null;script_id:number|null;source:string;match:'any'|'drawn';phrases:string[]
+  color:TagColor;timeframes:string[];enabled:boolean;problem?:string
+  /** The template's name, and what changes with it. */
+  screener?:string;version?:string}
+export type TagDraft = Omit<ChartTag,'id'|'problem'|'screener'|'version'>
+/** A template to ask the days of. */
+export type TagScreen = {id:number;version:string;name:string}
+/** What a tag's texts come from: a script, by its source, or a template. */
+export type TagOrigin = {key:string;script?:string;screen?:TagScreen}
+export const scriptOrigin = (source:string):TagOrigin => ({key:source,script:source})
+export const screenOrigin = (screen:TagScreen):TagOrigin => ({key:'screener:'+screen.id+':'+screen.version,screen})
+export const tagOrigin = (tag:Pick<ChartTag,'kind'|'source'|'screener_id'|'screener'|'version'>):TagOrigin => tag.kind === 'screener'
+  ? screenOrigin({id:tag.screener_id ?? 0,version:tag.version ?? '',name:tag.screener ?? ''}) : scriptOrigin(tag.source)
+
+/** What the days a template selected say. */
+export const selectedWord = '進場'
+export const selectedTexts = (days:readonly string[],screener:string):TagText[] => days.map(day => ({time:Date.parse(day+'T09:00:00+08:00'),
+  side:'below',text:selectedWord,tooltip:`選股範本「${screener}」選中`,forming:false}))
+/** The marks as a list, the newest first: those of one tag, or all, that say what is looked for. */
+export function listedMarks(marks:readonly TagMark[],tag:number,find:string):TagMark[] {
+  const words = find.trim().toLowerCase()
+  return marks.filter(mark => (!tag || mark.tag === tag) && (!words || [mark.name,...mark.full].some(text => text.toLowerCase().includes(words)))).reverse()
+}
+export const addDays = (date:string,days:number) => new Date(Date.parse(date+'T00:00:00Z')+days*86_400_000).toISOString().slice(0,10)
+/** Why a template cannot tell its days of one stock, in a few words, or '' (ScreenDefinition.DaysOfOneStock). */
+export function unusableScreen(definition:{pine?:unknown;condition?:unknown;sort?:unknown}):string {
+  if (definition.pine || textRules(definition.condition as never).length) return '含 Pine 腳本，不支援'
+  return /"field":"intraday_/.test(JSON.stringify([definition.condition,definition.sort])) ? '含盤中價條件，不支援' : ''
+}
 
 /** The charts of the stock page: daily candles and the minute intervals. */
 export const tagTimeframes:[string,string][] = [['1D','日 K'],['1','1 分'],['5','5 分'],['10','10 分'],['15','15 分'],['30','30 分'],['60','60 分']]
@@ -93,18 +123,18 @@ export type TagMark = {tag:number;name:string;color:TagColor;index:number;side:'
 
 /** The marks of the tags on a chart's candles. `indexOf`: the chart's candle that a time is on, or -1.
  *  A tag that shows every text leaves out what another one of the script says there already. */
-export function tagMarks(tags:readonly Pick<ChartTag,'id'|'name'|'color'|'match'|'phrases'|'source'>[],
-  texts:(source:string) => readonly TagText[]|undefined,indexOf:(time:number) => number):TagMark[] {
+export function tagMarks(tags:readonly Pick<ChartTag,'id'|'kind'|'name'|'color'|'match'|'phrases'|'source'|'screener_id'|'screener'|'version'>[],
+  texts:(key:string) => readonly TagText[]|undefined,indexOf:(time:number) => number):TagMark[] {
   const marks:TagMark[] = [], said = new Set<string>()
   // Those that look for something first: they are placed first, too.
   for (const tag of [...tags].sort((a,b) => Number(a.match === 'drawn')-Number(b.match === 'drawn'))) {
-    const byCandle = new Map<string,TagMark>()
-    for (const text of texts(tag.source) ?? []) {
+    const byCandle = new Map<string,TagMark>(), {key:origin} = tagOrigin(tag)
+    for (const text of texts(origin) ?? []) {
       const found = shownLines(text.text,tag), index = found.length ? indexOf(text.time) : -1
       if (index < 0) continue
-      const lines = tag.match === 'drawn' ? found.filter(line => !said.has(JSON.stringify([tag.source,index,text.side,line]))) : found
+      const lines = tag.match === 'drawn' ? found.filter(line => !said.has(JSON.stringify([origin,index,text.side,line]))) : found
       if (!lines.length) continue
-      if (tag.match !== 'drawn') for (const line of lines) said.add(JSON.stringify([tag.source,index,text.side,line]))
+      if (tag.match !== 'drawn') for (const line of lines) said.add(JSON.stringify([origin,index,text.side,line]))
       const key = index+text.side, mark = byCandle.get(key)
       const full = text.text.trim()+(text.tooltip ? '\n'+text.tooltip.trim() : '')
       if (!mark) byCandle.set(key,{tag:tag.id,name:tag.name,color:tag.color,index,side:text.side,lines,full:[full],forming:text.forming})
@@ -141,14 +171,15 @@ export function seenLines(texts:readonly TagText[],most = 200):{text:string;stoc
   return [...counts].map(([text,on]) => ({text,stocks:on.size})).sort((a,b) => b.stocks-a.stocks || a.text.localeCompare(b.text,'zh-Hant')).slice(0,most)
 }
 
-export const newTag = (color:TagColor,timeframe:string):TagDraft => ({name:'',script_id:null,source:'',match:'any',phrases:[],color,
-  timeframes:timeframe === '1D' ? ['1D'] : ['1D',timeframe],enabled:true})
+export const newTag = (color:TagColor,timeframe:string,kind:TagKind = 'script'):TagDraft => ({kind,name:'',screener_id:null,script_id:null,source:'',
+  match:kind === 'screener' ? 'drawn' : 'any',phrases:[],color,timeframes:kind === 'screener' || timeframe === '1D' ? ['1D'] : ['1D',timeframe],enabled:true})
 /** The first colour no other tag has. */
 export const freeColor = (tags:readonly Pick<ChartTag,'color'>[]) =>
   (Object.keys(tagColorNames) as TagColor[]).find(color => !tags.some(tag => tag.color === color)) ?? 'gold'
 /** Why a tag cannot be saved, and the part of the form it is about. */
 export function tagProblem(draft:TagDraft):{field:string;message:string}|null {
-  if (!draft.source.trim()) return {field:'tag-script',message:'請選擇或貼上 Pine 腳本。'}
+  if (draft.kind === 'screener' && draft.screener_id === null) return {field:'tag-screener',message:'請選擇快速選股範本。'}
+  if (draft.kind === 'script' && !draft.source.trim()) return {field:'tag-script',message:'請選擇或貼上 Pine 腳本。'}
   if (!draft.name.trim()) return {field:'tag-name',message:'請填標籤名稱。'}
   if (draft.match === 'any' && !draft.phrases.length) return {field:'tag-phrases',message:'請至少勾選一個要找的文字，或改成「全部標籤都顯示」。'}
   if (!draft.timeframes.length) return {field:'tag-timeframes',message:'請至少選一種 K 線週期。'}
