@@ -20,7 +20,10 @@ func (w *Worker) dispatchReleaseRepairs(ctx context.Context) error {
 		purposes = []string{"daily-analysis", "current-analysis", "auto-analysis"}
 	}
 	return pgx.BeginFunc(ctx, w.S.DB, func(tx pgx.Tx) error {
-		rows, err := tx.Query(ctx, `SELECT j.id,j.params->>'purpose',coalesce((j.params->>'rule_id')::bigint,0) FROM jobs j WHERE j.kind=$1 AND j.params->>'purpose'=ANY($2)
+		// A request made by hand for branch reports hands over the ones the
+		// source has none of as well: it would wait for them for good.
+		rows, err := tx.Query(ctx, `SELECT j.id,coalesce(j.params->>'purpose',''),coalesce((j.params->>'rule_id')::bigint,0) FROM jobs j WHERE j.kind=$1 AND (j.params->>'purpose'=ANY($2)
+ OR $1='datasets' AND coalesce(j.params->>'purpose','')='' AND j.params->'datasets' ? '`+branchReport+`' AND NOT EXISTS(SELECT 1 FROM job_items WHERE job_id=j.id AND state='pending' AND dataset NOT IN ('`+branchReport+`','TaiwanStockBrokerDailyConcentration')))
  AND j.state IN ('queued','waiting') AND first_pass_deferred(j.id)
  AND NOT EXISTS(SELECT 1 FROM job_items WHERE job_id=j.id AND state='running')
  AND NOT EXISTS(SELECT 1 FROM jobs root WHERE root.id=j.pipeline_id AND root.state='paused')
@@ -43,7 +46,7 @@ func (w *Worker) dispatchReleaseRepairs(ctx context.Context) error {
 			p := Params{Purpose: "release-repair"}
 			if kind == "recalculate" {
 				p = Params{Purpose: "calculation-repair", Profile: "finmind", RuleID: parent.Rule}
-			} else if isChipBackfill(parent.Purpose) {
+			} else if isChipBackfill(parent.Purpose) || parent.Purpose == "" {
 				p.Purpose = "chip-repair"
 			}
 			pool, err := groupJob(ctx, tx, kind, p, "盤後缺口集中回補")

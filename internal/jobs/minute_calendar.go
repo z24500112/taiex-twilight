@@ -124,6 +124,12 @@ func (w *Worker) scheduleMinuteCorrections(ctx context.Context, published string
  min(started_at),CASE WHEN bool_and(state IN ('completed','completed_with_errors')) THEN max(updated_at) END,min(next_run) FILTER(WHERE state IN ('waiting','queued'))
  FROM jobs WHERE kind='datasets' AND params->'datasets'='["TaiwanStockKBar"]' AND params->>'end'<=$1 AND params->>'end'>=($1::date-10)::text AND (params->>'purpose'='minute-correction' OR message='Sponsor 排程補抓／盤後校正') GROUP BY params->>'end'
  ON CONFLICT(dataset,target_date) DO UPDATE SET state=excluded.state,started_at=excluded.started_at,finished_at=excluded.finished_at,next_retry=excluded.next_retry,checked_at=now()`, published)
+	if err != nil {
+		return err
+	}
+	// A day that has left the ten above takes its job's end.
+	_, err = w.S.DB.Exec(ctx, `UPDATE dataset_schedule_runs r SET state=j.state,started_at=COALESCE(r.started_at,j.started_at),finished_at=j.updated_at,next_retry=NULL,checked_at=now() FROM jobs j
+ WHERE r.dataset='TaiwanStockKBar' AND r.state IN ('queued','running','waiting') AND r.target_date<$1::date-10 AND j.id=r.job_id AND j.state IN ('completed','completed_with_errors')`, published)
 	return err
 }
 
