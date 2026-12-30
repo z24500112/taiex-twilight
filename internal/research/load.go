@@ -320,7 +320,7 @@ func load(ctx context.Context, s *store.Store, src loadSource, d Definition, ins
 	if screen && (usesChartVolume(version) || version == IntervalEngineVersion || version == HolderEngineVersion) {
 		for key := range NeededFields(d) {
 			if holderField(key) {
-				applyHolderFields(input.Daily, ds)
+				applyHolderFields(input.Daily, src.holderWeeks(ds))
 				break
 			}
 		}
@@ -398,8 +398,11 @@ func load(ctx context.Context, s *store.Store, src loadSource, d Definition, ins
 	return input, nil
 }
 func text(v any) string {
-	if v == nil {
+	switch v := v.(type) {
+	case nil:
 		return ""
+	case string:
+		return v
 	}
 	return fmt.Sprint(v)
 }

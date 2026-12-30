@@ -30,6 +30,9 @@ type loadSource interface {
 	industryPlaces(ctx context.Context, symbol, start, end string) (map[string]industryflow.Place, error)
 	branchDays(ctx context.Context, symbol, start, end string) (map[string]analysis.BranchDay, error)
 	datasetRecords(ctx context.Context, symbol, end string, datasets []string) ([]map[string]any, error)
+	// holderWeeks are the weeks of holdings in records, which datasetRecords
+	// just answered; there may be later ones.
+	holderWeeks(records []map[string]any) []analysis.HolderWeek
 	// marginDays are the days the exchanges' lists of the securities with
 	// margin trading are known and leave the stock out, or have it with a
 	// balance on the site.
@@ -312,14 +315,17 @@ type screenCache struct {
 	branchLo  string
 	names     []string
 	records   *cachedRows
-	events    *cachedRows
-	pubs      *cachedRows
-	filed     *filings
-	indices   map[string][]indexClose
-	margins   map[string]bool
-	marginLo  string
-	lent      map[string]float64
-	lentLo    string
+	// recordsHeld: the records asked for last are of the cache.
+	recordsHeld bool
+	weeks       []analysis.HolderWeek
+	events      *cachedRows
+	pubs        *cachedRows
+	filed       *filings
+	indices     map[string][]indexClose
+	margins     map[string]bool
+	marginLo    string
+	lent        map[string]float64
+	lentLo      string
 }
 
 // ScreenLoader reads one stock on the dates of a screening run up to end,
@@ -425,6 +431,7 @@ func (c *screenCache) branchDays(ctx context.Context, symbol, start, end string)
 }
 
 func (c *screenCache) datasetRecords(ctx context.Context, symbol, end string, datasets []string) ([]map[string]any, error) {
+	c.recordsHeld = false
 	if symbol != c.symbol || end > c.end {
 		return c.db.datasetRecords(ctx, symbol, end, datasets)
 	}
@@ -439,6 +446,7 @@ func (c *screenCache) datasetRecords(ctx context.Context, symbol, end string, da
 	if !slices.Equal(slices.Sorted(slices.Values(datasets)), c.names) {
 		return c.db.datasetRecords(ctx, symbol, end, datasets)
 	}
+	c.recordsHeld = true
 	return c.records.between("", end), nil
 }
 

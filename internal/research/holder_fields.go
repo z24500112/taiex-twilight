@@ -10,9 +10,9 @@ func holderField(id string) bool {
 	return id == "large_holder" || id == "large_holder1000" || id == "large_holder_change400" || id == "large_holder_change1000"
 }
 
-// Screening is retrospective research by statistical date, not a claim about
-// historical availability. These fields never enter the execution/backtest path.
-func applyHolderFields(bars []Bar, records []map[string]any) {
+// holderWeeksOf are a stock's weeks of holdings in its records. A week rests
+// on itself and the one before, so those up to a day are the first of all.
+func holderWeeksOf(records []map[string]any) []analysis.HolderWeek {
 	raw := []analysis.HolderRow{}
 	for _, r := range records {
 		if text(r["dataset"]) != "TaiwanStockHoldingSharesPer" {
@@ -27,7 +27,27 @@ func applyHolderFields(bars []Bar, records []map[string]any) {
 		row.Revision = int64(number(r["revision"]))
 		raw = append(raw, row)
 	}
-	weeks := analysis.DeriveHolders(raw)
+	return analysis.DeriveHolders(raw)
+}
+
+func (d dbSource) holderWeeks(records []map[string]any) []analysis.HolderWeek {
+	return holderWeeksOf(records)
+}
+
+// holderWeeks are worked out once, of all the records the cache has.
+func (c *screenCache) holderWeeks(records []map[string]any) []analysis.HolderWeek {
+	if !c.recordsHeld {
+		return holderWeeksOf(records)
+	}
+	if c.weeks == nil {
+		c.weeks = holderWeeksOf(c.records.rows)
+	}
+	return c.weeks
+}
+
+// Screening is retrospective research by statistical date, not a claim about
+// historical availability. These fields never enter the execution/backtest path.
+func applyHolderFields(bars []Bar, weeks []analysis.HolderWeek) {
 	i := -1
 	verified := false
 	for n := range bars {

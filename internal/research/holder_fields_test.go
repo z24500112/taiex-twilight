@@ -1,6 +1,7 @@
 package research
 
 import (
+	"encoding/json"
 	"math"
 	"testing"
 )
@@ -16,7 +17,7 @@ func TestWeeklyScreenFieldsDatesUnitsAndUnknown(t *testing.T) {
 	rows := append(holderRecords("2026-10-30", 200), holderRecords("2026-11-06", 250)...)
 	rows = append(rows, holderRecords("2026-11-13", 900)...)
 	bars := []Bar{testBar("2026-11-02", 100), testBar("2026-11-09", 100), testBar("2026-11-10", 100), testBar("2026-12-01", 100)}
-	applyHolderFields(bars, rows)
+	applyHolderFields(bars, holderWeeksOf(rows))
 	if bars[0].Values["large_holder"] != .5 || bars[0].Values["large_holder_change400"] != nil {
 		t.Fatal("future week or missing baseline", bars[0])
 	}
@@ -52,6 +53,38 @@ func TestWeeklyScreenFieldsDatesUnitsAndUnknown(t *testing.T) {
 	}
 	if ds := ScreenDatasets(s.Research()); len(ds) != 1 || ds[0] != "TaiwanStockHoldingSharesPer" {
 		t.Fatal(ds)
+	}
+}
+
+// A range of days has the weeks worked out once, of every record it holds: a
+// day reads of them what it would of its own records.
+func TestWeeksOfHoldingsWorkedOutOnce(t *testing.T) {
+	rows, dates := []map[string]any{}, []string{}
+	for i, date := range []string{"2026-10-30", "2026-11-06", "2026-11-13", "2026-11-27"} {
+		for _, row := range holderRecords(date, 200+float64(i)*37) {
+			if i == 2 && row["payload"].(map[string]any)["HoldingSharesLevel"] == "total" {
+				continue
+			}
+			rows, dates = append(rows, row), append(dates, date)
+		}
+	}
+	c := &screenCache{symbol: "2330", end: "2026-12-31", names: []string{"TaiwanStockHoldingSharesPer"}, records: &cachedRows{dates: dates, rows: rows}}
+	for _, end := range []string{"2026-12-01", "2026-10-29", "2026-11-05", "2026-11-06", "2026-11-13", "2026-11-28"} {
+		held, err := c.datasetRecords(t.Context(), "2330", end, c.names)
+		if err != nil {
+			t.Fatal(err)
+		}
+		once, each := []Bar{testBar("2026-10-29", 100), testBar(end, 100)}, []Bar{testBar("2026-10-29", 100), testBar(end, 100)}
+		applyHolderFields(once, c.holderWeeks(held))
+		applyHolderFields(each, holderWeeksOf(held))
+		a, _ := json.Marshal(once)
+		b, _ := json.Marshal(each)
+		if string(a) != string(b) {
+			t.Fatal(end, string(a), string(b))
+		}
+	}
+	if len(c.weeks) != 4 {
+		t.Fatal("weeks", len(c.weeks))
 	}
 }
 func TestVolumePercentMatchesRatioAndCustomPeriod(t *testing.T) {
