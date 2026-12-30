@@ -53,10 +53,12 @@ import (
 // amount stays on the day it was on: a restatement moves no quarter earlier.
 
 // pineOutstandingShares terms read the restated shares outstanding, and
-// pineEarningsShare terms the restated basic earnings per share.
+// pineEarningsShare terms the restated earnings per share, diluted ones for the
+// key pineDilutedShare.
 const (
 	pineOutstandingShares = "pine-outstanding-shares"
 	pineEarningsShare     = "pine-earnings-per-share"
+	pineDilutedShare      = "diluted"
 )
 
 // pineFieldDefinition is the definition of a financial ID that TradingView
@@ -65,6 +67,22 @@ const (
 func pineFieldDefinition(field, period string) (pineDerivedFinancial, bool) {
 	definition, ok := pineGenericFieldDefinitions[field]
 	return definition, ok && period != "FH" && (field != "EARNINGS_PER_SHARE_BASIC" || period == "FQ")
+}
+
+// pineIssuerFieldDefinition is the definition of such an ID for an issuer
+// without curated statements, whose trailing and fiscal years of earnings per
+// share and whose diluted earnings per share come from the same reports.
+// TradingView's EARNINGS_PER_SHARE is the diluted one.
+func pineIssuerFieldDefinition(field, period string) (pineDerivedFinancial, bool) {
+	term := pineTerm{pineEarningsShare, "", 1, false}
+	switch field {
+	case "EARNINGS_PER_SHARE_DILUTED", "EARNINGS_PER_SHARE":
+		term.key = pineDilutedShare
+	case "EARNINGS_PER_SHARE_BASIC":
+	default:
+		return pineFieldDefinition(field, period)
+	}
+	return pineDerivedFinancial{numerator: []pineTerm{term}, scale: 1, unit: "TWD/share"}, period == "FQ" || period == "FY" || period == "TTM"
 }
 
 // pineFirstPerShareQuarter is the first quarter with a curated value of a
@@ -481,73 +499,354 @@ func (s *Server) pineOutstandingComponent(ctx context.Context, code, end, exchan
 	return shares, err
 }
 
-// pineEarningsComponent is the basic earnings per share of each quarter in
-// shares of the analysis date, to 4 decimals. TradingView's are the net income
-// over the shares outstanding: of the 78 issuers compared that had no capital
-// reduction, 987 of 1,549 quarters since 2021 are the same to the last decimal
-// and 1,096 within 0.1%. The report's own amount has 2 decimals, and the provider's second to fourth quarters are differences of
-// year-to-date amounts, which mix share counts in a year with a share action
+// pineEarningsComponent is the earnings per share of each period in shares of
+// the analysis date, to 4 decimals.
+//
+// A trailing year is the sum of its four quarters: TradingView's own quarters
+// add up to it in 540 of 578 cases of 17 issuers from 2021 Q4 to 2026 Q3
+// (2026-12-31), but for some of 2881's and 2887's, whose quarters of 2025 it has
+// restated for IFRS 17, and 8926's of one report. A fiscal year is the annual
+// report's own amount, over the shares of all its days.
+func (s *Server) pineEarningsComponent(ctx context.Context, code, end, exchange, period string, diluted bool) (map[string]float64, error) {
+	if period != "FQ" && period != "FY" && period != "TTM" {
+		return map[string]float64{}, nil
+	}
+	reported, err := s.pineDerivedComponent(ctx, code, end, exchange, pineLine(pineIncome, "EPS"), "FQ")
+	if err != nil || len(reported) == 0 {
+		return reported, err
+	}
+	income, err := s.pineDerivedComponent(ctx, code, end, exchange, pineLine(pineIncome, "EquityAttributableToOwnersOfParent"), "FQ")
+	if err != nil {
+		return nil, err
+	}
+	shares, ratios, terms, err := s.pineShareHistory(ctx, code, end, exchange, "FQ")
+	if err != nil {
+		return nil, err
+	}
+	stated, err := s.pineStatedEarnings(ctx, code, end)
+	if err != nil {
+		return nil, err
+	}
+	preferred, err := s.pinePreferredComponent(ctx, code, end, exchange, "FQ")
+	if err != nil {
+		return nil, err
+	}
+	dates := map[string]string{}
+	for date := range reported {
+		dates[pinePeriodOfBar(date)] = date
+	}
+	restated := func(amount float64, quarter string) float64 {
+		return math.Round(amount/pineRestatement(ratios, quarter)*1e4) / 1e4
+	}
+	if period == "FY" {
+		years := map[string]float64{}
+		for quarter, date := range dates {
+			if !strings.HasSuffix(quarter, "-12-31") {
+				continue
+			}
+			annual, profit, whole := 0., 0., true
+			for _, each := range pineYearEndingAt(quarter) {
+				day, ok := dates[each]
+				whole = whole && ok
+				annual, profit = annual+reported[day], profit+income[day]
+			}
+			report, quotient := stated[quarter][12], math.NaN()
+			if whole && shares[date] > 0 && profit != 0 {
+				quotient = profit / shares[date]
+			}
+			if report.Known {
+				annual = report.Basic
+				if became := pineSharesByReport(ratios, quarter); math.Abs(quotient/became-annual) < math.Abs(quotient-annual) && (became > 1.2 || preferred[date] <= 0) {
+					annual *= became
+				}
+			} else if !whole || diluted {
+				continue
+			} else if math.Abs(reported[date]-quotient) < math.Abs(annual-quotient) {
+				annual = reported[date] // the provider's year in its fourth quarter
+			}
+			if math.Abs(quotient-annual) <= .005+1e-9 {
+				annual = quotient
+			}
+			if diluted {
+				annual = report.diluted(annual, .005)
+			}
+			years[date] = restated(annual, quarter)
+		}
+		return years, nil
+	}
+	quarters := pineQuarterEarnings(reported, income, shares, preferred, ratios, terms, stated)
+	for date, amount := range quarters {
+		quarter := pinePeriodOfBar(date)
+		if diluted {
+			report, rounding := pineStatedQuarter(stated, quarter)
+			if !report.Known {
+				delete(quarters, date)
+				continue
+			}
+			amount = report.diluted(amount, rounding)
+		}
+		quarters[date] = restated(amount, quarter)
+	}
+	if period == "FQ" {
+		return quarters, nil
+	}
+	// The first trailing years reach back to quarters before the site's prices,
+	// which have no bar of their own.
+	known, err := s.pineEarlierEarnings(ctx, code, slices.Min(slices.Collect(maps.Keys(dates))))
+	if err != nil {
+		return nil, err
+	}
+	for quarter, amount := range known {
+		if report, rounding := pineStatedQuarter(stated, quarter); diluted && !report.Known {
+			delete(known, quarter)
+		} else if diluted {
+			known[quarter] = restated(report.diluted(amount, rounding), quarter)
+		} else {
+			known[quarter] = restated(amount, quarter)
+		}
+	}
+	for date, amount := range quarters {
+		known[pinePeriodOfBar(date)] = amount
+	}
+	trailing := map[string]float64{}
+	for quarter, date := range dates {
+		sum, whole := 0., true
+		for _, each := range pineYearEndingAt(quarter) {
+			amount, ok := known[each]
+			sum, whole = sum+amount, whole && ok
+		}
+		if whole {
+			trailing[date] = math.Round(sum*1e4) / 1e4
+		}
+	}
+	return trailing, nil
+}
+
+// pineEarlierEarnings is the provider's basic earnings per share of the three
+// quarters before one, by quarter end.
+func (s *Server) pineEarlierEarnings(ctx context.Context, code, quarter string) (map[string]float64, error) {
+	rows, err := s.S.DB.Query(ctx, `SELECT date::text,min((payload->>'value')::float8) FROM dataset_records
+		WHERE dataset=$1 AND symbol=$2 AND payload->>'type'='EPS' AND date=ANY($3::date[]) AND jsonb_typeof(payload->'value')='number'
+		GROUP BY date HAVING count(DISTINCT payload->>'value')=1`, pineIncome, code, pineYearEndingAt(quarter)[1:])
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	earlier := map[string]float64{}
+	for rows.Next() {
+		var date string
+		var amount float64
+		if err := rows.Scan(&date, &amount); err != nil {
+			return nil, err
+		}
+		earlier[date] = amount
+	}
+	return earlier, rows.Err()
+}
+
+// pineYearEndingAt are the ends of the four quarters up to one.
+func pineYearEndingAt(quarter string) []string {
+	day, err := time.Parse(time.DateOnly, quarter)
+	if err != nil {
+		return nil
+	}
+	var ends []string
+	for back := range 4 {
+		ends = append(ends, time.Date(day.Year(), day.Month()-time.Month(3*back)+1, 1, 0, 0, 0, 0, time.UTC).AddDate(0, 0, -1).Format(time.DateOnly))
+	}
+	return ends
+}
+
+// pineQuarterEarnings is the basic earnings per share of each quarter in its
+// own shares. TradingView's are the net income over the shares outstanding: of
+// the 78 issuers compared that had no capital reduction, 987 of 1,549 quarters
+// since 2021 are the same to the last decimal and 1,096 within 0.1%. The
+// report's own amount has 2 decimals, and the provider's second to fourth
+// quarters are differences of year-to-date amounts, which mix share counts in a
+// year with a share action
 // (2884 in 2019 Q2: 0.40, where its net income is 0.4675 a share). A report
 // before a capital reduction can count its shares already (4806 in 2026 Q2:
 // -0.09, where a share lost 0.0595). So the quotient stands where it rounds to
 // the reported amount, in such years and before such a reduction;
 // elsewhere the reported amount does, which counts the shares of the quarter's
 // days and not of its last one.
-func (s *Server) pineEarningsComponent(ctx context.Context, code, end, exchange, period string) (map[string]float64, error) {
-	if period != "FQ" {
-		return map[string]float64{}, nil
-	}
-	reported, err := s.pineDerivedComponent(ctx, code, end, exchange, pineLine(pineIncome, "EPS"), period)
-	if err != nil || len(reported) == 0 {
-		return reported, err
-	}
-	income, err := s.pineDerivedComponent(ctx, code, end, exchange, pineLine(pineIncome, "EquityAttributableToOwnersOfParent"), period)
-	if err != nil {
-		return nil, err
-	}
-	shares, ratios, terms, err := s.pineShareHistory(ctx, code, end, exchange, period)
-	if err != nil {
-		return nil, err
+//
+// The MOPS statement of a quarter has the three months' own amount, without
+// the mixture and after the dividends of preference shares, which the net
+// income is before (2887 in 2022 Q2: 0.17 of a net income of 0.204 a share).
+func pineQuarterEarnings(reported, income, shares, preferred, ratios map[string]float64, terms pineIssueTerms, stated map[string]map[int]pineStatedEarnings) map[string]float64 {
+	quarters, provided := map[string]float64{}, map[string]float64{}
+	for date, amount := range reported {
+		provided[pinePeriodOfBar(date)] = amount
 	}
 	for date, amount := range reported {
 		quarter := pinePeriodOfBar(date)
 		if count, profit := shares[date], income[date]; count > 0 && profit != 0 {
+			// A year's fourth quarter is a difference as well, so it stands for
+			// the net income only where that has preference dividends in it.
+			report, off := pineStatedQuarter(stated, quarter)
+			difference := strings.HasSuffix(quarter, "-12-31")
+			if report.Known && (!difference || preferred[date] > 0) && !terms.reducing(quarter) && !terms.reducedInYear(quarter) {
+				own, quotient, near := report.Basic, profit/count, off+1e-9
+				// Shares issued during the year move the two a little more than
+				// rounding does (2412 in 2026 Q2: 1.38 and 1.3718).
+				if !strings.HasSuffix(quarter, "-03-31") {
+					near += .005
+				}
+				// A report can count a share action of the days before it, such as
+				// 6415's split into four in July 2022: 5.53 of 22.00 a share. A
+				// stock dividend too small to tell from preference dividends stays.
+				if became := pineSharesByReport(ratios, quarter); math.Abs(quotient/became-own) < math.Abs(quotient-own) && (became > 1.2 || preferred[date] <= 0) {
+					own, near = own*became, near*became
+				}
+				if math.Abs(quotient-own) <= near {
+					own = quotient
+				}
+				quarters[date] = own
+				continue
+			}
 			// A first quarter is rounded once, a later one is the difference of
 			// two rounded amounts.
 			rounding := .01
 			if strings.HasSuffix(quarter, "-03-31") {
 				rounding = .005
 			}
+			// The provider has the year in some fourth quarters (2474 in 2024:
+			// 19.40, where the quarter earned 5.52).
+			if difference && report.Known {
+				amount = report.Basic
+			} else if difference {
+				before := 0.
+				for _, each := range pineYearEndingAt(quarter)[1:] {
+					before += provided[each]
+				}
+				if math.Abs(amount-before-profit/count) < math.Abs(amount-profit/count)-rounding {
+					amount -= before
+				}
+			}
 			if quotient := profit / count; math.Abs(quotient-amount) <= rounding+1e-9 || pineShareActionInReport(ratios, quarter) || terms.reducing(quarter) {
 				amount = quotient
 			}
 		}
-		reported[date] = math.Round(amount/pineRestatement(ratios, quarter)*1e4) / 1e4
+		quarters[date] = amount
 	}
-	return reported, nil
+	return quarters
+}
+
+// pineSharesByReport is what one share of the quarter became by the day its
+// report is due: a report counts a stock dividend of the days before it.
+func pineSharesByReport(ratios map[string]float64, quarter string) float64 {
+	due := pineReportDue(quarter)
+	product := 1.
+	for day, ratio := range ratios {
+		if day > quarter && day <= due {
+			product *= ratio
+		}
+	}
+	return product
+}
+
+// pineStatedQuarter is the stated earnings of one quarter and how far rounding
+// can put them off. The annual report states the year alone.
+func pineStatedQuarter(stated map[string]map[int]pineStatedEarnings, quarter string) (pineStatedEarnings, float64) {
+	if strings.HasSuffix(quarter, "-12-31") {
+		return stated[quarter][12].less(stated[quarter[:4]+"-09-30"][9]), .01
+	}
+	return stated[quarter][3], .005
+}
+
+// pineStatedEarnings is the earnings per share that a report states for a
+// duration, in TWD to 2 decimals. A report without a diluted amount, as of a
+// loss, has the basic one for it.
+type pineStatedEarnings struct {
+	Basic, Diluted float64
+	Known          bool
+}
+
+func (e pineStatedEarnings) less(before pineStatedEarnings) pineStatedEarnings {
+	return pineStatedEarnings{e.Basic - before.Basic, e.Diluted - before.Diluted, e.Known && before.Known}
+}
+
+// diluted is the diluted amount beside a basic one of more decimals. Only the
+// amounts in 2 decimals tell the two apart, so it is within half a cent of
+// TradingView's: of 340 quarters of 17 issuers half are within 0.06% and nine
+// in ten within 1.2%, and of their trailing years half within 0.05% and nine in
+// ten within 0.6% (2026-12-31). In other shares than the report's it takes the
+// report's proportion.
+func (e pineStatedEarnings) diluted(basic, rounding float64) float64 {
+	if basic <= 0 || e.Basic <= 0 || e.Diluted <= 0 || e.Diluted > e.Basic-.001 {
+		return basic
+	}
+	if math.Abs(basic-e.Basic) <= rounding+1e-9 {
+		return math.Min(basic, e.Diluted)
+	}
+	return basic * e.Diluted / e.Basic
+}
+
+// pineStatedEarnings reads the MOPS statements by quarter end and months. Each
+// industry has its own account codes for the two totals, and one label.
+func (s *Server) pineStatedEarnings(ctx context.Context, code, end string) (map[string]map[int]pineStatedEarnings, error) {
+	rows, err := s.S.DB.Query(ctx, `SELECT date::text,(payload->>'months')::int,
+			min((payload->>'value')::float8/1000) FILTER (WHERE payload->>'label' IN ('Total basic earnings per share','Total primary earnings per share')),
+			min((payload->>'value')::float8/1000) FILTER (WHERE payload->>'label'='Total diluted earnings per share')
+		FROM dataset_records WHERE dataset=$1 AND symbol=$2 AND date<$3::date AND jsonb_typeof(payload->'value')='number'
+		  AND payload->>'label' IN ('Total basic earnings per share','Total primary earnings per share','Total diluted earnings per share')
+		GROUP BY 1,2`, pineMOPSIncome, code, end)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	stated := map[string]map[int]pineStatedEarnings{}
+	for rows.Next() {
+		var date string
+		var months int
+		var basic, diluted *float64
+		if err := rows.Scan(&date, &months, &basic, &diluted); err != nil {
+			return nil, err
+		}
+		if basic == nil {
+			continue
+		}
+		if diluted == nil {
+			diluted = basic
+		}
+		if stated[date] == nil {
+			stated[date] = map[int]pineStatedEarnings{}
+		}
+		stated[date][months] = pineStatedEarnings{*basic, *diluted, true}
+	}
+	return stated, rows.Err()
 }
 
 // pineShareActionInReport is true when a share action falls between the start
 // of the quarter's year and the day its report is due.
 func pineShareActionInReport(ratios map[string]float64, quarter string) bool {
-	year, month, ok := strings.Cut(quarter, "-")
-	if !ok || len(month) != 5 {
-		return false
-	}
-	end, err := time.Parse(time.DateOnly, quarter)
-	if err != nil {
-		return false
-	}
-	due := map[time.Month]string{3: year + "-05-31", 6: year + "-08-31", 9: year + "-11-30"}[end.Month()]
+	due := pineReportDue(quarter)
 	if due == "" {
-		due = end.AddDate(0, 0, 90).Format(time.DateOnly)
+		return false
 	}
 	for day := range ratios {
-		if day > year+"-01-01" && day <= due {
+		if day > quarter[:4]+"-01-01" && day <= due {
 			return true
 		}
 	}
 	return false
+}
+
+// pineReportDue is the last day on which a quarter's report is due.
+func pineReportDue(quarter string) string {
+	year, month, ok := strings.Cut(quarter, "-")
+	if !ok || len(month) != 5 {
+		return ""
+	}
+	end, err := time.Parse(time.DateOnly, quarter)
+	if err != nil {
+		return ""
+	}
+	if due := map[time.Month]string{3: "-05-31", 6: "-08-31", 9: "-11-30"}[end.Month()]; due != "" {
+		return year + due
+	}
+	return end.AddDate(0, 0, 90).Format(time.DateOnly)
 }
 
 // pinePeriodOfBar is the end of the quarter whose last trading day is date.
@@ -565,5 +864,5 @@ func (s *Server) pineRestatementTerm(r *http.Request, term pineTerm, code, end, 
 	if term.dataset == pineOutstandingShares {
 		return s.pineOutstandingComponent(r.Context(), code, end, exchange, period)
 	}
-	return s.pineEarningsComponent(r.Context(), code, end, exchange, period)
+	return s.pineEarningsComponent(r.Context(), code, end, exchange, period, term.key == pineDilutedShare)
 }

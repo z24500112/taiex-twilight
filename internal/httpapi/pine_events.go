@@ -372,7 +372,7 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 		// The fields computed from other fields, for an issuer without curated
 		// statements or registered publication evidence, whose fields read the
 		// provider statements at the fiscal close.
-		if ratio, ok := pineFieldDefinition(key.Field, key.Period); ok && !tsmc &&
+		if ratio, ok := pineIssuerFieldDefinition(key.Field, key.Period); ok && !tsmc &&
 			len(pineMOPSFinancialSources[key.Symbol]) == 0 && pineBalanceSheetFilings[key.Symbol] == "" {
 			var stock, published bool
 			if err := s.S.DB.QueryRow(r.Context(), `SELECT EXISTS(SELECT 1 FROM instruments WHERE symbol=$1 AND kind='stock'),

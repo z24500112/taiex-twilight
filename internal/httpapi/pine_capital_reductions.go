@@ -300,6 +300,14 @@ func (t pineIssueTerms) reducing(quarter string) bool {
 	})
 }
 
+// reducedInYear is true when reduced shares began to trade between the start of
+// a quarter's year and its end, whose reports average the two counts.
+func (t pineIssueTerms) reducedInYear(quarter string) bool {
+	return slices.ContainsFunc(t.reductions, func(reduction pineCapitalReduction) bool {
+		return reduction.Date > quarter[:4]+"-01-01" && reduction.Date <= quarter
+	})
+}
+
 // addCapitalReductions adds the price and volume factors of the reductions in
 // the window that no registered action covers, and with dividends the cash paid
 // on them.
