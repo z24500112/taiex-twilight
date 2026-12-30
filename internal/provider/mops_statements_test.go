@@ -72,6 +72,34 @@ func TestParseMOPSPreferred(t *testing.T) {
 	}
 }
 
+// The statements of a company without subsidiaries are on a page of their own.
+func TestParseMOPSIndividualStatement(t *testing.T) {
+	page, err := os.ReadFile("testdata/mops-t164sb01-2836-2026Q3-individual.html")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if assets, err := ParseMOPSTotalAssets(page); err != nil || assets == nil || *assets != 356482246 {
+		t.Errorf("total assets %v, %v", assets, err)
+	}
+	if preferred, err := ParseMOPSPreferred(page); err != nil || preferred == nil || *preferred != (MOPSPreferred{"31103", 400000}) {
+		t.Errorf("preference share capital %v, %v", preferred, err)
+	}
+	lines, err := ParseMOPSIncome(page, 3)
+	if err != nil {
+		t.Fatal(err)
+	}
+	stated := map[string]map[int]float64{}
+	for _, line := range lines {
+		stated[line.Code] = line.Amounts
+	}
+	if stated["67500"][3] != .22 || stated["67700"][3] != .22 || len(stated["67500"]) != 2 {
+		t.Errorf("earnings per share %v", stated)
+	}
+	if none, err := ParseMOPSTotalAssets([]byte("<h4>\xc0\xc9\xae\xd7\xa4\xa3\xa6s\xa6b!</h4>")); err != nil || none != nil {
+		t.Errorf("a page without statements: %v, %v", none, err)
+	}
+}
+
 func TestMOPSAmount(t *testing.T) {
 	for cell, want := range map[string]float64{"1,234": 1234, "(52,535)": -52535, "-7": -7, "0": 0} {
 		if got := mopsAmount(cell); got == nil || *got != want {

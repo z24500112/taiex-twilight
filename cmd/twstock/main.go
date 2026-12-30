@@ -177,12 +177,13 @@ func main() {
 		json.NewEncoder(os.Stdout).Encode(map[string]any{"queued_symbols": count, "message": "已核對既存下市與零成交證據，排入自動重算"})
 		return
 	}
-	if mode == "mops-income" {
+	if mode == "mops-income" || mode == "mops-individual" {
 		// Comprehensive income lines from MOPS's IFRS statement pages, one
 		// company and quarter at a time, for the Pine financial IDs that the
 		// provider's statements lack (research and development expenses).
+		// mops-individual asks only for companies without subsidiaries.
 		if len(os.Args) != 5 {
-			log.Fatal("usage: twstock mops-income SYMBOL[,SYMBOL...]|all FROM TO   (quarters as YYYYQn)")
+			log.Fatal("usage: twstock " + mode + " SYMBOL[,SYMBOL...]|all FROM TO   (quarters as YYYYQn)")
 		}
 		symbols := strings.Split(os.Args[2], ",")
 		if os.Args[2] == "all" {
@@ -200,7 +201,7 @@ func main() {
 			}
 			rows.Close()
 		}
-		if err := jobs.ImportMOPSIncome(ctx, s, provider.NewOfficialWithStore(s), symbols, os.Args[3], os.Args[4], 2*time.Second,
+		if err := jobs.ImportMOPSIncome(ctx, s, provider.NewOfficialWithStore(s), symbols, os.Args[3], os.Args[4], mode == "mops-individual", 2*time.Second,
 			func(message string) { log.Println(message) }); err != nil {
 			log.Fatal(err)
 		}

@@ -23,9 +23,7 @@ func TestMOPSIncomeJobReadsFiledQuarters(t *testing.T) {
 		t.Fatal(err)
 	}
 	var asked []string
-	defer func(previous func(context.Context, *provider.Official, string, int, int) ([]byte, error)) {
-		mopsStatementPage = previous
-	}(mopsStatementPage)
+	withoutMOPSRequests(t)
 	mopsStatementPage = func(_ context.Context, _ *provider.Official, symbol string, year, season int) ([]byte, error) {
 		asked = append(asked, symbol)
 		if season != 3 || year != 2024 {
@@ -109,9 +107,7 @@ func TestMOPSPreferredCapitalIsKept(t *testing.T) {
 		pages[symbol] = page
 	}
 	var asked []string
-	defer func(previous func(context.Context, *provider.Official, string, int, int) ([]byte, error)) {
-		mopsStatementPage = previous
-	}(mopsStatementPage)
+	withoutMOPSRequests(t)
 	mopsStatementPage = func(_ context.Context, _ *provider.Official, symbol string, year, season int) ([]byte, error) {
 		asked = append(asked, fmt.Sprintf("%s %dQ%d", symbol, year, season))
 		return pages[symbol], nil
@@ -162,6 +158,87 @@ func TestMOPSPreferredCapitalIsKept(t *testing.T) {
 	if got, want := stored(), []string{"2887 2025-12-31 preferred 31103 13946680000", "2887 2026-03-31 preferred 31103 13946680000", "2887 2026-06-30 preferred 31103 13946680000",
 		"8112 2025-12-31 preferred 3120 300000000", "8112 2026-03-31 preferred 3120 300000000", "8112 2026-09-30 preferred 3120 300000000"}; !slices.Equal(got, want) {
 		t.Fatalf("stored %v, want %v", got, want)
+	}
+}
+
+// withoutMOPSRequests answers every page as one that does not exist, until the
+// test sets its own.
+func withoutMOPSRequests(t *testing.T) {
+	consolidated, individual, pause := mopsStatementPage, mopsIndividualPage, mopsPagePause
+	t.Cleanup(func() { mopsStatementPage, mopsIndividualPage, mopsPagePause = consolidated, individual, pause })
+	none := func(context.Context, *provider.Official, string, int, int) ([]byte, error) {
+		return []byte("<html></html>"), nil
+	}
+	mopsStatementPage, mopsIndividualPage, mopsPagePause = none, none, 0
+}
+
+// A company without subsidiaries has its own statements only. They are kept
+// when their total assets are those of the provider's statement.
+func TestMOPSIncomeReadsCompaniesWithoutSubsidiaries(t *testing.T) {
+	s := testStore(t)
+	ctx := context.Background()
+	w := Worker{S: s}
+	page, err := os.ReadFile("../provider/testdata/mops-t164sb01-2836-2026Q3-individual.html")
+	if err != nil {
+		t.Fatal(err)
+	}
+	withoutMOPSRequests(t)
+	var asked []string
+	mopsIndividualPage = func(_ context.Context, _ *provider.Official, symbol string, year, season int) ([]byte, error) {
+		asked = append(asked, fmt.Sprintf("%s %dQ%d", symbol, year, season))
+		return page, nil
+	}
+	if _, err := s.DB.Exec(ctx, `INSERT INTO instruments(symbol,name,market,kind) VALUES('2836','高雄銀','twse','stock'),('2837','另一家','twse','stock');
+		INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) VALUES
+			('TaiwanStockFinancialStatements','2836','2026-06-30','EPS','{"type":"EPS","value":0.2}',1),
+			('TaiwanStockFinancialStatements','2836','2026-09-30','EPS','{"type":"EPS","value":0.22}',1),
+			('TaiwanStockFinancialStatements','2837','2026-09-30','EPS','{"type":"EPS","value":0.22}',1),
+			('TaiwanStockBalanceSheet','2836','2026-06-30','TotalAssets','{"type":"TotalAssets","value":356482246000}',1),
+			('TaiwanStockBalanceSheet','2836','2026-09-30','TotalAssets','{"type":"TotalAssets","value":356482246000}',1),
+			('TaiwanStockBalanceSheet','2837','2026-09-30','TotalAssets','{"type":"TotalAssets","value":400000000000}',1)`); err != nil {
+		t.Fatal(err)
+	}
+	var id int64
+	params := Params{Start: "2026-07-01", End: "2026-12-31"}
+	if err := s.DB.QueryRow(ctx, `INSERT INTO jobs(kind,params,state) VALUES('mops-income',$1,'running') RETURNING id`, marshal(params)).Scan(&id); err != nil {
+		t.Fatal(err)
+	}
+	for step := range 3 {
+		s.DB.Exec(ctx, "UPDATE jobs SET state='running' WHERE id=$1", id)
+		if err := w.mopsIncomeStep(ctx, job{ID: id, Kind: "mops-income", Params: params, Prepared: step > 0}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	read := func(query string, args ...any) string {
+		var text string
+		if err := s.DB.QueryRow(ctx, query, args...).Scan(&text); err != nil {
+			t.Fatal(err)
+		}
+		return text
+	}
+	if got := read(`SELECT string_agg(symbol||' '||state,', ' ORDER BY symbol) FROM job_items WHERE job_id=$1`, id); got != "2836 fetched, 2837 no_data" {
+		t.Fatalf("items: %s", got)
+	}
+	const kept = `SELECT string_agg(symbol||' '||date||' '||record_key||' '||(payload->>'value'),', ' ORDER BY symbol,date,record_key) FROM dataset_records
+		WHERE dataset='MOPSPreferredCapital' OR dataset='MOPSIncomeStatement' AND record_key='67500/3'`
+	if got := read(kept); got != "2836 2026-09-30 67500/3 220, 2836 2026-09-30 preferred 400000000" {
+		t.Fatalf("kept %s", got)
+	}
+	if source := read(`SELECT DISTINCT payload->>'source' FROM dataset_records WHERE dataset='MOPSIncomeStatement'`); source != provider.MOPSIndividualURL("2836", 2026, 3) {
+		t.Fatalf("source %s", source)
+	}
+	// The backfill asks for the individual page of the quarters that the
+	// provider has and the site lacks, and for no other.
+	asked = nil
+	mopsStatementPage = func(_ context.Context, _ *provider.Official, symbol string, year, season int) ([]byte, error) {
+		t.Errorf("asked for the consolidated page of %s %dQ%d", symbol, year, season)
+		return nil, nil
+	}
+	if err := ImportMOPSIncome(ctx, s, nil, []string{"2836"}, "2026Q1", "2026Q3", true, 0, func(string) {}); err != nil {
+		t.Fatal(err)
+	}
+	if want := []string{"2836 2026Q2"}; !slices.Equal(asked, want) {
+		t.Fatalf("the backfill asked %v, want %v", asked, want)
 	}
 }
 

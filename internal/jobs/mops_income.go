@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"math"
 	"strconv"
 	"time"
 
@@ -44,9 +45,12 @@ func MOPSQuarter(text string) (year, season int, err error) {
 // ImportMOPSIncome reads each symbol's t164sb01 page for every quarter from
 // `from` to `to` and stores its comprehensive income lines. A quarter already
 // stored for a symbol is skipped, so an interrupted import resumes; a page
-// without a statement (not yet filed, or no consolidated report) stores
-// nothing. Requests share the exchange's budget and wait at least pause apart.
-func ImportMOPSIncome(ctx context.Context, s *store.Store, o *provider.Official, symbols []string, from, to string, pause time.Duration, progress func(string)) error {
+// without a statement (not yet filed) stores nothing. Requests share the
+// exchange's budget and wait at least pause apart. With individual it asks only
+// for the statements of companies without subsidiaries, for the quarters whose
+// provider statements the site has: those that an import before 2026-12-31
+// found no consolidated statements for.
+func ImportMOPSIncome(ctx context.Context, s *store.Store, o *provider.Official, symbols []string, from, to string, individual bool, pause time.Duration, progress func(string)) error {
 	startYear, startSeason, err := MOPSQuarter(from)
 	if err != nil {
 		return err
@@ -64,8 +68,14 @@ func ImportMOPSIncome(ctx context.Context, s *store.Store, o *provider.Official,
 				MOPSIncomeDataset, symbol, end).Scan(&stored); err != nil {
 				return err
 			}
+			if !stored && individual {
+				if err := s.DB.QueryRow(ctx, `SELECT NOT EXISTS(SELECT 1 FROM dataset_records WHERE dataset='TaiwanStockFinancialStatements' AND symbol=$1 AND date=$2)`,
+					symbol, end).Scan(&stored); err != nil {
+					return err
+				}
+			}
 			if !stored {
-				page, err := mopsStatementPage(ctx, o, symbol, year, season)
+				statement, err := readMOPSStatement(ctx, s, o, symbol, end, year, season, individual)
 				var cooldown *store.SourceCooldownError
 				if errors.As(err, &cooldown) {
 					select {
@@ -90,17 +100,13 @@ func ImportMOPSIncome(ctx context.Context, s *store.Store, o *provider.Official,
 					return fmt.Errorf("%s %dQ%d: %w", symbol, year, season, err)
 				}
 				failures = 0
-				lines, err := provider.ParseMOPSIncome(page, season)
-				if err != nil {
-					return fmt.Errorf("%s %dQ%d: %w", symbol, year, season, err)
-				}
-				if err := saveMOPSIncome(ctx, s, symbol, end, provider.MOPSStatementURL(symbol, year, season), lines); err != nil {
+				if err := saveMOPSIncome(ctx, s, symbol, end, statement.source, statement.lines); err != nil {
 					return err
 				}
-				if err := saveMOPSPreferred(ctx, s, symbol, end, provider.MOPSStatementURL(symbol, year, season), page); err != nil {
+				if err := saveMOPSPreferred(ctx, s, symbol, end, statement.source, statement.page); err != nil {
 					return fmt.Errorf("%s %dQ%d: %w", symbol, year, season, err)
 				}
-				progress(fmt.Sprintf("%s %dQ%d: %d lines", symbol, year, season, len(lines)))
+				progress(fmt.Sprintf("%s %dQ%d: %d lines", symbol, year, season, len(statement.lines)))
 				select {
 				case <-ctx.Done():
 					return ctx.Err()
@@ -209,9 +215,66 @@ func ImportMOPSPreferred(ctx context.Context, s *store.Store, o *provider.Offici
 	return nil
 }
 
-// mopsStatementPage reads one t164sb01 page; tests replace it.
-var mopsStatementPage = func(ctx context.Context, o *provider.Official, symbol string, year, season int) ([]byte, error) {
-	return o.MOPSStatementPage(ctx, symbol, year, season)
+// mopsStatementPage reads one t164sb01 page, and mopsIndividualPage that of a
+// company without subsidiaries, mopsPagePause after it; tests replace them.
+var (
+	mopsStatementPage = func(ctx context.Context, o *provider.Official, symbol string, year, season int) ([]byte, error) {
+		return o.MOPSStatementPage(ctx, symbol, year, season)
+	}
+	mopsIndividualPage = func(ctx context.Context, o *provider.Official, symbol string, year, season int) ([]byte, error) {
+		return o.MOPSIndividualPage(ctx, symbol, year, season)
+	}
+	mopsPagePause = 2 * time.Second
+)
+
+// mopsStatement is one read page with its comprehensive income lines.
+type mopsStatement struct {
+	page   []byte
+	lines  []provider.MOPSLine
+	source string
+}
+
+// readMOPSStatement reads a quarter's consolidated statements, and the
+// company's own where it has none to consolidate. MOPS answers a company that
+// consolidates with no individual page; the total assets are compared with the
+// provider's all the same, so that no parent's statement stands for its group's.
+func readMOPSStatement(ctx context.Context, s *store.Store, o *provider.Official, symbol, end string, year, season int, individual bool) (mopsStatement, error) {
+	if !individual {
+		page, err := mopsStatementPage(ctx, o, symbol, year, season)
+		if err != nil {
+			return mopsStatement{}, err
+		}
+		lines, err := provider.ParseMOPSIncome(page, season)
+		if err != nil || len(lines) > 0 {
+			return mopsStatement{page, lines, provider.MOPSStatementURL(symbol, year, season)}, err
+		}
+		select {
+		case <-ctx.Done():
+			return mopsStatement{}, ctx.Err()
+		case <-time.After(mopsPagePause):
+		}
+	}
+	page, err := mopsIndividualPage(ctx, o, symbol, year, season)
+	if err != nil {
+		return mopsStatement{}, err
+	}
+	lines, err := provider.ParseMOPSIncome(page, season)
+	if err != nil || len(lines) == 0 {
+		return mopsStatement{}, err
+	}
+	stated, err := provider.ParseMOPSTotalAssets(page)
+	if err != nil || stated == nil {
+		return mopsStatement{}, err
+	}
+	var provided *float64
+	if err := s.DB.QueryRow(ctx, `SELECT max((payload->>'value')::float8) FROM dataset_records WHERE dataset='TaiwanStockBalanceSheet' AND symbol=$1 AND date=$2
+		AND payload->>'type'='TotalAssets' AND jsonb_typeof(payload->'value')='number'`, symbol, end).Scan(&provided); err != nil {
+		return mopsStatement{}, err
+	}
+	if provided == nil || math.Abs(*stated*1000-*provided) > *provided*.001 {
+		return mopsStatement{}, nil
+	}
+	return mopsStatement{page, lines, provider.MOPSIndividualURL(symbol, year, season)}, nil
 }
 
 // MOPSIncomeStart is the first quarter the scheduled import keeps: the
@@ -307,16 +370,12 @@ func (w *Worker) mopsIncomeStep(ctx context.Context, j job) error {
 	}
 	year, season := end.Year(), int(end.Month())/3
 	w.S.DB.Exec(ctx, "UPDATE jobs SET message=$2,updated_at=now() WHERE id=$1", j.ID, fmt.Sprintf("公開資訊觀測站綜合損益表 · %s %dQ%d", symbol, year, season))
-	page, err := mopsStatementPage(ctx, provider.NewOfficialWithStore(w.S), symbol, year, season)
-	var lines []provider.MOPSLine
+	statement, err := readMOPSStatement(ctx, w.S, provider.NewOfficialWithStore(w.S), symbol, date, year, season, false)
 	if err == nil {
-		lines, err = provider.ParseMOPSIncome(page, season)
+		err = saveMOPSIncome(ctx, w.S, symbol, date, statement.source, statement.lines)
 	}
 	if err == nil {
-		err = saveMOPSIncome(ctx, w.S, symbol, date, provider.MOPSStatementURL(symbol, year, season), lines)
-	}
-	if err == nil {
-		err = saveMOPSPreferred(ctx, w.S, symbol, date, provider.MOPSStatementURL(symbol, year, season), page)
+		err = saveMOPSPreferred(ctx, w.S, symbol, date, statement.source, statement.page)
 	}
 	if err != nil {
 		if attempts >= 2 {
@@ -325,8 +384,8 @@ func (w *Worker) mopsIncomeStep(ctx context.Context, j job) error {
 		w.S.DB.Exec(ctx, "UPDATE job_items SET state='pending' WHERE id=$1", id)
 		return err
 	}
-	if len(lines) == 0 {
-		return w.itemSourceResult(ctx, j, id, symbol, MOPSIncomeDataset, date, date, "no_data", 0, "觀測站此季尚無合併綜合損益表", "mops")
+	if len(statement.lines) == 0 {
+		return w.itemSourceResult(ctx, j, id, symbol, MOPSIncomeDataset, date, date, "no_data", 0, "觀測站此季尚無綜合損益表", "mops")
 	}
-	return w.itemSourceResult(ctx, j, id, symbol, MOPSIncomeDataset, date, date, "fetched", len(lines), "觀測站綜合損益表已保存", "mops")
+	return w.itemSourceResult(ctx, j, id, symbol, MOPSIncomeDataset, date, date, "fetched", len(statement.lines), "觀測站綜合損益表已保存", "mops")
 }

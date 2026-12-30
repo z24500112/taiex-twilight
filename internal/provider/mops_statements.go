@@ -37,11 +37,21 @@ var (
 // MOPSStatementURL is the page of a company's consolidated statements for a
 // fiscal year and quarter (season 1 to 4).
 func MOPSStatementURL(symbol string, year, season int) string {
-	return fmt.Sprintf("https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=%s&SYEAR=%d&SSEASON=%d&REPORT_ID=C", symbol, year, season)
+	return mopsStatementURL(symbol, year, season, "C")
 }
 
-// mopsStatementRows are the cells of each coded line of one statement of a
-// t164sb01 page: its account code, its label and its columns.
+// MOPSIndividualURL is the page of the statements of a company without
+// subsidiaries. It has none for a company that consolidates.
+func MOPSIndividualURL(symbol string, year, season int) string {
+	return mopsStatementURL(symbol, year, season, "A")
+}
+
+func mopsStatementURL(symbol string, year, season int, report string) string {
+	return fmt.Sprintf("https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=%s&SYEAR=%d&SSEASON=%d&REPORT_ID=%s", symbol, year, season, report)
+}
+
+// mopsStatementRows are the cells of each line of one statement of a t164sb01
+// page: its account code, its label and its columns.
 func mopsStatementRows(page []byte, statement string) ([][]string, error) {
 	decoded, err := traditionalchinese.Big5.NewDecoder().Bytes(page)
 	if err != nil {
@@ -65,10 +75,9 @@ func mopsStatementRows(page []byte, statement string) ([][]string, error) {
 		for _, cell := range mopsCell.FindAllStringSubmatch(text[row[2]:row[3]], -1) {
 			cells = append(cells, strings.TrimSpace(html.UnescapeString(mopsTag.ReplaceAllString(cell[1], ""))))
 		}
-		if len(cells) < 3 || !mopsCode.MatchString(cells[0]) {
-			continue
+		if len(cells) >= 3 {
+			rows = append(rows, cells)
 		}
-		rows = append(rows, cells)
 	}
 	return rows, nil
 }
@@ -90,11 +99,28 @@ func ParseMOPSPreferred(page []byte) (*MOPSPreferred, error) {
 		return nil, err
 	}
 	for _, cells := range rows {
-		if !strings.HasPrefix(strings.TrimLeft(cells[1], "　 "), "特別股股本") {
+		if !mopsCode.MatchString(cells[0]) || !strings.HasPrefix(strings.TrimLeft(cells[1], "　 "), "特別股股本") {
 			continue
 		}
 		if amount := mopsAmount(cells[2]); amount != nil {
 			return &MOPSPreferred{cells[0], *amount}, nil
+		}
+	}
+	return nil, nil
+}
+
+// ParseMOPSTotalAssets reads the total assets in thousands of TWD at the end of
+// the quarter of a t164sb01 page, whose code is 1XXX or an industry's own.
+func ParseMOPSTotalAssets(page []byte) (*float64, error) {
+	rows, err := mopsStatementRows(page, "Balance Sheet")
+	if err != nil {
+		return nil, err
+	}
+	for _, cells := range rows {
+		if strings.HasSuffix(cells[1], "Total assets") {
+			if amount := mopsAmount(cells[2]); amount != nil {
+				return amount, nil
+			}
 		}
 	}
 	return nil, nil
@@ -109,6 +135,9 @@ func ParseMOPSIncome(page []byte, season int) ([]MOPSLine, error) {
 	}
 	var lines []MOPSLine
 	for _, cells := range rows {
+		if !mopsCode.MatchString(cells[0]) {
+			continue
+		}
 		label := cells[1]
 		if i := strings.LastIndex(label, "　"); i >= 0 {
 			label = strings.TrimSpace(label[i+len("　"):])
@@ -162,7 +191,15 @@ func mopsAmount(cell string) *float64 {
 // MOPSStatementPage downloads one t164sb01 page, sharing the exchange's request
 // budget with the site's other official requests.
 func (o *Official) MOPSStatementPage(ctx context.Context, symbol string, year, season int) ([]byte, error) {
-	address := MOPSStatementURL(symbol, year, season)
+	return o.mopsPage(ctx, MOPSStatementURL(symbol, year, season))
+}
+
+// MOPSIndividualPage downloads the page of a company without subsidiaries.
+func (o *Official) MOPSIndividualPage(ctx context.Context, symbol string, year, season int) ([]byte, error) {
+	return o.mopsPage(ctx, MOPSIndividualURL(symbol, year, season))
+}
+
+func (o *Official) mopsPage(ctx context.Context, address string) ([]byte, error) {
 	cooldown := time.Duration(0)
 	if o.Store != nil {
 		release, e := o.Store.SourceRequest(ctx, address)
