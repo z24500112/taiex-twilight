@@ -25,13 +25,13 @@ export type ChannelList = {items:NotifyChannel[];limit:number;site_bot:{availabl
 
 // 任務通知 (user, 2026-12-23): the member's own tasks, told about when they
 // start and when they end, and each evening's 處置股推論.
-export type TaskKind = 'screening'|'backtest'|'pine_notify'|'disposition'|'reminder'
+export type TaskKind = 'screening'|'backtest'|'pine_notify'|'disposition'|'reminder'|'closure'
 /** Where a task's result is: a run, a Pine 腳本通知's with its rule. `stage` is
  *  'started' for one that begins, and 'skipped' for a day a 選股範本 that runs
  *  by itself (`screener`) went without a run, when `run` is 0. A comparison of
  *  a strategy's 規則組合 is a 'backtest_batch', `run` its report and `rule` its strategy.
  *  An AI that was 'connected' to the account or 'removed' is an 'ai', always told about. */
-export type NotifyTask = {kind:TaskKind|'backtest_batch'|'ai';run:number;rule?:number;failed?:boolean;stage?:'started'|'skipped'|'connected'|'removed';screener?:number}
+export type NotifyTask = {kind:TaskKind|'backtest_batch'|'ai';run:number;rule?:number;failed?:boolean;stage?:'started'|'skipped'|'connected'|'removed';screener?:number;date?:string}
 export type TaskChoice = {start:boolean;end:boolean;channels:NotifyKind[];min_seconds:number;watch_only:boolean}
 export type TaskChoices = {tasks:Record<TaskKind,TaskChoice>}
 export const taskKinds:{kind:TaskKind;label:string;hint:string}[] = [
@@ -40,13 +40,14 @@ export const taskKinds:{kind:TaskKind;label:string;hint:string}[] = [
   {kind:'pine_notify',label:'Pine 腳本通知',hint:'每天傍晚自動執行的，和你自己按執行或試算的，都包含在內。完成時附上 Excel（Telegram、Discord）'},
   {kind:'disposition',label:'處置股推論',hint:'每天晚上交易所名單公布、行情與籌碼到齊後，推播下一個交易日可能進入處置的股票；名單之後有變動會再通知'},
   {kind:'reminder',label:'個股提醒',hint:'你登記的股票，持有天數到了或提醒條件成立時通知；每個交易日盤後資料到齊時判斷一次'},
+  {kind:'closure',label:'股市休市',hint:'證交所公告颱風休市時立刻通知；國定假日與春節前，最後一個交易日下午 2 點提醒一次'},
 ]
 export const taskLabel = (kind:NotifyTask['kind']) => kind==='backtest_batch'?'組合回測':taskKinds.find(t=>t.kind===kind)?.label??'任務'
 export const taskWaits:[number,string][] = [[0,'每次都通知'],[30,'執行 30 秒以上'],[60,'執行 1 分鐘以上'],[300,'執行 5 分鐘以上']]
 /** Whether a kind's choice tells the member anything. */
 export const taskOn = (c:TaskChoice) => c.start||c.end
 /** What a task's notification opens. */
-export const taskAction = (t:NotifyTask) => t.kind==='ai'?'看連線':t.kind==='disposition'?'看名單':t.kind==='reminder'?'看提醒':t.stage==='started'?'看進度':t.stage==='skipped'?'看範本':t.failed?'看原因':'看結果'
+export const taskAction = (t:NotifyTask) => t.kind==='ai'?'看連線':t.kind==='disposition'?'看名單':t.kind==='reminder'?'看提醒':t.kind==='closure'?'看行事曆':t.stage==='started'?'看進度':t.stage==='skipped'?'看範本':t.failed?'看原因':'看結果'
 /** The Excel of a finished 快速選股's matched stocks or a 腳本通知's, or '' for any other task. */
 export const taskExcel = (t:NotifyTask) => t.kind==='screening'&&t.run&&!t.failed&&!t.stage?`/api/v1/screening-runs/${t.run}/export?format=xlsx&status=matched&scope=range`
   :t.kind==='pine_notify'&&t.run&&!t.failed&&!t.stage?`/api/v1/pine-notify/runs/${t.run}/export`:''
@@ -56,6 +57,7 @@ export function deliverySource(d:Pick<NotifyDelivery,'rule_id'|'rule_name'|'task
   if (d.task?.kind==='ai') return d.task.stage==='removed'?'AI 中斷連線':'AI 接上'
   if (d.task?.kind==='disposition') return '處置股推論'
   if (d.task?.kind==='reminder') return '個股提醒'
+  if (d.task?.kind==='closure') return '股市休市'
   if (d.task?.stage) return d.task.stage==='skipped'?'自動選股沒有執行':(d.task.screener?'自動選股':taskLabel(d.task.kind))+'開始'
   if (d.task) return `${taskLabel(d.task.kind)}${d.task.failed?'沒有完成':'完成'}`
   // A rule that was deleted leaves its name.

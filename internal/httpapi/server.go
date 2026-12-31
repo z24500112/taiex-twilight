@@ -141,6 +141,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/v1/disposition", s.protect(s.dispositionDay))
 	mux.HandleFunc("GET /api/v1/disposition/verification", s.protect(s.dispositionVerification))
 	mux.HandleFunc("GET /api/v1/disposition/history", s.protect(s.dispositionHistory))
+	mux.HandleFunc("GET /api/v1/market-calendar", s.protect(s.marketCalendar))
 	mux.HandleFunc("GET /api/v1/daytrade", s.protect(s.daytrade))
 	mux.HandleFunc("GET /api/v1/daytrade/export", s.protect(s.daytradeExport))
 	mux.HandleFunc("GET /api/v1/preferences/disposition-mail", s.protect(s.dispositionMailPreference))

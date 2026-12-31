@@ -21,6 +21,7 @@ import (
 	"twstock/internal/disposition"
 	"twstock/internal/httpapi"
 	"twstock/internal/jobs"
+	"twstock/internal/marketcalendar"
 	"twstock/internal/marketdata"
 	"twstock/internal/news"
 	"twstock/internal/notify"
@@ -651,7 +652,8 @@ func main() {
 		// 通知設定: the members' rules scanned on the live quotes during the
 		// session, the new matches pushed to their browsers.
 		parallel, _ := strconv.Atoi(env("NOTIFY_PARALLEL", "8"))
-		w := &notify.Worker{S: s, Vault: vault, Origin: env("PUBLIC_ORIGIN", ""), Parallel: min(max(parallel, 1), 16)}
+		w := &notify.Worker{S: s, Vault: vault, Origin: env("PUBLIC_ORIGIN", ""), Parallel: min(max(parallel, 1), 16),
+			Calendar: &marketcalendar.Keeper{S: s, Source: marketcalendar.Source{Store: s}}}
 		if e = w.Run(ctx); e != nil && ctx.Err() == nil {
 			log.Fatal(e)
 		}

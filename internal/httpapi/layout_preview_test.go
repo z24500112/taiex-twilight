@@ -251,6 +251,7 @@ func TestSitePreview(t *testing.T) {
 	UNION ALL SELECT 'TaiwanStockMarginShortSaleSuspension','1101',$1::date+20,'preview',jsonb_build_object('end_date',$1::date+26,'reason','除息'),1
 	ON CONFLICT DO NOTHING`, to)
 	f.sql(t, `INSERT INTO watchlists(user_id,symbol) VALUES($1,'2317') ON CONFLICT DO NOTHING`, f.uid)
+	seedCalendar(t, f)
 	// Another member shares a template, a strategy and a script, and keeps
 	// one of each private (他人分享, sharing.go).
 	screenRaw, _ := json.Marshal(research.DefaultScreen())

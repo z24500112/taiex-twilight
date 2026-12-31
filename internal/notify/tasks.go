@@ -19,7 +19,7 @@ import (
 
 // TaskKinds are what a member can be told about, in the page's order: the
 // member's own tasks, and each evening's 處置股推論 (disposition.go).
-var TaskKinds = []string{"screening", "backtest", "pine_notify", KindDisposition, KindReminder}
+var TaskKinds = []string{"screening", "backtest", "pine_notify", KindDisposition, KindReminder, KindClosure}
 
 // KindReminder is 個股提醒 (reminders.go): a held stock to look at.
 const KindReminder = "reminder"
@@ -138,6 +138,8 @@ type TaskRef struct {
 	Stage string `json:"stage,omitempty"`
 	// Screener is that 選股範本.
 	Screener int64 `json:"screener,omitempty"`
+	// Date is the day a closure begins.
+	Date string `json:"date,omitempty"`
 }
 
 const (

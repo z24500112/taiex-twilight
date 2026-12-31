@@ -12,6 +12,7 @@ import (
 	"twstock/internal/aiauth"
 	"twstock/internal/industryflow"
 	"twstock/internal/research"
+	"twstock/internal/store"
 )
 
 // 查詢: the tools that only look.
@@ -58,6 +59,9 @@ var aiReadTools = []aiTool{
 		Text: "最近的投顧、台股與國際財經新聞標題與連結。",
 		Params: []aiParam{{Name: "feed", Type: "string", Text: "哪一類，預設投顧", Enum: []string{"投顧", "台股", "國際財經", "國際", "英文"}},
 			{Name: "query", Type: "string", Text: "只列標題含這個字的"}}, Run: aiMarketNews},
+	{Name: "market_calendar", Title: "股市行事曆", Scope: aiauth.ScopeRead,
+		Text:   "臺股哪幾天休市、原因與恢復開盤的日子（國定假日、春節、颱風），以及期貨結算日、營收與財報截止日、會員自選股的除權息日與法說會。問明天有沒有開市、下次休市是什麼時候，都用這個。",
+		Params: []aiParam{{Name: "from", Type: "string", Text: "起日 YYYY-MM-DD，預設今天"}, {Name: "to", Type: "string", Text: "迄日 YYYY-MM-DD，預設起日後 60 天，最多 400 天"}}, Run: aiMarketCalendar},
 	{Name: "industry_flow", Title: "資金流向", Scope: aiauth.ScopeRead,
 		Text:   "錢往哪些產業集中：每個產業近 5 日的成交占比變化、漲跌、法人與主力買賣超（億元）與名次。填 industry 會改列這個產業的股票。",
 		Params: []aiParam{{Name: "date", Type: "string", Text: "日期 YYYY-MM-DD，預設最近一天"}, {Name: "industry", Type: "string", Text: "產業名稱，例如 半導體業"}}, Run: aiIndustryFlow},
@@ -623,6 +627,57 @@ func aiMarketNews(c *aiCall) (any, error) {
 		rows = append(rows, map[string]any{"時間": aiMinute(r["published_at"]), "標題": r["title"], "來源": r["publisher"], "相關股票": r["stocks"], "連結": r["url"]})
 	}
 	return map[string]any{"注意": aiOutside, "新聞": rows[:min(30, len(rows))]}, nil
+}
+
+func aiMarketCalendar(c *aiCall) (any, error) {
+	from, err := c.date("from")
+	if err != nil {
+		return nil, err
+	}
+	to, err := c.date("to")
+	if err != nil {
+		return nil, err
+	}
+	if from == "" {
+		from = store.TaipeiNow().Format(time.DateOnly)
+	}
+	if to == "" {
+		at, _ := time.Parse(time.DateOnly, from)
+		to = at.AddDate(0, 0, 60).Format(time.DateOnly)
+	}
+	m, err := c.get("/market-calendar", "from", from, "to", to)
+	if err != nil {
+		return nil, err
+	}
+	c.detail = from + "～" + to
+	kinds := map[string]string{"holiday": "國定假日", "new_year": "春節", "settlement": "不交易，只辦交割", "disaster": "天然災害"}
+	closed, events := []any{}, []any{}
+	unknown := false
+	for _, row := range aiRows(m["days"]) {
+		d := aiMap(row)
+		open, known := d["open"].(bool)
+		unknown = unknown || !known
+		if kind := kinds[aiString(d["kind"])]; kind != "" && (!open || d["expected"] == true) {
+			item := map[string]any{"日期": d["date"], "種類": kind, "名稱": d["name"], "說明": d["note"]}
+			if d["expected"] == true {
+				item["狀態"] = "預計休市，證交所還沒公告"
+			}
+			closed = append(closed, item)
+		}
+		for _, row := range aiRows(d["events"]) {
+			e := aiMap(row)
+			events = append(events, map[string]any{"日期": d["date"], "事件": e["title"], "股票": strings.TrimSpace(aiString(e["symbol"]) + " " + aiString(e["name"])), "說明": e["note"], "順延自": e["moved_from"]})
+		}
+	}
+	summary := aiMap(m["summary"])
+	out := map[string]any{"今天": m["today"], "今天的情形": summary["text"], "休市日": closed, "其他日子": events, "說明": "週末固定不開盤，沒有列出。除權息與法說會只列會員自選股的。", "網頁": c.page("view=calendar")}
+	if next := aiMap(summary["next"]); len(next) > 0 {
+		out["下一次休市"] = next["text"]
+	}
+	if unknown {
+		out["注意"] = "範圍內有證交所還沒公布休市日的年度"
+	}
+	return out, nil
 }
 
 func aiIndustryFlow(c *aiCall) (any, error) {

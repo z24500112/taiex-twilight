@@ -87,7 +87,7 @@ async function tab(page, name) {
 
 // Each scene starts from a fresh page load.
 const scenes = [
-  ...['即時看盤', '熱力圖', '指數／期貨', '隔日當沖名單', '盤後總覽', '市場篩選', '處置股', '個股研究', '自選股', '快速選股', 'Pine 腳本通知', '通知設定', '策略研究', 'Excel 分析規則', '回測結果', '資料中心', '會員管理', '融資比例設定', '設定']
+  ...['即時看盤', '熱力圖', '指數／期貨', '隔日當沖名單', '盤後總覽', '股市行事曆', '市場篩選', '處置股', '個股研究', '自選股', '快速選股', 'Pine 腳本通知', '通知設定', '策略研究', 'Excel 分析規則', '回測結果', '資料中心', '會員管理', '融資比例設定', '設定']
     .map(label => ({name: label, open: page => openPage(page, label)})),
   {name: '快速選股-Pine 選股器', open: async page => { await openPage(page, '快速選股'); await tab(page, 'Pine 選股器') }},
   {name: '快速選股-Pine 腳本文字', open: async page => {
@@ -183,6 +183,12 @@ const scenes = [
   }})),
   {name: '通知歷史', open: async page => { await openPage(page, '盤後總覽'); await page.locator('.topbar').getByRole('button', {name: /^通知歷史/}).click(); await page.getByRole('dialog', {name: '通知歷史'}).waitFor(); await settle(page) }},
   {name: '資料中心-使用者任務', open: async page => { await openPage(page, '資料中心'); await tab(page, '排程任務'); await page.getByRole('group', {name: '工作範圍'}).getByRole('button', {name: '使用者任務', exact: true}).click(); await page.locator('.job-line[data-kind="pine_notify"]').first().waitFor(); await settle(page) }},
+  {name: '股市行事曆-全年', open: async page => { await openPage(page, '股市行事曆'); await page.getByRole('button', exact('全年')).click(); await settle(page) }},
+  {name: '股市行事曆-颱風', open: async page => {
+    await openPage(page, '股市行事曆'); await page.getByRole('button', exact('全年')).click(); await settle(page)
+    while (await page.locator('.calendar-tools h2').innerText() !== '2026 年') { await page.getByRole('button', exact('前一年')).click(); await settle(page) }
+    await page.getByRole('button', {name: /10\/23（五）/}).click(); await settle(page)
+  }},
   {name: '隔日當沖名單-做空', open: async page => { await openPage(page, '隔日當沖名單'); await tab(page, '做空') }},
   {name: '隔日當沖名單-欄位設定', open: async page => {
     await openPage(page, '隔日當沖名單'); await tab(page, '做空'); await tab(page, '欄位設定')

@@ -369,14 +369,14 @@ function TaskCard({kind,label,hint,saved,reach,onMethods}:{kind:TaskKind;label:s
       if(turn.current===mine)setState('saved')
     } catch(e) {if(turn.current===mine){setChoice(before);setState('');setError((e as Error).message)}}
   }
-  const on=taskOn(choice), own=kind!=='disposition'&&kind!=='reminder'
+  const on=taskOn(choice), own=kind!=='disposition'&&kind!=='reminder'&&kind!=='closure'
   const missing=reach&&on?missingKinds(choice.channels,reach.devices,reach.channels):[]
   return <article className="notify-task-card" aria-label={label}>
     <h3>{label}{!on&&<span className="notify-task-off">未開啟</span>}</h3>
     <p className="small-note">{hint}</p>
     <div className="notify-task-options">
       {own&&<label className="notify-inline"><input type="checkbox" checked={choice.start} onChange={e=>void change({start:e.target.checked})}/>開始時通知</label>}
-      <label className="notify-inline"><input type="checkbox" checked={choice.end} onChange={e=>void change({end:e.target.checked})}/>{own?'完成或中斷時通知':kind==='reminder'?'提醒成立就通知':'推論出來就通知'}</label>
+      <label className="notify-inline"><input type="checkbox" checked={choice.end} onChange={e=>void change({end:e.target.checked})}/>{own?'完成或中斷時通知':kind==='reminder'?'提醒成立就通知':kind==='closure'?'休市前通知我':'推論出來就通知'}</label>
       {own&&choice.end&&<select aria-label={`${label}執行多久以上才通知完成`} value={choice.min_seconds} onChange={e=>void change({min_seconds:Number(e.target.value)})}>
         {taskWaits.map(([seconds,text])=><option key={seconds} value={seconds}>{text}</option>)}</select>}
       {kind==='disposition'&&choice.end&&<select aria-label="通知哪些候選股" value={choice.watch_only?'watch':'all'} onChange={e=>void change({watch_only:e.target.value==='watch'})}>

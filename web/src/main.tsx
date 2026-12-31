@@ -30,6 +30,7 @@ import { UpdateGate } from './components/UpdateGate'
 import { publicText,sourceLabel } from './display'
 import { awaitsOfficialDay, currentQuotes, type MarketSession } from './realtime'
 import { useTaipeiDate, useResource, useMarketSession } from './components/DataHooks'
+import { ClosureLine } from './components/ClosureLine'
 import { Screeners } from './components/Screeners'
 import './research.css'
 import { Strategies } from './components/Strategies'
@@ -76,6 +77,7 @@ const AIConnections = React.lazy(() => import('./components/AIConnections'))
 const AIAdmin = React.lazy(() => import('./components/AIAdmin'))
 const AIConsent = React.lazy(() => import('./components/AIConsent').then(m => ({ default: m.AIConsent })))
 const DispositionPage = React.lazy(() => import('./components/DispositionPage'))
+const MarketCalendar = React.lazy(() => import('./components/MarketCalendar'))
 const DaytradePage = React.lazy(() => import('./components/DaytradePage'))
 const IntradayChart = React.lazy(() => import('./components/IntradayChart').then(m => ({ default: m.IntradayChart })))
 const DataExplorer = React.lazy(() => import('./components/DataExplorer').then(m => ({ default: m.DataExplorer })))
@@ -147,7 +149,7 @@ function App() {
   },[])
   const themeAccount = useTheme().account
   const [auth, setAuth] = useState<any>(null), [setup, setSetup] = useState(false), [booting, setBooting] = useState(true), [bootError, setBootError] = useState('')
-  const [view, setView] = useState(new URLSearchParams(location.search).has('notify_delivery')?'notify':new URLSearchParams(location.search).has('market_id')?'marketdata':new URLSearchParams(location.search).get('symbol')?'research':new URLSearchParams(location.search).has('screen_run')?'screeners':['ai','flow','disposition','daytrade'].includes(new URLSearchParams(location.search).get('view')||'')?new URLSearchParams(location.search).get('view')!:'overview'), [selection, setSelection] = useState<Selection>({ dateMode: new URLSearchParams(location.search).get('date_mode')==='latest'||!new URLSearchParams(location.search).get('date')?'latest':'fixed', date: new URLSearchParams(location.search).get('date_mode')==='latest'?'':new URLSearchParams(location.search).get('date')||'', rule: new URLSearchParams(location.search).get('rule_id')||'' })
+  const [view, setView] = useState(new URLSearchParams(location.search).has('notify_delivery')?'notify':new URLSearchParams(location.search).has('market_id')?'marketdata':new URLSearchParams(location.search).get('symbol')?'research':new URLSearchParams(location.search).has('screen_run')?'screeners':['ai','flow','disposition','daytrade','calendar'].includes(new URLSearchParams(location.search).get('view')||'')?new URLSearchParams(location.search).get('view')!:'overview'), [selection, setSelection] = useState<Selection>({ dateMode: new URLSearchParams(location.search).get('date_mode')==='latest'||!new URLSearchParams(location.search).get('date')?'latest':'fixed', date: new URLSearchParams(location.search).get('date_mode')==='latest'?'':new URLSearchParams(location.search).get('date')||'', rule: new URLSearchParams(location.search).get('rule_id')||'' })
   useEffect(() => {
     const params = new URLSearchParams(location.search)
     if (!params.has('profile')) return
@@ -213,6 +215,8 @@ function App() {
   const [notifyHistory, setNotifyHistory] = useState(false)
   // A Pine 腳本通知 run opened from the task list, until the member leaves the page.
   const [pineRun, setPineRun] = useState<{ rule: number; run: number } | null>(null)
+  // The day 股市行事曆 opens at, from a notice of a closure.
+  const [calendarDate, setCalendarDate] = useState('')
   const [jobState, setJobState] = useState(''),[jobKind,setJobKind]=useState(''),[jobSearch,setJobSearch]=useState(''),[jobScope,setJobScope]=useState(''),[runID,setRunID]=useState<number|undefined>(),[batchID,setBatchID]=useState<number|undefined>(),[listTurn,setListTurn]=useState(0)
   // Each result a notification opens starts its page anew.
   const [taskTurn, setTaskTurn] = useState(0)
@@ -239,7 +243,7 @@ function App() {
   const visibleNavGroups = navigationForCapabilities(auth.capabilities, reminding, !!aiState.data?.open)
   const navs = visibleNavGroups.flatMap(group=>group.items.map(item=>[item.id,item.icon,item.label]))
   const activeJob = jobData.data?.active_job
-  const navigate = (v: string) => { setNotifyStart('rules'); setNotifyAdminStart('bindings'); if(v!=='pine-notify')setPineRun(null); if(v!=='marketdata'){const q=new URLSearchParams(location.search);for(const k of ['market_id','market_date','market_interval','market_session'])q.delete(k);history.replaceState(null,'',location.pathname+'?'+q)}; if(v!=='notify'){const q=new URLSearchParams(location.search);if(q.has('notify_delivery')){q.delete('notify_delivery');history.replaceState(null,'',location.pathname+'?'+q)};setNotifyDelivery(0)}; if ((v === 'members' || v === 'notify-admin' || v === 'ai-admin') && !canManageMembers || v === 'settings' && !auth.capabilities?.manage_sources || v === 'margin-levels' && !auth.capabilities?.manage_rules) return; setView(v); window.scrollTo({ top: 0 }) }
+  const navigate = (v: string) => { setCalendarDate(''); setNotifyStart('rules'); setNotifyAdminStart('bindings'); if(v!=='pine-notify')setPineRun(null); if(v!=='marketdata'){const q=new URLSearchParams(location.search);for(const k of ['market_id','market_date','market_interval','market_session'])q.delete(k);history.replaceState(null,'',location.pathname+'?'+q)}; if(v!=='notify'){const q=new URLSearchParams(location.search);if(q.has('notify_delivery')){q.delete('notify_delivery');history.replaceState(null,'',location.pathname+'?'+q)};setNotifyDelivery(0)}; if ((v === 'members' || v === 'notify-admin' || v === 'ai-admin') && !canManageMembers || v === 'settings' && !auth.capabilities?.manage_sources || v === 'margin-levels' && !auth.capabilities?.manage_rules) return; setView(v); window.scrollTo({ top: 0 }) }
   // 回測結果, at a backtest or at a comparison's report; from the menu, its list.
   const openRun = (id: number) => { setBatchID(undefined); setRunID(id); navigate('backtests') }
   const openBatch = (id: number) => { setRunID(undefined); setBatchID(id); navigate('backtests') }
@@ -254,6 +258,7 @@ function App() {
     else if (task.kind === 'backtest_batch') openBatch(task.run)
     else if (task.kind === 'disposition') navigate('disposition')
     else if (task.kind === 'reminder') navigate('reminders')
+    else if (task.kind === 'closure') { navigate('calendar'); setCalendarDate(task.date || '') }
     else if (task.kind === 'ai') navigate('ai')
     else { navigate('pine-notify'); setPineRun({ rule: task.rule || 0, run: task.run }) }
   }
@@ -261,11 +266,12 @@ function App() {
     onClose={() => { setNotifyHistory(false); document.querySelector<HTMLButtonElement>('.notify-bell')?.focus() }}
     onTask={openTask}
     onOpen={id => { setNotifyHistory(false); const q = new URLSearchParams(location.search); q.set('notify_delivery', String(id)); history.replaceState(null, '', location.pathname + '?' + q); setSymbol(null); navigate('notify'); setNotifyDelivery(id) }}
-    onSettings={() => { setNotifyHistory(false); setSymbol(null); navigate('notify') }}/>}<main><div className="page-heading"><div><div className="section-kicker">AFTER HOURS / TAIWAN</div><h1>{navs.find(n => n[0] === view)?.[2]}</h1><p>{({ overview: '用有依據的訊號，整理今天的市場。', market: '從全市場中，找到符合你分析條件的標的。', disposition: '交易所處置中的股票、只差一次就處置的股票，以及隔天會不會被處置的推論。', watch: '留意你關注的股票，追蹤每一天的變化。', marketdata:'加權、櫃買指數與臺指期日夜盤，合約和交易日清楚呈現。', realtime: '盤中價格、量能與你關注的股票。', heatmap: '從產業板塊，看見市場的溫度。', flow: '錢往哪些產業集中、從哪裡離開、是誰在買賣，按天或按月播放。', data: canManageData ? '查看排程進度、等待原因與需要處理的工作。' : '查看自己的快速選股、回測與腳本通知進度。', research: '在同一個工作台查看價格、籌碼與策略判定。', screeners: '組合多條件，從正式日線資料找出標的。', 'pine-notify': '每天盤後用你的 Pine 腳本掃描股票，把 K 線上出現的標記文字寄給你。', 'notify': '盤中新符合條件的股票、任務的開始與完成、每晚的處置股推論，推播到瀏覽器、Telegram 與 Discord。', strategies: '組合條件、發布策略，再以歷史資料檢驗。', reminders: '進場後第幾天、或某個條件成立時，提醒你回來看這檔股票。', backtests: '查看交易、淨值與每次執行的資料依據。', rules: '保留你的 SOP，讓每一次調整都可追溯。', members: '審核會員申請，管理角色、登入權限與密碼重設。', 'notify-admin': '查看每位會員綁定的通知方式與送出的通知，設定網站的 Telegram 機器人。', ai: '讓你平常用的 AI 直接查股票、建選股、跑回測。', 'ai-admin': '查看每位會員接上的 AI 與操作紀錄，決定誰可以使用。', 'margin-levels': '依股本級距設定融資占股本比的門檻，個股頁的融資分頁與 K 線都照這裡判斷。', settings: '管理資料來源、寄信服務與診斷。' } as Row)[view]}</p></div>{['strategies', 'backtests'].includes(view) ? <div className="page-actions"><StrategyModulesButton/><ManualLink view={view}/></div> : <ManualLink view={view}/>}{['overview', 'market', 'watch', 'research'].includes(view) && <div className="selection-bar"><label className="date-select"><Icon name="calendar" size={16}/><input aria-label="分析日期" type="date" value={actualSelection.date} max={today()} onChange={e => setSelection({ ...selection, date: e.target.value, dateMode:"fixed" })}/></label><button className="subtle" onClick={() => setSelection({ ...selection, date: '', dateMode:'latest' })}><Icon name="refresh" size={16}/>最新盤後</button></div>}</div>{['overview', 'market', 'watch'].includes(view) && <div className="context-row"><span className="small-note">系統籌碼算法</span><label className="version-select"><span>規則版本</span><select value={selection.rule} onChange={e => setSelection({ ...selection, rule: e.target.value })}><option value="">目前最新版本</option>{rules.data?.items?.map((r: Row) => <option key={r.id} value={r.id}>{r.name}</option>)}</select></label><span className="context-note">未還原價格 · 台北時間</span></div>}
+    onSettings={() => { setNotifyHistory(false); setSymbol(null); navigate('notify') }}/>}<main><div className="page-heading"><div><div className="section-kicker">AFTER HOURS / TAIWAN</div><h1>{navs.find(n => n[0] === view)?.[2]}</h1><p>{({ overview: '用有依據的訊號，整理今天的市場。', market: '從全市場中，找到符合你分析條件的標的。', calendar: '哪幾天休市、為什麼休市，還有結算日、財報期限與你自選股的重要日子。', disposition: '交易所處置中的股票、只差一次就處置的股票，以及隔天會不會被處置的推論。', watch: '留意你關注的股票，追蹤每一天的變化。', marketdata:'加權、櫃買指數與臺指期日夜盤，合約和交易日清楚呈現。', realtime: '盤中價格、量能與你關注的股票。', heatmap: '從產業板塊，看見市場的溫度。', flow: '錢往哪些產業集中、從哪裡離開、是誰在買賣，按天或按月播放。', data: canManageData ? '查看排程進度、等待原因與需要處理的工作。' : '查看自己的快速選股、回測與腳本通知進度。', research: '在同一個工作台查看價格、籌碼與策略判定。', screeners: '組合多條件，從正式日線資料找出標的。', 'pine-notify': '每天盤後用你的 Pine 腳本掃描股票，把 K 線上出現的標記文字寄給你。', 'notify': '盤中新符合條件的股票、任務的開始與完成、每晚的處置股推論，推播到瀏覽器、Telegram 與 Discord。', strategies: '組合條件、發布策略，再以歷史資料檢驗。', reminders: '進場後第幾天、或某個條件成立時，提醒你回來看這檔股票。', backtests: '查看交易、淨值與每次執行的資料依據。', rules: '保留你的 SOP，讓每一次調整都可追溯。', members: '審核會員申請，管理角色、登入權限與密碼重設。', 'notify-admin': '查看每位會員綁定的通知方式與送出的通知，設定網站的 Telegram 機器人。', ai: '讓你平常用的 AI 直接查股票、建選股、跑回測。', 'ai-admin': '查看每位會員接上的 AI 與操作紀錄，決定誰可以使用。', 'margin-levels': '依股本級距設定融資占股本比的門檻，個股頁的融資分頁與 K 線都照這裡判斷。', settings: '管理資料來源、寄信服務與診斷。' } as Row)[view]}</p></div>{['strategies', 'backtests'].includes(view) ? <div className="page-actions"><StrategyModulesButton/><ManualLink view={view}/></div> : <ManualLink view={view}/>}{['overview', 'market', 'watch', 'research'].includes(view) && <div className="selection-bar"><label className="date-select"><Icon name="calendar" size={16}/><input aria-label="分析日期" type="date" value={actualSelection.date} max={today()} onChange={e => setSelection({ ...selection, date: e.target.value, dateMode:"fixed" })}/></label><button className="subtle" onClick={() => setSelection({ ...selection, date: '', dateMode:'latest' })}><Icon name="refresh" size={16}/>最新盤後</button></div>}</div>{['overview', 'market', 'watch'].includes(view) && <div className="context-row"><span className="small-note">系統籌碼算法</span><label className="version-select"><span>規則版本</span><select value={selection.rule} onChange={e => setSelection({ ...selection, rule: e.target.value })}><option value="">目前最新版本</option>{rules.data?.items?.map((r: Row) => <option key={r.id} value={r.id}>{r.name}</option>)}</select></label><span className="context-note">未還原價格 · 台北時間</span></div>}
   {['overview','market','watch','research'].includes(view) && <AnalysisDateStatus selected={actualSelection.date} mode={selection.dateMode} latest={latestFormal} onLatest={()=>setSelection({...selection,date:'',dateMode:'latest'})}/>}
   {view === 'overview' && <Overview data={overview.data} error={overview.error} loading={overview.loading} selection={actualSelection} openStock={setSymbol} navigate={navigate} notify={setToast}/>}
   {(view === 'market' || view === 'watch') && <Market key={view} selection={actualSelection} watchOnly={view === 'watch'} openStock={setSymbol} notify={setToast}/>}
   {view === 'disposition' && <React.Suspense fallback={<div className="loading-row" role="status">載入處置股…</div>}><DispositionPage openStock={setSymbol} notify={setToast}/></React.Suspense>}
+  {view === 'calendar' && <React.Suspense fallback={<div className="loading-row" role="status">載入行事曆…</div>}><MarketCalendar openStock={setSymbol} openDate={calendarDate}/></React.Suspense>}
   {view === 'daytrade' && <React.Suspense fallback={<div className="loading-row" role="status">載入當沖名單…</div>}><DaytradePage openStock={setSymbol}/></React.Suspense>}
   {view === 'marketdata' && <MarketData initialID={new URLSearchParams(location.search).get('market_id')||'FUT:TX:NEAR'}/>}
   {view === 'realtime' && <RealtimePage openStock={setSymbol}/>}
@@ -302,7 +308,7 @@ function Overview({ data, error, loading, selection, openStock, navigate, notify
   const published = groups.reduce((sum:number,g:Row)=>sum+Number(g.count),0)
   const updatedAt = groups.map((g:Row)=>g.updated_at).filter(Boolean).sort().at(-1)
   const max = Math.max(1, ...counts.map(c => c.value))
-  return <><Notice error={error}/><div className="metrics-grid listing-metrics">{[
+  return <><ClosureLine onOpen={() => navigate('calendar')}/><Notice error={error}/><div className="metrics-grid listing-metrics">{[
     { label: '目前掛牌', value: stats.current_instruments, note: '普通股（含創新板）・興櫃・ETF', icon: 'grid', cls: '' },
     { label: '歷史標的', value: stats.historical_instruments, note: '已終止掛牌，歷史資料完整保留', icon: 'database', cls: '' },
     { label: '當日行情', value: stats.prices_today, note: '已取得價格與成交資料', icon: 'database', cls: '' },

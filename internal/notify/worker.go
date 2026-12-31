@@ -10,6 +10,7 @@ import (
 	"sync"
 	"time"
 
+	"twstock/internal/marketcalendar"
 	"twstock/internal/realtime"
 	"twstock/internal/research"
 	"twstock/internal/security"
@@ -33,6 +34,8 @@ type Worker struct {
 	Sender *webpush.Sender
 	// Messenger sends to Telegram and Discord; Run makes one when it is nil.
 	Messenger *Messenger
+	// Calendar keeps the days the market is closed beside the scans, when set.
+	Calendar *marketcalendar.Keeper
 	// Now is the clock, time.Now by default.
 	Now func() time.Time
 	// Parallel is how many stocks a scan loads at once.
@@ -105,6 +108,14 @@ func (w *Worker) Run(ctx context.Context) error {
 		w.watchTasks(ctx)
 	}()
 	defer func() { <-done }()
+	if w.Calendar != nil {
+		kept := make(chan struct{})
+		go func() {
+			defer close(kept)
+			w.Calendar.Run(ctx)
+		}()
+		defer func() { <-kept }()
+	}
 	for ctx.Err() == nil {
 		now := w.now().In(realtime.Taipei)
 		minute := now.Truncate(time.Minute)
@@ -173,6 +184,9 @@ func (w *Worker) watchTasks(ctx context.Context) {
 			if err := w.Reminders(ctx, w.now(), deliver); err != nil && ctx.Err() == nil {
 				log.Printf("notify: 個股提醒: %v", err)
 			}
+			if err := w.Closures(ctx, w.now(), deliver); err != nil && ctx.Err() == nil {
+				log.Printf("notify: 股市休市: %v", err)
+			}
 		}
 		select {
 		case <-ctx.Done():
@@ -197,6 +211,9 @@ func Prune(ctx context.Context, s *store.Store) error {
 		return err
 	}
 	if _, err := s.DB.Exec(ctx, `DELETE FROM notify_disposition WHERE date < current_date - 30`); err != nil {
+		return err
+	}
+	if _, err := s.DB.Exec(ctx, `DELETE FROM closure_notices WHERE date < current_date - 30`); err != nil {
 		return err
 	}
 	// Longer than a task can still be found (taskWindow).

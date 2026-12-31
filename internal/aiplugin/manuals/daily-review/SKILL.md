@@ -14,6 +14,7 @@ description: 盤後重點。會員想知道今天台股盤後發生什麼事、�
    - `heatmap`：今天各產業的漲跌，和漲最多、跌最多、成交最多的股票。
    - `disposition`：處置中與隔日可能被處置的股票。
    - `daytrade_list`：隔日當沖參考名單。
+   - `market_calendar`：下一個交易日與接下來的休市日。明天休市時要先說。
    - `market_news feed=台股`：今天的新聞標題。
    - `my_items kind=自選股`：會員自己的自選股。
 3. 有自選股時，用 `live_quotes` 一次查最多 50 檔的收盤價，挑出漲跌最多的 5 檔，再用 `stock_overview` 看這幾檔的法人與主力。超過 50 檔時，先問要看哪個群組。

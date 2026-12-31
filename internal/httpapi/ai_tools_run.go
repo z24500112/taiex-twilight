@@ -105,7 +105,7 @@ var aiRunTools = []aiTool{
 		Params: []aiParam{{Name: "kind", Type: "string", Text: "哪一種", Required: true, Enum: []string{"選股範本", "策略", "Pine腳本", "回測的策略"}}, {Name: "id", Type: "integer", Text: "分享的編號", Required: true}}, Run: aiCopyShared},
 	{Name: "task_notice", Title: "任務通知開關", Scope: aiauth.ScopeRun,
 		Text:   "設定哪一種任務完成時要通知。",
-		Params: []aiParam{{Name: "task", Type: "string", Text: "哪一種任務", Required: true, Enum: []string{"快速選股", "策略回測", "Pine腳本通知", "處置股推論", "個股提醒"}}, {Name: "enabled", Type: "boolean", Text: "完成時通知", Required: true}, aiChannelsParam}, Run: aiTaskNotice},
+		Params: []aiParam{{Name: "task", Type: "string", Text: "哪一種任務", Required: true, Enum: []string{"快速選股", "策略回測", "Pine腳本通知", "處置股推論", "個股提醒", "股市休市"}}, {Name: "enabled", Type: "boolean", Text: "完成時通知", Required: true}, aiChannelsParam}, Run: aiTaskNotice},
 	{Name: "cancel_task", Title: "取消執行", Scope: aiauth.ScopeRun,
 		Text:   "取消會員自己還在跑的腳本通知，或規則組合的比較。其他任務要到網站處理。",
 		Params: []aiParam{{Name: "kind", Type: "string", Text: "哪一種", Required: true, Enum: []string{"腳本通知", "規則組合比較"}}, {Name: "id", Type: "integer", Text: "執行編號或組合比較編號", Required: true}}, Run: aiCancelTask},
@@ -1041,7 +1041,7 @@ func aiCopyShared(c *aiCall) (any, error) {
 }
 
 func aiTaskNotice(c *aiCall) (any, error) {
-	kind := map[string]string{"快速選股": "screening", "策略回測": "backtest", "Pine腳本通知": "pine_notify", "處置股推論": "disposition", "個股提醒": "reminder"}[c.text("task")]
+	kind := map[string]string{"快速選股": "screening", "策略回測": "backtest", "Pine腳本通知": "pine_notify", "處置股推論": "disposition", "個股提醒": "reminder", "股市休市": "closure"}[c.text("task")]
 	c.detail = c.text("task")
 	all, err := c.get("/notify/tasks")
 	if err != nil {

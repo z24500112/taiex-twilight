@@ -47,6 +47,7 @@ var aiRoutes = map[string]string{
 	"GET /api/v1/disposition":                                   "disposition",
 	"GET /api/v1/disposition/verification":                      "disposition",
 	"GET /api/v1/disposition/history":                           "disposition",
+	"GET /api/v1/market-calendar":                               "market_calendar",
 	"GET /api/v1/daytrade":                                      "daytrade_list",
 	"GET /api/v1/daytrade/export":                               "不提供：檔案匯入與下載，工具改給網站連結",
 	"GET /api/v1/preferences/disposition-mail":                  "不提供：寄信設定要自己在網站決定",
