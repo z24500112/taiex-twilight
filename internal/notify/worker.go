@@ -49,6 +49,7 @@ type Worker struct {
 	arrivals arrivals
 	// graded is the day whose 處置股推論 was computed from all of its figures.
 	graded string
+	flow   flowDays
 }
 
 type loaderSet struct {
@@ -187,6 +188,9 @@ func (w *Worker) watchTasks(ctx context.Context) {
 			if err := w.Closures(ctx, w.now(), deliver); err != nil && ctx.Err() == nil {
 				log.Printf("notify: 股市休市: %v", err)
 			}
+			if err := w.IndustryStreaks(ctx, w.now(), deliver); err != nil && ctx.Err() == nil {
+				log.Printf("notify: 產業連續流入: %v", err)
+			}
 		}
 		select {
 		case <-ctx.Done():
@@ -214,6 +218,9 @@ func Prune(ctx context.Context, s *store.Store) error {
 		return err
 	}
 	if _, err := s.DB.Exec(ctx, `DELETE FROM closure_notices WHERE date < current_date - 30`); err != nil {
+		return err
+	}
+	if _, err := s.DB.Exec(ctx, `DELETE FROM industry_flow_notices WHERE date < current_date - 30`); err != nil {
 		return err
 	}
 	// Longer than a task can still be found (taskWindow).

@@ -35,6 +35,25 @@
 - 過去的日子也用目前的產業分類，所以只能用在快速選股，不能用在交易策略。
 - 資料到齊檢查看的是產業加總時已經有幾檔股票的資料（`industry_flow_marks` 的來源版本）；自動選股等到加總和最新的資料一致才開始。
 
+## 匯出 Excel
+
+使用者 2027-01-01 要求。右上角「匯出 Excel」：
+
+- 「產業排行」：畫面上這一格的全部產業，依「看什麼」排序，含名次、起訖日、成交占比變化、法人、外資、投信、主力、漲跌、日均成交、連續天數（負數是流出）。
+- 有點開產業時多一個工作表，是那個產業的股票。
+- 其餘五個工作表是目前範圍內每一格的成交占比變化、法人、外資、投信、主力，產業 × 日期；目前看的那一個排最前面。
+
+`GET /api/v1/industry-flow/export?unit=day|week|month&range=&measure=&date=&industry=`。數字由伺服器的 `Play`、`Streak`（`internal/industryflow/play.go`）計算，和網頁的 `playFrames`、`streak` 用同一份 `testdata/industry-flow-play.json` 核對；要改算法時兩邊一起改，再跑 `web/scripts/industry-flow-fixture.mjs`。
+
+## 連續流入通知
+
+使用者 2027-01-01 要求，**預設關閉**。通知設定的「任務通知」→「產業連續流入」。
+
+- 可選看法人、主力、外資、投信買超或成交占比增加（預設法人）、連續 2～20 天（預設 3 天）、全部產業或只有自選股所屬產業。
+- 用「天（只看當天）」的數字。當天**剛達到**選定天數的產業才會通知，已經連續更久的列在最後一行；一天最多一則，沒有產業剛達到就不送。
+- 法人或主力的產業加總完成後才判斷（資料到齊檢查的 `flow`、`flow_institution`、`flow_broker`），下一個交易日開盤後不再送。
+- `internal/notify/industry_flow.go`；設定在 `notify_task_choices` 的 `flow_measure`、`flow_days`，送過的日子在 `industry_flow_notices`。
+
 ## 計算與更新
 
 - 工作程式每分鐘執行一次 `industryflow.Sync`，結果在 `industry_flow_days`，每天的來源版本在 `industry_flow_marks`。最近 10 天每次都檢查，其餘的日子輪流檢查 20 天；行情、法人或主力有更新就重算那一天。從 2021-08-02 開始。
@@ -49,4 +68,4 @@
 
 ## 測試
 
-- `internal/httpapi/industry_flow_test.go`、`internal/httpapi/industry_screen_test.go`、`web/tests/industry-flow.test.mjs`、`web/tests/browser/industry-flow.cjs`。
+- `internal/industryflow/play_test.go`、`internal/httpapi/industry_flow_notice_test.go`（匯出與通知）、`internal/httpapi/industry_flow_test.go`、`internal/httpapi/industry_screen_test.go`、`web/tests/industry-flow.test.mjs`、`web/tests/browser/industry-flow.cjs`。

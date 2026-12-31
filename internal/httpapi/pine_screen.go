@@ -99,12 +99,17 @@ func (s *Server) preparePineScreen(w http.ResponseWriter, r *http.Request, q pgx
 	return "pine:" + hex.EncodeToString(sum[:]), true
 }
 
-// pineScreenRuns lists the member's recent Pine Screener runs, newest first.
+// pineScreenRuns lists the member's Pine Screener runs, newest first: the
+// latest twenty, or with ?all=1 up to five hundred, for deleting them.
 func (s *Server) pineScreenRuns(w http.ResponseWriter, r *http.Request) {
+	limit := 20
+	if r.URL.Query().Get("all") == "1" {
+		limit = 500
+	}
 	items, err := s.S.JSON(r.Context(), `SELECT jsonb_build_object('id',s.id,'date',s.date,'created_at',s.created_at,
 		'name',s.definition->'pine'->>'name','timeframe',s.definition->'pine'->>'timeframe','state',j.state,'done',j.done,'total',j.total)
 		FROM screening_runs s LEFT JOIN jobs j ON j.id=s.job_id
-		WHERE s.user_id=$1 AND s.definition ? 'pine' ORDER BY s.id DESC LIMIT 20`, user(r).ID)
+		WHERE s.user_id=$1 AND s.definition ? 'pine' ORDER BY s.id DESC LIMIT $2`, user(r).ID, limit)
 	if err != nil {
 		s.dbError(w, err)
 		return

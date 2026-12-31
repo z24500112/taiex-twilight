@@ -196,6 +196,12 @@ func TestSitePreview(t *testing.T) {
 	SELECT run.id,current_date,r.symbol,r.status,jsonb_build_object('symbol',r.symbol,'name',r.name,'market','twse','status',r.status,'error',r.error,
 		'plots',CASE WHEN r.status='matched' THEN jsonb_build_array(jsonb_build_object('id','plot_0','title','收盤','screener',true,'value',r.value,'previous',r.value-1)) END)
 	FROM run CROSS JOIN (VALUES('2330','驗收台積','matched',NULL,102.0),('2317','驗收鴻海','matched',NULL,77.0),('1101','驗收台泥','unknown','指標執行錯誤',NULL)) r(symbol,name,status,error,value)`, f.uid)
+	// Earlier scans to delete, one of them still running (掃描紀錄).
+	f.sql(t, `WITH jobs AS (INSERT INTO jobs(kind,state,done,total,created_at,updated_at) SELECT 'screening',CASE n WHEN 1 THEN 'running' ELSE 'completed' END,CASE n WHEN 1 THEN 1 ELSE 2 END,2,now()-n*interval '1 day',now()-n*interval '1 day' FROM generate_series(1,5) n RETURNING id,created_at),
+	run AS (INSERT INTO screening_runs(user_id,job_id,requested_date,date,definition,engine_version,revision,created_at,completed_at)
+		SELECT $1,id,current_date-1,current_date-1,jsonb_build_object('markets',jsonb_build_array('twse'),'pine',jsonb_build_object('script_id',0,'name','驗收舊掃描','timeframe','1W','bars',500)),'test',1,created_at,now() FROM jobs ORDER BY id DESC RETURNING id),
+	day AS (INSERT INTO screening_run_days(run_id,date,universe,completed_at) SELECT id,current_date-1,'["2330"]',now() FROM run)
+	INSERT INTO screening_results(run_id,date,symbol,status,payload) SELECT id,current_date-1,'2330','matched','{"symbol":"2330","name":"驗收台積","market":"twse","status":"matched"}' FROM run`, f.uid)
 	// 2330's Excel-rule verdicts for the last 40 days. With no broker branch
 	// detail, 短線方向 (interval lots) has no verdict while %短線方向 has one.
 	var from, to string
@@ -477,7 +483,7 @@ func TestSitePreview(t *testing.T) {
 	mux.HandleFunc("POST /__qa/tasks", func(w http.ResponseWriter, r *http.Request) {
 		db, ctx := f.app.S.DB, r.Context()
 		for _, q := range []string{`DELETE FROM notify_tasks`,
-			`UPDATE jobs SET created_at=now()-interval '95 seconds',updated_at=now() WHERE kind IN ('screening','backtest') AND state IN ('completed','completed_with_errors','needs_input')`,
+			`UPDATE jobs SET created_at=now()-interval '95 seconds',updated_at=now() WHERE kind IN ('screening','backtest') AND state IN ('completed','completed_with_errors','needs_input') AND created_at>now()-interval '20 hours'`,
 			`UPDATE pine_notify_runs SET created_at=now()-interval '95 seconds',completed_at=now() WHERE state='completed'`} {
 			if _, err := db.Exec(ctx, q); err != nil {
 				http.Error(w, err.Error(), 500)

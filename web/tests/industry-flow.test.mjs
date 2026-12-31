@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
 import {advance,between,flowBlocks,flowColor,rowScales,flowNumber,flowScale,frameLabel,measured,monthEnd,playFrames,pointsAt,ranked,streak,withToday} from '../src/industry-flow.ts'
 
 const near=(a,b,e=1e-9)=>assert.ok(Math.abs(a-b)<=e,`${a} is not ${b}`)
@@ -90,4 +91,14 @@ test('the play head stops at the end or starts again',()=>{
   assert.deepEqual(advance(8.95,.1,2,10,true),{at:0,on:true})
   assert.deepEqual(advance(3,-1,2,10,false),{at:3,on:true})
   assert.deepEqual(advance(0,.1,2,1,true),{at:0,on:false})
+})
+
+test('the figures the server works out as well (testdata/industry-flow-play.json)',()=>{
+  const kept=JSON.parse(readFileSync(new URL('../../testdata/industry-flow-play.json',import.meta.url),'utf8'))
+  const flows=[kept.day,kept.day,kept.month,withToday(kept.day,kept.live),withToday(kept.day,kept.settled)]
+  kept.plays.forEach((p,n)=>{
+    const frames=JSON.parse(JSON.stringify(playFrames(flows[n],p.unit,p.range,p.live)))
+    assert.deepEqual(frames,p.frames)
+    for (const m of Object.keys(p.streaks)) assert.deepEqual(frames.map((f,k)=>f.points.map((x,i)=>streak(frames,k,i,m)*Math.sign(measured(x,m)??0)+0)),p.streaks[m])
+  })
 })

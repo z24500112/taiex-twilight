@@ -19,7 +19,7 @@ import (
 
 // TaskKinds are what a member can be told about, in the page's order: the
 // member's own tasks, and each evening's 處置股推論 (disposition.go).
-var TaskKinds = []string{"screening", "backtest", "pine_notify", KindDisposition, KindReminder, KindClosure}
+var TaskKinds = []string{"screening", "backtest", "pine_notify", KindDisposition, KindReminder, KindClosure, KindIndustryFlow}
 
 // KindReminder is 個股提醒 (reminders.go): a held stock to look at.
 const KindReminder = "reminder"
@@ -49,6 +49,10 @@ type TaskChoice struct {
 	MinSeconds int `json:"min_seconds"`
 	// WatchOnly, of 處置股推論: the member's watchlist stocks alone.
 	WatchOnly bool `json:"watch_only"`
+	// FlowMeasure and FlowDays, of 產業連續流入: what is bought, and for how
+	// many days in a row.
+	FlowMeasure string `json:"flow_measure"`
+	FlowDays    int    `json:"flow_days"`
 }
 
 // Normalize checks a choice as a member sent it and puts it in order.
@@ -59,6 +63,19 @@ func (t TaskChoice) Normalize() (TaskChoice, error) {
 	}
 	if !slices.Contains(TaskWaits, t.MinSeconds) {
 		return t, fmt.Errorf("請選擇執行多久以上才通知")
+	}
+	// A page from before these were there sends neither.
+	if t.FlowMeasure == "" {
+		t.FlowMeasure = DefaultFlowMeasure
+	}
+	if t.FlowDays == 0 {
+		t.FlowDays = DefaultFlowDays
+	}
+	if flowSources[t.FlowMeasure] == "" {
+		return t, fmt.Errorf("請選擇法人、主力、外資、投信或成交占比")
+	}
+	if t.FlowDays < MinFlowDays || t.FlowDays > MaxFlowDays {
+		return t, fmt.Errorf("連續天數要在 %d 到 %d 天之間", MinFlowDays, MaxFlowDays)
 	}
 	t.Channels = channels
 	return t, nil
@@ -87,14 +104,14 @@ func ReachableKinds(ctx context.Context, s *store.Store, userID int64) ([]string
 // browsers alone at first, and a member with only a Telegram chat was told
 // nowhere, 2026-12-23.)
 func LoadTaskChoices(ctx context.Context, s *store.Store, userID int64) (map[string]TaskChoice, error) {
-	rows, err := s.DB.Query(ctx, `SELECT kind,on_start,on_end,channels,min_seconds,watch_only FROM notify_task_choices WHERE user_id=$1`, userID)
+	rows, err := s.DB.Query(ctx, `SELECT kind,on_start,on_end,channels,min_seconds,watch_only,flow_measure,flow_days FROM notify_task_choices WHERE user_id=$1`, userID)
 	if err != nil {
 		return nil, err
 	}
 	out := map[string]TaskChoice{}
 	var kind string
 	var c TaskChoice
-	if _, err = pgx.ForEachRow(rows, []any{&kind, &c.Start, &c.End, &c.Channels, &c.MinSeconds, &c.WatchOnly}, func() error {
+	if _, err = pgx.ForEachRow(rows, []any{&kind, &c.Start, &c.End, &c.Channels, &c.MinSeconds, &c.WatchOnly, &c.FlowMeasure, &c.FlowDays}, func() error {
 		out[kind] = c
 		c.Channels = nil
 		return nil
@@ -110,8 +127,9 @@ func LoadTaskChoices(ctx context.Context, s *store.Store, userID int64) (map[str
 	}
 	for _, kind := range TaskKinds {
 		if _, ok := out[kind]; !ok {
-			// The member's own tasks are told about; 處置股推論 is asked for.
-			out[kind] = TaskChoice{End: kind != KindDisposition, Channels: channels, MinSeconds: 30}
+			// The member's own tasks are told about; 處置股推論 and 產業連續流入
+			// are asked for.
+			out[kind] = TaskChoice{End: kind != KindDisposition && kind != KindIndustryFlow, Channels: channels, MinSeconds: 30, FlowMeasure: DefaultFlowMeasure, FlowDays: DefaultFlowDays}
 		}
 	}
 	return out, nil
@@ -119,9 +137,9 @@ func LoadTaskChoices(ctx context.Context, s *store.Store, userID int64) (map[str
 
 // SaveTaskChoice keeps a member's choice of one kind, normalized.
 func SaveTaskChoice(ctx context.Context, s *store.Store, userID int64, kind string, t TaskChoice) error {
-	_, err := s.DB.Exec(ctx, `INSERT INTO notify_task_choices(user_id,kind,on_start,on_end,channels,min_seconds,watch_only) VALUES($1,$2,$3,$4,$5,$6,$7)
-		ON CONFLICT (user_id,kind) DO UPDATE SET on_start=excluded.on_start,on_end=excluded.on_end,channels=excluded.channels,min_seconds=excluded.min_seconds,watch_only=excluded.watch_only,updated_at=now()`,
-		userID, kind, t.Start, t.End, t.Channels, t.MinSeconds, t.WatchOnly)
+	_, err := s.DB.Exec(ctx, `INSERT INTO notify_task_choices(user_id,kind,on_start,on_end,channels,min_seconds,watch_only,flow_measure,flow_days) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)
+		ON CONFLICT (user_id,kind) DO UPDATE SET on_start=excluded.on_start,on_end=excluded.on_end,channels=excluded.channels,min_seconds=excluded.min_seconds,watch_only=excluded.watch_only,flow_measure=excluded.flow_measure,flow_days=excluded.flow_days,updated_at=now()`,
+		userID, kind, t.Start, t.End, t.Channels, t.MinSeconds, t.WatchOnly, t.FlowMeasure, t.FlowDays)
 	return err
 }
 
@@ -138,7 +156,7 @@ type TaskRef struct {
 	Stage string `json:"stage,omitempty"`
 	// Screener is that 選股範本.
 	Screener int64 `json:"screener,omitempty"`
-	// Date is the day a closure begins.
+	// Date is the day a closure begins, or the one 產業連續流入 is of.
 	Date string `json:"date,omitempty"`
 }
 

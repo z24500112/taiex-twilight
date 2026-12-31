@@ -6,6 +6,7 @@ import {
   screenColumns, screenCSV, screenOperators, screenRows, screenTimeframes, sortScreenRows, taiwan50,
   type ScreenColumn, type ScreenFilter, type ScreenOperand, type ScreenOperator, type ScreenRow,
 } from '../pine-screener'
+import { PineScanHistory } from './PineScanHistory'
 import { ScreeningWatchDialog } from './ScreeningWatchDialog'
 import './PineScreener.css'
 
@@ -52,6 +53,7 @@ export default function PineScreener({ openStock }: { openStock: (symbol: string
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
   const [watchOpen, setWatchOpen] = useState(false)
+  const [historyOpen, setHistoryOpen] = useState(false)
   const runs = useResource<{ items: (Omit<Run, 'pine'> & { name: string; timeframe: string })[] }>('/pine-screening-runs')
   useEffect(() => { if (!runId && runs.data?.items[0]) setRunId(runs.data.items[0].id) }, [runs.data, runId])
   useEffect(() => { if (!script && indicators[0]) setScript(indicators[0].id) }, [indicators, script])
@@ -91,6 +93,10 @@ export default function PineScreener({ openStock }: { openStock: (symbol: string
     } catch (e) { setMessage((e as Error).message) }
     finally { setBusy(false) }
   }
+  // The scan shown may be among the deleted ones: the newest left takes its place.
+  function gone(scans: number[]) {
+    void runs.reload().then(() => setRunId(current => scans.includes(current) ? 0 : current))
+  }
   function exportCSV() {
     const blob = new Blob([screenCSV(passing, visible)], { type: 'text/csv;charset=utf-8' })
     const link = document.createElement('a')
@@ -128,6 +134,7 @@ export default function PineScreener({ openStock }: { openStock: (symbol: string
       {changed && finished && <span className="pine-screener-rescan">指標或參數已變更，請重新掃描</span>}
       {!!runs.data?.items.length && <label>之前的掃描<select value={runId} onChange={e => setRunId(Number(e.target.value))}>
         {runs.data.items.map(item => <option key={item.id} value={item.id}>#{item.id} {item.name} · {screenTimeframes.find(([id]) => id === item.timeframe)?.[1] ?? item.timeframe} · {item.date}</option>)}</select></label>}
+      {!!runs.data?.items.length && <button type="button" aria-haspopup="dialog" onClick={() => setHistoryOpen(true)}>管理掃描紀錄</button>}
     </div>}
     {finished && rows.length > 0 && <>
       <div className="pine-screener-filters" role="group" aria-label="篩選條件">
@@ -164,6 +171,7 @@ export default function PineScreener({ openStock }: { openStock: (symbol: string
     </>}
     {finished && !rows.length && <p className="small-note">這次掃描沒有股票。</p>}
     {watchOpen && run && <ScreeningWatchDialog source={{ run: run.id, kind: 'pine', date: run.date, count: passingSymbols.length, symbols: passingSymbols }} onClose={() => setWatchOpen(false)} />}
+    {historyOpen && <PineScanHistory current={runId} onClose={() => setHistoryOpen(false)} onDeleted={gone} />}
     {settingsOpen && <InputsDialog script={script} values={inputs} onClose={() => setSettingsOpen(false)} onApply={next => { setInputs(next); setSettingsOpen(false) }} />}
   </section>
 }

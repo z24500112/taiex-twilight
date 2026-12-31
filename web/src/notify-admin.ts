@@ -49,7 +49,7 @@ export function cellBadges(member:BoundMember,kind:NotifyKind):{text:string;badg
 export const wayLabels:Record<RecordWay,string>={...kindLabels,mail:'信件'}
 export const ways:RecordWay[]=[...kinds,'mail']
 export const sources:[string,string][]=[['rule','通知規則'],['screening','快速選股'],['backtest','策略回測'],['pine_notify','Pine 腳本通知'],
-  ['disposition','處置股推論'],['reminder','個股提醒'],['closure','股市休市'],['ai','AI 連線'],['test','測試通知']]
+  ['disposition','處置股推論'],['reminder','個股提醒'],['closure','股市休市'],['industry_flow','產業連續流入'],['ai','AI 連線'],['test','測試通知']]
 export const outcomes:[RecordOutcome,string][]=[['ok','成功'],['partial','部分失敗'],['failed','失敗'],['pending','等待寄出'],['none','沒有可送的裝置']]
 
 export function recordSource(r:NotifyRecord):string {

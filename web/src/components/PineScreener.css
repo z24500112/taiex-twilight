@@ -4,7 +4,9 @@
 .pine-screener-bar select { max-width:260px; }
 .pine-screener-bar .pine-screener-check { flex-direction:row; align-items:center; padding-bottom:8px; }
 .pine-screener-status { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; margin:12px 0; color:var(--n-86b); }
-.pine-screener-status label { display:flex; align-items:center; gap:6px; margin-left:auto; color:var(--n-78b); font-size:12px; }
+.pine-screener-status label { display:flex; align-items:center; gap:6px; min-width:0; margin:0 0 0 auto; color:var(--n-78b); font-size:12px; }
+.pine-screener-status label select { min-width:0; max-width:100%; }
+.pine-screener-status > button { height:39px; min-height:39px; padding:0 12px; font-size:12px; }
 .pine-screener-rescan { color:var(--accent); }
 .pine-screener-filters { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:10px 0 14px; }
 .pine-screener-filters .spacer { flex:1; }
@@ -38,3 +40,15 @@
 .pine-screener-inputs-body label { display:grid; gap:5px; color:var(--n-78b); font-size:13px; }
 .pine-screener-inputs-body small { color:var(--n-65); }
 .screener-mode { margin-bottom:16px; }
+/* 掃描紀錄: the earlier scans, to delete some. */
+.pine-scans { width:min(620px,calc(100vw - 32px)); }
+.pine-scans .danger:not(:disabled) { border-color:var(--red-46); background:var(--red-35); color:var(--red-92); font-weight:650; }
+.pine-scans-tools { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; padding:12px 18px; font-size:13px; }
+.pine-scans-tools button { min-height:32px; padding:0 12px; font-size:13px; }
+.pine-scans > .notice { margin:0 18px 10px; }
+.pine-scans-list { min-height:80px; padding:0 18px 12px; overflow:auto; }
+.pine-scans-list label { display:flex; align-items:flex-start; gap:12px; margin:0; padding:10px 0; border-top:1px solid var(--n-31c); font-size:13px; line-height:1.6; cursor:pointer; }
+.pine-scans-list input { flex:none; width:16px; height:16px; min-height:0; margin:3px 0 0; }
+.pine-scans-list label > span { min-width:0; overflow-wrap:anywhere; }
+.pine-scans-list small { display:block; color:var(--muted); font-size:12px; }
+.pine-scans-list .pine-scans-current { display:inline; margin-left:8px; color:var(--accent); }

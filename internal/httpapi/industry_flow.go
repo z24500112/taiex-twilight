@@ -1,10 +1,12 @@
 package httpapi
 
 import (
+	"context"
 	"fmt"
 	"net/http"
-	"slices"
 	"time"
+
+	"github.com/jackc/pgx/v5"
 
 	"twstock/internal/industryflow"
 	"twstock/internal/store"
@@ -94,26 +96,30 @@ func (s *Server) industryFlowStocks(w http.ResponseWriter, r *http.Request) {
 		s.dbError(w, err)
 		return
 	}
-	watched, err := s.S.DB.Query(r.Context(), `SELECT symbol FROM watchlists WHERE user_id=$1`, user(r).ID)
+	watched, err := s.watchedSymbols(r.Context(), user(r).ID)
 	if err != nil {
 		s.dbError(w, err)
 		return
 	}
-	defer watched.Close()
 	mine := []string{}
-	for watched.Next() {
-		var symbol string
-		if err = watched.Scan(&symbol); err != nil {
-			s.dbError(w, err)
-			return
+	for _, x := range stocks {
+		if watched[x.Symbol] {
+			mine = append(mine, x.Symbol)
 		}
-		if slices.ContainsFunc(stocks, func(x industryflow.Stock) bool { return x.Symbol == symbol }) {
-			mine = append(mine, symbol)
-		}
-	}
-	if err = watched.Err(); err != nil {
-		s.dbError(w, err)
-		return
 	}
 	write(w, 200, map[string]any{"industry": name, "from": from, "to": to, "live": live, "stocks": stocks, "watched": mine})
+}
+
+// watchedSymbols are the stocks a member watches.
+func (s *Server) watchedSymbols(ctx context.Context, member int64) (map[string]bool, error) {
+	rows, err := s.S.DB.Query(ctx, `SELECT symbol FROM watchlists WHERE user_id=$1`, member)
+	if err != nil {
+		return nil, err
+	}
+	list, err := pgx.CollectRows(rows, pgx.RowTo[string])
+	out := map[string]bool{}
+	for _, symbol := range list {
+		out[symbol] = true
+	}
+	return out, err
 }

@@ -14,11 +14,21 @@ import (
 // refinement stays. Its job stays in 資料中心's list, without the result, and
 // a 選股範本 that runs by itself does not run the day again.
 func (s *Server) deleteScreening(w http.ResponseWriter, r *http.Request) {
+	s.deleteRun(w, r, false, "找不到這筆選股紀錄", "選股還在計算，等它結束後才能刪除")
+}
+
+// deletePineScreening is the same of a scan of Pine 選股器 (user, 2027-01-01):
+// DELETE /pine-screening-runs/{id}.
+func (s *Server) deletePineScreening(w http.ResponseWriter, r *http.Request) {
+	s.deleteRun(w, r, true, "找不到這次掃描", "掃描還在進行，等它結束後才能刪除")
+}
+
+func (s *Server) deleteRun(w http.ResponseWriter, r *http.Request, pine bool, absent, busy string) {
 	ctx, id := r.Context(), pathID(r)
 	active, refining := false, false
 	err := pgx.BeginFunc(ctx, s.S.DB, func(tx pgx.Tx) error {
 		var job *int64
-		if err := tx.QueryRow(ctx, `SELECT job_id FROM screening_runs WHERE id=$1 AND user_id=$2 AND NOT definition ? 'pine' FOR UPDATE`, id, user(r).ID).Scan(&job); err != nil {
+		if err := tx.QueryRow(ctx, `SELECT job_id FROM screening_runs WHERE id=$1 AND user_id=$2 AND (definition ? 'pine')=$3 FOR UPDATE`, id, user(r).ID, pine).Scan(&job); err != nil {
 			return err
 		}
 		if job != nil {
@@ -50,11 +60,11 @@ func (s *Server) deleteScreening(w http.ResponseWriter, r *http.Request) {
 	})
 	switch {
 	case errors.Is(err, pgx.ErrNoRows):
-		fail(w, 404, "找不到這筆選股紀錄")
+		fail(w, 404, absent)
 	case err != nil:
 		s.dbError(w, err)
 	case active:
-		fail(w, 409, "選股還在計算，等它結束後才能刪除")
+		fail(w, 409, busy)
 	case refining:
 		fail(w, 409, "從這筆結果做的二次篩選還在計算，等它結束後才能刪除")
 	default:

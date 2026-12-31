@@ -180,6 +180,8 @@ Excel stores symbols as text and ratios as numeric percentages. CSV uses UTF-8 B
 `GET /screening-runs/{id}/results/{symbol}?date=YYYY-MM-DD` returns the selected day's stored explanation, source evidence and revisions. Omitting date selects the final day.
 
 `DELETE /screening-runs/{id}` removes one of the member's own 快速選股 records for good: 404 for another's, or one of the Pine Screener; 409 while it is queued or running, or while a refinement of it is. A finished refinement stays, with `parent_deleted`. The job stays in the task list without its result, and a 選股範本 that runs by itself does not run the day again.
+
+`DELETE /pine-screening-runs/{id}` is the same of one of the member's Pine Screener scans (user, 2027-01-01): 404 for another's or a 快速選股 record, 409 while it is running. `GET /pine-screening-runs?all=1` lists up to 500 of them; without it the latest 20.
 One job evaluates the frozen daily universes, using stored date/symbol results to resume partial days.
 Members have read-only access to their own screening/backtest job progress. Only administrators may pause, resume or retry accessible jobs via /jobs/{id}/control; administrators cannot access another member’s research jobs. Completed runs cannot be reset.
 No provider requests are made. Unknown branches retain their reasons even if OR is true.

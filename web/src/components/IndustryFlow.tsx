@@ -94,7 +94,7 @@ export function IndustryFlowPage({openStock,openHeatmap}:{openStock:(symbol:stri
   const pick=(i:number)=>setChosen(names[i]===chosen?'':names[i])
   const drawn={stage,at,frames,names,measure,scale,picked,onPick:pick}
   return <section className="panel flow-panel" aria-label="產業資金流向">
-    <div className="flow-top"><h2>產業資金流向</h2>
+    <div className="flow-top"><h2>產業資金流向</h2><FlowExport query={{unit,range:String(range),measure,date:frame.date,...(picked>=0&&{industry:chosen})}} label={frameLabel(frame.date)} playing={playing}/>
       <p>上市＋上櫃股票，依交易所產業分類。{unit==='week'?'每一格是到那一天為止的 5 個交易日。':month?'每一格是一個月。':'每一格是一個交易日。'}{frame.live&&`今天盤中，行情時間 ${timeText(today.data?.frame?.time??undefined)}。`}</p></div>
     <div className="flow-controls">
       <Choice label="播放單位" tabs={units} value={unit} onChange={setUnit}/>
@@ -127,6 +127,29 @@ export function IndustryFlowPage({openStock,openHeatmap}:{openStock:(symbol:stri
     <FlowGrid {...drawn} onGo={(n,i)=>{go(n);setChosen(names[i])}}/>
     <p className="source-note">成交占比變化是這個產業占全市場成交金額的比例，減去前{month?' 3 個月':' 20 天'}的平均；它說明交易往哪裡集中，不是淨流入的現金，每筆成交都有買方和賣方。法人與主力金額是買賣超股數乘以當日均價的估算，和交易所公布的金額會有出入；法人是外資、投信、自營商合計，主力是買賣超前 15 大分點。漲跌以市值加權。產業用目前的分類回推過去。</p>
   </section>
+}
+
+/** 匯出 Excel (user, 2027-01-01): the frame shown, the open industry's stocks,
+ *  and every frame of the range by each measure. The server works them out. */
+function FlowExport({query,label,playing}:{query:Record<string,string>;label:string;playing:boolean}) {
+  const [busy,setBusy]=useState(false),[error,setError]=useState('')
+  const download=async()=>{
+    setBusy(true);setError('')
+    try {
+      const response=await fetch('/api/v1/industry-flow/export?'+new URLSearchParams(query))
+      if (!response.ok) {
+        if (response.status===401) window.dispatchEvent(new Event('session-expired'))
+        const body=await response.json().catch(()=>({}))
+        throw new Error(body.error||'匯出失敗，請再試一次')
+      }
+      const file=URL.createObjectURL(await response.blob()), link=document.createElement('a'), name=response.headers.get('Content-Disposition')?.match(/filename\*=UTF-8''([^;]+)/)?.[1]
+      link.href=file;link.download=name?decodeURIComponent(name):'industry-flow.xlsx'
+      link.click();window.setTimeout(()=>URL.revokeObjectURL(file),1000)
+    } catch(e) {setError((e as Error).message)}
+    finally {setBusy(false)}
+  }
+  return <div className="flow-export"><button type="button" disabled={busy||playing} title={playing?'暫停播放後才能匯出':`匯出 ${label} 的產業排行${query.industry?`、${query.industry}的股票`:''}，以及目前範圍內每一格的數字`} onClick={()=>void download()}>{busy?'匯出中…':'匯出 Excel'}</button>
+    {error&&<small role="alert">{error}</small>}</div>
 }
 
 type StockRow = {symbol:string;name:string;market:string;amount:number|null;base:number|null;close:number|null;move:number|null;foreign:number|null;trust:number|null;dealer:number|null;broker:number|null}

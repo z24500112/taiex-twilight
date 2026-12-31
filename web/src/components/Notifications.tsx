@@ -3,7 +3,7 @@ import {api,fmt,post,timeText,type Row} from '../api'
 import {clean,conditionError,groupRoot,operandText,type Condition} from '../conditions'
 import {botTokenError,browserLabel,deliverySource,deviceState,draftError,draftOf,draftProblem,fromTemplate,hasUnknownBraces,intervals,keyBytes,kindLabels,kinds,missingKinds,newDraft,placeholders,pushSupport,
   receiveSeconds,render,sameDraft,sampleMessage,scanTimes,sortChoices,taskAction,taskExcel,taskKinds,taskOn,taskWaits,templateError,testSteps,universeOf,webhookError,wire,withUniverse,withoutUnknownBraces,
-  type ChannelList,type DraftProblem,type NotifyChannel,type NotifyDelivery,type NotifyDevice,type NotifyDraft,type NotifyRule,type NotifyTask,type TaskChoice,type TaskChoices,type TaskKind,type TestFacts} from '../notifications'
+  flowNoticeDays,flowNoticeMeasures,type FlowNoticeMeasure,type ChannelList,type DraftProblem,type NotifyChannel,type NotifyDelivery,type NotifyDevice,type NotifyDraft,type NotifyRule,type NotifyTask,type TaskChoice,type TaskChoices,type TaskKind,type TestFacts} from '../notifications'
 import {ruleTemplates,templateDraft} from '../notify-templates'
 import {NotifyTemplates} from './NotifyTemplates'
 import {RuleReplay} from './RuleReplay'
@@ -369,18 +369,25 @@ function TaskCard({kind,label,hint,saved,reach,onMethods}:{kind:TaskKind;label:s
       if(turn.current===mine)setState('saved')
     } catch(e) {if(turn.current===mine){setChoice(before);setState('');setError((e as Error).message)}}
   }
-  const on=taskOn(choice), own=kind!=='disposition'&&kind!=='reminder'&&kind!=='closure'
+  const on=taskOn(choice), own=kind!=='disposition'&&kind!=='reminder'&&kind!=='closure'&&kind!=='industry_flow'
   const missing=reach&&on?missingKinds(choice.channels,reach.devices,reach.channels):[]
   return <article className="notify-task-card" aria-label={label}>
     <h3>{label}{!on&&<span className="notify-task-off">未開啟</span>}</h3>
     <p className="small-note">{hint}</p>
     <div className="notify-task-options">
       {own&&<label className="notify-inline"><input type="checkbox" checked={choice.start} onChange={e=>void change({start:e.target.checked})}/>開始時通知</label>}
-      <label className="notify-inline"><input type="checkbox" checked={choice.end} onChange={e=>void change({end:e.target.checked})}/>{own?'完成或中斷時通知':kind==='reminder'?'提醒成立就通知':kind==='closure'?'休市前通知我':'推論出來就通知'}</label>
+      <label className="notify-inline"><input type="checkbox" checked={choice.end} onChange={e=>void change({end:e.target.checked})}/>{own?'完成或中斷時通知':kind==='reminder'?'提醒成立就通知':kind==='closure'?'休市前通知我':kind==='industry_flow'?'有產業連續流入就通知':'推論出來就通知'}</label>
       {own&&choice.end&&<select aria-label={`${label}執行多久以上才通知完成`} value={choice.min_seconds} onChange={e=>void change({min_seconds:Number(e.target.value)})}>
         {taskWaits.map(([seconds,text])=><option key={seconds} value={seconds}>{text}</option>)}</select>}
       {kind==='disposition'&&choice.end&&<select aria-label="通知哪些候選股" value={choice.watch_only?'watch':'all'} onChange={e=>void change({watch_only:e.target.value==='watch'})}>
         <option value="all">全部候選股</option><option value="watch">只有我的自選股</option></select>}
+      {kind==='industry_flow'&&choice.end&&<>
+        <select aria-label="看誰買超" value={choice.flow_measure??'inst'} onChange={e=>void change({flow_measure:e.target.value as FlowNoticeMeasure})}>
+          {flowNoticeMeasures.map(([id,text])=><option key={id} value={id}>{text}</option>)}</select>
+        <select aria-label="連續幾天才通知" value={choice.flow_days??3} onChange={e=>void change({flow_days:Number(e.target.value)})}>
+          {[...new Set([...flowNoticeDays,choice.flow_days??3])].sort((a,b)=>a-b).map(n=><option key={n} value={n}>連續 {n} 天</option>)}</select>
+        <select aria-label="通知哪些產業" value={choice.watch_only?'watch':'all'} onChange={e=>void change({watch_only:e.target.value==='watch'})}>
+          <option value="all">全部產業</option><option value="watch">只有我的自選股所屬產業</option></select></>}
     </div>
     {on&&<div className="notify-kinds" role="group" aria-label={`${label}通知送到哪裡`}><span className="small-note">送到</span>
       {kinds.map(k=><label key={k} className="notify-inline"><input type="checkbox" checked={choice.channels.includes(k)} disabled={choice.channels.length===1&&choice.channels[0]===k}

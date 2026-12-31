@@ -25,12 +25,18 @@ const first = days.industries[0]
 ;(async () => {
   const browser = await chromium.launch({headless: true, executablePath: process.env.CHART_QA_CHROME || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'})
   const page = await (await browser.newContext({viewport: {width: 1440, height: 1000}})).newPage()
-  const errors = [], stocks = []
+  const errors = [], stocks = [], exports = []
+  let refused = false
   let live = null
   page.on('pageerror', e => errors.push(e.message))
   const shot = async (name, fullPage = true) => { if (out) { fs.mkdirSync(out, {recursive: true}); await page.screenshot({path: path.join(out, name + '.png'), fullPage}) } }
   await page.route('**/api/v1/industry-flow**', route => {
     const url = new URL(route.request().url()), q = url.searchParams
+    if (url.pathname.endsWith('/export')) {
+      exports.push(Object.fromEntries(q))
+      return refused ? route.fulfill({status: 404, json: {error: '這個範圍裡沒有這一天的資金流向'}})
+        : route.fulfill({contentType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', headers: {'Content-Disposition': "attachment; filename=\"industry-flow.xlsx\"; filename*=UTF-8''" + encodeURIComponent('暮盤_資金流向_單日.xlsx')}, body: 'PK'})
+    }
     if (url.pathname.endsWith('/today')) return route.fulfill({json: {frame: live, today: iso(0)}})
     if (url.pathname.endsWith('/stocks')) {
       stocks.push(Object.fromEntries(q))
@@ -65,6 +71,14 @@ const first = days.industries[0]
     assert.deepEqual(rows.map(r => r[1]), [...rows].sort((a, b) => b[1] - a[1]).map(r => r[1]))
     assert.ok((await panel.locator('.flow-say').innerText()).includes(rows[0][0]))
     await shot('week')
+
+    // A shorter range from the newest day, where the play head is past its end
+    // (the page went blank, 2027-01-01), and back.
+    for (const [range, at] of [['20 天', 19], ['1 年', 249], ['60 天', 59]]) {
+      await pick('範圍', range)
+      await page.waitForFunction(at => document.querySelector('.flow-time input')?.value === String(at), at)
+      assert.deepEqual(errors, [])
+    }
 
     // Stepping, seeking and the keys: a frame at a time, between them only while it plays.
     await player.getByRole('button', exact('上一格')).click()
@@ -107,7 +121,7 @@ const first = days.industries[0]
 
     // Another measure, another range, one day at a time.
     await pick('看什麼', '外資')
-    await page.waitForFunction(() => document.querySelector('.flow-say').textContent.includes('億'))
+    await page.waitForFunction(() => document.querySelector('.flow-say')?.textContent?.includes('億'))
     await pick('範圍', '20 天')
     assert.equal(await place(), 19)
     await pick('播放單位', '天（只看當天）')
@@ -126,6 +140,15 @@ const first = days.industries[0]
     await list.getByRole('button', exact('看全部 40 檔')).click()
     assert.equal(await list.locator('tbody tr').count(), 40)
     await shot('stocks')
+    // 匯出 Excel asks for the frame shown, by what it is read by, with the open industry.
+    const save = panel.getByRole('button', exact('匯出 Excel'))
+    const [file] = await Promise.all([page.waitForEvent('download'), save.click()])
+    assert.equal(file.suggestedFilename(), '暮盤_資金流向_單日.xlsx')
+    assert.deepEqual(exports.at(-1), {unit: 'day', range: '20', measure: 'share', date: last, industry: first})
+    refused = true
+    await save.click()
+    await panel.getByRole('alert').getByText('這個範圍裡沒有這一天的資金流向').waitFor()
+    refused = false
     const grid = panel.locator('.flow-grid-cells canvas'), box = await grid.boundingBox()
     await grid.hover({position: {x: box.width * 5.5 / 20, y: 17 * 1.5}})
     assert.ok((await panel.locator('.flow-grid > p').innerText()).includes(days.industries[1]))
@@ -143,7 +166,7 @@ const first = days.industries[0]
 
     // Months.
     await pick('播放單位', '月')
-    await page.waitForFunction(m => document.querySelector('.flow-time b').textContent === m, months.frames.at(-1).date.replace('-', '/'))
+    await page.waitForFunction(m => document.querySelector('.flow-time b')?.textContent === m, months.frames.at(-1).date.replace('-', '/'))
     await pick('畫面', '輪動圖')
     assert.equal(await place(), months.frames.length - 1 - 2)
     await shot('month')
@@ -152,7 +175,7 @@ const first = days.industries[0]
     // Today's live figures come in at the end, without the institutions'.
     live = {date: iso(0), live: true, time: new Date().toISOString(), values: Object.fromEntries(days.industries.map((n, i) => [n, [1000 / (i + 1), 1, null, null, null, null, 1, 0, 2]]))}
     await enter()
-    await page.waitForFunction(() => document.querySelector('.flow-time b').textContent.includes('盤中'))
+    await page.waitForFunction(() => document.querySelector('.flow-time b')?.textContent?.includes('盤中'))
     await pick('播放單位', '天（只看當天）')
     await pick('看什麼', '投信')
     await panel.getByText(/資料還沒有公布/).waitFor()

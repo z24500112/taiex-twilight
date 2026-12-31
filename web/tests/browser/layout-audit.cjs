@@ -90,6 +90,7 @@ const scenes = [
   ...['即時看盤', '熱力圖', '指數／期貨', '隔日當沖名單', '盤後總覽', '股市行事曆', '市場篩選', '處置股', '個股研究', '自選股', '快速選股', 'Pine 腳本通知', '通知設定', '策略研究', 'Excel 分析規則', '回測結果', '資料中心', '會員管理', '融資比例設定', '設定']
     .map(label => ({name: label, open: page => openPage(page, label)})),
   {name: '快速選股-Pine 選股器', open: async page => { await openPage(page, '快速選股'); await tab(page, 'Pine 選股器') }},
+  {name: '快速選股-掃描紀錄', open: async page => { await openPage(page, '快速選股'); await tab(page, 'Pine 選股器'); await page.getByRole('button', exact('管理掃描紀錄')).click(); await page.getByRole('dialog', {name: '掃描紀錄'}).waitFor(); await page.getByRole('button', exact('全選')).click(); await settle(page) }},
   {name: '快速選股-Pine 腳本文字', open: async page => {
     await openPage(page, '快速選股')
     const editor = page.locator('.screener-editor')

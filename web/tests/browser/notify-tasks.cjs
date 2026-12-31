@@ -28,7 +28,7 @@ const exact = name => ({name, exact: true})
     assert.ok(top[0] >= top[1] - 1, 'under the top bar: ' + top)
   }
   // The choice of a kind as the server keeps it.
-  const kept = async (kind, want) => { let now; for (let i = 0; i < 50; i++) { now = (await get('/notify/tasks')).tasks[kind]; if (JSON.stringify(now) === JSON.stringify(want)) return; await page.waitForTimeout(100) } assert.deepEqual(now, want) }
+  const kept = async (kind, want) => { let now; for (let i = 0; i < 50; i++) { now = (await get('/notify/tasks')).tasks[kind]; if (JSON.stringify(now) === JSON.stringify({...want, flow_measure: 'inst', flow_days: 3})) return; await page.waitForTimeout(100) } assert.deepEqual(now, {...want, flow_measure: 'inst', flow_days: 3}) }
   try {
     await page.goto(base + '/__qa/enter')
     await page.locator('.topbar').waitFor()

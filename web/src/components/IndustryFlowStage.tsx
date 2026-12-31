@@ -45,8 +45,9 @@ export function FlowMap({stage,at,frames,names,measure,scale,picked,onPick}:Draw
   const x=(v:number)=>pad.left+inner.width*(cut(v/scale.x)+1)/2, y=(v:number)=>pad.top+inner.height*(1-cut(v/scale.y))/2
   const r=(v:number)=>(narrow?3:4)+(narrow?24:38)*Math.sqrt(Math.min(1.15,v/scale.amount))
   const dots=useRef<(SVGCircleElement|null)[]>([]), trails=useRef<(SVGPolylineElement|null)[]>([]), labels=useRef<(SVGTextElement|null)[]>([]), date=useRef<SVGTextElement>(null)
-  usePaint(stage,at,place=>{
-    const k=Math.round(place), points=pointsAt(frames,place), value=(p:FlowPoint|null|undefined)=>measured(p,measure)
+  usePaint(stage,at,head=>{
+    // A shorter range is drawn once before the play head is moved into it.
+    const place=Math.max(0,Math.min(frames.length-1,head)), k=Math.round(place), points=pointsAt(frames,place), value=(p:FlowPoint|null|undefined)=>measured(p,measure)
     if (date.current) date.current.textContent=frames[k]?.date.replaceAll('-','/')??''
     const weight=points.map((p,i):[number,number]=>[i,p&&value(p)!==null?Math.abs(value(p)!)/scale.x+Math.abs(p.move??0)/scale.y*.6+Math.sqrt(p.amount/scale.amount):-1]).filter(v=>v[1]>=0).sort((a,b)=>b[1]-a[1])
     const named=new Set(weight.slice(0,narrow?8:14).map(v=>v[0])), old=frames[Math.max(0,k-3)]?.points??[]

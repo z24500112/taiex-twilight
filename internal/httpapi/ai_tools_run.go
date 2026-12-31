@@ -104,8 +104,9 @@ var aiRunTools = []aiTool{
 		Text:   "把其他會員分享的範本、策略、腳本，或分享的回測所用的策略，複製一份到自己的帳號。",
 		Params: []aiParam{{Name: "kind", Type: "string", Text: "哪一種", Required: true, Enum: []string{"選股範本", "策略", "Pine腳本", "回測的策略"}}, {Name: "id", Type: "integer", Text: "分享的編號", Required: true}}, Run: aiCopyShared},
 	{Name: "task_notice", Title: "任務通知開關", Scope: aiauth.ScopeRun,
-		Text:   "設定哪一種任務完成時要通知。",
-		Params: []aiParam{{Name: "task", Type: "string", Text: "哪一種任務", Required: true, Enum: []string{"快速選股", "策略回測", "Pine腳本通知", "處置股推論", "個股提醒", "股市休市"}}, {Name: "enabled", Type: "boolean", Text: "完成時通知", Required: true}, aiChannelsParam}, Run: aiTaskNotice},
+		Text: "設定哪一種任務完成時要通知。",
+		Params: []aiParam{{Name: "task", Type: "string", Text: "哪一種任務", Required: true, Enum: []string{"快速選股", "策略回測", "Pine腳本通知", "處置股推論", "個股提醒", "股市休市", "產業連續流入"}}, {Name: "enabled", Type: "boolean", Text: "完成時通知", Required: true}, aiChannelsParam,
+			{Name: "flow_measure", Type: "string", Text: "產業連續流入看什麼，預設維持原本的設定", Enum: []string{"法人", "主力", "外資", "投信", "成交占比"}}, {Name: "flow_days", Type: "integer", Text: "產業連續流入幾天才通知，2 到 20"}}, Run: aiTaskNotice},
 	{Name: "cancel_task", Title: "取消執行", Scope: aiauth.ScopeRun,
 		Text:   "取消會員自己還在跑的腳本通知，或規則組合的比較。其他任務要到網站處理。",
 		Params: []aiParam{{Name: "kind", Type: "string", Text: "哪一種", Required: true, Enum: []string{"腳本通知", "規則組合比較"}}, {Name: "id", Type: "integer", Text: "執行編號或組合比較編號", Required: true}}, Run: aiCancelTask},
@@ -1041,7 +1042,7 @@ func aiCopyShared(c *aiCall) (any, error) {
 }
 
 func aiTaskNotice(c *aiCall) (any, error) {
-	kind := map[string]string{"快速選股": "screening", "策略回測": "backtest", "Pine腳本通知": "pine_notify", "處置股推論": "disposition", "個股提醒": "reminder", "股市休市": "closure"}[c.text("task")]
+	kind := map[string]string{"快速選股": "screening", "策略回測": "backtest", "Pine腳本通知": "pine_notify", "處置股推論": "disposition", "個股提醒": "reminder", "股市休市": "closure", "產業連續流入": "industry_flow"}[c.text("task")]
 	c.detail = c.text("task")
 	all, err := c.get("/notify/tasks")
 	if err != nil {
@@ -1054,6 +1055,14 @@ func aiTaskNotice(c *aiCall) (any, error) {
 	}
 	if c.given("channels") {
 		now["channels"] = c.list("channels")
+	}
+	if kind == "industry_flow" {
+		if c.given("flow_measure") {
+			now["flow_measure"] = map[string]string{"法人": "inst", "主力": "broker", "外資": "foreign", "投信": "trust", "成交占比": "share"}[c.text("flow_measure")]
+		}
+		if c.given("flow_days") {
+			now["flow_days"] = c.id("flow_days")
+		}
 	}
 	m, err := c.send(http.MethodPut, "/notify/tasks/"+kind, now)
 	if err != nil {

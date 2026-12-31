@@ -153,7 +153,7 @@ func TestNotifyTasks(t *testing.T) {
 		return api("GET", "", nil, 200)["tasks"].(map[string]any)[kind].(map[string]any)
 	}
 	want := func(start, end bool, seconds float64, watch bool, channels ...any) map[string]any {
-		return map[string]any{"start": start, "end": end, "min_seconds": seconds, "watch_only": watch, "channels": channels}
+		return map[string]any{"start": start, "end": end, "min_seconds": seconds, "watch_only": watch, "channels": channels, "flow_measure": "inst", "flow_days": 3.}
 	}
 	for _, kind := range []string{"screening", "backtest", "pine_notify"} {
 		if got := choice(kind); !reflect.DeepEqual(got, want(false, true, 30, false, "browser")) {

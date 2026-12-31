@@ -249,3 +249,24 @@ func rowsOf(mark string) string {
 	}
 	return mark
 }
+
+// IndustriesOf are the industries of stocks, as a day names them.
+func IndustriesOf(ctx context.Context, s *store.Store, symbols []string) (map[string]string, error) {
+	names, err := classes.Names(ctx, s)
+	if err != nil {
+		return nil, err
+	}
+	rows, err := s.DB.Query(ctx, `SELECT symbol,COALESCE(NULLIF(industry,''),'未分類') FROM instruments WHERE symbol=ANY($1)`, symbols)
+	if err != nil {
+		return nil, err
+	}
+	out := map[string]string{}
+	var symbol, own string
+	_, err = pgx.ForEachRow(rows, []any{&symbol, &own}, func() error {
+		if out[symbol] = own; names[symbol] != "" {
+			out[symbol] = names[symbol]
+		}
+		return nil
+	})
+	return out, err
+}
