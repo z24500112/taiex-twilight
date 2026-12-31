@@ -2134,7 +2134,10 @@ async function main() {
   assert.ok(base && cookie.length, 'Run via TestPineWorkspaceBrowser')
   const installed = [process.env.PINE_BROWSER_PATH, chromium.executablePath(),
     'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(p => p && existsSync(p))
-  const browser = await chromium.launch({ headless: true, ...(installed && { executablePath: installed }) })
+  // The recorded pictures were drawn by the notebook's own graphics card; in
+  // its other display mode Chrome takes the processor's, whose lines differ by
+  // a hair (2027-01-01).
+  const browser = await chromium.launch({ headless: true, args: ['--force_high_performance_gpu'], ...(installed && { executablePath: installed }) })
   try{
     if(['taiwan-v6-hourly-arrays','taiwan-v6-period-records'].includes(process.env.PINE_QA_SCOPE)){
       await require('./pine-taiwan-hourly-arrays.cjs').captureHourlyArrays(browser,base,cookie,renderedPineBuild,process.env.PINE_QA_SCOPE==='taiwan-v6-period-records')
