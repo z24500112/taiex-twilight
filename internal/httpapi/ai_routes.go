@@ -89,6 +89,8 @@ var aiRoutes = map[string]string{
 	"GET /api/v1/backtests":                                     "backtest_result",
 	"GET /api/v1/backtests/{id}":                                "backtest_result",
 	"GET /api/v1/backtests/{id}/{section}":                      "backtest_result",
+	"GET /api/v1/backtests/{id}/trade-values":                   "不提供：畫面設定，只影響網頁的樣子",
+	"POST /api/v1/backtests/{id}/trips-export":                  "不提供：檔案匯入與下載，工具改給網站連結",
 	"DELETE /api/v1/backtests/{id}":                             "不提供：刪除後無法復原，由會員自己在網頁上刪",
 	"PUT /api/v1/backtests/{id}/sharing":                        "share_item",
 	"POST /api/v1/backtests/{id}/copy-strategy":                 "copy_shared",

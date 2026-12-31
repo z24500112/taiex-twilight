@@ -17,6 +17,9 @@ import { useModules } from '../modules'
 import { ReminderForm } from './PositionReminders'
 import { useConfirm } from './ConfirmDialog'
 import { ConditionAnalysis, OverallMetrics, overall, perDayText, type Focus } from './ConditionAnalysis'
+import { TripColumnBar, TripValue, useTradeValues, useTripColumns } from './TripColumns'
+import { visibleMarketColumns } from '../market-columns'
+import { compareValues, isTradeValue, tradeValue, tripHeading, type TradeValues, type TripColumnKey, type TripOwnKey } from '../backtest-columns'
 import './Backtests.css'
 
 const types: Row = { intraday: '當沖', short: '短線', swing: '波段' }
@@ -41,6 +44,8 @@ const diagnosticText: Record<string, [string, string]> = {
   '主力資料缺漏（出場）': ['來源沒有主力資料，不判斷出場', '用到主力的出場條件不成立，只依停損、停利與持有天數出場'],
   八大行庫資料缺漏: ['來源沒有八大行庫資料', '計算期間內有來源沒有八大行庫資料的日子，條件不成立，當天不進場'],
   '八大行庫資料缺漏（出場）': ['來源沒有八大行庫資料，不判斷出場', '用到八大行庫的出場條件不成立，只依停損、停利與持有天數出場'],
+  營收成長率無法計算: ['算不出月營收成長率', '比較月份的營收是 0、負數或官方沒有公布，條件不成立，當天不進場'],
+  '營收成長率無法計算（出場）': ['算不出月營收成長率，不判斷出場', '用到月營收成長率的出場條件不成立，只依停損、停利與持有天數出場'],
   market_ineligible: ['市場不在股票池', '該日期的市場不在回測股票池內'],
   missing_limits: ['缺漲跌停價', '缺少當日有效漲跌停價'],
   not_daytrade_eligible: ['不可當沖', '沒有當日可當沖資格證據'],
@@ -280,7 +285,7 @@ function BacktestResult({ id, reveal, within, compared, onBack, openStock, onStr
     {a?.pool && <PoolSection id={id} pool={a.pool} />}
     {a && a.series?.length > 0 && <Charts a={a} />}
     {byCondition && a && d.result && <ConditionAnalysis key={id} id={id} a={a} onFocus={setFocus} />}
-    {d.result && <Details id={id} a={a} names={names} openStock={openStock} focus={focus} onFocus={setFocus} more={byCondition} />}
+    {d.result && <Details id={id} a={a} names={names} openStock={openStock} focus={focus} onFocus={setFocus} more={byCondition} mark={`${d.completed_at || ''}/${d.state}`} />}
     {!within && <BacktestComments id={id} d={d} />}
   </section></>
 }
@@ -407,8 +412,14 @@ function Contributions({ gains, losses }: { gains: Row[]; losses: Row[] }) {
 
 const pageSize = 50
 
-function Details({ id, a, names, openStock, focus, onFocus, more }: { id: number; a?: Row; names: Record<string, string>; openStock: (symbol: string, date: string) => void; focus: Focus | null; onFocus: (focus: Focus | null) => void; more: boolean }) {
+function Details({ id, a, names, openStock, focus, onFocus, more, mark }: { id: number; a?: Row; names: Record<string, string>; openStock: (symbol: string, date: string) => void; focus: Focus | null; onFocus: (focus: Focus | null) => void; more: boolean; mark: string }) {
   const [tab, setTab] = useState('trips'), box = useRef<HTMLDivElement>(null)
+  // The columns the member arranged (user, 2026-12-31), and the values of those that have to be worked out.
+  const layout = useTripColumns(), shown = visibleMarketColumns(layout.columns)
+  const values = useTradeValues(id, shown.some(isTradeValue), mark)
+  // The trips as 每趟交易 lists them, by their places in the analysis: what 匯出 Excel writes.
+  const listed = useRef<Row[]>([])
+  const exported = () => { const place = new Map<Row, number>((a?.round_trips || []).map((t: Row, i: number) => [t, i])); return listed.current.map(t => place.get(t)).filter(i => i !== undefined) }
   // A row picked in 條件分析 leads to its trades: the closed ones, or the held when it has no other.
   useEffect(() => {
     if (!focus) return
@@ -417,20 +428,23 @@ function Details({ id, a, names, openStock, focus, onFocus, more }: { id: number
   }, [focus])
   const trips = useMemo<Row[]>(() => focus ? (a?.round_trips || []).filter((_: Row, i: number) => focus.trips.has(i)) : a?.round_trips || [], [a, focus])
   const held = useMemo<Row[]>(() => focus ? (a?.open_positions || []).filter((_: Row, i: number) => focus.opens.has(i)) : a?.open_positions || [], [a, focus])
+  useEffect(() => { if (tab !== 'trips') listed.current = trips }, [trips])
   const tabs: [string, string][] = [['trips', `每趟交易${a ? `（${fmt(trips.length)}）` : ''}`], ['open', `期末持倉${a ? `（${fmt(held.length)}）` : ''}`], ['trades', '逐筆買賣'], ['diagnostics', '未成交與診斷']]
   const stock = (symbol: string, key: string) => <button className="link-button" onClick={() => openStock(symbol, day(key))}>{symbol}<small>{names[symbol] || ''}</small></button>
   return <div className="backtest-details" ref={box}>
     {focus && <p className="backtest-focus" role="status"><span>只看：{focus.label}（已有結果 {fmt(focus.trips.size)} 筆{focus.opens.size > 0 && `、庫存 ${fmt(focus.opens.size)} 筆`}）</span><button type="button" onClick={() => onFocus(null)}>顯示全部交易</button></p>}
     <div className="research-tabs" role="tablist" aria-label="回測明細">{tabs.map(([k, v]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{v}</button>)}</div>
-    {tab === 'trips' && (a ? <RoundTrips id={id} trips={trips} stock={stock} more={more} /> : <p role="status">載入分析…</p>)}
-    {tab === 'open' && (a ? <OpenPositions rows={held} stock={stock} run={id} /> : <p role="status">載入分析…</p>)}
+    {a && (tab === 'trips' ? trips.length > 0 : tab === 'open' && held.length > 0) && <TripColumnBar run={id} layout={layout} values={values} trips={exported} />}
+    {tab === 'trips' && (a ? <RoundTrips id={id} trips={trips} stock={stock} more={more} shown={shown} values={values.values} listed={listed} /> : <p role="status">載入分析…</p>)}
+    {tab === 'open' && (a ? <OpenPositions rows={held} stock={stock} run={id} shown={shown} values={values.values} /> : <p role="status">載入分析…</p>)}
     {tab === 'trades' && <Trades id={id} stock={stock} />}
     {tab === 'diagnostics' && <Diagnostics id={id} summary={a?.diagnostics || []} stock={stock} />}
   </div>
 }
 
 type Sort = { key: string; desc: boolean }
-function RoundTrips({ id, trips, stock, more }: { id: number; trips: Row[]; stock: (symbol: string, key: string) => ReactNode; more: boolean }) {
+const tripSortable = (key: TripColumnKey) => key !== 'prices'
+function RoundTrips({ id, trips, stock, more, shown, values, listed }: { id: number; trips: Row[]; stock: (symbol: string, key: string) => ReactNode; more: boolean; shown: TripColumnKey[]; values: TradeValues | null; listed: { current: Row[] } }) {
   const [filter, setFilter] = useState(''), [sort, setSort] = useState<Sort>({ key: 'exit', desc: true }), [page, setPage] = useState(1), [open, setOpen] = useState('')
   const [set, setSet] = useState(''), [reason, setReason] = useState('')
   const reasons = useMemo(() => [...new Set(trips.map(t => t.reason as string))].sort(), [trips])
@@ -439,26 +453,41 @@ function RoundTrips({ id, trips, stock, more }: { id: number; trips: Row[]; stoc
   const sets = useMemo(() => [...new Map(trips.filter(t => t.set_name).map(t => [t.set, t.set_name])).entries()].sort((a, b) => a[0] - b[0]), [trips])
   const rows = useMemo(() => {
     const kept = trips.filter(t => (filter === 'win' ? t.profit > 0 : filter === 'loss' ? t.profit <= 0 : true) && (set === '' || String(t.set) === set) && (!why || t.reason === why))
-    return [...kept].sort((x, y) => { const a = x[sort.key], b = y[sort.key]; const c = typeof a === 'number' ? a - b : String(a).localeCompare(String(b)); return sort.desc ? -c : c })
-  }, [trips, filter, sort, set, why])
+    // A value sorts by the entry's.
+    const at = (t: Row) => isTradeValue(sort.key) ? tradeValue(values, sort.key, t.symbol, t.signal) : t[sort.key]
+    return [...kept].sort((x, y) => compareValues(at(x), at(y), sort.desc))
+  }, [trips, filter, sort, set, why, values])
+  listed.current = rows
+  // A column no longer shown no longer orders the list.
+  const ordered = shown.some(key => key === sort.key)
+  useEffect(() => { if (!ordered) setSort({ key: 'exit', desc: true }) }, [ordered])
   useEffect(() => setPage(1), [trips, filter, sort, set, why])
   const pages = Math.max(1, Math.ceil(rows.length / pageSize))
-  const head = (key: string, label: string) => <th aria-sort={sort.key === key ? (sort.desc ? 'descending' : 'ascending') : undefined}>
+  const head = (key: string, label: string) => <th key={key} aria-sort={sort.key === key ? (sort.desc ? 'descending' : 'ascending') : undefined}>
     <button className="sort-button" onClick={() => setSort({ key, desc: sort.key === key ? !sort.desc : true })}>{label}{sort.key === key ? (sort.desc ? ' ▼' : ' ▲') : ''}</button></th>
   if (!trips.length) return <p className="small-note">尚無已平倉交易。</p>
+  const columns = shown.filter(key => key !== 'set' || sets.length > 1)
+  const cell: Record<TripOwnKey, (t: Row) => ReactNode> = {
+    entry: t => <td key="entry">{day(t.entry)}<small>訊號 {day(t.signal)}</small></td>,
+    exit: t => <td key="exit">{day(t.exit)}<small>訊號 {day(t.exit_signal)}</small></td>,
+    held_days: t => <td key="held_days">{fmt(t.held_days)} 天{t.extended && <small className="backtest-tag">續抱</small>}</td>,
+    prices: t => <td key="prices">{fmt(t.entry_price, 2)} → {fmt(t.exit_price, 2)}{t.adds > 0 && <small className="backtest-tag">加碼 {t.adds} 次，均價</small>}</td>,
+    shares: t => <td key="shares">{fmt(t.shares / 1000, 3)}</td>,
+    return: t => <td key="return" className={tint(t.return)}>{signed(t.return)}</td>,
+    profit: t => <td key="profit" className={tint(t.profit)}>{money(t.profit)}<small>費稅 {fmt(t.fees, 0)}</small></td>,
+    reason: t => <td key="reason">{t.reason}</td>,
+    set: t => <td key="set">{t.set_name}</td>,
+  }
   return <>
     <div className="task-toolbar"><span className="small-note">共 {fmt(rows.length)} 趟</span>{[['', '全部'], ['win', '只看獲利'], ['loss', '只看虧損']].map(([k, v]) =>
       <button key={k} className={filter === k ? 'selected' : ''} aria-pressed={filter === k} onClick={() => setFilter(k)}>{v}</button>)}
       {sets.length > 1 && <select aria-label="套別" value={set} onChange={e => setSet(e.target.value)}><option value="">全部套別</option>{sets.map(([k, v]) => <option key={k} value={String(k)}>{v}</option>)}</select>}
       {more && reasons.length > 1 && <select aria-label="出場原因" value={why} onChange={e => setReason(e.target.value)}><option value="">全部出場原因</option>{reasons.map(r => <option key={r}>{r}</option>)}</select>}</div>
-    <div className="table-scroll"><table className="backtest-trips"><thead><tr><th>股票</th>{head('entry', '進場')}{head('exit', '出場')}{head('held_days', '持有')}
-      <th>進出價</th>{head('shares', '張數')}{head('return', '報酬率')}{head('profit', '損益')}{head('reason', '出場原因')}{sets.length > 1 && head('set', '套別')}<th aria-label="條件值" /></tr></thead>
+    <div className="table-scroll"><table className="backtest-trips trip-table"><thead><tr><th>股票</th>{columns.map(key => tripSortable(key) ? head(key, tripHeading(key)) : <th key={key}>{tripHeading(key)}</th>)}<th aria-label="條件值" /></tr></thead>
       <tbody>{rows.slice((page - 1) * pageSize, page * pageSize).map(t => { const key = `${t.symbol}|${t.entry}`
-        return [<tr key={key}><td>{stock(t.symbol, t.entry)}</td><td>{day(t.entry)}<small>訊號 {day(t.signal)}</small></td><td>{day(t.exit)}<small>訊號 {day(t.exit_signal)}</small></td>
-          <td>{fmt(t.held_days)} 天{t.extended && <small className="backtest-tag">續抱</small>}</td><td>{fmt(t.entry_price, 2)} → {fmt(t.exit_price, 2)}{t.adds > 0 && <small className="backtest-tag">加碼 {t.adds} 次，均價</small>}</td><td>{fmt(t.shares / 1000, 3)}</td>
-          <td className={tint(t.return)}>{signed(t.return)}</td><td className={tint(t.profit)}>{money(t.profit)}<small>費稅 {fmt(t.fees, 0)}</small></td><td>{t.reason}</td>{sets.length > 1 && <td>{t.set_name}</td>}
+        return [<tr key={key}><td>{stock(t.symbol, t.entry)}</td>{columns.map(c => isTradeValue(c) ? <TripValue key={c} field={c} all={values} symbol={t.symbol} from={t.signal} to={t.exit_signal} /> : cell[c](t))}
           <td><button className="link-button" aria-expanded={open === key} onClick={() => setOpen(open === key ? '' : key)}>{open === key ? '收合' : '條件值'}</button></td></tr>,
-          open === key && <tr key={key + '|evidence'} className="backtest-evidence"><td colSpan={sets.length > 1 ? 11 : 10}><Evidence id={id} trip={t} /></td></tr>]
+          open === key && <tr key={key + '|evidence'} className="backtest-evidence"><td colSpan={columns.length + 2}><Evidence id={id} trip={t} /></td></tr>]
       })}</tbody></table></div>
     {pages > 1 && <div className="pagination"><button disabled={page <= 1} onClick={() => setPage(page - 1)}>上一頁</button><span>{page}／{pages}</span>
       <button disabled={page >= pages} onClick={() => setPage(page + 1)}>下一頁</button></div>}
@@ -479,16 +508,16 @@ function Evidence({ id, trip }: { id: number; trip: Row }) {
     {t.evidence?.op ? <ExplanationTree value={t.evidence} /> : <p className="small-note">{t.reason}</p>}</div>)}</div>
 }
 
-function OpenPositions({ rows, stock, run }: { rows: Row[]; stock: (symbol: string, key: string) => ReactNode; run: number }) {
+function OpenPositions({ rows, stock, run, shown, values }: { rows: Row[]; stock: (symbol: string, key: string) => ReactNode; run: number; shown: TripColumnKey[]; values: TradeValues | null }) {
   // 個股提醒 (a module): a reminder of a stock still held.
   const reminding = !!useModules().modules?.reminders, [form, setForm] = useState(''), [set, setSet] = useState<string[]>([])
   if (!rows.length) return <p className="small-note">回測結束時沒有持倉。</p>
-  const chosen = reminding && rows.find(p => p.symbol === form)
+  const chosen = reminding && rows.find(p => p.symbol === form), added = shown.filter(isTradeValue)
   return <>{chosen && <ReminderForm key={form} from={{ run, symbol: chosen.symbol, name: chosen.name, entry: day(chosen.entry) }} onSaved={() => { setSet([...set, chosen.symbol]); setForm('') }} onClose={() => setForm('')} />}
-    <div className="table-scroll"><table className="backtest-trips"><thead><tr><th>股票</th><th>進場</th><th>持有</th><th>成本價</th><th>最後價格</th><th>張數</th><th>未實現報酬</th><th>未實現損益</th>{reminding && <th aria-label="提醒" />}</tr></thead>
+    <div className="table-scroll"><table className="backtest-trips trip-table"><thead><tr><th>股票</th><th>進場</th><th>持有</th><th>成本價</th><th>最後價格</th><th>張數</th><th>未實現報酬</th><th>未實現損益</th>{added.map(key => <th key={key}>{tripHeading(key)}</th>)}{reminding && <th aria-label="提醒" />}</tr></thead>
     <tbody>{rows.map(p => <tr key={p.symbol}><td>{stock(p.symbol, p.entry)}</td><td>{day(p.entry)}<small>訊號 {day(p.signal)}</small></td><td>{fmt(p.days)} 天</td>
       <td>{fmt(p.entry_price, 2)}</td><td>{fmt(p.last_price, 2)}</td><td>{fmt(p.shares / 1000, 3)}</td><td className={tint(p.return)}>{signed(p.return)}</td>
-      <td className={tint(p.profit)}>{money(p.profit)}</td>{reminding && <td>{set.includes(p.symbol) ? <span className="small-note">已加上提醒</span> : <button type="button" className="link-button" aria-expanded={form === p.symbol} onClick={() => setForm(form === p.symbol ? '' : p.symbol)}>提醒我</button>}</td>}</tr>)}</tbody></table>
+      <td className={tint(p.profit)}>{money(p.profit)}</td>{added.map(key => <TripValue key={key} field={key} all={values} symbol={p.symbol} from={p.signal} to={values?.last || ''} />)}{reminding && <td>{set.includes(p.symbol) ? <span className="small-note">已加上提醒</span> : <button type="button" className="link-button" aria-expanded={form === p.symbol} onClick={() => setForm(form === p.symbol ? '' : p.symbol)}>提醒我</button>}</td>}</tr>)}</tbody></table>
     <p className="small-note">以最後有效價格估值，尚未扣除賣出的手續費與交易稅。</p></div></>
 }
 

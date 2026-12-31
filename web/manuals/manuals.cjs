@@ -143,7 +143,14 @@ async function take() {
     await shoot(page, 'r-metrics', report, {height: 900})
   })
   await scene('r-charts', () => shoot(page, 'r-charts', report.locator('.backtest-charts').first(), {height: 640}))
-  await scene('r-trips', async () => { const t = report.getByRole('tablist', {name: '回測明細'}).locator('..'); await shoot(page, 'r-trips', t, {height: 430}) })
+  await scene('r-trips', async () => {
+    // 欄位設定 with 布林位階 and 月線斜率 on.
+    const shown = ['entry', 'exit', 'boll_position', 'ma20_slope', 'held_days', 'return', 'profit', 'reason']
+    await call('PUT', '/preferences/table-columns/backtest-trips', {columns: shown.map(key => ({key, visible: true})).concat(['prices', 'shares'].map(key => ({key, visible: false})))})
+    await open(page, '回測結果'); await page.locator('.research-table').getByRole('button', {name: /均線回測/}).first().click()
+    const t = report.locator('.backtest-details'); await t.locator('.trip-value:not(.muted)').first().waitFor(); await settle(page)
+    await shoot(page, 'r-trips', t, {height: 430})
+  })
   await scene('r-share', async () => { await shoot(page, 'r-share', page.locator('.backtest-comments')) })
   await scene('m-modules', async () => {
     await call('PUT', '/preferences/modules', {modules: {conditions: true, combos: true}})

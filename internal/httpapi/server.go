@@ -51,6 +51,8 @@ type Server struct {
 	r4Exports r4ExportCache
 	// daytradeLists keeps the last 當沖 lists built (daytrade.go).
 	daytradeLists daytradeCache
+	// tradeValues works out what a backtest's trades can show (backtest_trade_values.go).
+	tradeValues tradeValueJobs
 	// heatIndustries keeps each stock's industry for 熱力圖 (heatmap.go).
 	heatIndustries industry.Cache
 	// brokerNameList is the exchange's broker list for the 籌碼 tab (broker_chips.go).
@@ -180,6 +182,8 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/v1/backtests", s.protect(s.backtests))
 	mux.HandleFunc("GET /api/v1/backtests/{id}", s.protect(s.backtestResult))
 	mux.HandleFunc("GET /api/v1/backtests/{id}/{section}", s.protect(s.backtestResult))
+	mux.HandleFunc("GET /api/v1/backtests/{id}/trade-values", s.protect(s.backtestTradeValues))
+	mux.HandleFunc("POST /api/v1/backtests/{id}/trips-export", s.protect(s.backtestTripsExport))
 	mux.HandleFunc("DELETE /api/v1/backtests/{id}", s.protect(s.deleteBacktest))
 	mux.HandleFunc("PUT /api/v1/backtests/{id}/sharing", s.protect(s.shareItem(sharedBacktests)))
 	mux.HandleFunc("POST /api/v1/backtests/{id}/copy-strategy", s.protect(s.copyBacktestStrategy))

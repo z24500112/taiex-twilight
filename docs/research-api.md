@@ -42,6 +42,24 @@ are isolated by the authenticated user. Foreign-owned identifiers return 404.
     earned and that lost most.
   - `open_positions`: at their last valid price, before a sale's costs.
   - `diagnostics`: counted by code, with the stocks they concern.
+* `GET /backtests/{id}/trade-values`: what 欄位設定 can show beside the round
+  trips and the open positions (`TradeValueFields`, trade-values-v1): 23
+  fields of 快速選股, each at its standard period, as a screening of the day
+  has them. The day is the signal's, whose close decided the trade; the
+  trading day before for a signal within a day (`2026-01-05T10:30`: 盤中價
+  conditions, 當沖). `state` is `ready` (with `values`: the `fields`, the
+  backtest's `last` day, and `values` by `stock|signal`, or `stock|last` for
+  a position still open, null where there is none), `working` (`done` of
+  `total` stocks), `running` (the backtest has yet to end) or `failed` (told
+  once; the next request starts over). The first request has them worked out,
+  one backtest at a time, and `backtest_trade_values` keeps them until the
+  backtest is continued or the version changes. Values with some missing are
+  worked out again by a request a day later.
+* `POST /backtests/{id}/trips-export` (`{columns,trips}`): an Excel file of the
+  round trips at the places `trips` of the analysis' `round_trips`, in that
+  order, with the page's `columns` in theirs, and of the open positions on a
+  second sheet. A value has a column for the entry and one for the exit (the
+  last day). 409 while a value asked for is not worked out.
 * `GET /backtests/{id}/conditions`: 條件分析 (docs/strategy-modules.md), read from
   the evidence saved with each purchase. `terms` (each comparison of the entry
   conditions, once), `groups` (each set's whole entry, `root`, and the ANDs and

@@ -299,15 +299,17 @@ func WriteSheetXLSX(out io.Writer, sheet string, columns []Column, items Rows) e
 	return WriteSheetsXLSX(out, columns, Sheet{Name: sheet, Rows: items})
 }
 
-// Sheet is one sheet of a workbook: its name and its rows.
+// Sheet is one sheet of a workbook: its name, its rows and, when they are not
+// the workbook's, its own columns.
 type Sheet struct {
-	Name string
-	Rows Rows
+	Name    string
+	Rows    Rows
+	Columns []Column
 }
 
 // WriteSheetsXLSX writes one workbook with a sheet for each set of rows, in
-// order, all with the same columns (the next-day day-trade list: 做多 and
-// 做空 in one workbook, user 2026-12-21).
+// order, with the same columns (the next-day day-trade list: 做多 and 做空 in
+// one workbook, user 2026-12-21) or each its own.
 func WriteSheetsXLSX(out io.Writer, columns []Column, sheets ...Sheet) error {
 	book := excelize.NewFile()
 	defer book.Close()
@@ -328,7 +330,11 @@ func WriteSheetsXLSX(out io.Writer, columns []Column, sheets ...Sheet) error {
 		return err
 	}
 	for _, sheet := range sheets {
-		if err = writeSheetRows(book, sheet, columns, headerStyle, pctStyle); err != nil {
+		own := columns
+		if sheet.Columns != nil {
+			own = sheet.Columns
+		}
+		if err = writeSheetRows(book, sheet, own, headerStyle, pctStyle); err != nil {
 			return err
 		}
 	}

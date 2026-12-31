@@ -33,8 +33,8 @@ func (s *Server) marketColumnsPreference(w http.ResponseWriter, r *http.Request)
 }
 
 // tableColumnPages are the pages whose table columns a member arranges in
-// user_table_columns: 當沖 (2026-12-18).
-var tableColumnPages = map[string]bool{"daytrade": true}
+// user_table_columns: 當沖 (2026-12-18), 回測結果's round trips (2026-12-31).
+var tableColumnPages = map[string]bool{"daytrade": true, "backtest-trips": true}
 
 // tableColumnsPreference reads or saves the member's columns of a page's
 // table, as marketColumnsPreference does the market list's.

@@ -3,6 +3,8 @@ import { outdated, sawVersion } from './app-version'
 export type Row = Record<string, any>
 let csrf = ''
 export const setCSRF = (value: string) => { csrf = value }
+/** For a request api() does not make: one that answers with a file. */
+export const csrfToken = () => csrf
 export async function api<T = any>(path: string, options: RequestInit = {}): Promise<T> {
   const headers = new Headers(options.headers)
   if (options.body && !(options.body instanceof FormData)) headers.set('Content-Type', 'application/json')

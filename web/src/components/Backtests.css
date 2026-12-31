@@ -111,3 +111,8 @@
 .backtest-tidy > span { margin-left: auto; font-variant-numeric: tabular-nums; }
 @media (max-width: 560px) { .backtest-tidy > span { margin-left: 0; flex-basis: 100%; order: 3; } .backtest-tidy > button { flex: 1 1 auto; } }
 .backtest-tidy .danger:not(:disabled) { background: var(--red-35); border-color: var(--red-46); color: var(--red-92); font-weight: 650; }
+/* 欄位設定 of the round trips (user, 2026-12-31). The stock stays in sight beside however many columns. */
+.trip-table tr:not(.backtest-evidence) > :first-child { position: sticky; left: 0; z-index: 1; background: var(--panel); box-shadow: 1px 0 0 var(--line); }
+.backtest-details .trip-column-bar { padding: 0; margin-bottom: 10px; }
+.trip-values-state { display: inline-flex; align-items: center; gap: 8px; }
+.trip-values-state progress { width: 90px; height: 6px; accent-color: var(--accent); }
