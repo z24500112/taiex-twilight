@@ -14,7 +14,6 @@ import { sharedTime } from './SharedItems'
 import { BatchReport, batchBest, batchState } from './BacktestReport'
 import { ReportBar, useReportPage } from './ReportBar'
 import { useModules } from '../modules'
-import { StrategyModulesButton } from './StrategyModules'
 import { ReminderForm } from './PositionReminders'
 import { useConfirm } from './ConfirmDialog'
 import { ConditionAnalysis, OverallMetrics, overall, perDayText, type Focus } from './ConditionAnalysis'
@@ -40,6 +39,8 @@ const diagnosticText: Record<string, [string, string]> = {
   '估值未公布（出場）': ['官方未公布估值，不判斷出場', '用到估值的出場條件不成立，只依停損、停利與持有天數出場'],
   主力資料缺漏: ['來源沒有主力資料', '計算期間內有來源沒有主力資料的日子，條件不成立，當天不進場'],
   '主力資料缺漏（出場）': ['來源沒有主力資料，不判斷出場', '用到主力的出場條件不成立，只依停損、停利與持有天數出場'],
+  八大行庫資料缺漏: ['來源沒有八大行庫資料', '計算期間內有來源沒有八大行庫資料的日子，條件不成立，當天不進場'],
+  '八大行庫資料缺漏（出場）': ['來源沒有八大行庫資料，不判斷出場', '用到八大行庫的出場條件不成立，只依停損、停利與持有天數出場'],
   market_ineligible: ['市場不在股票池', '該日期的市場不在回測股票池內'],
   missing_limits: ['缺漲跌停價', '缺少當日有效漲跌停價'],
   not_daytrade_eligible: ['不可當沖', '沒有當日可當沖資格證據'],
@@ -144,7 +145,7 @@ export function Backtests({ initialID, initialBatch, openStock, onStrategy }: { 
         <button type="button" role="tab" aria-selected={tab === 'shared'} onClick={() => { setTab('shared'); void shared.reload() }}>
           他人分享{shared.data ? `（${shared.data.items.length}）` : ''}{sharedUnread > 0 && <b className="comment-unread">{sharedUnread}</b>}</button>
       </div>
-      <span>{tab !== 'mine' ? '其他會員打開分享的回測' : tidy ? '勾選要刪除的回測' : '勾選最多4筆比較'}</span><StrategyModulesButton />
+      <span>{tab !== 'mine' ? '其他會員打開分享的回測' : tidy ? '勾選要刪除的回測' : '勾選最多4筆比較'}</span>
       {tab === 'mine' && !tidy && rows.length > 0 && <button type="button" onClick={() => { setTidy(true); setRemoveNote('') }}>刪除舊回測</button>}</div>
       {tab === 'mine' && tidy && <div className="backtest-tidy" role="group" aria-label="刪除舊回測">
         <button type="button" disabled={!!removing} onClick={() => pick(() => true)}>選本頁全部</button>

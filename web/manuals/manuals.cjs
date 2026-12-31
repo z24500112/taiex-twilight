@@ -4,6 +4,7 @@
 // PREVIEW_WEB_DIR=<vite build> go test -run '^TestSitePreview$' ./internal/httpapi
 // (127.0.0.1:8081), make its member an ordinary one, then
 //   node manuals/manuals.cjs [shots|pdf]     both without an argument; pictures go to SHOTS
+// SCENES=s-overview,r-list takes only those again.
 const {chromium} = require('playwright')
 const fs = require('node:fs')
 const path = require('node:path')
@@ -52,7 +53,8 @@ async function take() {
   await page.goto(base + '/__qa/enter'); await page.locator('.topbar').waitFor()
   await page.locator('.topbar .theme-more').click()
   await page.getByRole('menuitemradio', {name: /明亮/}).or(page.getByRole('menu', {name: '樣式'}).getByText('明亮')).first().click()
-  const scene = async (name, run) => { try { await run() } catch (e) { console.log('沒有拍到', name, String(e.message).split('\n')[0]); process.exitCode = 1 } }
+  const wanted = process.env.SCENES?.split(',')
+  const scene = async (name, run) => { if (wanted && !wanted.includes(name)) return; try { await run() } catch (e) { console.log('沒有拍到', name, String(e.message).split('\n')[0]); process.exitCode = 1 } }
   const call = (method, url, body) => page.evaluate(async ([method, url, body]) => {
     const me = await (await fetch('/api/v1/auth/me')).json()
     const r = await fetch('/api/v1' + url, {method, headers: {'Content-Type': 'application/json', 'X-CSRF-Token': me.csrf}, body: body && JSON.stringify(body)})

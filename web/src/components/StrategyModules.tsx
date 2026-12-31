@@ -21,9 +21,8 @@ export function StrategyModules() {
   </div>
 }
 
-/** The way to the switches from the pages they change: a dialog, over
- * the page and outside the panel the button is in, which cuts off what reaches
- * past it and has its own look for the buttons in it. */
+/** The way to the switches from the pages they change, beside their manual: a
+ * dialog, over the page and outside whatever box the button is in. */
 export function StrategyModulesButton() {
   const [open, setOpen] = useState(false)
   return <div className="strategy-modules-entry">

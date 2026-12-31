@@ -83,6 +83,13 @@ const faults = root => {
     // The switches, from both pages and the account; whole on the screen.
     for (const view of ['回測結果', '策略研究']) {
       await page.getByRole('button', exact(view)).click()
+      // On top of the page, left of the manual (user, 2026-12-31), at every width.
+      for (const [width, height] of widths) {
+        await page.setViewportSize({width, height})
+        const at = await page.getByRole('button', exact('功能模組')).boundingBox(), manual = await page.locator('.page-actions .manual-link').boundingBox()
+        assert.ok(at.x + at.width <= manual.x && Math.abs(at.y - manual.y) < 2 && at.height === manual.height, `${view} ${width}: ${JSON.stringify({at, manual})}`)
+      }
+      await look('heading-' + (view === '回測結果' ? 'backtests' : 'strategies'), '.page-heading')
       await page.getByRole('button', exact('功能模組')).click()
       const popup = page.locator('.strategy-modules-popup')
       await popup.waitFor()

@@ -13,5 +13,7 @@
 .strategy-modules-popup header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
 .strategy-modules-popup h2 { margin: 0; font-size: 17px; }
 .strategy-modules-popup header button { padding: 6px 11px; }
-.strategy-list .strategy-modules-entry { margin-top: 10px; }
-.strategy-list .strategy-modules-entry > button { width: 100%; }
+/* Beside the manual, on top of the page (user, 2026-12-31: 「改到手冊按鈕的左邊 這樣對使用者而言比較明顯」). */
+.page-actions { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; }
+.page-actions .strategy-modules-entry > button { height: 40px; font-size: 13px; white-space: nowrap; }
+@media (max-width: 680px) { .page-actions { justify-content: flex-start; gap: 8px; margin-top: 12px; } .page-actions .manual-link { margin-top: 0; padding: 9px; } }
