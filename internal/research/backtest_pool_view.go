@@ -10,9 +10,10 @@ import (
 )
 
 // poolItemsPerSecond is how many stock-days the screening stage checks a
-// second, as the screening page did over 90 days (178,186 in 30 minutes),
-// a little under.
-const poolItemsPerSecond = 90
+// second: 2,100 with the heaviest template of the backtests of 2026-12-30
+// (2,257,144 in 18 minutes), 8,000 to 19,000 with most; a little under the
+// slowest.
+const poolItemsPerSecond = 2000
 
 // PoolSummary is a screened pool's backtest (research-v15): the template,
 // how many stocks it selected each day, and how many of those were bought.

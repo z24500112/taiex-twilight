@@ -582,7 +582,8 @@ A linked backtest has its own stages:
 
 `POST /backtests/preflight` answers a linked version with `screened`,
 `symbols` (the template's scope on the last day), `days` and
-`estimated_minutes`. The estimate assumes 90 stock-days a second.
+`estimated_minutes`. The estimate assumes 2,000 stock-days a second, a
+little under the slowest template measured; most take a quarter of it.
 `POST /strategies/preview` adds `pool`: `status` (`matched`, `unmatched`,
 `unknown`, or `out` of the template's scope), with the explanation.
 
