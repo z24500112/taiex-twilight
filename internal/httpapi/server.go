@@ -125,6 +125,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/v1/screening-scripts/{script}", s.protect(s.screeningScript))
 	mux.HandleFunc("GET /api/v1/screening-dates", s.protect(s.screeningRecentDates))
 	mux.HandleFunc("GET /api/v1/screening-runs/{id}", s.protect(s.screeningResult))
+	mux.HandleFunc("DELETE /api/v1/screening-runs/{id}", s.protect(s.deleteScreening))
 	mux.HandleFunc("GET /api/v1/screening-runs/{id}/results", s.protect(s.screeningResult))
 	mux.HandleFunc("GET /api/v1/screening-runs/{id}/export", s.protect(s.screeningResult))
 	mux.HandleFunc("GET /api/v1/screening-runs/{id}/results/{symbol}", s.protect(s.screeningResult))

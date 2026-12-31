@@ -178,6 +178,8 @@ page_size=25/50/100, sort=sort_value/symbol/close/change_rate/volume_lots/amount
 `GET /screening-runs/{id}/export?format=xlsx|csv|json` exports all pages. Supply `date` for one completed day or `scope=range` for the completed run. Whole-range files use ascending dates and the selected sorting within each date. Omitted status defaults to matched, an empty status exports all. Only the owner's results can be exported (404 if inaccessible, 409 if unfinished).
 Excel stores symbols as text and ratios as numeric percentages. CSV uses UTF-8 BOM. JSON returns `{columns,items}` with stable base keys, ordered operand descriptors for the `condition_N` columns, canonical decimal ratios, and null for missing values. Empty exports retain their column headers.
 `GET /screening-runs/{id}/results/{symbol}?date=YYYY-MM-DD` returns the selected day's stored explanation, source evidence and revisions. Omitting date selects the final day.
+
+`DELETE /screening-runs/{id}` removes one of the member's own 快速選股 records for good: 404 for another's, or one of the Pine Screener; 409 while it is queued or running, or while a refinement of it is. A finished refinement stays, with `parent_deleted`. The job stays in the task list without its result, and a 選股範本 that runs by itself does not run the day again.
 One job evaluates the frozen daily universes, using stored date/symbol results to resume partial days.
 Members have read-only access to their own screening/backtest job progress. Only administrators may pause, resume or retry accessible jobs via /jobs/{id}/control; administrators cannot access another member’s research jobs. Completed runs cannot be reset.
 No provider requests are made. Unknown branches retain their reasons even if OR is true.

@@ -31,6 +31,7 @@ var aiRoutes = map[string]string{
 	"GET /api/v1/screening-scripts/{script}":                    "不提供：只供網頁編輯時使用，工具有其他做法",
 	"GET /api/v1/screening-dates":                               "不提供：只供網頁編輯時使用，工具有其他做法",
 	"GET /api/v1/screening-runs/{id}":                           "screening_result",
+	"DELETE /api/v1/screening-runs/{id}":                        "不提供：刪除後無法復原，由會員自己在網頁上刪",
 	"GET /api/v1/screening-runs/{id}/results":                   "screening_result",
 	"GET /api/v1/screening-runs/{id}/export":                    "不提供：檔案匯入與下載，工具改給網站連結",
 	"GET /api/v1/screening-runs/{id}/results/{symbol}":          "screening_result",

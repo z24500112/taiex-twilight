@@ -38,7 +38,8 @@ function useLineage(run:number,parent?:number){
      const rounds:{run:number;data:Row}[]=[]
      for(let next:number|undefined=parent;next&&rounds.length<20;){
        const data:Row=await api<Row>(`/screening-runs/${next}`)
-       rounds.unshift({run:next,data});next=data.parent_run_id||undefined
+       // A round that was deleted ends them.
+       rounds.unshift({run:next,data});next=data.parent_deleted?undefined:data.parent_run_id||undefined
      }
      if(alive)setChain(rounds)
    })().catch(()=>{if(alive)setChain([])})
@@ -74,7 +75,7 @@ export function Screeners({openStock,notify,onStrategy,onMethods,task,onTask}:{o
  const [exporting,setExporting]=useState(false),[exportError,setExportError]=useState('')
  const versions=useResource(source?`/strategies/${source}/versions`:null)
  const progress=useResource(run?`/screening-runs/${run}`:null,run===finishedRun?30000:2500)
- const lineage=useLineage(run,progress.data?.parent_run_id||undefined)
+ const lineage=useLineage(run,progress.data?.parent_deleted?undefined:progress.data?.parent_run_id||undefined)
  useEffect(()=>{if(progress.data?.state==='completed'&&progress.data.completed_at)setFinishedRun(run)},[run,progress.data?.state,progress.data?.completed_at])
  const days:Row[]=progress.data?.days||[]
  const day=days.find(item=>item.date===selectedDate)||days.at(-1)
@@ -152,7 +153,8 @@ export function Screeners({openStock,notify,onStrategy,onMethods,task,onTask}:{o
  const rangeExport=rangeRun&&exportScope==='range'
  const exportCount=rangeExport?days.reduce((sum,item)=>sum+Number(item[status||'done']||0),0):Number(counts[status||'done']||0)
  const updateURL=(next:number,date:string)=>{
-   const q=new URLSearchParams(location.search);q.set('screen_run',String(next))
+   const q=new URLSearchParams(location.search)
+   if(next)q.set('screen_run',String(next));else q.delete('screen_run')
    if(date)q.set('screen_date',date);else q.delete('screen_date')
    history.replaceState(null,'',location.pathname+'?'+q)
  }
@@ -324,7 +326,7 @@ export function Screeners({openStock,notify,onStrategy,onMethods,task,onTask}:{o
  {!foreign&&<div className="screening-action-groups">
  <div className="screener-actions refine-actions" role="group" aria-label={rangeRun?`${resultDate} 這一天`:'這次選股'}>
    {rangeRun&&<b>{resultDate} · 符合 {fmt(matched)} 檔</b>}
-   {progress.data?.parent_run_id&&!lineage.length&&<button disabled={busy||exporting} onClick={()=>selectRun(progress.data.parent_run_id,progress.data.date)}>返回上一輪 #{progress.data.parent_run_id}</button>}
+   {progress.data?.parent_run_id&&!progress.data.parent_deleted&&!lineage.length&&<button disabled={busy||exporting} onClick={()=>selectRun(progress.data.parent_run_id,progress.data.date)}>返回上一輪 #{progress.data.parent_run_id}</button>}
    <button className="primary" disabled={busy||exporting||!!refineReason} onClick={e=>setRefineSource({run,date:resultDate,matched,definition:progress.data.definition,trigger:e.currentTarget,range:rangeReason?undefined:range})}>
      二次篩選：從符合的 {matched} 檔再加條件</button>
    <button disabled={busy||exporting||!watchReady} aria-haspopup="dialog" onClick={()=>setWatchSource({run,kind:watchKind,date:resultDate,count:matched,range})}>
@@ -378,7 +380,8 @@ export function Screeners({openStock,notify,onStrategy,onMethods,task,onTask}:{o
    <span>{page}／{results.data?.total_pages||1} · 共 {results.data?.total||0} 檔</span>
    <button disabled={page>=(results.data?.total_pages||1)} onClick={()=>setPage(page+1)}>下一頁</button></div>
  </div></section>}
- <ScreeningHistory current={run} fields={fields} refresh={`${run}:${finishedRun}`} onOpen={next=>{selectRun(next);setOpened(n=>n+1)}}/>
+ <ScreeningHistory current={run} fields={fields} refresh={`${run}:${finishedRun}`} onOpen={next=>{selectRun(next);setOpened(n=>n+1)}}
+   onDeleted={gone=>{if(gone.includes(run))selectRun(0)}}/>
  {detail&&<ScreeningDetailDialog run={run} selection={detail} condition={progress.data?.definition?.condition}
    fields={fields} onClose={()=>setDetail(null)} openStock={openResultStock}/>}
  {refineSource&&<ScreeningRefineDialog source={refineSource} fields={fields} onClose={()=>setRefineSource(null)}

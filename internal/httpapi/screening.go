@@ -213,7 +213,7 @@ func (s *Server) screeningRuns(w http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
 	page, size := boundedInt(q.Get("page"), 1, 1, 100000), boundedInt(q.Get("page_size"), 10, 1, 50)
 	items, err := s.S.JSON(r.Context(), `SELECT jsonb_build_object('id',s.id,'name',s.name,'created_at',s.created_at,'date',s.date,
-		'range_start',s.range_start,'range_end',s.range_end,'parent_run_id',s.parent_run_id,'definition',s.definition,'intraday',s.intraday,'auto',s.auto_channels IS NOT NULL,'data_time',s.data_time,
+		'range_start',s.range_start,'range_end',s.range_end,'parent_run_id',s.parent_run_id,'parent_deleted',`+parentDeleted+`,'definition',s.definition,'intraday',s.intraday,'auto',s.auto_channels IS NOT NULL,'data_time',s.data_time,
 		'completed_at',s.completed_at,'state',j.state,'done',j.done,'total',j.total,
 		'days',(SELECT count(*) FROM screening_run_days d WHERE d.run_id=s.id),
 		'matched',(SELECT count(*) FROM screening_results x WHERE x.run_id=s.id AND x.date=s.date AND x.status='matched'),
@@ -407,11 +407,14 @@ func (s *Server) screeningRecentDates(w http.ResponseWriter, r *http.Request) {
 	write(w, 200, map[string]any{"start": dates[0], "end": dates[len(dates)-1], "count": len(dates)})
 }
 
+// parentDeleted: the screening s refined is no longer there.
+const parentDeleted = `(s.parent_run_id IS NOT NULL AND NOT EXISTS(SELECT 1 FROM screening_runs p WHERE p.id=s.parent_run_id))`
+
 func (s *Server) screeningResult(w http.ResponseWriter, r *http.Request) {
 	rid := r.PathValue("id")
 	// The member reads their own runs; an administrator reads every member's
 	// from the data center (user, 2026-12-21), and only reads them.
-	rows, e := s.S.JSON(r.Context(), `SELECT to_jsonb(s)-'auto_channels'||jsonb_build_object('auto',s.auto_channels IS NOT NULL,'state',j.state,'done',j.done,'total',j.total,'message',j.message,
+	rows, e := s.S.JSON(r.Context(), `SELECT to_jsonb(s)-'auto_channels'||jsonb_build_object('auto',s.auto_channels IS NOT NULL,'state',j.state,'done',j.done,'total',j.total,'message',j.message,'parent_deleted',`+parentDeleted+`,
 		'selected_date',d.date,'day_complete',d.completed_at IS NOT NULL,'mine',s.user_id=$2,
 		'owner',(SELECT COALESCE(NULLIF(u.display_name,''),u.username) FROM users u WHERE u.id=s.user_id)) FROM screening_runs s JOIN jobs j ON j.id=s.job_id
 		LEFT JOIN screening_run_days d ON d.run_id=s.id AND d.date::text=coalesce(nullif($3,''),s.date::text)
