@@ -30,8 +30,9 @@ export type TaskKind = 'screening'|'backtest'|'pine_notify'|'disposition'|'remin
  *  'started' for one that begins, and 'skipped' for a day a 選股範本 that runs
  *  by itself (`screener`) went without a run, when `run` is 0. A comparison of
  *  a strategy's 規則組合 is a 'backtest_batch', `run` its report and `rule` its strategy.
- *  An AI that was 'connected' to the account or 'removed' is an 'ai', always told about. */
-export type NotifyTask = {kind:TaskKind|'backtest_batch'|'ai';run:number;rule?:number;failed?:boolean;stage?:'started'|'skipped'|'connected'|'removed';screener?:number;date?:string}
+ *  An AI that was 'connected' to the account or 'removed' is an 'ai', and a
+ *  通行密鑰 a 'passkey', both always told about. */
+export type NotifyTask = {kind:TaskKind|'backtest_batch'|'ai'|'passkey';run:number;rule?:number;failed?:boolean;stage?:'started'|'skipped'|'connected'|'removed';screener?:number;date?:string}
 export type TaskChoice = {start:boolean;end:boolean;channels:NotifyKind[];min_seconds:number;watch_only:boolean;flow_measure?:FlowNoticeMeasure;flow_days?:number}
 // 產業連續流入 (user, 2027-01-01): what is looked at, and for how many days.
 export type FlowNoticeMeasure = 'inst'|'broker'|'foreign'|'trust'|'share'
@@ -52,7 +53,7 @@ export const taskWaits:[number,string][] = [[0,'每次都通知'],[30,'執行 30
 /** Whether a kind's choice tells the member anything. */
 export const taskOn = (c:TaskChoice) => c.start||c.end
 /** What a task's notification opens. */
-export const taskAction = (t:NotifyTask) => t.kind==='ai'?'看連線':t.kind==='disposition'?'看名單':t.kind==='reminder'?'看提醒':t.kind==='closure'?'看行事曆':t.kind==='industry_flow'?'看資金流向':t.stage==='started'?'看進度':t.stage==='skipped'?'看範本':t.failed?'看原因':'看結果'
+export const taskAction = (t:NotifyTask) => t.kind==='ai'?'看連線':t.kind==='passkey'?'看通行密鑰':t.kind==='disposition'?'看名單':t.kind==='reminder'?'看提醒':t.kind==='closure'?'看行事曆':t.kind==='industry_flow'?'看資金流向':t.stage==='started'?'看進度':t.stage==='skipped'?'看範本':t.failed?'看原因':'看結果'
 /** The Excel of a finished 快速選股's matched stocks or a 腳本通知's, or '' for any other task. */
 export const taskExcel = (t:NotifyTask) => t.kind==='screening'&&t.run&&!t.failed&&!t.stage?`/api/v1/screening-runs/${t.run}/export?format=xlsx&status=matched&scope=range`
   :t.kind==='pine_notify'&&t.run&&!t.failed&&!t.stage?`/api/v1/pine-notify/runs/${t.run}/export`:''
@@ -60,6 +61,7 @@ export const taskExcel = (t:NotifyTask) => t.kind==='screening'&&t.run&&!t.faile
 const testNames=['測試通知','管理員測試通知']
 export function deliverySource(d:Pick<NotifyDelivery,'rule_id'|'rule_name'|'task'>):string {
   if (d.task?.kind==='ai') return d.task.stage==='removed'?'AI 中斷連線':'AI 接上'
+  if (d.task?.kind==='passkey') return d.task.stage==='removed'?'移除通行密鑰':'新增通行密鑰'
   if (d.task?.kind==='disposition') return '處置股推論'
   if (d.task?.kind==='reminder') return '個股提醒'
   if (d.task?.kind==='closure') return '股市休市'

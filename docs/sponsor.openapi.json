@@ -5386,10 +5386,6 @@
               "schema": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": [
-                  "password",
-                  "code"
-                ],
                 "properties": {
                   "password": {
                     "type": "string",
@@ -5398,6 +5394,10 @@
                   "code": {
                     "type": "string",
                     "pattern": "^[0-9]{6}$"
+                  },
+                  "passkey": {
+                    "type": "object",
+                    "description": "以通行密鑰確認身分，取代 password 與 code"
                   }
                 }
               }
@@ -5465,10 +5465,6 @@
               "schema": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": [
-                  "password",
-                  "code"
-                ],
                 "properties": {
                   "password": {
                     "type": "string",
@@ -5477,10 +5473,565 @@
                   "code": {
                     "type": "string",
                     "pattern": "^[0-9]{6}$"
+                  },
+                  "passkey": {
+                    "type": "object",
+                    "description": "以通行密鑰確認身分，取代 password 與 code"
                   }
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/auth/passkey/login/options": {
+      "post": {
+        "summary": "取得通行密鑰登入的題目",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "10 分鐘內有效，只能回答一次",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "options": {
+                      "type": "object",
+                      "description": "交給 navigator.credentials 的選項，二進位欄位以 base64url 表示"
+                    },
+                    "expires_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "這個網址不能使用通行密鑰，或已達上限"
+          },
+          "429": {
+            "description": "請求頻率或失敗次數超過限制"
+          }
+        }
+      }
+    },
+    "/auth/passkey/login": {
+      "post": {
+        "summary": "以通行密鑰登入，取代密碼與 OTP",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "credential"
+                ],
+                "properties": {
+                  "credential": {
+                    "type": "object",
+                    "description": "瀏覽器的 PublicKeyCredential，二進位欄位以 base64url 表示"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "已登入；另有 passkey: true",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OTPAuthenticated"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "資料不完整、驗證失敗、題目已使用或已過期"
+          },
+          "401": {
+            "description": "驗證沒有通過；憑證已移除時 code 為 passkey_unknown"
+          },
+          "403": {
+            "description": "帳號狀態不符，或使用次數倒退"
+          },
+          "409": {
+            "description": "這個網址不能使用通行密鑰，或已達上限"
+          },
+          "429": {
+            "description": "請求頻率或失敗次數超過限制"
+          }
+        }
+      }
+    },
+    "/auth/passkey/confirm/options": {
+      "post": {
+        "summary": "取得以通行密鑰確認身分的題目；答案放在敏感操作的 passkey 欄位",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "10 分鐘內有效，只能回答一次",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "options": {
+                      "type": "object",
+                      "description": "交給 navigator.credentials 的選項，二進位欄位以 base64url 表示"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "登入失效"
+          },
+          "403": {
+            "description": "CSRF 或權限不符"
+          },
+          "409": {
+            "description": "這個網址不能使用，或還沒有通行密鑰"
+          },
+          "429": {
+            "description": "請求頻率或失敗次數超過限制"
+          }
+        }
+      }
+    },
+    "/auth/passkeys": {
+      "get": {
+        "summary": "列出自己的通行密鑰",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "通行密鑰與這個網址能不能使用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "synced": {
+                            "type": "boolean"
+                          },
+                          "current": {
+                            "type": "boolean"
+                          },
+                          "created_at": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "last_used_at": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "date-time"
+                          }
+                        }
+                      }
+                    },
+                    "limit": {
+                      "type": "integer"
+                    },
+                    "available": {
+                      "type": "boolean"
+                    },
+                    "elsewhere": {
+                      "type": "string"
+                    },
+                    "hint_off": {
+                      "type": "boolean"
+                    },
+                    "fresh": {
+                      "type": "boolean"
+                    },
+                    "accepted": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "登入失效"
+          }
+        }
+      },
+      "post": {
+        "summary": "登記新的通行密鑰",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "credential"
+                ],
+                "properties": {
+                  "credential": {
+                    "type": "object",
+                    "description": "瀏覽器的 PublicKeyCredential，二進位欄位以 base64url 表示"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "已登記",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "資料不完整、驗證失敗、題目已使用或已過期"
+          },
+          "401": {
+            "description": "登入失效"
+          },
+          "403": {
+            "description": "CSRF 或權限不符"
+          },
+          "409": {
+            "description": "這個網址不能使用通行密鑰，或已達上限"
+          }
+        }
+      }
+    },
+    "/auth/passkeys/options": {
+      "post": {
+        "summary": "取得登記的題目；登入超過 10 分鐘時須確認身分",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "password": {
+                    "type": "string",
+                    "maxLength": 256
+                  },
+                  "code": {
+                    "type": "string",
+                    "pattern": "^[0-9]{6}$"
+                  },
+                  "passkey": {
+                    "type": "object",
+                    "description": "瀏覽器的 PublicKeyCredential，二進位欄位以 base64url 表示"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "10 分鐘內有效，只能回答一次",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "options": {
+                      "type": "object",
+                      "description": "交給 navigator.credentials 的選項，二進位欄位以 base64url 表示"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "資料不完整、驗證失敗、題目已使用或已過期"
+          },
+          "401": {
+            "description": "登入失效"
+          },
+          "403": {
+            "description": "須先確認身分時 code 為 confirm_required"
+          },
+          "409": {
+            "description": "這個網址不能使用通行密鑰，或已達上限"
+          },
+          "429": {
+            "description": "請求頻率或失敗次數超過限制"
+          }
+        }
+      }
+    },
+    "/auth/passkeys/hint": {
+      "put": {
+        "summary": "登入後不再提醒設定通行密鑰",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "off"
+                ],
+                "properties": {
+                  "off": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "已儲存"
+          },
+          "401": {
+            "description": "登入失效"
+          },
+          "403": {
+            "description": "CSRF 或權限不符"
+          }
+        }
+      }
+    },
+    "/auth/passkeys/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      ],
+      "put": {
+        "summary": "更改名稱",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "已更改"
+          },
+          "400": {
+            "description": "名稱不正確"
+          },
+          "401": {
+            "description": "登入失效"
+          },
+          "403": {
+            "description": "CSRF 或權限不符"
+          },
+          "404": {
+            "description": "找不到"
+          }
+        }
+      },
+      "delete": {
+        "summary": "移除，並登出用它登入的其他裝置",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "已移除",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "signed_out": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "登入失效"
+          },
+          "403": {
+            "description": "CSRF 或權限不符"
+          },
+          "404": {
+            "description": "找不到"
           }
         }
       }
@@ -5608,9 +6159,7 @@
                 "type": "object",
                 "additionalProperties": false,
                 "required": [
-                  "reason",
-                  "password",
-                  "code"
+                  "reason"
                 ],
                 "properties": {
                   "reason": {
@@ -5625,6 +6174,10 @@
                   "code": {
                     "type": "string",
                     "pattern": "^[0-9]{6}$"
+                  },
+                  "passkey": {
+                    "type": "object",
+                    "description": "以通行密鑰確認身分，取代 password 與 code"
                   }
                 }
               }
@@ -6244,9 +6797,7 @@
                 "type": "object",
                 "additionalProperties": false,
                 "required": [
-                  "email",
-                  "password",
-                  "code"
+                  "email"
                 ],
                 "properties": {
                   "email": {
@@ -6259,6 +6810,10 @@
                   "code": {
                     "type": "string",
                     "pattern": "^[0-9]{6}$"
+                  },
+                  "passkey": {
+                    "type": "object",
+                    "description": "以通行密鑰確認身分，取代 password 與 code"
                   }
                 }
               }

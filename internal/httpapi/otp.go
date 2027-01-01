@@ -29,10 +29,12 @@ type otpFailure struct {
 	status  int
 	message string
 	commit  bool
+	// code tells the page what a failure is, where it has to act on it.
+	code string
 }
 
 func (e *otpFailure) Error() string          { return e.message }
-func otpFail(code int, message string) error { return &otpFailure{code, message, false} }
+func otpFail(code int, message string) error { return &otpFailure{status: code, message: message} }
 
 type otpResult struct {
 	afterCommit                  func()
@@ -67,6 +69,10 @@ func (s *Server) otpTransaction(w http.ResponseWriter, r *http.Request, fn func(
 					s.dbError(w, e)
 					return
 				}
+			}
+			if f.code != "" {
+				write(w, f.status, map[string]any{"error": f.message, "code": f.code})
+				return
 			}
 			fail(w, f.status, f.message)
 			return
@@ -268,7 +274,7 @@ func otpWrong(ctx context.Context, tx pgx.Tx, uid int64, challenge string) error
 			return e
 		}
 	}
-	return &otpFailure{400, "驗證碼不正確、已使用或已過期；請使用新的一組驗證碼", true}
+	return &otpFailure{status: 400, message: "驗證碼不正確、已使用或已過期；請使用新的一組驗證碼", commit: true}
 }
 func (s *Server) validateOTP(ctx context.Context, tx pgx.Tx, u otpUser, code, challenge string) (int64, error) {
 	if e := otpBudget(ctx, tx, u.ID); e != nil {
@@ -302,10 +308,12 @@ func newRecovery(ctx context.Context, tx pgx.Tx, uid int64) ([]string, error) {
 	}
 	return codes, nil
 }
-func issueOTPSession(ctx context.Context, tx pgx.Tx, u otpUser) (otpResult, error) {
+
+// issueOTPSession signs a member in; passkey is the one it was done with, if any.
+func issueOTPSession(ctx context.Context, tx pgx.Tx, u otpUser, passkey *int64) (otpResult, error) {
 	token, csrf := security.Random(32), security.Random(32)
 	expires := time.Now().Add(7 * 24 * time.Hour)
-	_, e := tx.Exec(ctx, `INSERT INTO sessions(token_hash,user_id,csrf,expires_at,otp_verified_at,auth_version) VALUES($1,$2,$3,$4,now(),$5)`, security.Hash(token), u.ID, csrf, expires, u.Version)
+	_, e := tx.Exec(ctx, `INSERT INTO sessions(token_hash,user_id,csrf,expires_at,otp_verified_at,auth_version,passkey_id) VALUES($1,$2,$3,$4,now(),$5,$6)`, security.Hash(token), u.ID, csrf, expires, u.Version, passkey)
 	return otpResult{body: map[string]any{"step": "authenticated", "user": u.view(), "csrf": csrf}, session: token, expires: expires, clearChallenge: true}, e
 }
 func (s *Server) otpConfirm(w http.ResponseWriter, r *http.Request) {
@@ -369,7 +377,7 @@ func (s *Server) otpConfirm(w http.ResponseWriter, r *http.Request) {
 				return otpResult{}, e
 			}
 		}
-		result, e := issueOTPSession(ctx, tx, u)
+		result, e := issueOTPSession(ctx, tx, u, nil)
 		if codes != nil {
 			result.body["recovery_codes"] = codes
 		}
@@ -384,7 +392,7 @@ func revokeOTPAccess(ctx context.Context, tx pgx.Tx, uid int64, why string) erro
 	if _, e := tx.Exec(ctx, "DELETE FROM email_challenges WHERE user_id=$1", uid); e != nil {
 		return e
 	}
-	for _, query := range []string{`UPDATE email_changes SET used_at=now() WHERE user_id=$1 AND used_at IS NULL`, `DELETE FROM sessions WHERE user_id=$1`, `DELETE FROM otp_challenges WHERE user_id=$1`, `DELETE FROM otp_resets WHERE user_id=$1`} {
+	for _, query := range []string{`UPDATE email_changes SET used_at=now() WHERE user_id=$1 AND used_at IS NULL`, `DELETE FROM sessions WHERE user_id=$1`, `DELETE FROM otp_challenges WHERE user_id=$1`, `DELETE FROM otp_resets WHERE user_id=$1`, `DELETE FROM passkey_challenges WHERE user_id=$1`} {
 		if _, e := tx.Exec(ctx, query, uid); e != nil {
 			return e
 		}
@@ -428,7 +436,10 @@ func (s *Server) otpCancel(w http.ResponseWriter, r *http.Request) {
 		return otpResult{body: map[string]any{"ok": true}, clearChallenge: true}, e
 	})
 }
-func (s *Server) stepUp(ctx context.Context, tx pgx.Tx, r *http.Request, password, code string) (otpUser, error) {
+
+// stepUp makes sure it is still the member, before what matters to who gets
+// into the account: by the password and a code, or by a passkey.
+func (s *Server) stepUp(ctx context.Context, tx pgx.Tx, r *http.Request, p proof) (otpUser, error) {
 	u, e := loadOTPUser(ctx, tx, user(r).ID)
 	if e != nil {
 		return u, e
@@ -439,10 +450,13 @@ func (s *Server) stepUp(ctx context.Context, tx pgx.Tx, r *http.Request, passwor
 	if e = otpBudget(ctx, tx, u.ID); e != nil {
 		return u, e
 	}
-	if !security.Verify(password, u.Password) {
+	if p.withPasskey() {
+		return u, s.confirmPasskey(ctx, tx, r, u.ID, p.Passkey)
+	}
+	if !security.Verify(p.Password, u.Password) {
 		return u, otpWrong(ctx, tx, u.ID, "")
 	}
-	step, e := s.validateOTP(ctx, tx, u, code, "")
+	step, e := s.validateOTP(ctx, tx, u, p.Code, "")
 	if e != nil {
 		return u, e
 	}
@@ -450,10 +464,7 @@ func (s *Server) stepUp(ctx context.Context, tx pgx.Tx, r *http.Request, passwor
 	return u, e
 }
 func (s *Server) otpSecurity(w http.ResponseWriter, r *http.Request) {
-	var b struct {
-		Password string `json:"password"`
-		Code     string `json:"code"`
-	}
+	var b proof
 	if !decode(w, r, &b) {
 		return
 	}
@@ -462,7 +473,7 @@ func (s *Server) otpSecurity(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.otpTransaction(w, r, func(tx pgx.Tx) (otpResult, error) {
-		u, e := s.stepUp(r.Context(), tx, r, b.Password, b.Code)
+		u, e := s.stepUp(r.Context(), tx, r, b)
 		if e != nil {
 			return otpResult{}, e
 		}
@@ -492,6 +503,9 @@ func createOTPReset(ctx context.Context, tx pgx.Tx, uid int64, actor *int64, rea
 	if _, e = tx.Exec(ctx, `DELETE FROM otp_recovery_codes WHERE user_id=$1`, uid); e != nil {
 		return "", time.Time{}, e
 	}
+	if e = dropPasskeys(ctx, tx, uid, "兩步驟驗證已被重設"); e != nil {
+		return "", time.Time{}, e
+	}
 	token := security.Random(32)
 	expires := time.Now().Add(30 * time.Minute)
 	if _, e = tx.Exec(ctx, `INSERT INTO otp_resets(token_hash,user_id,auth_version,expires_at) VALUES($1,$2,$3,$4)`, security.Hash(token), uid, version, expires); e != nil {
@@ -511,9 +525,8 @@ func (s *Server) adminOTPReset(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var b struct {
-		Reason   string `json:"reason"`
-		Password string `json:"password"`
-		Code     string `json:"code"`
+		Reason string `json:"reason"`
+		proof
 	}
 	if !decode(w, r, &b) {
 		return
@@ -532,7 +545,7 @@ func (s *Server) adminOTPReset(w http.ResponseWriter, r *http.Request) {
 		if _, e := tx.Exec(r.Context(), `SELECT pg_advisory_xact_lock(7712309)`); e != nil {
 			return otpResult{}, e
 		}
-		actor, e := s.stepUp(r.Context(), tx, r, b.Password, b.Code)
+		actor, e := s.stepUp(r.Context(), tx, r, b.proof)
 		if e != nil {
 			return otpResult{}, e
 		}

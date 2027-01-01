@@ -544,7 +544,7 @@ func publicLink(origin string, id int64) string {
 
 // TextOf is what a delivery says on Telegram and Discord.
 func TextOf(d Delivery, origin string) Text {
-	t := Text{Title: d.Title, Body: d.Body, Link: publicLink(origin, d.ID), At: d.DataAt, Task: d.Task != nil, Account: d.Task != nil && d.Task.Kind == KindAI}
+	t := Text{Title: d.Title, Body: d.Body, Link: publicLink(origin, d.ID), At: d.DataAt, Task: d.Task != nil, Account: d.Task != nil && (d.Task.Kind == KindAI || d.Task.Kind == KindPasskey)}
 	for i, h := range d.Hits {
 		if i == ListMax {
 			t.More = len(d.Hits) - ListMax

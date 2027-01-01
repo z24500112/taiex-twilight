@@ -129,7 +129,7 @@ func (s *Server) adminUsers(w http.ResponseWriter, r *http.Request) {
 	}
 	pages := max(1, (total+size-1)/size)
 	page = min(page, pages)
-	rows, e := s.S.JSON(r.Context(), `SELECT jsonb_build_object('id',id,'username',username,'display_name',display_name,'email',email,'email_verified_at',email_verified_at,'email_verification_required',email_verification_required,'role',role,'status',status,'created_at',created_at,'reviewed_at',reviewed_at,'review_reason',review_reason,'otp_status',otp_status,'otp_enabled_at',otp_enabled_at) FROM users WHERE ($1='' OR username ILIKE '%'||$1||'%' OR display_name ILIKE '%'||$1||'%' OR email ILIKE '%'||$1||'%') AND ($2='' OR status=$2) AND ($3='' OR role=$3) ORDER BY CASE status WHEN 'pending' THEN 0 ELSE 1 END,id DESC LIMIT $4 OFFSET $5`, q, status, role, size, (page-1)*size)
+	rows, e := s.S.JSON(r.Context(), `SELECT jsonb_build_object('id',id,'username',username,'display_name',display_name,'email',email,'email_verified_at',email_verified_at,'email_verification_required',email_verification_required,'role',role,'status',status,'created_at',created_at,'reviewed_at',reviewed_at,'review_reason',review_reason,'otp_status',otp_status,'otp_enabled_at',otp_enabled_at,'passkeys',(SELECT count(*) FROM passkeys p WHERE p.user_id=users.id)) FROM users WHERE ($1='' OR username ILIKE '%'||$1||'%' OR display_name ILIKE '%'||$1||'%' OR email ILIKE '%'||$1||'%') AND ($2='' OR status=$2) AND ($3='' OR role=$3) ORDER BY CASE status WHEN 'pending' THEN 0 ELSE 1 END,id DESC LIMIT $4 OFFSET $5`, q, status, role, size, (page-1)*size)
 	if e != nil {
 		s.dbError(w, e)
 		return

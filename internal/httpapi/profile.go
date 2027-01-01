@@ -96,7 +96,10 @@ func uniqueAccountEmail(ctx context.Context, tx pgx.Tx, uid int64, email string)
 	return nil
 }
 func (s *Server) emailChange(w http.ResponseWriter, r *http.Request) {
-	var b struct{ Email, Password, Code string }
+	var b struct {
+		Email string `json:"email"`
+		proof
+	}
 	resend := strings.HasSuffix(r.URL.Path, "/resend")
 	if r.Method == "POST" && !resend && !decode(w, r, &b) {
 		return
@@ -166,7 +169,7 @@ func (s *Server) emailChange(w http.ResponseWriter, r *http.Request) {
 			return otpResult{}, e
 		}
 		if !resend {
-			if _, e = s.stepUp(ctx, tx, r, b.Password, b.Code); e != nil {
+			if _, e = s.stepUp(ctx, tx, r, b.proof); e != nil {
 				return otpResult{}, e
 			}
 		}
@@ -246,9 +249,14 @@ func (s *Server) emailChangeVerify(w http.ResponseWriter, r *http.Request) {
 			if _, e = tx.Exec(ctx, `UPDATE email_changes SET attempts=attempts+1 WHERE id=$1`, c.ID); e != nil {
 				return otpResult{}, e
 			}
-			return otpResult{}, &otpFailure{400, "驗證碼不正確，請使用最新一封信的六位數驗證碼", true}
+			return otpResult{}, &otpFailure{status: 400, message: "驗證碼不正確，請使用最新一封信的六位數驗證碼", commit: true}
 		}
 		if e = uniqueAccountEmail(ctx, tx, u.ID, c.Email); e != nil {
+			return otpResult{}, e
+		}
+		// The sign-in goes on under a new token, and still by the same passkey.
+		var passkey *int64
+		if e = tx.QueryRow(ctx, `SELECT passkey_id FROM sessions WHERE token_hash=$1`, sessionHash(r)).Scan(&passkey); e != nil {
 			return otpResult{}, e
 		}
 		// The index also protects against registrations racing this transaction.
@@ -275,7 +283,7 @@ func (s *Server) emailChangeVerify(w http.ResponseWriter, r *http.Request) {
 		u.EmailVerifiedAt = &at
 		u.EmailVerificationRequired = true
 		token, csrf := security.Random(32), security.Random(32)
-		if _, e = tx.Exec(ctx, `INSERT INTO sessions(token_hash,user_id,csrf,expires_at,otp_verified_at,auth_version) VALUES($1,$2,$3,$4,$5,$6)`, security.Hash(token), u.ID, csrf, expiry, verified, u.Version); e != nil {
+		if _, e = tx.Exec(ctx, `INSERT INTO sessions(token_hash,user_id,csrf,expires_at,otp_verified_at,auth_version,passkey_id) VALUES($1,$2,$3,$4,$5,$6,$7)`, security.Hash(token), u.ID, csrf, expiry, verified, u.Version, passkey); e != nil {
 			return otpResult{}, e
 		}
 		if _, e = tx.Exec(ctx, `INSERT INTO member_audit(actor_id,user_id,action,reason) VALUES($1,$1,'email_changed','完成信箱驗證並撤銷其他登入')`, u.ID); e != nil {

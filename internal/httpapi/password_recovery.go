@@ -191,7 +191,7 @@ func (s *Server) ProcessAccountMail(ctx context.Context) (bool, error) {
 	data := mailer.TemplateData{Template: "notification", To: email, Name: name, Title: "你的密碼已更新", Body: "你的暮盤帳號密碼已完成重設，所有裝置已登出，接上的 AI 也要重新連線。下次登入請使用新密碼及原本的驗證器。若非本人操作，請立即聯絡管理者。"}
 	if kind == "ai_notice" {
 		data = mailer.TemplateData{Template: "ai_connection", To: email, Name: name}
-		if noticeErr := s.S.DB.QueryRow(ctx, `SELECT n.title,n.body FROM account_mail_queue q JOIN ai_notices n ON n.id=q.notice_id WHERE q.id=$1`, id).Scan(&data.Title, &data.Body); noticeErr != nil {
+		if noticeErr := s.S.DB.QueryRow(ctx, `SELECT n.title,n.body,CASE n.topic WHEN 'passkey' THEN 'passkey' ELSE 'ai_connection' END FROM account_mail_queue q JOIN ai_notices n ON n.id=q.notice_id WHERE q.id=$1`, id).Scan(&data.Title, &data.Body, &data.Template); noticeErr != nil {
 			code = "template_failed"
 		}
 	}

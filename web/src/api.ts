@@ -17,7 +17,7 @@ export async function api<T = any>(path: string, options: RequestInit = {}): Pro
   if (!res.ok) {
     if (res.status === 401 && !path.startsWith('/auth/')) window.dispatchEvent(new Event('session-expired'))
     const message = path.startsWith('/providers') ? (data.error || '請求失敗') : publicText(data.error || '請求失敗')
-    throw Object.assign(new Error(message), { status: res.status })
+    throw Object.assign(new Error(message), { status: res.status, code: data.code })
   }
   return data
 }

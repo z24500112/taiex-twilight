@@ -10,7 +10,7 @@
 .\scripts\start.ps1
 ~~~
 
-開啟 [http://localhost:8080](http://localhost:8080)。首次開啟自行建立管理者，密碼至少 12 字元。沒有預設帳密。其他使用者可自行註冊，完成 Email 驗證並經管理者審核後登入。所有帳號均須綁定驗證器 App，通過密碼及六位動態碼才能登入；登入有效 7 天。綁定後請保存只顯示一次的 10 組備援碼。操作、管理者協助及主機救援方式見 [會員 OTP 與選單分層](docs/otp-and-navigation.md)。
+開啟 [http://localhost:8080](http://localhost:8080)。首次開啟自行建立管理者，密碼至少 12 字元。沒有預設帳密。其他使用者可自行註冊，完成 Email 驗證並經管理者審核後登入。所有帳號均須綁定驗證器 App，通過密碼及六位動態碼才能登入；登入有效 7 天。綁定後請保存只顯示一次的 10 組備援碼。之後也可以設定[通行密鑰](docs/passkeys.md)，用指紋、臉部或螢幕鎖直接登入。操作、管理者協助及主機救援方式見 [會員 OTP 與選單分層](docs/otp-and-navigation.md)。
 
 啟動腳本只在 .env 不存在時產生隨機資料庫密碼。第一次 worker 啟動會自動建立五年匯入工作；重啟會接續原有工作，不重建資料庫。PostgreSQL、Redis 不對外開埠，網站僅綁定 127.0.0.1。
 
@@ -214,6 +214,7 @@ docker compose --profile test run --build --rm test
 |---|---|
 | GET auth/status、POST auth/setup/login/logout/password、GET auth/me | 帳號與登入 |
 | /auth/otp、POST admin/users/{id}/otp-reset-link | 驗證器綁定、兩步驟登入、備援碼及受控重設（詳見 docs/otp-and-navigation.md） |
+| /auth/passkey、/auth/passkeys | 通行密鑰登入、確認身分與管理（詳見 docs/passkeys.md） |
 | GET overview、instruments、instruments/{symbol} | 市場與標的 |
 | GET prices/{symbol}、signals/{symbol} | 行情、分析歷史及依據 |
 | GET watchlists、PUT/DELETE watchlists/{symbol} | 自選股 |

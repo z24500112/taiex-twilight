@@ -39,7 +39,7 @@ func aiNotice(ctx context.Context, tx pgx.Tx, id int64, event, reason string, re
 		return err
 	}
 	title, body := aiNoticeText(event, kind, software, name, scopes, expires, reason, replaced, store.TaipeiNow())
-	return aiTell(ctx, tx, member, version, &id, event, title, body, mail)
+	return accountTell(ctx, tx, "ai", member, version, &id, event, title, body, mail)
 }
 
 // aiAccountChanged tells a member which AIs a change to the account has just
@@ -60,14 +60,15 @@ func aiAccountChanged(ctx context.Context, tx pgx.Tx, member int64, reason strin
 		return err
 	}
 	title, body := aiChangedText(names, reason, store.TaipeiNow())
-	return aiTell(ctx, tx, member, version, nil, aiRemoved, title, body, mail)
+	return accountTell(ctx, tx, "ai", member, version, nil, aiRemoved, title, body, mail)
 }
 
-// aiTell puts down what a member is told; connection is nil when it is about
-// more than one.
-func aiTell(ctx context.Context, tx pgx.Tx, member, version int64, connection *int64, event, title, body string, mail bool) error {
+// accountTell puts down what a member is told of who gets into the account:
+// topic is "ai" or "passkey" (passkey.go). connection is nil when it is about
+// more than one AI, or none.
+func accountTell(ctx context.Context, tx pgx.Tx, topic string, member, version int64, connection *int64, event, title, body string, mail bool) error {
 	var notice int64
-	if err := tx.QueryRow(ctx, `INSERT INTO ai_notices(user_id,connection_id,event,title,body) VALUES($1,$2,$3,$4,$5) RETURNING id`, member, connection, event, title, body).Scan(&notice); err != nil {
+	if err := tx.QueryRow(ctx, `INSERT INTO ai_notices(user_id,connection_id,event,title,body,topic) VALUES($1,$2,$3,$4,$5,$6) RETURNING id`, member, connection, event, title, body, topic).Scan(&notice); err != nil {
 		return err
 	}
 	if !mail {

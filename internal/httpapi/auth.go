@@ -18,7 +18,8 @@ func (s *Server) authStatus(w http.ResponseWriter, r *http.Request) {
 		s.dbError(w, e)
 		return
 	}
-	write(w, 200, map[string]any{"needs_setup": count == 0})
+	// Whether this address can sign in with a passkey, or which one can.
+	write(w, 200, map[string]any{"needs_setup": count == 0, "passkeys": s.passkeys(r) != nil, "passkeys_at": s.passkeyElsewhere(r)})
 }
 func (s *Server) setup(w http.ResponseWriter, r *http.Request) {
 	var body struct {

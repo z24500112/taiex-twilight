@@ -72,7 +72,7 @@ export function NotifyDrawer({ onClose, onOpen, onTask, onSettings, icon }: {
       <ol className="notify-drawer-list" aria-label="最近的通知">{items.map(d => <li key={d.id} className={d.read_at ? undefined : 'unread'}>
         <button type="button" onClick={() => open(d)}>
           <span className="notify-drawer-head"><b>{!d.read_at && <span className="notify-drawer-dot" role="img" aria-label="未讀"/>}{d.title || d.rule_name || '通知'}</b><time dateTime={d.created_at}>{timeText(d.created_at)}</time></span>
-          {d.body && <span className={'notify-drawer-body'+(d.task?.kind==='ai'?' whole':'')}>{d.body}</span>}
+          {d.body && <span className={'notify-drawer-body'+(d.task?.kind==='ai'||d.task?.kind==='passkey'?' whole':'')}>{d.body}</span>}
           <small>{deliverySource(d)}{d.rule_id ? ` · ${fmt(d.count)} 檔` : ''} · {d.sent + d.failed ? `送達 ${fmt(d.sent)}／${fmt(d.sent + d.failed)} 個裝置` : '沒有送出（選的通知方式都沒有啟用）'}{d.task && <b className="notify-drawer-go">{taskAction(d.task)} ›</b>}</small>
         </button>
       </li>)}</ol>

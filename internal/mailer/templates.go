@@ -70,6 +70,13 @@ func Render(d TemplateData) (Message, error) {
 		}
 		preheader, _, _ = strings.Cut(strings.TrimSpace(body), "\n")
 		notice = "AI 接上或中斷時，暮盤都會寄信通知你。如有疑慮，請聯絡平台管理者。"
+	case "passkey":
+		// A passkey was added to the account, or removed.
+		if title == "" {
+			title = "通行密鑰有變動"
+		}
+		preheader, _, _ = strings.Cut(strings.TrimSpace(body), "\n")
+		notice = "通行密鑰新增或移除時，暮盤都會寄信通知你。如有疑慮，請聯絡平台管理者。"
 	case "pine_notify":
 		// A Pine script notification the member set up: the inbox shows what
 		// was found, and the note says where to stop it.
@@ -96,7 +103,7 @@ func Render(d TemplateData) (Message, error) {
 	if d.Template == "password_reset" {
 		expiry = "連結有效 30 分鐘，只能使用一次。重新申請後，請使用最新一封信的連結。"
 	}
-	if d.Template == "notification" || d.Template == "ai_connection" || d.Template == "pine_notify" || d.Template == "disposition_notify" {
+	if d.Template == "notification" || d.Template == "ai_connection" || d.Template == "passkey" || d.Template == "pine_notify" || d.Template == "disposition_notify" {
 		expiry = ""
 		d.Code = ""
 	}
@@ -104,7 +111,7 @@ func Render(d TemplateData) (Message, error) {
 		preheader = "模板預覽｜" + preheader + " 示範驗證碼不能用於驗證。"
 		name = "暮盤會員"
 		d.Code = "000123"
-		if d.Template == "notification" || d.Template == "ai_connection" || d.Template == "pine_notify" || d.Template == "disposition_notify" || d.Template == "password_reset" {
+		if d.Template == "notification" || d.Template == "ai_connection" || d.Template == "passkey" || d.Template == "pine_notify" || d.Template == "disposition_notify" || d.Template == "password_reset" {
 			d.Code = ""
 		}
 		notice = "這是模板預覽，驗證碼僅供展示，不能用於驗證，也不會變更任何帳號。 " + notice

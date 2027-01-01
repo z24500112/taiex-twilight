@@ -25,6 +25,7 @@ import { NotifyDrawer } from './components/NotifyDrawer'
 import { JobList, jobSubject } from './components/JobList'
 import { AccountDrawer } from './components/AccountDrawer'
 import './otp.css'
+import { PasskeyReminder } from './components/Passkeys'
 import { AuthContext,MemberAuth,MemberManagement,SourceDiagnostics,useManageData,useAuth,memberRoles } from './components/Membership'
 import { UpdateGate } from './components/UpdateGate'
 import { publicText,sourceLabel } from './display'
@@ -158,6 +159,8 @@ function App() {
   }, [])
   const [qualityDetail, setQualityDetail] = useState<{symbol:string;date:string;tab?:string;hornLookback?:60|120}|null>(null)
   const [symbol, setSymbol] = useState<string | null>(new URLSearchParams(location.search).get('symbol')), [toast, setToast] = useState('')
+  // 通行密鑰: the reminder after signing in with the password.
+  const [passkeyReminder, setPasskeyReminder] = useState(false), [accountTab, setAccountTab] = useState('profile')
   function onAuth(data: any) { setCSRF(data.csrf); setAuth(data.user); setResetRequested(false) }
   const boot = useCallback(async () => {
     setBootError(''); setBooting(true)
@@ -237,7 +240,7 @@ function App() {
   async function logout() { try { await post('/auth/logout'); setAuth(null); setSetup(false) } catch (e) { setToast((e as Error).message) } }
   if (booting) return <div className="boot"><Logo/><span className="spinner"/>正在載入研究工作台</div>
   if (bootError) return <div className="boot"><Logo/><Notice error={bootError}/><button onClick={boot}>重新連線</button></div>
-  if (!auth || resetRequested) return <MemberAuth key={resetEntry} setup={setup} onAuth={onAuth} onReset={()=>{setAuth(null);setResetRequested(false)}}/>
+  if (!auth || resetRequested) return <MemberAuth key={resetEntry} setup={setup} onAuth={r=>{onAuth(r);setPasskeyReminder(!r.passkey)}} onReset={()=>{setAuth(null);setResetRequested(false)}}/>
   const canManageMembers = !!auth.capabilities?.manage_members
   const canManageData = !!auth.capabilities?.manage_data
   const visibleNavGroups = navigationForCapabilities(auth.capabilities, reminding, !!aiState.data?.open)
@@ -260,10 +263,11 @@ function App() {
     else if (task.kind === 'reminder') navigate('reminders')
     else if (task.kind === 'closure') { navigate('calendar'); setCalendarDate(task.date || '') }
     else if (task.kind === 'ai') navigate('ai')
+    else if (task.kind === 'passkey') { setAccountTab('passkeys'); setAccountOpen(true) }
     else if (task.kind === 'industry_flow') navigate('flow')
     else { navigate('pine-notify'); setPineRun({ rule: task.rule || 0, run: task.run }) }
   }
-  return <AuthContext.Provider value={auth}><div className="app"><Sidebar key={auth.id} userID={auth.id} username={auth.username} displayName={auth.display_name} role={memberRoles[auth.role]||'會員'} groups={visibleNavGroups} view={view} activeJob={!!activeJob} badges={{backtests:unreadComments.data?.total||0,reminders:reminderCount.data?.unseen||0,notify:notifyToday.data?.unread||0,ai:aiState.data?.connected||0,'ai-admin':aiState.data?.sites_waiting||0}} logo={<Logo/>} icon={name=><Icon name={name}/>} navigate={v => { if (v === 'backtests') { setRunID(undefined); setBatchID(undefined); setListTurn(n => n + 1) } navigate(v) }} logout={logout} onAccount={()=>setAccountOpen(true)}/><div className="workspace"><header className="topbar"><div className="breadcrumbs">{visibleNavGroups.find(group=>group.items.some(item=>item.id===view))?.label} <span>/</span> <b>{navs.find(n => n[0] === view)?.[2]}</b></div><div className="topbar-right">{activeJob && <button className="sync-pill" onClick={() => { setJobState(''); setJobPage(1); navigate('data') }}><span className={activeJob.state === 'running' ? 'spinner tiny' : 'live-dot'}/>{labels[activeJob.kind]} <span>{activeJob.total ? Math.round(activeJob.done / activeJob.total * 100) + '%' : '準備中'}</span></button>}<ThemeSwitch/><button type="button" className="icon-button notify-bell" aria-label={notifyToday.data?.unread ? `通知歷史，${notifyToday.data.unread} 則未讀` : '通知歷史'} title="通知歷史" aria-expanded={notifyHistory} aria-controls="notify-drawer" onClick={() => { setNotifyHistory(open => !open); void notifyToday.reload() }}><Icon name="speaker" size={18}/>{!!notifyToday.data?.unread && <span className="notify-bell-count" aria-hidden>{notifyToday.data.unread > 99 ? '99+' : notifyToday.data.unread}</span>}</button></div></header>{notifyHistory && <NotifyDrawer icon={(name, size) => <Icon name={name} size={size}/>}
+  return <AuthContext.Provider value={auth}><div className="app"><Sidebar key={auth.id} userID={auth.id} username={auth.username} displayName={auth.display_name} role={memberRoles[auth.role]||'會員'} groups={visibleNavGroups} view={view} activeJob={!!activeJob} badges={{backtests:unreadComments.data?.total||0,reminders:reminderCount.data?.unseen||0,notify:notifyToday.data?.unread||0,ai:aiState.data?.connected||0,'ai-admin':aiState.data?.sites_waiting||0}} logo={<Logo/>} icon={name=><Icon name={name}/>} navigate={v => { if (v === 'backtests') { setRunID(undefined); setBatchID(undefined); setListTurn(n => n + 1) } navigate(v) }} logout={logout} onAccount={()=>{setAccountTab('profile');setAccountOpen(true)}}/><div className="workspace"><header className="topbar"><div className="breadcrumbs">{visibleNavGroups.find(group=>group.items.some(item=>item.id===view))?.label} <span>/</span> <b>{navs.find(n => n[0] === view)?.[2]}</b></div><div className="topbar-right">{activeJob && <button className="sync-pill" onClick={() => { setJobState(''); setJobPage(1); navigate('data') }}><span className={activeJob.state === 'running' ? 'spinner tiny' : 'live-dot'}/>{labels[activeJob.kind]} <span>{activeJob.total ? Math.round(activeJob.done / activeJob.total * 100) + '%' : '準備中'}</span></button>}<ThemeSwitch/><button type="button" className="icon-button notify-bell" aria-label={notifyToday.data?.unread ? `通知歷史，${notifyToday.data.unread} 則未讀` : '通知歷史'} title="通知歷史" aria-expanded={notifyHistory} aria-controls="notify-drawer" onClick={() => { setNotifyHistory(open => !open); void notifyToday.reload() }}><Icon name="speaker" size={18}/>{!!notifyToday.data?.unread && <span className="notify-bell-count" aria-hidden>{notifyToday.data.unread > 99 ? '99+' : notifyToday.data.unread}</span>}</button></div></header>{notifyHistory && <NotifyDrawer icon={(name, size) => <Icon name={name} size={size}/>}
     onClose={() => { setNotifyHistory(false); document.querySelector<HTMLButtonElement>('.notify-bell')?.focus() }}
     onTask={openTask}
     onOpen={id => { setNotifyHistory(false); const q = new URLSearchParams(location.search); q.set('notify_delivery', String(id)); history.replaceState(null, '', location.pathname + '?' + q); setSymbol(null); navigate('notify'); setNotifyDelivery(id) }}
@@ -298,7 +302,7 @@ function App() {
   {view === 'margin-levels' && auth.capabilities?.manage_rules && <AdminOnly><MarginRatioSettings notify={setToast}/></AdminOnly>}
   {view === 'settings' && <AdminOnly><Settings notify={setToast}/></AdminOnly>}
   <footer className="page-footer"><span>暮盤 · 台股盤後研究</span><AdminOnly><span>資料狀態與來源隨每次更新記錄</span></AdminOnly></footer></main></div>{symbol && isMarketID(symbol) && <MarketData key={symbol} initialID={symbol} onClose={()=>{setSymbol(null);const q=new URLSearchParams(location.search);for(const k of ['market_id','market_date','market_interval','market_session'])q.delete(k);history.replaceState(null,'',location.pathname+'?'+q)}}/>}{symbol && !isMarketID(symbol) && <StockDetail initialHornLookback={qualityDetail?.symbol===symbol?qualityDetail.hornLookback:undefined} latestDate={latestFormal} initialTab={qualityDetail?.symbol===symbol?(qualityDetail.tab||"gaps"):"analysis"} initialIntraday={view === 'realtime' || view === 'heatmap'} session={marketSession.data} onSelect={setSymbol} symbol={symbol} selection={qualityDetail?.symbol===symbol?{...actualSelection,date:qualityDetail.date,dateMode:"fixed"}:actualSelection} onClose={() => {setSymbol(null);setQualityDetail(null);history.replaceState(null,'',location.pathname)}}/>}
-  {toast && <div className="toast" role="status"><Icon name="info"/>{view==='settings'?toast:publicText(toast)}<button className="icon-button" onClick={() => setToast('')}><Icon name="close" size={14}/></button></div>}{accountOpen&&<AccountDrawer onClose={()=>setAccountOpen(false)} onAuth={onAuth} onSignedOut={()=>{setAccountOpen(false);setAuth(null);setSetup(false);setToast('密碼已更新，請重新登入')}}/>}</div></AuthContext.Provider>
+  {toast && <div className="toast" role="status"><Icon name="info"/>{view==='settings'?toast:publicText(toast)}<button className="icon-button" onClick={() => setToast('')}><Icon name="close" size={14}/></button></div>}{passkeyReminder&&<PasskeyReminder notify={setToast} onClose={()=>setPasskeyReminder(false)}/>}{accountOpen&&<AccountDrawer key={accountTab} start={accountTab} onClose={()=>setAccountOpen(false)} onAuth={onAuth} onSignedOut={()=>{setAccountOpen(false);setAuth(null);setSetup(false);setToast('密碼已更新，請重新登入')}}/>}</div></AuthContext.Provider>
 }
 function Overview({ data, error, loading, selection, openStock, navigate, notify }: { data: any; error: string; loading: boolean; selection: Selection; openStock: (s: string) => void; navigate: (v: string) => void; notify: (s: string) => void }) {
   const canManage = useManageData()

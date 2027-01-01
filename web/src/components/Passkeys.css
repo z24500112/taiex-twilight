@@ -1,0 +1,21 @@
+.passkey-login{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:44px;margin-top:12px}
+.passkey-login svg,.passkey-item svg,.passkey-dialog-icon svg{flex:none}
+.auth-form .passkey-elsewhere{margin:14px 0 0;font-size:12px;line-height:1.8;color:var(--n-71b)}
+.passkey-elsewhere a{color:var(--gold-83);overflow-wrap:anywhere}
+.passkey-list{list-style:none;margin:20px 0;padding:0;display:grid;gap:12px}
+.passkey-item{display:flex;align-items:flex-start;gap:14px;padding:16px;background:var(--n-20b);border:1px solid var(--n-34b);border-radius:10px}
+.passkey-item>svg{margin-top:2px;color:var(--gold-82)}
+.passkey-text{flex:1;min-width:0}
+.passkey-text b{display:block;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.passkey-text small{display:block;margin-top:6px;font-size:13px;line-height:1.7;color:var(--n-73b)}
+.passkey-text .badge{display:inline-block;margin:8px 8px 0 0}
+.passkey-actions{display:flex;gap:8px;flex:none}
+.passkey-item form{flex:1;min-width:0}
+.passkey-item form label{margin:0 0 12px}
+.passkey-empty{padding:18px;border:1px dashed var(--n-38);border-radius:10px;margin:20px 0}
+.passkeys .passkey-note{margin:22px 0 0}
+.passkey-dialog-icon{display:flex;color:var(--gold-82);margin-bottom:12px}
+.passkey-dialog .confirm-actions{flex-wrap:wrap}
+.passkey-dialog .notice{margin:14px 0 0}
+@media(max-width:520px){.passkey-item{flex-wrap:wrap}.passkey-actions{width:100%}.passkey-actions button{flex:1}.passkey-dialog .confirm-actions button{flex:1 1 120px}}
+.auth-form .primary.full{justify-content:center;text-align:center}
