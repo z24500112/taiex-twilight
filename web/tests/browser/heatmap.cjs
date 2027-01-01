@@ -149,7 +149,8 @@ const quotes = Array.from({length: 420}, (_, i) => {
     for (const [group, choice] of [['面積', '市值'], ['單獨顯示', '全部'], ['顏色範圍', '±10%']]) assert.equal(await panel.getByRole('group', {name: group}).getByRole('button', exact(choice)).getAttribute('aria-pressed'), 'true')
     await page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('twstock:heat-')).forEach(k => localStorage.removeItem(k)))
 
-    await page.setViewportSize({width: 390, height: 844})
+    // A phone has its own frame (site-phone.cjs); this is the narrowest of the computer's.
+    await page.setViewportSize({width: 700, height: 844})
     await enter()
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     await shot('phone')

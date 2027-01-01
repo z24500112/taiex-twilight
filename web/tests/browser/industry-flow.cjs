@@ -183,7 +183,8 @@ const first = days.industries[0]
     await page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('twstock:flow-')).forEach(k => localStorage.removeItem(k)))
 
     for (const theme of ['dark', 'light']) {
-      await page.setViewportSize({width: 390, height: 844})
+      // A phone has its own frame (site-phone.cjs); this is the narrowest of the computer's.
+      await page.setViewportSize({width: 700, height: 844})
       await enter()
       await page.evaluate(theme => { document.documentElement.dataset.theme = theme }, theme)
       await page.waitForTimeout(600) // the theme's colours fade in
