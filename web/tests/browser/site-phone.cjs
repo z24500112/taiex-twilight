@@ -78,6 +78,13 @@ const inPage = `(${layoutIssues})({theme: '${theme}', only: [...([...document.qu
     assert.equal(await five(name).getAttribute('aria-current'), 'page')
   }
   for (const view of ['screeners', 'watch', 'realtime', 'overview']) { await page.goBack(); await on(view) }
+  // 即時看盤 begins with the two indices, each leading to its chart, and back.
+  await five('看盤').click(); await on('realtime')
+  assert.equal(await page.locator('.phone-indices button').count(), 2)
+  await page.getByRole('button', {name: '櫃買指數，查看圖表'}).click(); await page.locator('.market-overlay').waitFor()
+  assert.match(await page.locator('.market-overlay .phone-index-name').textContent(), /櫃買/)
+  await page.goBack(); await page.locator('.market-overlay').waitFor({state: 'detached'}); await on('realtime')
+  await page.goBack(); await on('overview')
 
   // What it is about, the day and the rules are behind the page's name.
   await page.locator('.phone-title').click()
