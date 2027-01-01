@@ -82,7 +82,8 @@ async function enableArchivedScripts(page) {
 
 async function verify(browser, mobile) {
   const context = await browser.newContext({ timezoneId:'UTC',
-    viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 } })
+    // The narrowest of the computer's: a phone has a layout of its own (site-phone.cjs).
+    viewport: mobile ? { width: 700, height: 844 } : { width: 1440, height: 900 } })
   const errors = []
   const diagnostics = []
   try {
@@ -96,20 +97,11 @@ async function verify(browser, mobile) {
     await page.goto(base + '/?symbol=2330&mode=daily&date_mode=fixed&date=2026-03-02')
     const open = page.getByRole('button', { name: '進階分析', exact: true })
     const watch = page.getByRole('button', { name: '加入自選', exact: true })
-    // A phone's page (docs/stock-phone.md) has the button under 更多.
-    const openAnalysis = async date => {
-      if (mobile) await page.getByRole('button', { name: '更多', exact: true }).click()
-      await open.waitFor()
-      if (date) assert.equal(await page.getByLabel('研究分析日期').inputValue(), date)
-      await open.click()
-    }
-    if (!mobile) {
-      await open.waitFor()
-      assert.ok(await open.evaluate((el) => el.nextElementSibling?.textContent === '加入自選'))
-      const buttonBox = await open.boundingBox(), watchBox = await watch.boundingBox()
-      assert.ok(buttonBox.x < watchBox.x && Math.abs(buttonBox.y - watchBox.y) < 2)
-    }
-    await openAnalysis()
+    await open.waitFor()
+    assert.ok(await open.evaluate((el) => el.nextElementSibling?.textContent === '加入自選'))
+    const buttonBox = await open.boundingBox(), watchBox = await watch.boundingBox()
+    assert.ok(buttonBox.x < watchBox.x && Math.abs(buttonBox.y - watchBox.y) < 2)
+    await open.click()
     const dialog = page.getByRole('dialog', { name: '進階分析', exact: true })
     const apply = dialog.getByRole('button', { name: '套用到圖表' })
     const editor = dialog.getByRole('textbox', { name: 'Pine Script 原始碼' })
@@ -354,7 +346,9 @@ async function verify(browser, mobile) {
     await dialog.getByRole('button', { name: '週 K', exact: true }).click()
     assert.equal(await dialog.getByRole('button', { name: '週 K', exact: true }).getAttribute('aria-pressed'), 'true')
     await dialog.getByRole('button', { name: '返回個股', exact: false }).click()
-    await openAnalysis('2026-03-02')
+    await open.waitFor()
+    assert.equal(await page.getByLabel('研究分析日期').inputValue(), '2026-03-02')
+    await open.click()
     // The library lists every saved script by name in a lightbox.
     await dialog.getByRole('button', { name: /^我的腳本庫（\d+）$/ }).click()
     const library = page.getByRole('dialog', { name: /^我的腳本庫/ })
@@ -565,7 +559,7 @@ async function verify(browser, mobile) {
       await apply.click()
       await waitForResult(legend.getByText(/^6624(?:\.0+)?$/))
       await page.goto(base+'/?symbol=2330&mode=daily&date_mode=fixed&date=2026-11-20')
-      await openAnalysis()
+      await open.click()
       await editor.fill('//@version=6\nindicator("台積電日量")\nif barstate.islast and (volume!=87546393 or volume[1]!=52868314 or volume[2]!=45304225 or open!=2035 or high!=2060 or low!=1970 or close!=2000)\n    runtime.error("2330 OHLCV")\nplot(volume%1000)')
       await apply.click()
       await waitForResult(legend.getByText(/^393(?:\.0+)?$/))

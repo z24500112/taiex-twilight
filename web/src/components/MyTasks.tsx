@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import {PhoneBehind} from './PhoneList'
 import { fmt, labels, timeText, type Row } from '../api'
 import { publicText } from '../display'
 import { useResource } from './DataHooks'
@@ -40,11 +41,11 @@ export function MyTasks({ jobsData, page, pageSize, state, kind, search, onPage,
   <TaskSummary onState={value => change(onState, value)} showSchedules={false}/>
   <section className="panel">
    <div className="panel-header"><div><h2>任務進度</h2><p>自己的快速選股、策略回測與 Pine 腳本通知，每 8 秒自動更新。</p></div><button onClick={() => { jobsData.reload(); detail.reload() }}>重新整理</button></div>
-   <div className="my-task-filters">
+   <PhoneBehind title="篩選" count={[kind,state,search].filter(Boolean).length}><div className="my-task-filters">
     <label>任務類型<select value={kind} onChange={e => change(onKind, e.target.value)}><option value="">全部類型</option><option value="screening">快速選股</option><option value="backtest">策略回測</option><option value="pine_notify">Pine 腳本通知</option></select></label>
     <label>狀態<select value={state} onChange={e => change(onState, e.target.value)}><option value="">全部狀態</option>{['running', 'waiting', 'paused', 'queued', 'completed', 'errors'].map(value => <option key={value} value={value}>{labels[value]}</option>)}</select></label>
     <label className="my-task-search">搜尋任務<input type="search" placeholder="任務編號或訊息" value={search} onChange={e => change(onSearch, e.target.value)}/></label>
-   </div>
+   </div></PhoneBehind>
    {jobsData.error && <p className="notice error" role="alert">{publicText(jobsData.error)}</p>}
    {jobsData.loading && !jobsData.data && <p className="loading-row" role="status">讀取我的任務…</p>}
    <div className="jobs-list" aria-busy={jobsData.loading}>

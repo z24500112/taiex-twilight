@@ -18,7 +18,7 @@ async function open(browser, options, address) {
   const errors = []
   page.on('pageerror', e => errors.push(e.message))
   await page.goto(base + '/__qa/enter')
-  await page.locator('.topbar').waitFor()
+  await page.locator('.topbar,.phone-app').first().waitFor()
   await page.goto(base + address)
   return {context, page, errors}
 }

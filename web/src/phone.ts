@@ -75,16 +75,30 @@ export const phonePlot = {left:6,right:48}
 type Layer={close:()=>void}
 const layers:Layer[]=[]
 let leaving=0,gone=0,clean='',listening=false
+// Which opening of the site a place in the history is of, and how many layers were open there.
+const run=Math.random().toString(36).slice(2)
+/** How many of the open layers a step back closes: none where the step was
+ *  another's, as a report of 回測結果 has, and one where it cannot be told. */
+export const layersToClose=(open:number,state:{run?:string;layer?:number}|null,mine:string)=>state?.run===mine?Math.max(0,open-(state.layer??0)):Math.min(open,1)
 function back() {
   if (leaving>0) {leaving--;if(clean)history.replaceState(history.state,'',clean);clean='';return}
-  layers.pop()?.close()
+  for (let n=layersToClose(layers.length,history.state,run);n>0;n--) layers.pop()?.close()
+}
+function listen() {
+  if (listening) return
+  listening=true
+  window.addEventListener('popstate',back)
+  // What writes the address leaves the place its own number.
+  const write=history.replaceState.bind(history)
+  history.replaceState=(state,unused,url)=>write(history.state?.run===run?{...state,run,layer:history.state.layer}:state,unused,url)
+  write({...history.state,run,layer:0},'')
 }
 /** Gives what was just opened a place in the browser's history; returns what takes it away again. */
 export function openLayer(close:()=>void):()=>void {
-  if (!listening) {listening=true;window.addEventListener('popstate',back)}
+  listen()
   const layer={close}
   layers.push(layer)
-  history.pushState({...history.state,layer:layers.length},'')
+  history.pushState({...history.state,run,layer:layers.length},'')
   return ()=>{
       const at=layers.indexOf(layer)
       if (at<0) return

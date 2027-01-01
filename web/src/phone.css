@@ -4,9 +4,12 @@
 :root[data-phone]{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Under 16px an iPhone zooms the page in when a field is tapped. */
 :root[data-phone] :is(input:not([type=checkbox],[type=radio],[type=range]),select,textarea):where(:not(.pine-workspace *)){font-size:16px!important;min-height:44px;box-sizing:border-box}
-:root[data-phone] :where(button,summary,a.button-link):where(:not(.pine-workspace *)){min-height:44px;touch-action:manipulation}
+:root[data-phone] :where(button,summary,a.button-link):where(:not(.pine-workspace *)){min-height:44px}
+/* No weight at all: what is dragged by a finger says so itself. */
+:where(:root[data-phone] button,:root[data-phone] summary){touch-action:manipulation}
 :root[data-phone] :where(input[type=checkbox],input[type=radio]):where(:not(.pine-workspace *)){width:22px;height:22px;flex:none}
 :root[data-phone] :where(label.checkbox):where(:not(.pine-workspace *)){min-height:44px;display:flex;align-items:center;gap:10px;margin:0;font-size:14px}
+:root[data-phone] :where(label:has(>input[type=checkbox],>input[type=radio])):where(:not(.pine-workspace *)){min-height:44px;align-items:center}
 :root[data-phone] :where(summary):where(:not(.pine-workspace *)){padding-block:11px;box-sizing:border-box}
 
 :root[data-phone] ::placeholder{font-size:15px}
@@ -113,10 +116,11 @@
 .phone-filters>label,.phone-filters .phone-filter{display:block;margin:0;font-size:13px;color:var(--n-78b)}
 .phone-filters>label>select,.phone-filters>label>input{display:block;width:100%;margin-top:7px}
 .phone-filters .phone-filter>span{display:block;margin-bottom:8px}
-.phone-filters .capital-filter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px;margin:0}
-.phone-filters .capital-filter legend{margin-bottom:4px;font-size:13px;color:var(--n-78b)}
-.phone-filters .capital-filter label{min-height:44px;gap:8px;margin:0;font-size:14px}
-.phone-filters .capital-filter input[type=checkbox]{width:22px}
+:root[data-phone] .screener-step-body .capital-filter legend{float:none;width:auto}
+:root[data-phone] :is(.phone-filters,main) .capital-filter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px;margin:0}
+:root[data-phone] :is(.phone-filters,main) .capital-filter legend{margin-bottom:4px;font-size:13px;color:var(--n-78b)}
+:root[data-phone] :is(.phone-filters,main) .capital-filter label{flex-direction:row;align-items:center;min-height:44px;gap:8px;margin:0;font-size:14px}
+:root[data-phone] :is(.phone-filters,main) .capital-filter input[type=checkbox]{width:22px;height:22px;margin:0}
 .phone-filters .flow-export{position:static;display:grid}
 .phone-filters .flow-export button{width:100%;min-height:48px}
 .phone-filters .market-export{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -240,3 +244,222 @@
 .phone-app .calendar-choices label{min-height:44px;margin:0;font-size:13px}
 .phone-app .calendar-detail{font-size:14px}
 .phone-app .calendar-agenda button{min-height:44px;font-size:14px}
+
+/* ---- 第二批 ---- */
+/* 換範本、換策略：the one that is open, and the others behind it. */
+.phone-app .phone-shelf{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;margin:0 0 10px;padding:8px 14px;border:1px solid var(--n-34b);border-radius:12px;background:var(--n-26b);text-align:left}
+.phone-shelf>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.phone-shelf b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;font-weight:650;color:var(--n-94)}
+.phone-shelf small{font-size:12px;color:var(--n-72b)}
+.phone-shelf i{flex:none;font-style:normal;font-size:13px;color:var(--gold-82)}
+.phone-sheet .phone-shelf-list{display:grid;gap:8px}
+.phone-sheet .phone-shelf-list button{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;width:100%;min-height:52px;margin:0;padding:8px 14px;border:1px solid var(--n-34b);border-radius:10px;background:transparent;color:inherit;font-size:16px;font-weight:400;text-align:left;justify-content:flex-start}
+.phone-sheet .phone-shelf-list button.selected{border-color:var(--gold-73b);color:var(--gold-84b)}
+.phone-sheet .phone-shelf-list button:first-child{border-style:dashed;color:var(--gold-84b)}
+.phone-sheet .phone-shelf-list button small{flex-basis:100%;font-size:12px;color:var(--n-72b)}
+.phone-app .phone-behind,.phone-behind{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;font-size:14px}
+.phone-app main>.phone-behind,.phone-app .panel>.phone-behind,.phone-app .panel-body>.phone-behind{margin:0 0 10px}
+.phone-behind.has-filters{border-color:var(--gold-73b);color:var(--gold-84b)}
+.phone-about-page{margin:0 0 10px}
+.phone-about-page :is(.notice,.research-readonly){margin:0;font-size:14px;line-height:1.8}
+.phone-app .strategy-layout{display:block}
+
+/* A table's rows as cards (phone-tables.ts). */
+:root[data-phone][data-lists=cards] table[data-cards]{display:block;width:100%;min-width:0;border:0;background:transparent}
+:root[data-phone][data-lists=cards] table[data-cards] caption{display:block;text-align:left;margin-bottom:8px}
+:root[data-phone][data-lists=cards] table[data-cards]>tbody{display:grid;gap:8px}
+/* What sorts the table stays, as a row of buttons above the cards. */
+:root[data-phone][data-lists=cards] table[data-cards]>thead{display:block;margin-bottom:8px}
+:root[data-phone][data-lists=cards] table[data-cards]>thead:not(:has(button)){display:none}
+:root[data-phone][data-lists=cards] table[data-cards]>thead tr{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;border:0;background:transparent}
+:root[data-phone][data-lists=cards] table[data-cards]>thead th{display:block;flex:none;position:static;padding:0;border:0;background:transparent}
+:root[data-phone][data-lists=cards] table[data-cards]>thead th:not(:has(button)){display:none}
+:root[data-phone][data-lists=cards] table[data-cards]>thead th button{min-height:44px;padding:0 12px;border:1px solid var(--n-34b);border-radius:20px;background:transparent;font-size:13px;white-space:nowrap}
+:root[data-phone][data-lists=cards] table[data-cards]>tbody>tr{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px;padding:12px 13px;border:1px solid var(--n-34b);border-radius:12px;background:var(--n-22b)}
+:root[data-phone][data-lists=cards] table[data-cards]>tbody>tr>*{display:block;position:static;left:auto;order:0;grid-area:auto;justify-self:auto;min-width:0;max-width:none;width:auto;padding:0;border:0;background:transparent;box-shadow:none;text-align:left;white-space:normal;overflow-wrap:anywhere;font-size:14px;line-height:1.5}
+:root[data-phone][data-lists=cards] table[data-cards]>tbody>tr>*>small{display:block;font-size:12px}
+:root[data-phone][data-lists=cards] table[data-cards]>tbody>tr>[data-title]{grid-column:1/-1;font-size:16px;font-weight:600;color:var(--n-94)}
+:root[data-phone][data-lists=cards] table[data-cards]>tbody>tr:has(>[data-tick])>[data-title]{padding-right:44px}
+:root[data-phone][data-lists=cards] table[data-cards]>tbody>tr>[data-tick]{position:absolute;left:auto;right:4px;top:2px;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+:root[data-phone][data-lists=cards] table[data-cards]>tbody>tr>[data-wide]{grid-column:1/-1}
+:root[data-phone][data-lists=cards] table[data-cards]>tbody>tr>[data-empty]{display:none}
+:root[data-phone][data-lists=cards] table[data-cards]>tbody>tr>[data-label]:not([data-label=""])::before{content:attr(data-label);display:block;margin-bottom:1px;font-size:11px;font-weight:400;color:var(--n-69)}
+:root[data-phone][data-lists=cards] table[data-cards]>tbody>tr[data-whole]{display:block}
+:root[data-phone][data-lists=cards] table[data-cards] .link-button{display:inline-flex;flex-wrap:wrap;align-items:center;column-gap:6px;min-height:44px;min-width:44px;max-width:100%;padding:0;text-align:left;white-space:normal}
+:root[data-phone][data-lists=cards] .table-scroll:has(>table[data-cards]){overflow:visible;max-height:none!important}
+/* The cards have borders of their own: what was around the table goes. */
+:root[data-phone][data-lists=cards] .phone-app .panel:is(:has(>.table-scroll>table[data-cards]),:has(>.panel-body>.table-scroll>table[data-cards])){padding:0;border:0;background:transparent}
+:root[data-phone][data-lists=cards] .phone-app .panel:has(>.panel-body>.table-scroll>table[data-cards])>.panel-body{padding:0}
+:root[data-phone][data-lists=cards] .phone-app .panel:is(:has(>.table-scroll>table[data-cards]),:has(>.panel-body>.table-scroll>table[data-cards]))>.panel-header{padding:4px 0 10px;border:0}
+
+/* 快速選股. */
+.phone-app .screener-editor{padding:0;border:0;background:transparent}
+.phone-app .screener-head{display:grid;gap:8px;margin:0 0 10px}
+.phone-app .screener-head .screener-name{margin:0}
+.phone-app .screener-save{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.phone-app .screener-step{margin:0 0 8px;border:1px solid var(--n-34b);border-radius:12px;background:var(--n-22b)}
+.phone-app .screener-step.is-open{border-color:var(--n-45,var(--n-38))}
+.phone-app .screener-step-toggle{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 14px;border:0;background:transparent;color:inherit;text-align:left}
+.screener-step-toggle>span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.screener-step-toggle b{font-size:16px;font-weight:650}
+.screener-step-toggle small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:var(--n-72b)}
+.screener-step-toggle i{flex:none;font-style:normal;font-size:20px;color:var(--n-69);transition:transform .15s}
+.screener-step-toggle[aria-expanded=true] i{transform:rotate(90deg)}
+.phone-app .screener-step-body[hidden]{display:none}
+.phone-app .screener-step-body{padding:4px 14px 14px}
+.phone-app .condition-scope{gap:0 16px}
+:root[data-phone] .condition-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+:root[data-phone] .condition-top select{flex:1 1 130px;width:auto;min-width:0}
+:root[data-phone] .condition-top button{flex:none;min-width:44px;margin:0;padding:0 9px;font-size:14px}
+:root[data-phone] .condition-top .condition-drag{width:40px;min-width:40px;height:44px;padding:0}
+:root[data-phone] .condition-comparison{max-width:none}
+.phone-app .condition-scope label,.phone-app .screener-step-body .capital-filter label{min-height:44px;margin:0;font-size:14px}
+.phone-app .screener-runbar{display:flex;flex-wrap:nowrap;align-items:center;gap:12px;margin:8px -12px -12px;padding:8px 12px}
+.phone-app .screener-runbar-text{flex:1;min-width:0}
+.phone-app .screener-runbar-text :is(b,span){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.phone-app .screener-runbar .primary{flex:none;min-width:120px;min-height:48px;font-size:16px}
+
+/* 策略研究. */
+.phone-app .strategy-editor{padding:0;border:0;background:transparent}
+.phone-app .strategy-steps,.phone-app .strategy-head>div:first-child h2{display:none}
+.phone-app .strategy-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 10px}
+.phone-app .strategy-section{margin:0 0 8px;border-radius:12px}
+.phone-app .strategy-section-head button{min-height:58px}
+.phone-app .strategy-bar{margin:8px -12px -12px;padding:8px 12px;display:grid;gap:6px}
+.phone-app .strategy-bar .strategy-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.phone-app .strategy-bar button{min-height:46px;margin:0;font-size:15px}
+
+/* 處置股、當沖. */
+.phone-app .disposition-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px}
+.phone-app .disposition-toolbar>label{flex:1 1 200px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;margin:0;font-size:13px}
+.phone-app .disposition-toolbar .disposition-facts{flex-basis:100%;margin:0}
+.phone-filters .disposition-lookup{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:0}
+.phone-app :is(.disposition-page,.daytrade-page) section.panel[role=tabpanel]{padding:0;border:0;background:transparent}
+.phone-app :is(.disposition-page,.daytrade-page) section.panel[role=tabpanel]>.panel-header{padding:0 0 10px;border:0}
+.phone-app .disposition-cards tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px;margin-bottom:8px;padding:12px 13px;border-radius:12px;background:var(--n-22b)}
+.phone-app .disposition-cards tr.disposition-options{display:block}
+.phone-app .disposition-cards td{padding:0;font-size:14px;min-height:0}
+.phone-app .disposition-cards td.stock-cell,.phone-app .disposition-cards td.disposition-actions-cell{grid-column:1/-1;margin:0;padding:0;border:0}
+.phone-app .disposition-cards td[data-label]{padding-left:0}
+.phone-app .disposition-cards td[data-label]::before{position:static;display:block;width:auto;margin-bottom:2px;font-size:11px;color:var(--n-69)}
+.phone-app .disposition-cards td:is([data-label=撮合與預收],[data-label=融資融券],[data-label=上一次處置],[data-label=上次處置],[data-label=最近一次注意],[data-label=處置條件],[data-label=下一個交易日]){grid-column:1/-1}
+.phone-app .disposition-toolbar :is(input,button){height:44px;margin:0}
+:root[data-phone] .operand-options :is(select,input){height:46px}
+.phone-app .disposition-cards .disposition-stock{align-items:center;min-height:44px;margin:-6px 0;font-size:16px}
+
+/* ---- 第三批 ---- */
+/* 進階分析: the chart has the page. */
+:root[data-phone] .pine-phone-bar{display:flex;align-items:center;gap:4px;height:48px;flex:none;padding:0 8px 0 0;border-bottom:1px solid var(--n-34b);background:var(--n-26b)}
+:root[data-phone] .pine-phone-bar h2{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;margin:0;font-size:18px;font-weight:650}
+:root[data-phone] .pine-phone-bar h2 small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:400;color:var(--n-72b)}
+:root[data-phone] .pine-phone-bar button{flex:none;min-width:48px;height:44px;padding:0 12px;border:0;background:transparent;color:var(--gold-84b);font-size:15px}
+:root[data-phone] .pine-phone-bar button:first-child{font-size:28px;color:var(--n-86)}
+:root[data-phone] .pine-workspace .pine-grid{display:block;overflow:auto;position:relative}
+:root[data-phone] .pine-workspace .pine-market{overflow:visible}
+:root[data-phone] .pine-workspace .pine-phone-periods nav{display:flex;flex-wrap:nowrap;gap:0;height:44px;padding:0 4px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--n-34b)}
+:root[data-phone] .pine-workspace .pine-phone-periods nav button{flex:none;min-width:46px;height:44px;padding:0 10px;border:0;border-radius:0;background:transparent;font-size:14px}
+:root[data-phone] .pine-workspace .pine-phone-periods nav button[aria-pressed=true]{color:var(--gold-84b);font-weight:650;box-shadow:inset 0 -2px var(--gold-84b)}
+:root[data-phone] .pine-workspace .pine-chart{height:calc(100dvh - 145px - env(safe-area-inset-bottom));min-height:200px}
+:root[data-phone][data-phone=landscape] .pine-workspace .pine-chart{height:calc(100dvh - 137px - env(safe-area-inset-bottom));min-height:170px}
+:root[data-phone] .pine-phone-nav{display:grid;grid-template-columns:repeat(4,1fr);flex:none;border-top:1px solid var(--n-34b);background:var(--n-26b);padding-bottom:env(safe-area-inset-bottom)}
+:root[data-phone] .pine-phone-nav button{min-height:52px;padding:0 4px;border:0;border-radius:0;background:transparent;color:var(--n-86);font-size:14px}
+:root[data-phone][data-phone=landscape] .pine-phone-nav button{min-height:44px}
+:root[data-phone] .pine-phone-nav button[aria-pressed=true]{color:var(--gold-84b);font-weight:650}
+:root[data-phone] .pine-phone-nav button:disabled{opacity:.45}
+:root[data-phone] .pine-workspace .pine-editor:not([hidden]){position:fixed;inset:48px 0 calc(53px + env(safe-area-inset-bottom));z-index:60;overflow:auto;border:0;padding:12px}
+:root[data-phone] .pine-workspace .pine-chart{isolation:isolate}
+:root[data-phone] .pine-workspace .pine-editor :is(button,select,input){min-height:44px}
+:root[data-phone] .pine-workspace :is(.pine-editor,.pine-replay) :is(select,input){font-size:16px}
+/* Under 16px an iPhone zooms in on the code as well. */
+:root[data-phone] .pine-workspace .pine-code{height:46dvh;font-size:16px}
+:root[data-phone] .pine-workspace .pine-replay{gap:8px;padding:8px 12px}
+:root[data-phone] .pine-workspace .pine-replay :is(button,select,input){min-height:44px}
+:root[data-phone] .pine-workspace .pine-replay [role=status]{margin:0;flex-basis:100%}
+.phone-filters .pine-ticker{display:block;margin:0;font-size:13px}
+.phone-filters .pine-ticker select{display:block;width:100%;margin-top:7px}
+.phone-sheet .pine-phone-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.phone-sheet .pine-phone-tools button{min-height:48px;padding:0 12px;font-size:15px}
+.phone-sheet .pine-phone-tools button:is([aria-pressed=true],[aria-expanded=true]){border-color:var(--gold-73b);color:var(--gold-84b)}
+.phone-sheet .pine-phone-tools .pine-attribution{grid-column:1/-1;padding:10px 0;font-size:13px;color:var(--n-72b)}
+.phone-sheet .pine-phone-studies .pine-studies{display:grid;gap:8px;padding:0}
+.phone-sheet .pine-phone-studies .pine-studies>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--n-34b);border-radius:12px}
+.phone-sheet .pine-phone-studies .pine-studies span{flex:1 1 100%;font-size:15px;font-weight:650}
+.phone-sheet .pine-phone-studies .pine-studies button{flex:1;min-height:46px;font-size:15px}
+/* The same button twice: the workspace's own are at its foot. */
+.phone-sheet .pine-phone-tools button:is([aria-haspopup=dialog],[aria-controls=pine-editor]){display:none}
+
+/* 管理頁. */
+.phone-app .task-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+.phone-app .job-scope{display:flex;gap:0;flex:1 1 auto}
+.phone-app .job-scope button{flex:1}
+.phone-filters :is(.notify-admin-filters,.member-filters,.my-task-filters,.quality-filters){display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:0;padding:0}
+.phone-filters :is(.notify-admin-filters,.member-filters,.my-task-filters,.quality-filters) label{display:block;margin:0;font-size:13px}
+.phone-filters :is(.notify-admin-filters,.member-filters,.my-task-filters,.quality-filters) :is(input,select){display:block;width:100%;margin-top:7px}
+.phone-app .settings-grid{display:block}
+
+/* 通知設定. */
+.phone-app .notify-template-groups{display:flex;flex-wrap:nowrap;gap:8px;margin:0 -14px 12px;padding:0 14px;overflow-x:auto;scrollbar-width:none}
+.phone-app .notify-template-groups button{flex:none}
+.phone-app .task-summary{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px;margin:0 0 12px}
+.phone-app .task-summary button{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:60px;margin:0;padding:8px 10px;border-radius:10px;font-size:12px;text-align:left}
+.phone-app .task-summary strong{margin:0;font-size:20px;line-height:1.2}
+
+/* 回測結果: what it came to, before what it was made of. */
+.phone-app .backtest-result{display:flex;flex-direction:column;padding:12px}
+.phone-app .backtest-head h2{display:none}
+.phone-app .backtest-result>:is(.backtest-version,.backtest-preflight){order:5}
+.phone-app .backtest-result>.backtest-share{order:6}
+.phone-app .backtest-result>.backtest-comments{order:7}
+.phone-app :is(.backtest-headline,.backtest-stats){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.phone-app .quality-filters label{display:grid;gap:6px}
+
+/* 選股紀錄. */
+.phone-app .screening-history{padding:0}
+.phone-app .screening-history>summary{padding:10px 14px}
+.phone-app .screening-history-body{padding:0 12px 12px}
+
+/* 選股結果: four counts in a row, and a stock in a few lines. */
+.phone-app .screening-result{padding:0;border:0;background:transparent}
+.phone-app .screening-result>.panel-header{padding:12px 0 10px;border:0}
+.phone-app .screening-result>.panel-body{padding:0}
+.phone-app .screening-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.phone-app .screening-cards .screening-card{min-width:0;padding:8px 10px;border-radius:10px;gap:1px}
+.phone-app .screening-cards .screening-card-date{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.phone-app .screening-cards .screening-count small{display:none}
+.phone-app .screening-cards .screening-count b{font-size:19px}
+.phone-app .screening-action-groups .screener-actions{display:grid;gap:8px;padding:0;border:0;background:transparent}
+.phone-app .screening-action-groups button{width:100%;min-height:46px;margin:0}
+.phone-app .screening-result .phone-behind{width:100%;margin:10px 0}
+.phone-app .screening-table,.phone-app .screening-table tbody{display:block;width:100%;min-width:0}
+.phone-app .screening-table tbody{display:grid;gap:8px}
+.phone-app .screening-table thead,.phone-app .screening-table .screening-date,.phone-app .screening-table .screening-field-label{display:none}
+.phone-app .screening-table tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'stock price' 'values values' 'volume open';gap:6px 12px;padding:10px 13px;border:1px solid var(--n-34b);border-radius:12px;background:var(--n-22b)}
+.phone-app .screening-table td{display:block;position:static;width:auto;min-width:0;max-width:none;padding:0;border:0;background:transparent;text-align:left;white-space:normal;font-size:14px}
+.phone-app .screening-table .screening-stock{grid-area:stock}
+.phone-app .screening-table .screening-stock .link-button{display:flex;align-items:center;min-height:44px;margin:-6px 0 -8px;padding:0;font-size:16px;font-weight:650;text-align:left}
+.phone-app .screening-table .screening-stock small{display:inline;margin-right:8px;font-size:12px}
+.phone-app .screening-table .screening-price{grid-area:price;text-align:right;font-size:18px;font-weight:650;font-variant-numeric:tabular-nums}
+.phone-app .screening-table .screening-price small{display:block;font-size:13px}
+.phone-app .screening-table .screening-values{grid-area:values;padding-top:8px;border-top:1px solid var(--n-29);color:var(--n-80);font-size:13px;line-height:1.7}
+.phone-app .screening-table .screening-volume{grid-area:volume;align-self:center;font-size:13px;color:var(--n-72b)}
+.phone-app .screening-table .screening-volume::before{content:'成交 '}
+.phone-app .screening-table .screening-volume::after{content:' 張'}
+.phone-app .screening-table .screening-open{grid-area:open}
+.phone-filters .screening-toolbar,.phone-filters .screening-toolbar .task-toolbar,.phone-filters .screening-export{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:0;padding:0;border:0}
+.phone-filters .screening-toolbar label{display:block;margin:0;font-size:13px}
+.phone-filters .screening-toolbar select{display:block;width:100%;margin-top:7px}
+.phone-filters .screening-export-formats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.phone-filters .screening-export-formats button{min-height:48px}
+.phone-app .screening-history-condition{min-width:0;max-width:none}
+.phone-app .pine-engine legend{padding:0}
+.phone-app .disposition-toolbar>.phone-behind{margin:0}
+:root[data-phone][data-lists=cards] table[data-cards]>tbody>tr>*>small.backtest-tag{display:table;margin:2px 0 0}
+:root[data-phone][data-lists=cards] table[data-cards]>tbody>tr>[data-title] .link-button{margin:-8px 0}
+:root[data-phone][data-lists=cards] table[data-cards] td .quiet-label{display:inline}
+/* What a closed part is set to. */
+.phone-app .strategy-section-head button{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;align-items:center;column-gap:12px;padding-block:8px}
+.phone-app .strategy-section-head .strategy-step{grid-row:1/3;width:26px;height:26px}
+.phone-app .strategy-section-head .strategy-section-title{grid-column:2}
+.phone-app .strategy-section-head .strategy-problem{grid-column:3}
+.phone-app .strategy-section-head .strategy-section-summary{display:block;grid-column:2/4;grid-row:2;margin:0;text-align:left;font-size:13px}
+.phone-app .strategy-section-head .strategy-chevron{grid-column:4;grid-row:1/3}

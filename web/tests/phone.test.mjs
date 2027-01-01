@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { phoneHeights, phoneLots, phoneMode, phonePanels, minutePanels, phoneQueries, phoneTurns } from '../src/phone.ts'
+import { layersToClose, phoneHeights, phoneLots, phoneMode, phonePanels, minutePanels, phoneQueries, phoneTurns } from '../src/phone.ts'
+import { wideCell } from '../src/phone-tables.ts'
 import { pinchWindow } from '../src/chart-navigation.ts'
 import { phoneIntradayLayout } from '../src/intraday-layout.ts'
 
@@ -72,8 +73,28 @@ test('a phone is turned at once; a window drawn narrow waits for the next page',
 test("the phone's rules are a phone's alone: the computer's pages have none of them", () => {
   const css = readFileSync(new URL('../src/phone.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
   // The classes only the phone's own parts have.
-  const own = /^(:root\[data-phone\]|\.phone-|\.stock-card|\.stock-cards)/
+  const own = /^(:root\[data-phone\]|:where\(:root\[data-phone\] |\.phone-|\.stock-card|\.screener-step-toggle)/
   const selectors = [...css.matchAll(/([^{}]+)\{[^{}]*\}/g)].flatMap(([, s]) => { const out = []; let depth = 0, at = ''; for (const c of s) { if (c === '(') depth++; if (c === ')') depth--; if (c === ',' && !depth) { out.push(at); at = '' } else at += c } return [...out, at] }).map(s => s.trim()).filter(Boolean)
   assert.ok(selectors.length > 150)
   for (const s of selectors) assert.match(s, own)
+})
+
+test('the way back closes what was opened last, and leaves what is another step of the history', () => {
+  assert.equal(layersToClose(3, { run: 'a', layer: 2 }, 'a'), 1)
+  // A report of 回測結果 has a step of its own above the same layers.
+  assert.equal(layersToClose(2, { run: 'a', layer: 2 }, 'a'), 0)
+  // Several steps at once, from the browser's own list.
+  assert.equal(layersToClose(3, { run: 'a', layer: 0 }, 'a'), 3)
+  // A place from before the page was read again, or from before the site.
+  assert.equal(layersToClose(2, { run: 'b', layer: 5 }, 'a'), 1)
+  assert.equal(layersToClose(2, null, 'a'), 1)
+  assert.equal(layersToClose(0, null, 'a'), 0)
+})
+
+test("a card's cell has the whole width when it says much, or holds several things to press", () => {
+  assert.equal(wideCell(['2026-11-05', '訊號 2026-11-04'], 0), false)
+  assert.equal(wideCell(['短線', '2026-06-16～2027-01-01'], 0), false)
+  assert.equal(wideCell(['等待 1 個資料補抓工作；缺漏明細見回測報告'], 0), true)
+  assert.equal(wideCell(['結果'], 3), true)
+  assert.equal(wideCell([], 0), false)
 })

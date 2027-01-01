@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import {usePhone} from '../phone'
+import {PhoneSheet} from './PhoneChart'
 import { registerLocale, Vela, type IndicatorHandle, type ScriptRun } from '@luxalgo/vela'
 import zhHant from '@luxalgo/vela/locales/zh-Hant'
 import { applyTheme, createTheme, ensureUIHost } from '@luxalgo/vela/ui'
@@ -82,10 +84,13 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
   const [replayOpen, setReplayOpen] = useState(false)
   // The editor can be hidden to give the chart the full width; the choice is
   // remembered on this device.
-  const [editorOpen, setEditorOpen] = useState(() => { try { return localStorage.getItem('pine-editor-hidden') !== '1' } catch { return true } })
+  // On a phone the chart has the page; the editor is a page of its own, when asked for.
+  const phone = usePhone(), [phoneSheet, setPhoneSheet] = useState<'' | 'tools' | 'studies'>('')
+  const [editorOpen, setEditorOpen] = useState(() => { if (phone) return false; try { return localStorage.getItem('pine-editor-hidden') !== '1' } catch { return true } })
   const toggleEditor = () => {
     const open = !editorOpen
     setEditorOpen(open)
+    if (phone) return
     try { if (open) localStorage.removeItem('pine-editor-hidden'); else localStorage.setItem('pine-editor-hidden', '1') } catch { /* private mode */ }
   }
   const [replay, setReplay] = useState<{active: boolean; playing: boolean; cursorTime: number | null; remaining: number}>({active: false, playing: false, cursorTime: null, remaining: 0})
@@ -293,33 +298,23 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
       old?.remove()
       setTarget(result.handle.id)
       setHandles(instance.indicators().filter(item => item.language === 'pine'))
+      if (phone) setEditorOpen(false)
     } catch (e) { if (serial.current === generation) setError((e as Error).message) }
     finally { if (serial.current === generation) setRunning(false) }
   }
 
   const listedTicker = /^TWSE(?:_DLY)?:/.test(chartTicker) ? chartTicker.replace(/^TWSE(?:_DLY)?:/, '') : ''
-  return <dialog ref={dialog} className="pine-workspace" aria-labelledby="pine-title"
-    onKeyDown={e => { if (e.key === 'Escape') e.stopPropagation() }}
-    onCancel={e => { e.preventDefault(); void close() }}>
-    <header className="pine-header">
-      <button onClick={() => void close()}>← 返回個股</button><h2 id="pine-title">進階分析</h2>
-      <b>{symbol}</b><span>分析截止 {date}</span>
-      <a className="pine-status" href="/pine-compatibility.txt" target="_blank" rel="noreferrer">台股 Pine v6 相容性驗證中</a>
-    </header>
-    <div className={editorOpen ? 'pine-grid' : 'pine-grid pine-editor-hidden'}>
-      <section className="pine-market">
-        <div className="pine-chart-tools"><nav aria-label="K 線週期">{periods.map(([value, label]) => <button key={value} aria-pressed={timeframe === value}
+  const periodButtons = <nav aria-label="K 線週期">{periods.map(([value, label]) => <button key={value} aria-pressed={timeframe === value}
           onClick={() => void changeMarket({timeframe:value})}>{label}</button>)}</nav>
-          {listedTicker && <label className="pine-ticker" title="兩種代號都使用本站行情。可選擇與 TradingView 主圖相同的 Pine 代號。">Pine 主圖代號
+  const marketChoices = <>{listedTicker && <label className="pine-ticker" title="兩種代號都使用本站行情。可選擇與 TradingView 主圖相同的 Pine 代號。">Pine 主圖代號
             <select value={chartTicker} onChange={e=>void changeMarket({symbol:e.target.value})}>
               {['TWSE:', 'TWSE_DLY:'].map(prefix=><option key={prefix}>{prefix+listedTicker}</option>)}
             </select></label>}
           <label className="pine-ticker">圖表類型
             <select value={priceStyle} onChange={e => { setPriceStyle(e.target.value); chart.current?.renderer.set('priceStyle', e.target.value) }}>
               {chartStyles.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-            </select></label>
-          <div className="pine-chart-actions">
-            <button aria-pressed={logScale} title="對數座標" onClick={() => { chart.current?.renderer.set('logScale', !logScale); setLogScale(!logScale) }}>對數</button>
+            </select></label></>
+  const chartActions = <><button aria-pressed={logScale} title="對數座標" onClick={() => { chart.current?.renderer.set('logScale', !logScale); setLogScale(!logScale) }}>對數</button>
             <button aria-expanded={replayOpen} aria-controls="pine-replay" onClick={() => setReplayOpen(!replayOpen)}>回放</button>
             <button aria-expanded={treeOpen} aria-controls="pine-object-tree" onClick={() => objectTree.current?.toggle()}>物件樹</button>
             <button aria-expanded={readoutOpen} aria-controls="pine-data-window" onClick={() => readout.current?.toggle()}>資料視窗</button>
@@ -329,9 +324,29 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
             <button aria-haspopup="dialog" onClick={() => setLibraryOpen('templates')}>指標範本</button>
             <button aria-haspopup="dialog" onClick={() => setLibraryOpen('mine')}>我的腳本庫</button>
             <button aria-expanded={editorOpen} aria-controls="pine-editor" onClick={toggleEditor}>{editorOpen ? '隱藏編輯器' : 'Pine 編輯器'}</button>
-            <a className="pine-attribution" href="https://velacharts.dev" target="_blank" rel="noreferrer">圖表由 Vela™ 提供</a>
+            <a className="pine-attribution" href="https://velacharts.dev" target="_blank" rel="noreferrer">圖表由 Vela™ 提供</a></>
+  const studyList = <div className="pine-studies">{handles.map(item => <div key={item.id}>
+          <span>{runs[item.id]?.title ?? item.title}</span>
+          {(item.inputs.length > 0 || item.props.length > 0) && <button onClick={() => chart.current?.renderer.openIndicatorSettings(item.id)}>調整參數</button>}
+          <button aria-label={'移除 ' + (runs[item.id]?.title ?? item.title)} onClick={() => item.remove()}>移除</button>
+        </div>)}</div>
+  return <dialog ref={dialog} className="pine-workspace" aria-labelledby="pine-title"
+    onKeyDown={e => { if (e.key === 'Escape') e.stopPropagation() }}
+    onCancel={e => { e.preventDefault(); void close() }}>
+    {phone ? <header className="pine-phone-bar"><button type="button" aria-label="返回個股" onClick={() => void close()}>‹</button>
+      <h2 id="pine-title">{symbol}<small>進階分析・截止 {date}</small></h2><button type="button" aria-haspopup="dialog" onClick={() => setPhoneSheet('tools')}>工具</button></header> : <header className="pine-header">
+      <button onClick={() => void close()}>← 返回個股</button><h2 id="pine-title">進階分析</h2>
+      <b>{symbol}</b><span>分析截止 {date}</span>
+      <a className="pine-status" href="/pine-compatibility.txt" target="_blank" rel="noreferrer">台股 Pine v6 相容性驗證中</a>
+    </header>}
+    <div className={editorOpen ? 'pine-grid' : 'pine-grid pine-editor-hidden'}>
+      <section className="pine-market">
+        {phone ? <div className="pine-phone-periods">{periodButtons}</div> : <div className="pine-chart-tools">{periodButtons}
+          {marketChoices}
+          <div className="pine-chart-actions">
+            {chartActions}
           </div>
-        </div>
+        </div>}
         {!editorOpen && (running || error) && <p className="pine-editor-notice" role="status">
           {running ? '腳本執行中…' : '腳本有錯誤訊息'}
           {error && <button onClick={toggleEditor}>開啟編輯器查看</button>}</p>}
@@ -349,11 +364,7 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
         </div>}
         <div ref={chartFrame} className="pine-chart"><div ref={chartHost} className="pine-canvas" aria-label={symbol + ' 進階 K 線'}/>
           {dataStatus && <span className="pine-data-status" role="status">{dataStatus}</span>}</div>
-        {handles.length > 0 && <div className="pine-studies">{handles.map(item => <div key={item.id}>
-          <span>{runs[item.id]?.title ?? item.title}</span>
-          {(item.inputs.length > 0 || item.props.length > 0) && <button onClick={() => chart.current?.renderer.openIndicatorSettings(item.id)}>調整參數</button>}
-          <button aria-label={'移除 ' + (runs[item.id]?.title ?? item.title)} onClick={() => item.remove()}>移除</button>
-        </div>)}</div>}
+        {!phone && handles.length > 0 && studyList}
         {Object.values(runs).filter(run => run.kind === 'strategy').map(run => <StrategyTester key={run.id} run={run} handle={handles.find(item => item.id === run.id)}
           symbol={chartTicker || symbol} timeframe={periods.find(([id]) => id === timeframe)?.[1] ?? timeframe}/>)}
       </section>
@@ -381,6 +392,17 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
         <footer><a href="/pine-coverage.csv" download>相容性清單</a><a href="/pine-source.tgz" download>本站對應原始碼</a><a href="/pine-licenses/pinets.txt" target="_blank" rel="noreferrer">引擎授權</a></footer>
       </aside>
     </div>
+    {phone && <nav className="pine-phone-nav" aria-label="進階分析的功能">
+      <button type="button" aria-haspopup="dialog" onClick={() => setLibraryOpen('templates')}>範本</button>
+      <button type="button" aria-haspopup="dialog" onClick={() => setLibraryOpen('mine')}>我的腳本</button>
+      <button type="button" aria-haspopup="dialog" disabled={!handles.length} onClick={() => setPhoneSheet('studies')}>參數{handles.length > 0 && `（${handles.length}）`}</button>
+      <button type="button" aria-pressed={editorOpen} aria-controls="pine-editor" onClick={toggleEditor}>{editorOpen ? '看圖' : '編輯器'}</button></nav>}
+    {phoneSheet === 'tools' && <PhoneSheet title="工具" onClose={() => setPhoneSheet('')}>
+      <div className="phone-filters">{marketChoices}</div>
+      <div className="pine-phone-tools" onClick={e => { if ((e.target as Element).closest('button')) setPhoneSheet('') }}>{chartActions}</div>
+      <p className="small-note">分析截止 {date}。<a href="/pine-compatibility.txt" target="_blank" rel="noreferrer">台股 Pine v6 相容性驗證中</a></p></PhoneSheet>}
+    {phoneSheet === 'studies' && <PhoneSheet title="圖上的腳本" onClose={() => setPhoneSheet('')}>
+      <div className="pine-phone-studies" onClick={e => { if ((e.target as Element).closest('button')) setPhoneSheet('') }}>{studyList}</div></PhoneSheet>}
     {libraryOpen && <PineLibraryDialog library={library} start={libraryOpen} ready={!running && !dataStatus} onClose={() => setLibraryOpen(null)} onApply={source => void apply(source, true)}/>}
     {confirmDialog}
   </dialog>

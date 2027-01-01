@@ -1,4 +1,6 @@
 import { useIsAdministrator } from './AuthContext'
+import {usePhone} from '../phone'
+import {ItemShelf,PhoneAbout,PhoneBehind} from './PhoneList'
 import { CapitalFilter,CapitalValue } from './Capital'
 import { AdminOnly } from './AdminOnly'
 import {formatConditionValue,fieldEvidenceText} from '../conditions'
@@ -53,6 +55,8 @@ const display=formatConditionValue
  *  result is brought into view, or a 選股範本 that did not run by itself;
  *  `onTask` tells that it is shown. */
 export function Screeners({openStock,notify,onStrategy,onMethods,task,onTask}:{openStock:(symbol:string,date:string,hornLookback?:60|120)=>void;notify:(s:string)=>void;onStrategy:(id:number)=>void;onMethods:()=>void;task:NotifyTask|null;onTask:()=>void}){
+ // On a phone one of the editor's parts is open at a time, the conditions first.
+ const phone=usePhone(),[step,setStep]=useState(3)
  const canManage=useManageData(),administrator=useIsAdministrator()
  const [ready,readyDialog]=useReadiness()
  const catalog=useResource('/rule-fields'),templates=useResource('/screeners'),strategies=useResource('/strategies')
@@ -202,6 +206,7 @@ export function Screeners({openStock,notify,onStrategy,onMethods,task,onTask}:{o
    finally{setExporting(false)}
  }
  const save=(copy=false)=>act(async()=>{const r=await post(id&&!copy?`/screeners/${id}`:'/screeners',{name,definition:wire(d)},id&&!copy?'PUT':'POST');setId(r.id);templates.reload();setMessage('選股範本已保存')})
+ const stepOf=(n:number)=>phone?{open:step===n,onToggle:()=>setStep(step===n?0:n)}:{}
  const fresh=()=>{setId(0);setName('新的選股範本');setDateMode('latest');load(catalog.data.screening_defaults,true)}
  const current:Row|undefined=templates.data?.items?.find((s:Row)=>s.id===id)
  const unsaved=!!current&&(name!==current.name||!sameDefinition(wire(d),wire(editable(current.definition))))
@@ -221,15 +226,15 @@ export function Screeners({openStock,notify,onStrategy,onMethods,task,onTask}:{o
  const state=progress.data?.state as string|undefined
  const running=!!state&&!['completed','completed_with_errors'].includes(state)
  const statusCounts:[string,string][]=[['matched','符合'],['unmatched','未符合'],['unknown','未知'],['','全部']]
- return <>{modes}<div className="strategy-layout screener-layout"><aside className="strategy-list panel"><button onClick={fresh}>＋新增選股範本</button>{templates.data?.items?.map((s:Row)=><button key={s.id} className={id===s.id?'selected':''} onClick={()=>{setId(s.id);setName(s.name);load(s.definition)}}>{s.name}{s.shared_at&&<span className="shared-tag">已分享</span>}{s.auto&&<span className="screener-auto-tag">自動</span>}</button>)}
- <SharedButton kind="screeners" noun="範本" summary={sharedSummary} onCopied={(copy,copied)=>act(async()=>{const t=await api<Row>(`/screeners/${copy}`);setId(t.id);setName(t.name);load(t.definition);templates.reload();setMessage(`已複製「${copied}」到你的選股範本`)})}/></aside><section className="screener-editor panel" ref={editor} tabIndex={-1} aria-label="選股條件編輯器">
+ return <>{modes}<div className="strategy-layout screener-layout"><ItemShelf className="strategy-list panel" noun="範本" current={name}><button onClick={fresh}>＋新增選股範本</button>{templates.data?.items?.map((s:Row)=><button key={s.id} className={id===s.id?'selected':''} onClick={()=>{setId(s.id);setName(s.name);load(s.definition)}}>{s.name}{s.shared_at&&<span className="shared-tag">已分享</span>}{s.auto&&<span className="screener-auto-tag">自動</span>}</button>)}
+ <SharedButton kind="screeners" noun="範本" summary={sharedSummary} onCopied={(copy,copied)=>act(async()=>{const t=await api<Row>(`/screeners/${copy}`);setId(t.id);setName(t.name);load(t.definition);templates.reload();setMessage(`已複製「${copied}」到你的選股範本`)})}/></ItemShelf><section className="screener-editor panel" ref={editor} tabIndex={-1} aria-label="選股條件編輯器">
  <div className="screener-head">
    <label className="screener-name">範本名稱<input value={name} maxLength={100} onChange={e=>setName(e.target.value)}/></label>
    <div className="screener-save"><button disabled={busy||!!error} onClick={()=>save()}>保存範本</button><button disabled={busy||!!error} onClick={()=>save(true)}>另存新範本</button></div>
  </div>
  {current&&<OwnItemTools kind="screeners" item={current} noun="範本" deleteNote="刪除後無法復原。用這個範本跑過的選股紀錄會保留。" shareNote={textRules(current.definition?.condition).length?`這個範本用到 Pine 腳本「${[...new Set(textRules(current.definition.condition).map(t=>t.name))].join('、')}」。複製範本的會員可以用它選股，看得到它會顯示的文字，但看不到原始碼。`:undefined} onChanged={templates.reload} onDeleted={deleted=>{fresh();templates.reload();setMessage(`已刪除選股範本「${deleted}」`)}}/>}
- <AdminOnly><p className="research-readonly">正式日線選股 · 使用已匯入資料。缺少公告證據的財報、營收及未完成資料列為未知。</p></AdminOnly>
- <ScreenerStep n={1} title="日期" note={dateText}>
+ <AdminOnly><PhoneAbout title="資料說明"><p className="research-readonly">正式日線選股 · 使用已匯入資料。缺少公告證據的財報、營收及未完成資料列為未知。</p></PhoneAbout></AdminOnly>
+ <ScreenerStep n={1} {...stepOf(1)} title="日期" note={dateText}>
    <div className="strategy-fields screener-date-fields">
      <label>日期模式<select value={dateMode} onChange={e=>setDateMode(e.target.value as typeof dateMode)}>
        <option value="latest">最新正式資料日</option><option value="single">指定單日</option><option value="range">日期區間</option><option value="recent">固定天數（最後開盤日往前）</option><option value="intraday">今天盤中（即時）</option>
@@ -245,7 +250,7 @@ export function Screeners({openStock,notify,onStrategy,onMethods,task,onTask}:{o
    </div>
    <ScreeningAuto key={id} template={current?id:0} revision={String(current?.updated_at||'')} latest={dateMode==='latest'} dirty={unsaved} onChanged={templates.reload} onMethods={onMethods} onOpenRun={next=>{selectRun(next);setOpened(n=>n+1)}}/>
  </ScreenerStep>
- <ScreenerStep n={2} title="股票範圍" note={scopeText+(d.capital_tiers?.length?` · 股本 ${d.capital_tiers.length} 級`:'')+(d.symbols?.length?` · 指定 ${d.symbols.length} 檔`:'')}>
+ <ScreenerStep n={2} {...stepOf(2)} title="股票範圍" note={scopeText+(d.capital_tiers?.length?` · 股本 ${d.capital_tiers.length} 級`:'')+(d.symbols?.length?` · 指定 ${d.symbols.length} 檔`:'')}>
    <div className="screener-scope-row"><span className="screener-row-label">市場</span><div className="condition-scope">{['twse','tpex','emerging'].map(m=><label key={m}><input type="checkbox" checked={d.markets.includes(m)} onChange={e=>setD({...d,markets:e.target.checked?[...d.markets,m]:d.markets.filter((x:string)=>x!==m)})}/>{labels[m]}</label>)}<label><input type="checkbox" checked={d.include_etf||false} onChange={e=>setD({...d,include_etf:e.target.checked})}/>包含 ETF</label></div></div>
    <div className="screener-scope-row"><span className="screener-row-label">自選股</span><div className="condition-scope"><label><input type="checkbox" checked={d.watch_only||false} onChange={e=>setD({...d,watch_only:e.target.checked,watch_group_ids:undefined})}/>僅自選股</label></div></div>
    {d.watch_only&&<div className="screener-watch-scope">
@@ -263,7 +268,7 @@ export function Screeners({openStock,notify,onStrategy,onMethods,task,onTask}:{o
    <CapitalFilter value={d.capital_tiers||[]} onChange={capital_tiers=>setD({...d,capital_tiers})}/>
    <div className="strategy-fields screener-symbols"><label>指定代號（逗號或空格分隔）<input value={symbolText} placeholder="留白代表範圍內全部股票，例如 2330, 2317" onChange={e=>{setSymbolText(e.target.value);setD({...d,symbols:e.target.value.split(/[,，\s]+/).filter(Boolean)})}}/></label></div>
  </ScreenerStep>
- <ScreenerStep n={3} title="選股條件" note={conditionCount?`${conditionCount} 個條件`:'尚未設定條件'}>
+ <ScreenerStep n={3} {...stepOf(3)} title="選股條件" note={conditionCount?`${conditionCount} 個條件`:'尚未設定條件'}>
    <div className="horn-shortcuts quick-apply-row">
      <button type="button" aria-haspopup="dialog" disabled={busy} onClick={e=>setQuickApply(e.currentTarget)}>快速套用</button>
      <span className="quick-apply-applied">{quickNames.length?`已套用：${quickNames.join('、')}`:'布林喇叭、外投本比前 15 名等常用條件，在這裡一次勾選'}</span>
@@ -277,7 +282,7 @@ export function Screeners({openStock,notify,onStrategy,onMethods,task,onTask}:{o
    <ConditionEditor value={d.condition} onChange={condition=>setD({...d,_prefilled:false,condition})} fields={fields} scripts/>
    <p className="condition-summary">{describe(d.condition,fields as any)}</p>
  </ScreenerStep>
- <ScreenerStep n={4} title="結果排序" note={(d.sort_capital?'股本':operandText(d.sort||{},fields as any))+(d.descending?' · 由大到小':' · 由小到大')}>
+ <ScreenerStep n={4} {...stepOf(4)} title="結果排序" note={(d.sort_capital?'股本':operandText(d.sort||{},fields as any))+(d.descending?' · 由大到小':' · 由小到大')}>
    <div className="screener-sort-row">
      <label>排序依據<select aria-label="預設排序依據" value={d.sort_capital?"capital":"operand"} onChange={e=>setD({...d,sort_capital:e.target.value==="capital"})}><option value="operand">條件欄位</option><option value="capital">股本</option></select></label>
      {!d.sort_capital&&<div className="screener-sort-operand"><OperandEditor value={d.sort} onChange={sort=>setD({...d,sort})} fields={fields}/></div>}
@@ -342,7 +347,7 @@ export function Screeners({openStock,notify,onStrategy,onMethods,task,onTask}:{o
    <span className="small-note">{rangeReason||'每個交易日的結果一次處理；同一檔在多天符合，只加入自選一次。'}</span>
  </div>}
  </div>}
- <div className="screening-toolbar">
+ <PhoneBehind title="排序與匯出"><div className="screening-toolbar">
    <div className="task-toolbar"><label>每頁<select value={size} onChange={e=>{setSize(Number(e.target.value));setPage(1)}}>{[25,50,100].map(n=><option key={n}>{n}</option>)}</select></label><label>結果排序<select aria-label="結果排序" value={sort} onChange={e=>{setSort(e.target.value);setPage(1)}}>{[['sort_value','範本預設'],['paid_capital','股本'],['symbol','股票代號'],['close','收盤價'],['change_rate','漲跌幅'],['volume_lots','成交張數'],['amount','成交金額']].map(([v,n])=><option key={v} value={v}>{n}</option>)}</select></label><label>排序方向<select aria-label="結果排序方向" value={direction} onChange={e=>{setDirection(e.target.value);setPage(1)}}><option value="">範本預設</option><option value="desc">由大到小</option><option value="asc">由小到大</option></select></label></div>
    {(dayComplete||rangeRun)&&<div className="screener-actions screening-export" aria-label="匯出選股結果" role="group">
      {rangeRun&&<label>匯出範圍<select disabled={exporting} value={exportScope} onChange={e=>{setExportScope(e.target.value as typeof exportScope);setExportError('')}}>
@@ -352,7 +357,7 @@ export function Screeners({openStock,notify,onStrategy,onMethods,task,onTask}:{o
      {!(rangeExport?complete:dayComplete)&&<span className="small-note">{rangeExport?'整個區間完成後可匯出':'當日完成後可匯出'}</span>}
      {exporting&&<span role="status">準備下載中…</span>}
    </div>}
- </div>
+ </div></PhoneBehind>
  {exportError&&<p className="notice error" role="alert">{exportError}</p>}
  {(progress.error||results.error)&&<p className="notice error">{progress.error||results.error}</p>}
  <div className="table-scroll"><table className="screening-table" role="table">
@@ -393,7 +398,12 @@ export function Screeners({openStock,notify,onStrategy,onMethods,task,onTask}:{o
 }
 
 /** One numbered part of the template editor, its current setting beside the title. */
-function ScreenerStep({n,title,note,children}:{n:number;title:string;note?:string;children:React.ReactNode}){
+function ScreenerStep({n,title,note,open,onToggle,children}:{n:number;title:string;note?:string;open?:boolean;onToggle?:()=>void;children:React.ReactNode}){
+ // On a phone one of them is open at a time.
+ if(onToggle)return <section className={'screener-step'+(open?' is-open':'')} aria-labelledby={`screener-step-${n}`}>
+   <button type="button" className="screener-step-toggle" aria-expanded={open} aria-controls={`screener-step-${n}-body`} onClick={onToggle}><span className="screener-step-n" aria-hidden="true">{n}</span><span><b id={`screener-step-${n}`}>{title}</b>{note&&<small>{note}</small>}</span><i aria-hidden="true">›</i></button>
+   <div className="screener-step-body" id={`screener-step-${n}-body`} hidden={!open}>{children}</div>
+ </section>
  return <section className="screener-step" aria-labelledby={`screener-step-${n}`}>
    <header><span className="screener-step-n" aria-hidden="true">{n}</span><h3 id={`screener-step-${n}`}>{title}</h3>{note&&<span className="screener-step-note">{note}</span>}</header>
    <div className="screener-step-body">{children}</div>

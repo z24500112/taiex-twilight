@@ -1,4 +1,5 @@
 import {useState} from 'react'
+import {PhoneAbout,PhoneBehind} from './PhoneList'
 import {api,post,dateText,timeText} from '../api'
 import {callsPath,countText,isLive,noCalls,scopeName,scopeNames,stateReason,stateText,type AICalls,type AIConnection,type AIConnections as Data,type AIScope,type CallFilter} from '../ai-connections'
 import {AIGuide} from './AIGuide'
@@ -19,11 +20,11 @@ export default function AIConnections({notify,onCount}:{notify:(text:string)=>vo
   const live=list.data.items.filter(isLive),over=list.data.items.filter(c=>!isLive(c)),names=list.data.names
   return <>
     <section className="panel ai-summary" aria-label="總覽"><div><h2>{countText(live.length)}</h2>
-      <p>AI 只看得到你自己的資料，能做什麼由你勾選，隨時可以改或中斷。它查到的內容會傳到該 AI 公司（地端 AI 除外）。</p>
-      <p>有 AI 接上或中斷時，會寄信給你，也會送到你在「通知設定」設好的通知方式。</p></div>
+      <PhoneAbout title="AI 看得到什麼、會通知什麼"><p>AI 只看得到你自己的資料，能做什麼由你勾選，隨時可以改或中斷。它查到的內容會傳到該 AI 公司（地端 AI 除外）。</p>
+      <p>有 AI 接上或中斷時，會寄信給你，也會送到你在「通知設定」設好的通知方式。</p></PhoneAbout></div>
       {!guiding&&!!list.data.items.length&&<button className="primary" onClick={()=>{setGuiding(true);setTab('ai')}}>接上新的 AI</button>}</section>
     {(guiding||!list.data.items.length)&&<AIGuide data={list.data} admin={admin} onChange={reload} onClose={guiding?()=>setGuiding(false):undefined}/>}
-    {!list.data.items.length&&<Examples/>}
+    {!list.data.items.length&&<PhoneAbout title="可以這樣跟 AI 說"><Examples/></PhoneAbout>}
     {!!list.data.items.length&&<>
       <div className="research-tabs notify-tabs" role="tablist" aria-label="AI 連線">
         <button role="tab" aria-selected={tab==='ai'} className={tab==='ai'?'active':''} onClick={()=>setTab('ai')}>我的 AI</button>
@@ -32,11 +33,11 @@ export default function AIConnections({notify,onCount}:{notify:(text:string)=>vo
         {live.length?<div className="ai-cards">{live.map(c=><Card key={c.id} c={c} names={names} admin={admin} notify={notify} onChange={reload} onCalls={()=>{setFilter({...noCalls,connection:String(c.id)});setTab('calls')}}/>)}</div>
           :<p className="small-note">目前沒有可用的連線。</p>}
         {!!over.length&&<details className="panel ai-old" open={!live.length}><summary>已失效或中斷的 {over.length} 個（保留 30 天）</summary><div className="ai-cards">{over.map(c=><Card key={c.id} c={c} names={names} admin={admin} notify={notify} onChange={reload}/>)}</div></details>}</>}
-      {tab==='ai'&&!guiding&&<Examples/>}
-      {tab==='ai'&&!guiding&&<section className="panel ai-plugin" aria-label="外掛程式">
+      {tab==='ai'&&!guiding&&<PhoneAbout title="可以這樣跟 AI 說"><Examples/></PhoneAbout>}
+      {tab==='ai'&&!guiding&&<PhoneAbout title="外掛程式與操作手冊"><section className="panel ai-plugin" aria-label="外掛程式">
         <WaysCompared/>
         <div className="ai-plugin-now"><h3>暮盤給 AI 的操作手冊</h3><p className="small-note">手冊放在暮盤網站，AI 每次使用時才來讀，所以會自動更新，不用重裝。外掛本身目前是 {list.data.plugin.version} 版；裝的是 1.1.0 或更早的版本，請再裝最後一次。</p>
-          <Manuals plugin={list.data.plugin}/><button onClick={()=>{setGuiding(true);scrollTo({top:0})}}>安裝或更新外掛程式</button></div></section>}
+          <Manuals plugin={list.data.plugin}/><button onClick={()=>{setGuiding(true);scrollTo({top:0})}}>安裝或更新外掛程式</button></div></section></PhoneAbout>}
       {tab==='calls'&&<section className="panel notify-history notify-admin" aria-label="操作紀錄">
         <Calls base="/ai/calls" filter={filter} onFilter={setFilter} connections={list.data.items}/></section>}</>}
   </>
@@ -75,7 +76,7 @@ export function Calls({base,filter,onFilter,connections,members,names}:{base:str
   const set=(change:Partial<CallFilter>)=>{onFilter({...filter,...change});setPage(1)}
   const asked=Object.values(filter).some(Boolean),data=list.data
   return <>
-    <div className="notify-admin-filters">
+    <PhoneBehind title="篩選" count={Object.values(filter).filter(Boolean).length}><div className="notify-admin-filters">
       {members&&<label>會員<select value={filter.user} onChange={e=>set({user:e.target.value})}><option value="">全部</option>{members.map(m=><option key={m.id} value={m.id}>{m.display_name}（{m.username}）</option>)}</select></label>}
       {connections&&<label>AI<select value={filter.connection} onChange={e=>set({connection:e.target.value})}><option value="">全部</option>{connections.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label>}
       {names&&<label>AI<select value={filter.software} onChange={e=>set({software:e.target.value})}><option value="">全部</option>{Object.entries(names).map(([id,n])=><option key={id} value={id}>{n}</option>)}</select></label>}
@@ -84,7 +85,7 @@ export function Calls({base,filter,onFilter,connections,members,names}:{base:str
       <label>從<input type="date" value={filter.from} max={filter.to||undefined} onChange={e=>set({from:e.target.value})}/></label>
       <label>到<input type="date" value={filter.to} min={filter.from||undefined} onChange={e=>set({to:e.target.value})}/></label>
       <label>關鍵字<input value={filter.q} placeholder="動作或股票" onChange={e=>set({q:e.target.value})}/></label>
-    </div>
+    </div></PhoneBehind>
     <p className="small-note notify-admin-note">保留最近 30 天。只記做了什麼，不會有和 AI 的對話內容。{asked&&<button className="link" onClick={()=>{onFilter(noCalls);setPage(1)}}>清除篩選</button>}</p>
     {list.error&&<p className="notice error" role="alert">{list.error}</p>}
     {!data?<p className="loading-row" role="status">載入操作紀錄…</p>:data.items.length?<div className="table-scroll"><table className="ai-calls"><thead><tr><th>時間</th>{members&&<th>會員</th>}<th>AI</th><th>做了什麼</th><th>結果</th></tr></thead><tbody>

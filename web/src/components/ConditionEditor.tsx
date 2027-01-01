@@ -82,7 +82,9 @@ export function ConditionEditor({value,onChange,fields,scripts=false}:{value:Con
   // Near the top or bottom of the scrolling area the view follows the block.
   const scroller=(()=>{for(let el=root.current?.parentElement;el;el=el.parentElement){const s=getComputedStyle(el);if(/auto|scroll/.test(s.overflowY)&&el.scrollHeight>el.clientHeight+4)return el}return null})()
   const follow=()=>{
-   const top=scroller?scroller.getBoundingClientRect().top:0,bottom=scroller?scroller.getBoundingClientRect().bottom:innerHeight
+   // On a phone what stays at the head and the foot of the page covers the edges.
+   const held=(part:string)=>document.documentElement.dataset.phone?document.querySelector(part)?.getBoundingClientRect():undefined
+   const top=scroller?scroller.getBoundingClientRect().top:held('.phone-bar')?.bottom??0,bottom=scroller?scroller.getBoundingClientRect().bottom:held('.screener-runbar,.strategy-bar')?.top??innerHeight
    const speed=point.y<top+56?-14:point.y>bottom-56?14:0
    if(speed){
     if(scroller)scroller.scrollTop+=speed;else scrollBy(0,speed)

@@ -1,4 +1,6 @@
 import { useIsAdministrator } from './AuthContext'
+import { usePhone } from '../phone'
+import { ItemShelf, PhoneAbout } from './PhoneList'
 import { AdminOnly } from './AdminOnly'
 import { fieldEvidenceText, fieldAvailabilityText } from "../conditions"
 import { formatConditionValue } from '../conditions'
@@ -98,6 +100,8 @@ export function Strategies({ notify, onRun, onBatch }: { notify: (s: string) => 
   const [version, setVersion] = useState(0), [preflight, setPreflight] = useState<Row | null>(null), [behind, setBehind] = useState<Readiness | null>(null)
   const [ready, readyDialog] = useReadiness(), combining = !!useModules().modules?.combos
   const [closed, setClosed] = useState<Record<string, boolean>>({}), [saved, setSaved] = useState('')
+  // On a phone one part is open at a time.
+  const phone = usePhone(), [part, setPart] = useState('strategy-basics')
   const versions = useResource(id ? `/strategies/${id}/versions` : null)
   // The versions the member published: a combination's is made by its comparison and run again from there.
   const published: Row[] = (versions.data?.items || []).filter((v: Row) => !v.definition?.combo)
@@ -158,9 +162,9 @@ export function Strategies({ notify, onRun, onBatch }: { notify: (s: string) => 
   const fresh = () => open(null, '新的策略', catalog.data.defaults)
   if (!d) return <p>{catalog.error || '載入策略欄位…'}</p>
   const dirty = snapshot(name, d) !== saved
-  const isOpen = (key: string) => !closed[key]
-  const toggle = (key: string) => setClosed(c => ({ ...c, [key]: !c[key] }))
-  function jump(key: string) { setClosed(c => ({ ...c, [key]: false })); requestAnimationFrame(() => document.getElementById(key)?.scrollIntoView({ behavior: 'smooth', block: 'start' })) }
+  const isOpen = (key: string) => phone ? part === key : !closed[key]
+  const toggle = (key: string) => phone ? setPart(part === key ? '' : key) : setClosed(c => ({ ...c, [key]: !c[key] }))
+  function jump(key: string) { setPart(key); setClosed(c => ({ ...c, [key]: false })); requestAnimationFrame(() => document.getElementById(key)?.scrollIntoView({ behavior: 'smooth', block: 'start' })) }
   const sets: Row[] = d.sets
   const steps: [string, string, string][] = [
     ['strategy-basics', '基本設定', nameProblem], ['strategy-pool', '股票池', poolProblem], ['strategy-sets', '進出場條件', setProblem],
@@ -169,10 +173,10 @@ export function Strategies({ notify, onRun, onBatch }: { notify: (s: string) => 
   ]
   const sortField = fields.find(f => f.id === d.sort?.field)?.name || '固定值'
   return <div className="strategy-layout">
-    <aside className="strategy-list panel"><button className="primary" onClick={fresh}>＋建立策略</button>{list.data?.items?.map((s: Row) => <button key={s.id} className={s.id === id ? 'selected' : ''} onClick={() => open(s.id, s.name, s.draft)}>{s.name}{s.shared_at && <span className="shared-tag">已分享</span>}<small>{strategyTypes[s.draft.type]}{s.draft.sets?.length > 1 ? ` · ${s.draft.sets.length} 套` : ''}{s.draft.screen ? ' · 連動選股' : ''}</small></button>)}
-      <SharedButton kind="strategies" noun="策略" summary={sharedSummary} onCopied={async (copy, copied) => { setMessage(''); try { const all = await api<Row>('/strategies'); const s = all.items.find((x: Row) => x.id === copy); if (s) open(s.id, s.name, s.draft); list.reload(); setMessage(`已複製「${copied}」到你的策略`) } catch (e) { setMessage((e as Error).message) } }} /></aside>
+    <ItemShelf className="strategy-list panel" noun="策略" current={name.trim() || '未命名策略'}><button className="primary" onClick={fresh}>＋建立策略</button>{list.data?.items?.map((s: Row) => <button key={s.id} className={s.id === id ? 'selected' : ''} onClick={() => open(s.id, s.name, s.draft)}>{s.name}{s.shared_at && <span className="shared-tag">已分享</span>}<small>{strategyTypes[s.draft.type]}{s.draft.sets?.length > 1 ? ` · ${s.draft.sets.length} 套` : ''}{s.draft.screen ? ' · 連動選股' : ''}</small></button>)}
+      <SharedButton kind="strategies" noun="策略" summary={sharedSummary} onCopied={async (copy, copied) => { setMessage(''); try { const all = await api<Row>('/strategies'); const s = all.items.find((x: Row) => x.id === copy); if (s) open(s.id, s.name, s.draft); list.reload(); setMessage(`已複製「${copied}」到你的策略`) } catch (e) { setMessage((e as Error).message) } }} /></ItemShelf>
     <section className="strategy-editor panel">
-      <AdminOnly><div className="research-readonly">視覺化策略與既有 Excel 分析規則各自保存。條件中的百分比直接輸入百分比數值，例如 1 表示 1%。資金與費用欄位另有單位標示。</div></AdminOnly>
+      <AdminOnly><PhoneAbout title="設定說明"><div className="research-readonly">視覺化策略與既有 Excel 分析規則各自保存。條件中的百分比直接輸入百分比數值，例如 1 表示 1%。資金與費用欄位另有單位標示。</div></PhoneAbout></AdminOnly>
       <header className="strategy-head">
         <div><h2>{name.trim() || '未命名策略'}</h2><p className="small-note">{id ? (dirty ? '草稿有尚未保存的修改' : '草稿已保存') : '新的策略，尚未保存'}{published.length ? ` · 已發布 ${published.length} 個版本` : ''}</p></div>
         {current && <OwnItemTools kind="strategies" item={current} noun="策略" deleteNote="刪除後無法復原。已發布版本跑過的回測結果會保留在「回測結果」頁。" onChanged={list.reload} onDeleted={deleted => { fresh(); list.reload(); setMessage(`已刪除策略「${deleted}」，已跑過的回測結果仍可在「回測結果」頁查看`) }} />}

@@ -12,7 +12,7 @@ const engine = process.argv[2] || 'chromium', theme = process.argv[3] || 'dark',
 const exact = name => ({name, exact: true})
 const upright = [[375, 548], [402, 714], [440, 796]], sideways = [[750, 330]]
 // The pages that have been laid out for a phone, and have to keep to all of it.
-const pages = ['overview', 'realtime', 'watch', 'market', 'research', 'heatmap', 'flow', 'marketdata', 'calendar']
+const pages = ['overview', 'realtime', 'watch', 'market', 'research', 'heatmap', 'flow', 'marketdata', 'calendar', 'daytrade', 'disposition', 'screeners', 'pine-notify', 'notify', 'ai', 'strategies', 'backtests', 'rules', 'margin-levels', 'data', 'members', 'notify-admin', 'ai-admin', 'settings']
 
 /** What a phone's page has to keep to, whatever is on it. */
 const wrong = landscape => {
@@ -21,7 +21,7 @@ const wrong = landscape => {
   for (const e of root.querySelectorAll('button,select,input,textarea,summary,[role=tab]')) {
     // A map's own pieces are as large as what they stand for; the list below it has them all.
     if (!seen(e) || e.closest('svg,.heat-tiles,.flow-tiles,.flow-grid-names,[inert]') || e.matches('[type=range],[type=file],.term')) continue
-    const field = e.matches('input,select,textarea'), check = e.matches('[type=checkbox],[type=radio]'), r = (check ? e.closest('label') || e : e).getBoundingClientRect(), what = (e.getAttribute('aria-label') || e.textContent || e.type || '').trim().slice(0, 18)
+    const field = e.matches('input,select,textarea'), check = e.matches('[type=checkbox],[type=radio]'), r = (check ? e.closest('label,[data-tick]') || e : e).getBoundingClientRect(), what = (e.getAttribute('aria-label') || e.textContent || e.type || '').trim().slice(0, 18)
     if (r.height < (landscape ? 40 : 43.5)) out.push(`low ${Math.round(r.height)} ${e.tagName} ${what}`)
     if (r.width < 30) out.push(`narrow ${Math.round(r.width)} ${what}`)
     if (field && !check && parseFloat(getComputedStyle(e).fontSize) < 16) out.push(`small letters ${what}`)
@@ -38,12 +38,14 @@ const inPage = `(${layoutIssues})({theme: '${theme}', only: [...([...document.qu
   const page = await context.newPage(), errors = [], issues = []
   const mind = p => { p.setDefaultTimeout(10000); p.on('pageerror', e => { if (!/due to access control checks/.test(e.message)) errors.push(e.message) }) }
   mind(page)
+  // Tables as cards have no columns: what sorts them is a row above.
+  const lists = true
   const look = async (name, p = page, sizes = upright) => {
     for (const [width, height] of sizes) {
       if (p.viewportSize().width !== width) { await p.setViewportSize({width, height}); await p.waitForTimeout(260) }
       issues.push(...(await p.evaluate(wrong, width > height)).map(w => `${name} ${width}: ${w}`))
-      // 資金流向's date behind the bubbles is meant to be faint, and a tile of 熱力圖 has the colour of its change.
-      for (const issue of await p.evaluate(inPage)) if (!/flow-date|heat-tile/.test(issue.where)) issues.push(`${name} ${width}: ${issue.kind} ${issue.where} ${issue.detail}`)
+      // 資金流向's date behind the bubbles is meant to be faint, a tile of 熱力圖 has the colour of its change, and a legend for a screen reader is a dot.
+      for (const issue of await p.evaluate(inPage)) if (!/flow-date|heat-tile|> legend/.test(issue.where) && !(issue.kind === 'column' && lists)) issues.push(`${name} ${width}: ${issue.kind} ${issue.where} ${issue.detail}`)
       if (shots) await p.screenshot({path: path.join(shots, `${engine}-${name}-${theme}-${width}.png`)})
     }
     if (p.viewportSize().width !== 402) { await p.setViewportSize({width: 402, height: 714}); await p.waitForTimeout(200) }
@@ -64,7 +66,7 @@ const inPage = `(${layoutIssues})({theme: '${theme}', only: [...([...document.qu
   await look('menu', page, [[375, 548], [402, 714]])
   // All of the computer's pages are in it.
   const all = await sheet.locator('.phone-group button[data-view]').evaluateAll(buttons => buttons.map(b => b.dataset.view))
-  for (const view of [...pages, 'screeners', 'strategies', 'backtests', 'disposition', 'daytrade', 'pine-notify', 'notify', 'rules', 'data', 'members', 'settings']) assert.ok(all.includes(view), view)
+  assert.deepEqual(pages.filter(view => !all.includes(view)), [])
   // The way back closes what was opened last, and only that.
   await page.goBack(); await sheet.waitFor({state: 'detached'}); await on('overview')
   await page.evaluate(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('twstock:phone')) localStorage.removeItem(k) })
@@ -151,9 +153,70 @@ const inPage = `(${layoutIssues})({theme: '${theme}', only: [...([...document.qu
   assert.match(await page.locator('.phone-index-name').textContent(), /加權/)
   await page.goBack(); await on('heatmap'); await page.goBack(); await on('overview')
 
-  // Every page, on every phone: three at once.
+  // 快速選股: one part of the editor at a time, the run in reach, and its stocks.
+  await five('選股').click(); await on('screeners'); await settle()
+  const part = n => page.locator(`.screener-step-toggle[aria-controls=screener-step-${n}-body]`)
+  assert.deepEqual(await page.locator('.screener-step-toggle').evaluateAll(all => all.map(e => e.getAttribute('aria-expanded'))), ['false', 'false', 'true', 'false'])
+  await part(2).click()
+  assert.deepEqual(await page.locator('.screener-step-toggle').evaluateAll(all => all.map(e => e.getAttribute('aria-expanded'))), ['false', 'true', 'false', 'false'])
+  await look('scope', page, [[375, 548], [402, 714]])
+  await part(3).click(); await look('conditions', page, [[375, 548], [402, 714]])
+  const bar = await page.evaluate(() => [document.querySelector('.screener-runbar').getBoundingClientRect().bottom, document.querySelector('.phone-nav').getBoundingClientRect().top])
+  assert.ok(bar[0] <= bar[1] + 1, bar.join())
+  await page.locator('.phone-shelf').click(); await look('templates', page, [[375, 548]])
+  await sheet.locator('.shared-open').click(); await page.locator('dialog.shared-dialog[open]').waitFor(); await look('shared', page, [[402, 714]])
+  await page.goBack(); await page.locator('dialog.shared-dialog[open]').waitFor({state: 'detached'}); await sheet.waitFor()
+  await sheet.locator('.phone-shelf-list button:not([aria-haspopup])').nth(1).click(); await sheet.waitFor({state: 'detached'})
+  assert.notEqual(await page.locator('.phone-shelf b').textContent(), '我的選股條件')
+  await page.getByRole('button', exact('開始選股')).click()
+  await page.locator('.screening-result .screening-state.done').waitFor({timeout: 60000})
+  await page.locator('.screening-table .screening-stock button').first().waitFor(); await page.waitForTimeout(400)
+  await look('result', page, [[375, 548], [402, 714]])
+  await page.getByRole('button', exact('排序與匯出')).click(); await look('sort', page, [[402, 714]])
+  await page.goBack(); await sheet.waitFor({state: 'detached'}); await on('screeners')
+
+  // 策略研究: the parts one at a time too; a backtest's report, and back to the list and no further.
+  await open('strategies'); await settle()
+  assert.equal(await page.locator('.strategy-section.open').count(), 1)
+  await page.getByRole('button', {name: /進出場條件/}).click()
+  assert.equal(await page.locator('.strategy-section.open').count(), 1)
+  await look('sets', page, [[375, 548], [402, 714]])
+  await open('backtests'); await settle()
+  const list = page.locator('.research-table')
+  assert.equal(await list.getAttribute('data-cards'), '')
+  assert.equal(await list.evaluate(t => getComputedStyle(t.tBodies[0].rows[0]).display), 'grid')
+  await page.getByRole('button', exact('改用表格')).click()
+  assert.equal(await list.evaluate(t => getComputedStyle(t.tBodies[0].rows[0]).display), 'table-row')
+  await page.getByRole('button', exact('改用卡片')).click()
+  await page.locator('[data-report]').nth(2).click(); await page.locator('.backtest-headline').waitFor(); await settle()
+  // What it came to is above what it was made of.
+  assert.ok(await page.evaluate(() => document.querySelector('.backtest-headline').getBoundingClientRect().top < document.querySelector('.backtest-version').getBoundingClientRect().top))
+  await look('report', page, [[375, 548], [402, 714]])
+  await page.locator('.backtest-trips').scrollIntoViewIfNeeded(); await look('trips', page, [[402, 714]])
+  await page.goBack(); await list.waitFor(); await on('backtests')
+  await page.goBack(); await on('strategies')
+  await page.goBack(); await on('screeners'); await page.goBack(); await on('overview')
+
+  // 進階分析: the chart has the page, the code is asked for, and back leads to the stock.
+  await page.goto(base + '/?symbol=2330&mode=daily')
+  await page.getByRole('button', exact('更多')).click(); await sheet.getByRole('button', exact('進階分析')).click()
+  const pine = page.locator('dialog.pine-workspace'); await pine.locator('canvas').first().waitFor({timeout: 20000}); await page.waitForTimeout(1200)
+  const fills = await page.evaluate(() => [document.querySelector('.pine-chart').getBoundingClientRect().height, innerHeight, document.querySelector('.pine-phone-nav').getBoundingClientRect().bottom])
+  assert.ok(fills[0] > fills[1] * .7 && fills[2] === fills[1], fills.join())
+  assert.equal(await pine.locator('.pine-editor').isVisible(), false)
+  await pine.getByRole('button', exact('編輯器')).click(); await pine.getByLabel('Pine Script 原始碼').waitFor()
+  await pine.getByRole('button', exact('套用到圖表')).click(); await pine.locator('.pine-editor').waitFor({state: 'hidden', timeout: 20000})
+  await pine.getByRole('button', exact('參數（1）')).click(); await sheet.getByRole('button', exact('調整參數')).waitFor()
+  await page.goBack(); await sheet.waitFor({state: 'detached'}); assert.ok(await pine.isVisible())
+  await pine.getByRole('button', exact('工具')).click(); await sheet.getByLabel('圖表類型').waitFor(); await sheet.getByRole('button', exact('回放')).click()
+  await pine.locator('.pine-replay').waitFor(); assert.equal(await sheet.count(), 0)
+  await pine.getByRole('button', exact('返回個股')).click(); await pine.waitFor({state: 'detached'})
+  await page.locator('.stock-phone').waitFor()
+  await page.goto(base + '/'); await on('overview')
+
+  // Every page, on every phone: four at once.
   const queue = [...pages]
-  const others = await Promise.all([1, 2].map(async () => { const p = await context.newPage(); mind(p); await p.goto(base + '/'); await on('overview', p); return p }))
+  const others = await Promise.all([1, 2, 3].map(async () => { const p = await context.newPage(); mind(p); await p.goto(base + '/'); await on('overview', p); return p }))
   await Promise.all([page, ...others].map(async p => {
     while (queue.length) {
       const view = queue.shift()

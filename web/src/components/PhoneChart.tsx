@@ -17,7 +17,7 @@ export function PhoneSheet({title,full=false,onClose,children}:{title:string;ful
     return ()=>{dialog.close();if(from?.isConnected)from.focus({preventScroll:true})}
   },[])
   return <dialog ref={ref} className={'phone-sheet'+(full?' is-full':'')} aria-labelledby={id}
-    onCancel={e=>{e.preventDefault();e.stopPropagation();onClose()}} onKeyDown={e=>{if(e.key==='Escape')e.stopPropagation()}}
+    onCancel={e=>{/* One opened in it is closed by itself. */if(e.target!==e.currentTarget)return;e.preventDefault();e.stopPropagation();onClose()}} onKeyDown={e=>{if(e.key==='Escape')e.stopPropagation()}}
     onClick={e=>{e.stopPropagation();if(e.target===e.currentTarget)onClose()}}>
     <div className="phone-sheet-surface"><header><h2 id={id}>{title}</h2><button type="button" onClick={onClose}>完成</button></header><div className="phone-sheet-body">{children}</div></div>
   </dialog>

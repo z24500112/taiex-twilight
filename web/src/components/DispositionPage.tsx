@@ -4,6 +4,8 @@
 // level was followed by a disposition. The server computes it every evening
 // (internal/disposition).
 import {useCallback, useEffect, useState} from 'react'
+import { usePhone } from '../phone'
+import { PhoneBehind } from './PhoneList'
 import {api, dateText, labels, post, timeText, today, type Row} from '../api'
 import {clauseName, clausesText, levelRecord, levelOf, liveCheck, liveText, measureText, nextDayText, nextKindText, optionText, periodText, rateText, routeNames, signed,
   type DispositionThresholds, type LiveCheck, type LiveQuote, type PriorDisposition} from '../disposition'
@@ -114,11 +116,18 @@ export default function DispositionPage({openStock, notify}: {openStock: (s: str
     ? Object.fromEntries(watch.map(w => [w.symbol, liveCheck(w.thresholds, quotes.items[w.symbol])])) : null
   const matched = checks ? watch.filter(w => checks[w.symbol]?.met.length) : []
   const closed = !!quotes?.at && clock(quotes.at) >= '13:30'
+  const phone = usePhone()
   return <div className="disposition-page">
     <section className="panel disposition-toolbar">
       <label>判定日期 <input type="date" aria-label="處置股日期" value={date || data?.date || ''} onChange={e => setDate(e.target.value)}/></label>
       {date && <button type="button" onClick={() => setDate('')}>回到最新</button>}
-      {versions.length > 0 && <label>推論版本 <select aria-label="推論版本" value={data?.version ?? ''} onChange={e => chooseVersion(e.target.value === data?.default_version ? '' : e.target.value)}>
+      {phone ? <>{data?.date && <div className="disposition-facts"><span>{dateText(data.date)} 收盤後</span><span>下一個交易日 {data.next ? dateText(data.next) : '尚未排定'}</span>
+        {data.computed_at && <span>計算於 {timeText(data.computed_at)}</span>}</div>}<PhoneBehind title="查紀錄與版本">{close => <><form className="disposition-lookup" role="search" onSubmit={e => { e.preventDefault(); if (lookup.trim()) { close(); setHistory(lookup.trim()) } }}>
+        <input type="search" aria-label="查個股處置紀錄" placeholder="代號或名稱" value={lookup} onChange={e => setLookup(e.target.value)}/>
+        <button type="submit" disabled={!lookup.trim()}>查處置紀錄</button>
+      </form>{versions.length > 0 && <label>推論版本 <select aria-label="推論版本" value={data?.version ?? ''} onChange={e => chooseVersion(e.target.value === data?.default_version ? '' : e.target.value)}>
+        {versions.map(v => <option key={v.id} value={v.id}>{v.id} {v.name}{v.id === data?.default_version ? '（預設）' : ''}</option>)}
+      </select></label>}</>}</PhoneBehind></> : <>{versions.length > 0 && <label>推論版本 <select aria-label="推論版本" value={data?.version ?? ''} onChange={e => chooseVersion(e.target.value === data?.default_version ? '' : e.target.value)}>
         {versions.map(v => <option key={v.id} value={v.id}>{v.id} {v.name}{v.id === data?.default_version ? '（預設）' : ''}</option>)}
       </select></label>}
       {data?.date && <div className="disposition-facts"><span>{dateText(data.date)} 收盤後</span><span>下一個交易日 {data.next ? dateText(data.next) : '尚未排定'}</span>
@@ -126,7 +135,7 @@ export default function DispositionPage({openStock, notify}: {openStock: (s: str
       <form className="disposition-lookup" role="search" onSubmit={e => { e.preventDefault(); if (lookup.trim()) setHistory(lookup.trim()) }}>
         <input type="search" aria-label="查個股處置紀錄" placeholder="代號或名稱" value={lookup} onChange={e => setLookup(e.target.value)}/>
         <button type="submit" disabled={!lookup.trim()}>查處置紀錄</button>
-      </form>
+      </form></>}
     </section>
     {history && <DispositionHistory query={history} date={data?.date} onClose={closeHistory} onPick={setHistory} openStock={openStock}/>}
     {error && <p className="notice error">{error}</p>}

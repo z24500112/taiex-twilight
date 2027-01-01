@@ -43,6 +43,36 @@ async function shoot(page, name, target, {height, pad = 0} = {}) {
   console.log(name, Math.round(clip.width) + '×' + Math.round(clip.height))
 }
 
+/** Three screens of a phone side by side, as the manuals' chapters on it show them. */
+async function phones(browser) {
+  const context = await browser.newContext({viewport: {width: 390, height: 760}, deviceScaleFactor: 2, isMobile: true, hasTouch: true})
+  const page = await context.newPage(), row = {}
+  page.setDefaultTimeout(15000)
+  const open = async view => { await page.locator('.phone-nav button').last().click(); await page.locator(`.phone-group button[data-view="${view}"]`).click(); await page.locator(`.phone-app[data-view="${view}"]`).waitFor(); await settle(page) }
+  const keep = async name => {
+    await page.evaluate(() => {
+      document.querySelectorAll('.toast,.notify-bell-count,.nav-dot,.phone-job').forEach(e => { e.style.display = 'none' })
+      for (const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); walk.nextNode();) if (walk.currentNode.data.includes('驗收')) walk.currentNode.data = walk.currentNode.data.replaceAll('驗收', '')
+    })
+    await page.waitForTimeout(300); (row[name] ??= []).push((await page.screenshot()).toString('base64'))
+  }
+  await page.goto(base + '/__qa/enter'); await page.locator('.phone-app').waitFor()
+  await page.locator('.phone-nav button').last().click(); await page.locator('dialog.phone-sheet').getByRole('button', exact('明亮')).click(); await page.waitForTimeout(700); await page.goBack()
+  await open('screeners'); await page.getByRole('button', {name: /股票範圍/}).click(); await keep('phone-screen')
+  await page.getByRole('button', exact('開始選股')).click(); await page.locator('.screening-result .screening-state.done').waitFor({timeout: 60000}); await settle(page)
+  await page.locator('.screening-table').evaluate(e => scrollBy(0, e.getBoundingClientRect().top - 64)); await keep('phone-screen')
+  await page.getByRole('button', exact('排序與匯出')).click(); await keep('phone-screen'); await page.goBack()
+  await open('strategies'); await page.getByRole('button', {name: /基本設定/}).click(); await keep('phone-strategy')
+  await open('backtests'); await page.locator('[data-report]').nth(2).click(); await page.locator('.backtest-headline').waitFor(); await settle(page); await keep('phone-strategy')
+  await page.locator('.backtest-trips').evaluate(e => scrollBy(0, e.getBoundingClientRect().top - 130)); await keep('phone-strategy')
+  await page.setViewportSize({width: 1290, height: 820})
+  for (const [name, images] of Object.entries(row)) {
+    await page.setContent('<body style="margin:0;padding:10px;display:flex;gap:30px;background:#fff">' + images.map(i => `<img style="width:390px;border:1px solid #d5dbe5;border-radius:22px" src="data:image/png;base64,${i}">`).join(''))
+    await page.waitForTimeout(300); await page.screenshot({path: path.join(shots, name + '.png'), fullPage: true}); console.log(name)
+  }
+  await context.close()
+}
+
 async function take() {
   fs.mkdirSync(shots, {recursive: true})
   const browser = await chromium.launch({headless: true, executablePath})
@@ -54,6 +84,7 @@ async function take() {
   await page.locator('.topbar .theme-more').click()
   await page.getByRole('menuitemradio', {name: /明亮/}).or(page.getByRole('menu', {name: '樣式'}).getByText('明亮')).first().click()
   const wanted = process.env.SCENES?.split(',')
+  if (!wanted || wanted.some(name => name.startsWith('phone-'))) await phones(browser)
   const scene = async (name, run) => { if (wanted && !wanted.includes(name)) return; try { await run() } catch (e) { console.log('沒有拍到', name, String(e.message).split('\n')[0]); process.exitCode = 1 } }
   const call = (method, url, body) => page.evaluate(async ([method, url, body]) => {
     const me = await (await fetch('/api/v1/auth/me')).json()

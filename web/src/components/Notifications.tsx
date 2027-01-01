@@ -1,4 +1,5 @@
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react'
+import {ItemShelf,PhoneAbout} from './PhoneList'
 import {api,fmt,post,timeText,type Row} from '../api'
 import {clean,conditionError,groupRoot,operandText,type Condition} from '../conditions'
 import {botTokenError,browserLabel,deliverySource,deviceState,draftError,draftOf,draftProblem,fromTemplate,hasUnknownBraces,intervals,keyBytes,kindLabels,kinds,missingKinds,newDraft,placeholders,pushSupport,
@@ -37,10 +38,10 @@ export default function Notifications({notify,openStock,openTask,delivery,start=
   useEffect(()=>{if(delivery){setTab('history');setOpened(delivery)}},[delivery])
   const tabs:[Tab,string][]=[['rules','通知規則'],['tasks','任務通知'],['methods','通知方式'],['history','通知紀錄']]
   return <>
-    {tab==='rules'&&<div className="notice notify-intro"><div>
+    {tab==='rules'&&<PhoneAbout title="這一頁怎麼用"><div className="notice notify-intro"><div>
       <p>設定條件與市場範圍，盤中依你選的頻率掃描。股票從不符合變成符合時，把當次新符合的股票合併成一則通知，推播到你啟用的瀏覽器；Windows 上的 Chrome、Edge 會顯示成 Windows 通知。同一條規則、同一檔股票，一天只通知一次。</p>
       <p>盤中把今天到目前為止的價量當作今天的日 K（收盤價＝目前成交價），即時重算均線、布林、KD、MACD 等價量指標；法人、主力、融資融券、財報與事件類欄位取前一交易日。成交量為盤中累計，不含盤後鉅額與零股。</p>
-    </div></div>}
+    </div></div></PhoneAbout>}
     <div className="research-tabs notify-tabs" role="tablist" aria-label="通知設定">
       {tabs.map(([id,label])=><button key={id} role="tab" aria-selected={tab===id} className={tab===id?'active':''} onClick={()=>setTab(id)}>{label}</button>)}
     </div>
@@ -138,14 +139,14 @@ function Rules({notify,onMethods}:{notify:(text:string)=>void;onMethods:()=>void
     {confirmDialog}
     {!list.data.service?.alive&&<p className="notice error" role="status">通知掃描服務目前沒有回應：規則不會在盤中掃描。請確認伺服器的通知服務已啟動。</p>}
     <div className="strategy-layout">
-      <aside className="strategy-list panel">
+      <ItemShelf className="strategy-list panel" noun="規則" current={gallery?'範本規則':list.data.items.find((item:NotifyRule)=>item.id===selected)?.name||'新的規則'}>
         <button className={gallery?'selected':''} aria-pressed={gallery} onClick={()=>setGallery(true)}>範本規則<small className="notify-list-state">{ruleTemplates.length} 組，按一下就能套用</small></button>
         <button disabled={list.data.items.length>=limits.rules} onClick={()=>open(null)}>＋新增規則</button>
         {list.data.items.map((item:NotifyRule)=><button key={item.id} className={!gallery&&selected===item.id?'selected':''} onClick={()=>open(item)}>
           {item.name}<small className="notify-list-state">{item.enabled?'已啟用':'未啟用'} · 每 {item.interval_minutes} 分{item.today_hits?` · 今天 ${item.today_hits} 檔`:''}</small>
         </button>)}
         <p className="small-note">已啟用 {enabledCount}／{limits.enabled} 條</p>
-      </aside>
+      </ItemShelf>
       {gallery?<NotifyTemplates rules={list.data.items} limits={limits} fields={fields} channels={ready} notify={notify} onMethods={onMethods}
         onSaved={list.reload} onOpen={open} onEdit={t=>open(null,{...templateDraft(t,ready??[]),enabled:false})}/>:<section className="screener-editor panel notify-editor" aria-label="通知規則設定">
         {error&&<p className="notice error" role="alert">{error}</p>}

@@ -1,4 +1,5 @@
 import {Fragment,useEffect,useRef,useState} from 'react'
+import {PhoneBehind} from './PhoneList'
 import {api,post,timeText} from '../api'
 import {kindLabels,kinds,type NotifyDelivery,type NotifyKind} from '../notifications'
 import {cellBadges,methodText,noFilter,outcomes,outcomeText,recordSource,recordsPath,sources,stateText,wayLabels,ways,
@@ -61,11 +62,11 @@ function Members({notify,onRecords}:{notify:(text:string)=>void;onRecords:(user:
     <section className="panel notify-devices" aria-label="會員的綁定">
       {!data.service.alive&&<p className="notice" role="status">通知服務目前沒有回應，恢復之前不會送出盤中與任務通知。</p>}
       {list.error&&<p className="notice error" role="alert">{list.error}</p>}
-      <div className="notify-admin-filters">
+      <PhoneBehind title="篩選" count={[q,kind,show].filter(Boolean).length}><div className="notify-admin-filters">
         <label>搜尋會員<input value={q} placeholder="帳號或顯示名稱" onChange={e=>{setQ(e.target.value);setPage(1)}}/></label>
         <label>通知方式<select value={kind} onChange={e=>{setKind(e.target.value as NotifyKind|'');setPage(1)}}><option value="">全部</option>{kinds.map(k=><option key={k} value={k}>{kindLabels[k]}</option>)}</select></label>
         <label>顯示<select value={show} onChange={e=>{setShow(e.target.value);setPage(1)}}><option value="">全部會員</option><option value="problem">有停用或最近失敗的</option><option value="none">都沒有綁定的</option></select></label>
-      </div>
+      </div></PhoneBehind>
       {data.items.length?<div className="table-scroll"><table className="notify-admin-members"><thead><tr><th>會員</th>{kinds.map(k=><th key={k}>{kindLabels[k]}</th>)}<th/></tr></thead><tbody>
         {data.items.map(member=><Fragment key={member.id}>
           <tr className={open===member.id?'selected':''} data-member={member.username}>
@@ -136,7 +137,7 @@ function Records({filter,onFilter,openStock}:{filter:RecordFilter;onFilter:(f:Re
   if (!data) return <p className={list.error?'notice error':'loading-row'} role="status">{list.error||'載入通知紀錄…'}</p>
   const asked=Object.values(filter).some(Boolean)
   return <section className="panel notify-history notify-admin" aria-label="全部會員的通知紀錄">
-    <div className="notify-admin-filters">
+    <PhoneBehind title="篩選" count={Object.values(filter).filter(Boolean).length}><div className="notify-admin-filters">
       <label>會員<select value={filter.user} onChange={e=>set({user:e.target.value})}><option value="">全部</option>{data.members.map(m=><option key={m.id} value={m.id}>{m.display_name}（{m.username}）</option>)}</select></label>
       <label>來源<select value={filter.source} onChange={e=>set({source:e.target.value})}><option value="">全部</option>{sources.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
       <label>送達方式<select value={filter.way} onChange={e=>set({way:e.target.value})}><option value="">全部</option>{ways.map(w=><option key={w} value={w}>{wayLabels[w]}</option>)}</select></label>
@@ -144,7 +145,7 @@ function Records({filter,onFilter,openStock}:{filter:RecordFilter;onFilter:(f:Re
       <label>從<input type="date" value={filter.from} max={filter.to||undefined} onChange={e=>set({from:e.target.value})}/></label>
       <label>到<input type="date" value={filter.to} min={filter.from||undefined} onChange={e=>set({to:e.target.value})}/></label>
       <label>關鍵字<input value={words} placeholder="標題、內容或規則名稱" onChange={e=>setWords(e.target.value)}/></label>
-    </div>
+    </div></PhoneBehind>
     <p className="small-note notify-admin-note">保留最近 {data.days} 天的紀錄，包含寄出的信件。{asked&&<button className="link" onClick={()=>{setWords('');onFilter(noFilter);setPage(1);setOpen('')}}>清除篩選</button>}</p>
     {list.error&&<p className="notice error" role="alert">{list.error}</p>}
     {data.items.length?<div className="table-scroll"><table className="notify-runs notify-admin-records"><thead><tr><th>時間</th><th>會員</th><th>來源</th><th>通知</th><th>方式</th><th>結果</th><th/></tr></thead><tbody>

@@ -1,4 +1,5 @@
 import {Fragment,useEffect,useRef,useState} from 'react'
+import {PhoneBehind} from './PhoneList'
 import {api,post,timeText} from '../api'
 import {isLive,noCalls,scopeNames,stateReason,stateText,type AIConnection,type AIMember,type AIMembers,type AISettings,type AISite,type CallFilter} from '../ai-connections'
 import {Calls} from './AIConnections'
@@ -41,11 +42,11 @@ function Members({notify,onCalls}:{notify:(text:string)=>void;onCalls:(user:numb
     </div>
     <section className="panel notify-devices" aria-label="會員的 AI">
       {list.error&&<p className="notice error" role="alert">{list.error}</p>}
-      <div className="notify-admin-filters">
+      <PhoneBehind title="篩選" count={[q,software,show].filter(Boolean).length}><div className="notify-admin-filters">
         <label>搜尋會員<input value={q} placeholder="帳號或顯示名稱" onChange={e=>{setQ(e.target.value);setPage(1)}}/></label>
         <label>AI<select value={software} onChange={e=>{setSoftware(e.target.value);setPage(1)}}><option value="">全部</option>{Object.entries(data.names).map(([id,n])=><option key={id} value={id}>{n}</option>)}</select></label>
         <label>顯示<select value={show} onChange={e=>{setShow(e.target.value);setPage(1)}}><option value="">全部會員</option><option value="connected">已接上的</option><option value="problem">有失效的</option><option value="none">沒有接上的</option></select></label>
-      </div>
+      </div></PhoneBehind>
       {data.items.length?<div className="table-scroll"><table className="notify-admin-members"><thead><tr><th>會員</th><th>已接上</th><th>最近使用</th><th/></tr></thead><tbody>
         {data.items.map(m=>{const live=m.connections.filter(isLive),broken=m.connections.filter(c=>c.state==='expired'||c.state==='changed').length,closed=m.connections.filter(c=>c.state==='closed').length,last=m.connections.map(c=>c.last_used_at??'').sort().at(-1)
           return <Fragment key={m.id}><tr className={open===m.id?'selected':''} data-member={m.username}>

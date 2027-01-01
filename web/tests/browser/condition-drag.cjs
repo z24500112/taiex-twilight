@@ -19,7 +19,7 @@ async function open(browser, options) {
   const errors = []
   page.on('pageerror', e => errors.push(e.message))
   await page.goto(base + '/__qa/enter')
-  await page.locator('.topbar').waitFor()
+  await page.locator('.topbar,.phone-app').first().waitFor()
   // The address opens the quick screening page itself, on any width.
   await page.goto(base + '/?screen_run=0')
   const editor = page.locator('.screener-editor')
@@ -149,9 +149,9 @@ async function build(editor) {
     const touch = await phone.context.newCDPSession(phone.page)
     const grip = phone.editor.locator('[data-condition-path="1.1"] > .condition-top .condition-drag')
     await grip.scrollIntoViewIfNeeded()
-    // The grip well down the screen, so the block above it shows its upper half below the top bar.
+    // The grip well down the screen, so the block above it shows its upper half below the top bar, and above what stays at the foot.
     let from = await grip.boundingBox()
-    if (from.y < 560) { await phone.page.evaluate(distance => scrollBy(0, -distance), 560 - from.y); from = await grip.boundingBox() }
+    if (Math.abs(from.y - 560) > 1) { await phone.page.evaluate(distance => scrollBy(0, distance), from.y - 560); from = await grip.boundingBox() }
     const over = await small('1.0').boundingBox()
     const landing = Math.max(over.y + over.height / 4, 130)
     assert.ok(landing < over.y + over.height / 2 && landing < from.y - 40, `upper half of the block above: ${landing} in ${over.y}+${over.height}, grip ${from.y}`)

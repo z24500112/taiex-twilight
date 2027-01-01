@@ -10,6 +10,7 @@
 // market opens, 盤中價 follows each stock's last trade every five seconds
 // (user, 2026-12-21), after 股票.
 import {useEffect, useState} from 'react'
+import { PhoneAbout, PhoneBehind } from './PhoneList'
 import {api, dateText, fmt, labels, timeText, today, type Row} from '../api'
 import {publicText} from '../display'
 import {bandwidthLevel, bandwidthScale, bandwidthText} from '../bandwidth'
@@ -222,7 +223,7 @@ export default function DaytradePage({openStock}: {openStock: (s: string) => voi
         <span>週轉率合格 {data.eligible} 檔</span>
         {live && <span className="daytrade-live-note" role="status">盤中價每 5 秒更新・報價時間 {clock(live.at)}{clock(live.at) >= '13:30' ? '（已收盤）' : ''}</span>}</div>}
       {data?.date && lists.long.length + lists.short.length > 0 &&
-        <DaytradeExport date={data.date} side={side} sort={sort} counts={{long: lists.long.length, short: lists.short.length}}/>}
+        <PhoneBehind title="匯出"><DaytradeExport date={data.date} side={side} sort={sort} counts={{long: lists.long.length, short: lists.short.length}}/></PhoneBehind>}
     </section>
     {error && <p className="notice error">{error}</p>}
     <div className="research-tabs disposition-tabs" role="tablist" aria-label="當沖方向">
@@ -248,7 +249,7 @@ export default function DaytradePage({openStock}: {openStock: (s: string) => voi
     {columnsOpen && <ColumnPicker columns={layout.columns} onChange={changeColumns} onClose={() => setColumnsOpen(false)} labels={daytradeColumnLabels}
       defaults={defaultDaytradeColumns} fixed={daytradeFixedColumns}
       description="勾選要顯示的欄位；拖曳左側握把或按上移、下移調整順序。設定存在你的帳號，做多、做空兩張表共用；匯出仍包含全部欄位。"/>}
-    {data && <section className="panel disposition-notes">
+    {data && <PhoneAbout title="名單怎麼產生"><section className="panel disposition-notes">
       <h3>名單怎麼產生</h3>
       <ul>
         <li>每天收盤資料匯入後（約 17:45）產出，這一天的名單供下一個交易日參考；選過去的資料日可以回看當時的名單。</li>
@@ -260,6 +261,6 @@ export default function DaytradePage({openStock}: {openStock: (s: string) => voi
         {unknown.length > 0 && <li>另有 {unknown.length} 檔週轉率合格但無法判斷：{unknown.map(u => `${u.symbol} ${u.name}（${u.reason}）`).join('、')}。</li>}
         <li>名單依收盤資料自動篩選，只供研究參考，不是投資建議。</li>
       </ul>
-    </section>}
+    </section></PhoneAbout>}
   </div>
 }

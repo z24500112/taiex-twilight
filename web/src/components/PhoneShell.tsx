@@ -2,8 +2,10 @@ import {Suspense,useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 
 import {dateText} from '../api'
 import type {NavigationGroup} from '../navigation'
 import {openLayer,watchDialogs,type PhoneMode} from '../phone'
+import {watchTables} from '../phone-tables'
 import {themeChoices,useTheme} from '../theme'
 import {PhoneChoices,PhoneSheet} from './PhoneChart'
+import {ViewIcon,useListView} from './PhoneList'
 import '../phone.css'
 
 // The site around its pages on a phone (user, 2027-01-02): one bar above, five
@@ -21,6 +23,10 @@ export function PhoneShell({mode,title,about,view,groups,badges,unread,icon,navi
   const [menu,setMenu]=useState(false),[more,setMore]=useState(false),{choice,choose}=useTheme()
   const before=useRef(view),returning=useRef(false),go=useRef(back);go.current=back
   useEffect(()=>watchDialogs(),[])
+  // The page's tables are cards, or as they are on the computer.
+  const [tables,setTables]=useState(0),[lists,setLists]=useListView('tables')
+  useEffect(()=>watchTables(setTables),[])
+  useLayoutEffect(()=>{document.documentElement.dataset.lists=lists;return ()=>{delete document.documentElement.dataset.lists}},[lists])
   // Each page is a step the way back undoes; it starts at its top.
   useLayoutEffect(()=>{
     const from=before.current
@@ -35,6 +41,7 @@ export function PhoneShell({mode,title,about,view,groups,badges,unread,icon,navi
     <header className="phone-bar">
       <button type="button" className="phone-title" aria-haspopup="dialog" aria-label={`${title}，說明與選項`} onClick={()=>setMore(true)}><h1>{title}</h1>{day?.date?<small className={day.fixed?'is-fixed':''}>{dateText(day.date).slice(5)} 盤後{day.fixed?'・固定':''} <i aria-hidden="true">▾</i></small>:<small><i aria-hidden="true">▾</i></small>}</button>
       {job&&<button type="button" className="phone-job" onClick={job.open} aria-label={`${job.label}，${job.part==null?'準備中':Math.round(job.part*100)+'%'}`}><span className={job.running?'spinner tiny':'live-dot'}/>{job.part==null?'準備中':Math.round(job.part*100)+'%'}</button>}
+      {tables>0&&<button type="button" className="phone-icon" aria-label={lists==='cards'?'改用表格':'改用卡片'} onClick={()=>setLists(lists==='cards'?'table':'cards')}><ViewIcon view={lists}/></button>}
       <button type="button" className="phone-icon notify-bell" aria-label={unread?`通知歷史，${unread} 則未讀`:'通知歷史'} aria-expanded={bellOpen} aria-controls="notify-drawer" onClick={onBell}>{icon('bell',22)}{!!unread&&<span className="notify-bell-count" aria-hidden>{unread>99?'99+':unread}</span>}</button>
     </header>
     {/* A page's own code is read the first time it is opened: the frame stays meanwhile. */}
