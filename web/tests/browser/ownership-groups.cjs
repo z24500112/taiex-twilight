@@ -4,6 +4,7 @@
 // TestSitePreview: SITE_PREVIEW=1 PREVIEW_WEB_DIR=<vite build>
 // go test -run '^TestSitePreview$' ./internal/httpapi (127.0.0.1:8081), then
 // node tests/browser/ownership-groups.cjs [screenshot dir]
+// A phone has a page of its own (stock-phone.cjs): 700 is the computer's at its narrowest.
 const {chromium} = require('playwright')
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
@@ -47,7 +48,7 @@ const exact = name => ({name, exact: true})
     assert.match(await page.locator('.stock-data-section').innerText(), /集保總股數/)
     assert.equal(await page.getByLabel('資料期間').inputValue(), '52w')
     // Neither the page nor the centre column scrolls sideways.
-    for (const width of [1440, 390]) {
+    for (const width of [1440, 700]) {
       await page.setViewportSize({width, height: 1000})
       await pick.selectOption('ownership')
       await view.waitFor()
@@ -78,7 +79,7 @@ const exact = name => ({name, exact: true})
     await page.getByRole('button', exact('加入自選')).click()
     dialog = page.getByRole('dialog', {name: '自選群組選擇'})
     await dialog.getByText('已加入「波段驗收」').waitFor()
-    await page.setViewportSize({width: 390, height: 844})
+    await page.setViewportSize({width: 700, height: 844})
     await shot('watch-group-mobile')
     assert.ok(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'the dialog fits a phone')
     await dialog.getByRole('button', exact('從此組移除')).last().click()

@@ -3,6 +3,8 @@ import { brushWindow, horizontalDrag, zoomWindow, type NavigationWindow } from '
 
 interface Options {
   enabled?: boolean
+  /** false: a finger is useChartTouch's. */
+  touch?: boolean
   keys: string[]
   label?: (key: string) => string
   valid?: (start: number, count: number) => boolean
@@ -46,6 +48,7 @@ export function useChartNavigation(ref: RefObject<HTMLElement | null>, options: 
       return x >= b.left && x < b.right && y >= b.top && y < b.bottom ? { fraction: (x-b.left)/Math.max(1,b.right-b.left), width: b.right-b.left } : null
     }
     function down(e: PointerEvent) {
+      if (latest.current.touch === false && e.pointerType === 'touch') return
       if (!e.isPrimary || e.button !== 0 || e.ctrlKey || e.metaKey || latest.current.view.total === 0) return
       const p = hit(e); if (!p) return
       clickUntil.current = 0; wheelView = null

@@ -1,0 +1,61 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { phoneHeights, phoneLots, phoneMode, phonePanels, minutePanels, phoneQueries } from '../src/phone.ts'
+import { pinchWindow } from '../src/chart-navigation.ts'
+import { phoneIntradayLayout } from '../src/intraday-layout.ts'
+
+test('a phone upright, on its side, and neither', () => {
+  assert.equal(phoneMode(true, false), 'portrait')
+  assert.equal(phoneMode(false, true), 'landscape')
+  // A small phone on its side is as narrow as another one upright.
+  assert.equal(phoneMode(true, true), 'landscape')
+  assert.equal(phoneMode(false, false), null)
+  assert.match(phoneQueries.landscape, /pointer: coarse/)
+})
+
+test('the charts share the height there is, and are seen at once', () => {
+  for (let room = 480; room < 900; room += 7) for (const [chart, beside] of [['day', 158], ['minute', 176]]) {
+    const { price, volume, panel } = phoneHeights(room, 'portrait', chart)
+    if (room - beside >= 330 && room - beside <= 700) assert.ok(Math.abs(price + volume + panel + beside - room) <= 2, `${chart} ${room}`)
+    assert.ok(price > volume * 3 && price > panel * 2 && price >= 190, `${chart} ${room}: ${price}`)
+  }
+  // The heights of an iPhone 17 Pro on its side, and of a smaller one.
+  for (const room of [250, 300, 360]) for (const chart of ['day', 'minute', 'line']) {
+    const h = phoneHeights(room, 'landscape', chart), all = h.price + h.volume + h.panel + 26 + (chart === 'day' ? 0 : 18)
+    assert.ok(all <= room + 2, `${chart} ${room}: ${all}`)
+  }
+  assert.equal(phoneHeights(600, 'portrait', 'line').panel, 0)
+})
+
+test('the minutes: the volume is below the candles and above the times', () => {
+  const l = phoneIntradayLayout(260, 70, { left: 6, right: 48 })
+  assert.ok(l.priceTop + l.priceHeight < l.volumeTop && l.volumeTop + l.volumeHeight <= l.height - 14)
+  assert.equal(phoneIntradayLayout(200, 0, { left: 6, right: 48 }).volumeHeight, 0)
+})
+
+test('two fingers keep what is between them', () => {
+  const view = { start: 100, count: 60, total: 400 }
+  assert.deepEqual(pinchWindow(view, .5, .5, 1), view)
+  // Twice as far apart: half the candles, around the same one.
+  assert.deepEqual(pinchWindow(view, .5, .5, 2), { start: 115, count: 30, total: 400 })
+  assert.deepEqual(pinchWindow(view, .5, .5, .5), { start: 70, count: 120, total: 400 })
+  // Moved together they go through the days.
+  assert.equal(pinchWindow(view, .5, .75, 1).start, 85)
+  // Never fewer than ten candles, more than there are, or past either end.
+  assert.equal(pinchWindow(view, .5, .5, 100).count, 10)
+  assert.deepEqual(pinchWindow(view, .5, .5, .01), { start: 0, count: 400, total: 400 })
+  assert.equal(pinchWindow({ start: 340, count: 60, total: 400 }, .9, .1, 1).start, 340)
+  assert.deepEqual(pinchWindow({ start: 0, count: 4, total: 4 }, .5, .5, 3), { start: 0, count: 4, total: 4 })
+})
+
+test('lots to the share only where there are few', () => {
+  assert.equal(phoneLots(35_123_456), '35,123')
+  assert.equal(phoneLots(3_700), '3.7')
+  assert.equal(phoneLots(0), '0')
+  for (const none of [null, undefined, NaN, -1]) assert.equal(phoneLots(none), '—')
+})
+
+test('the minute candles have the panels they can have', () => {
+  assert.deepEqual(minutePanels.map(([id]) => id), ['bandwidth', 'kd', 'macd', 'all'])
+  assert.equal(new Set(phonePanels.map(([id]) => id)).size, 12)
+})

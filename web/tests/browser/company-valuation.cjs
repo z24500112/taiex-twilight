@@ -6,6 +6,7 @@
 // Serve the fixture first: SITE_PREVIEW=1 PREVIEW_WEB_DIR=<vite build>
 // go test -run '^TestSitePreview$' ./internal/httpapi (127.0.0.1:8081), then
 // node tests/browser/company-valuation.cjs [screenshot dir]
+// A phone has a page of its own (stock-phone.cjs): 700 is the computer's at its narrowest.
 const {chromium} = require('playwright')
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
@@ -169,7 +170,7 @@ const exact = name => ({name, exact: true})
     await page.context().close()
 
     // A phone.
-    const phone = await open({width: 390, height: 844}, 'dark')
+    const phone = await open({width: 700, height: 844}, 'dark')
     await stock(phone, '2330', '&tab=estimate')
     await phone.locator('.value-board').waitFor(); await phone.waitForTimeout(600)
     await fits(phone, '.value-board', '手機的圖表不能超出畫面')

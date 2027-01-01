@@ -1,3 +1,4 @@
+// A phone has a page of its own (stock-phone.cjs): 700 is the computer's at its narrowest.
 const {chromium}=require('C:/Users/User/node_modules/.pnpm/playwright@1.61.1/node_modules/playwright/index.js');
 const assert=require('node:assert/strict'),fs=require('node:fs');
 (async()=>{
@@ -35,10 +36,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
  for(const d of catalog.items){const res=await page.request.get('/api/v1/stock-data/2330/'+d.id+'?view=summary&start=2026-01-01&end=2026-11-11');assert.equal(res.status(),200,d.id+': '+await res.text());}
  await tab('法人籌碼');await page.getByLabel('資料期間').selectOption('3m');
  await page.getByLabel('研究分析日期').fill('2026-11-10');await page.waitForFunction(()=>document.querySelector('.data-status-line')?.textContent.includes('2026-11-10'));assert.equal(await page.getByLabel('資料迄日').inputValue(),'2026-11-10');report.analysisCutoff='2026-11-10';
- await page.setViewportSize({width:390,height:844});await section.evaluate(el=>{const c=el.closest('.workbench-center'),tabs=c.querySelector('.workbench-content-tabs');c.scrollTop+=el.getBoundingClientRect().top-c.getBoundingClientRect().top-tabs.getBoundingClientRect().height-10});await page.screenshot({path:'reports/20261111-stock-data-mobile.png'});
+ await page.setViewportSize({width:700,height:844});await section.evaluate(el=>{const c=el.closest('.workbench-center'),tabs=c.querySelector('.workbench-content-tabs');c.scrollTop+=el.getBoundingClientRect().top-c.getBoundingClientRect().top-tabs.getBoundingClientRect().height-10});await page.screenshot({path:'reports/20261111-stock-data-mobile.png'});
  for(const name of ['法人籌碼','主力／分點','財務營收','行情估值','股利事件','更多資料']){await tab(name);const widths=await page.evaluate(()=>{const c=document.querySelector('.workbench-center');return {viewport:innerWidth,body:document.documentElement.scrollWidth,width:c.clientWidth,scroll:c.scrollWidth}});assert.ok(widths.body<=widths.viewport+1,name+JSON.stringify(widths));assert.ok(widths.scroll<=widths.width+1,name+JSON.stringify(widths));}
  await tab('財務營收');await section.scrollIntoViewIfNeeded();await page.screenshot({path:'reports/20261111-stock-finance-mobile.png'});
- assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);report.errors=errors;report.responseFailures=bad;report.mobileWidth=390;
+ assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);report.errors=errors;report.responseFailures=bad;report.mobileWidth=700;
  fs.writeFileSync('reports/20261111-stock-data-ui-qa.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));
  }catch(e){await page.screenshot({path:'reports/20261111-stock-data-failure.png'});console.error(e);console.error((await page.locator('body').innerText()).slice(-3500));process.exitCode=1}finally{await browser.close()}
 })();

@@ -1,0 +1,207 @@
+/* 個股頁手機版 (user, 2027-01-02). Everything here is within .stock-phone or a
+   .phone-sheet, which only a phone has: the computer's page is not touched. */
+.stock-phone{position:fixed;inset:0 0 auto;z-index:100;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--n-19);color:var(--n-92b);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.stock-phone button,.phone-sheet button{min-height:44px;touch-action:manipulation}
+/* Under 16px an iPhone zooms the page in when a field is tapped. */
+.stock-phone input:not([type=checkbox]):not([type=range]),.stock-phone select,.phone-sheet input:not([type=checkbox]):not([type=range]),.phone-sheet select{font-size:16px!important;min-height:44px}
+.stock-phone .phone-icon,.phone-sheet .phone-icon{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;background:transparent;color:var(--n-86);font-size:26px;line-height:1}
+.stock-phone .phone-icon:disabled{opacity:.3}
+.stock-phone .small-note,.phone-sheet .small-note{font-size:12px;line-height:1.7;color:var(--n-71b)}
+
+/* The bar above. */
+.phone-top{display:flex;align-items:center;height:54px;padding:0 4px;background:var(--n-26b);border-bottom:1px solid var(--n-34b)}
+.phone-top .phone-name{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;padding:0 4px;border:0;background:transparent;text-align:left;color:inherit}
+.phone-name b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px;font-weight:650;line-height:1.25}
+.phone-name small{font-size:12px;color:var(--n-72b);line-height:1.2;font-variant-numeric:tabular-nums}
+.phone-name i{font-style:normal;color:var(--gold-82)}
+.phone-price{flex:none;display:grid;grid-template-columns:auto auto;justify-items:end;align-items:baseline;column-gap:6px;margin:0 2px;font-variant-numeric:tabular-nums}
+.phone-price strong{grid-column:1/-1;font-size:19px;font-weight:650;line-height:1.2}
+.phone-price small{font-size:12px;font-weight:600;line-height:1.2}
+.phone-price em{font-size:11px;font-style:normal;color:var(--n-69);line-height:1.2}
+.phone-price.up strong,.phone-price.up small{color:var(--red)}
+.phone-price.down strong,.phone-price.down small{color:var(--teal)}
+
+/* The page, and the four below it. */
+.phone-body{min-height:0;overflow:hidden auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.phone-page{padding:0 12px 24px}
+.phone-page[data-page=chart]{padding:0 0 20px}
+.phone-page[hidden]{display:none}
+.phone-nav{display:grid;grid-template-columns:repeat(4,1fr);background:var(--n-26b);border-top:1px solid var(--n-34b);padding-bottom:env(safe-area-inset-bottom)}
+.stock-phone .phone-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:52px;padding:4px 0 2px;border:0;border-radius:0;background:transparent;color:var(--n-69);font-size:11px}
+.phone-nav button[aria-selected=true]{color:var(--gold-84b);font-weight:650}
+.phone-fixed{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:0 6px 0 12px;background:var(--n-26b);color:var(--gold-82);font-size:13px}
+.phone-fixed b{margin-right:auto}
+.stock-phone .phone-fixed button{border:0;background:transparent;color:var(--gold-84b);font-size:13px}
+
+/* Above the chart. */
+.phone-tools{display:flex;align-items:center;gap:4px;height:46px;padding:0 2px 0 8px;border-bottom:1px solid var(--n-29)}
+.phone-charts{flex:none;display:flex}
+.stock-phone .phone-charts button,.stock-phone .phone-choices button{padding:0 7px;border:0;border-radius:0;background:transparent;color:var(--n-72b);font-size:14px;white-space:nowrap}
+.stock-phone .phone-charts button[aria-pressed=true]{color:var(--gold-84b);font-weight:650;box-shadow:inset 0 -2px var(--gold-84b)}
+.phone-range{flex:1;min-width:0;display:flex;justify-content:flex-end;border-left:1px solid var(--n-34b);overflow-x:auto;scrollbar-width:none}
+.phone-range::-webkit-scrollbar,.phone-panels::-webkit-scrollbar,.phone-averages::-webkit-scrollbar,.stock-phone .phone-tabs::-webkit-scrollbar{display:none}
+.phone-range>*{margin-left:auto}
+.phone-choices{display:flex}
+.stock-phone .phone-choices button{min-width:40px;padding:0 5px;font-size:13px}
+.stock-phone .phone-choices button[aria-pressed=true]{color:var(--gold-84b);font-weight:650}
+.stock-phone .phone-tools>.phone-icon{width:42px}
+.phone-days{display:flex;align-items:center}
+.phone-day{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;margin:0}
+/* The date itself opens the phone's own calendar. */
+.stock-phone .phone-day input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;opacity:0}
+.phone-day:focus-within strong{color:var(--gold-84b)}
+.phone-days strong{min-width:92px;text-align:center;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.phone-page>.phone-days{justify-content:space-between;margin:0 -8px}
+.phone-page>.phone-days strong{font-size:16px}
+.phone-quote{height:44px;padding:3px 12px 0;overflow:hidden;font-variant-numeric:tabular-nums}
+.phone-quote p{display:flex;align-items:center;gap:8px;height:20px;margin:0;font-size:12px;white-space:nowrap;color:var(--n-72b)}
+.phone-quote time{font-size:13px;color:var(--n-86)}
+.phone-quote strong{font-size:16px;font-weight:650;color:var(--n-94)}
+.phone-quote strong.up,.phone-quote span.up,.phone-quote b.up{color:var(--red)}
+.phone-quote strong.down,.phone-quote span.down,.phone-quote b.down{color:var(--teal)}
+.phone-quote em{margin-left:auto;font-style:normal;font-size:11px;color:var(--n-69)}
+.phone-quote b{font-weight:600;color:var(--n-86)}
+.phone-quote b.bandwidth-tight,.phone-quote b.bandwidth-extreme{color:#fff}
+.phone-quote small{margin-left:3px;font-size:10px;color:var(--gold-82)}
+.stock-phone .phone-quote button{position:relative;margin:-12px -8px -12px auto;padding:0 8px;border:0;background:transparent;color:var(--gold-84b);font-size:12px}
+.phone-quote button i{margin-left:5px;font-style:normal}
+.phone-averages{display:flex;align-items:center;gap:10px;height:22px;margin:0;padding:0 12px;overflow-x:auto;scrollbar-width:none;font-size:11px;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* The charts: one piece under the fingers. */
+.phone-plots{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.phone-plots svg,.phone-plots canvas{touch-action:pan-y}
+.phone-plots svg:focus,.phone-plots .phone-minute:focus{outline:none!important}
+.phone-minute .echart{pointer-events:none}
+.phone-minute .phone-minute-volume{position:absolute;left:0;right:0;z-index:1;pointer-events:none}
+.phone-panel svg{display:block;width:100%}
+.phone-panel-head{display:flex;align-items:baseline;gap:8px;height:18px;margin:0;padding:0 12px;overflow:hidden;font-size:11px;line-height:18px;white-space:nowrap;color:var(--n-78b);font-variant-numeric:tabular-nums}
+.phone-panel-head b{flex:none;font-size:12px;font-weight:600;color:var(--n-86)}
+.phone-panel-head strong{flex:none;font-size:12px;font-weight:650}
+.phone-panel-head strong.up{color:var(--red)}.phone-panel-head strong.down{color:var(--teal)}
+.phone-panel-head span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.phone-panel-head small{margin-right:8px;font-size:11px}
+.phone-panel-head .term{text-decoration:none}
+.phone-panel+.phone-panel:not(.phone-volume){margin-top:10px}
+.phone-panel-note{padding:0 12px}
+.stock-phone summary,.phone-sheet summary{min-height:44px;padding-block:12px;box-sizing:border-box;cursor:pointer}
+.phone-panel-note summary,.phone-how summary{color:var(--n-78b);font-size:13px}
+.phone-panel-note small{display:block;font-size:12px;line-height:1.7;color:var(--n-72b)}
+.phone-panels{display:flex;height:44px;padding:0 6px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x;overscroll-behavior-x:contain}
+.stock-phone .phone-panels button{flex:none;min-width:44px;padding:0 9px;border:0;border-radius:0;background:transparent;color:var(--n-72b);font-size:14px;white-space:nowrap}
+.stock-phone .phone-panels button[aria-selected=true]{color:var(--gold-84b);font-weight:650;box-shadow:inset 0 -2px var(--gold-84b)}
+.phone-below{padding:14px 12px 0}
+.phone-below .chart-tags{margin:0 0 12px}
+.phone-below .phone-days{justify-content:space-between;margin:-8px -8px 8px}
+.phone-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:12px 0}
+.phone-actions label{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;font-size:14px}
+.phone-chart .history-message{margin:8px 12px}
+.stock-phone .source-note{padding:0 12px}
+.stock-phone input[type=checkbox],.phone-sheet input[type=checkbox]{width:22px;height:22px;flex:none}
+
+/* On its side: the chart alone. */
+.stock-phone[data-mode=landscape] .phone-top{height:40px}
+.stock-phone[data-mode=landscape] .phone-nav{display:none}
+.stock-phone[data-mode=landscape] .phone-name{flex-direction:row;align-items:center;justify-content:flex-start;gap:8px}
+.stock-phone[data-mode=landscape] .phone-body{overflow:hidden}
+/* The tools share the bar above; the day's price is in the line below it. */
+.stock-phone[data-mode=landscape] .phone-price{display:none}
+.stock-phone[data-mode=landscape] .phone-name{flex:0 1 190px}
+.stock-phone[data-mode=landscape] .phone-top>.phone-name+.phone-price+.phone-icon{margin-left:auto}
+.stock-phone[data-mode=landscape] .phone-tools{position:fixed;top:0;left:240px;right:96px;height:40px;border-bottom:0}
+@media(max-width:780px){.stock-phone[data-mode=landscape] .phone-name small{display:none}.stock-phone[data-mode=landscape] .phone-name{flex-basis:96px}.stock-phone[data-mode=landscape] .phone-tools{left:146px}.stock-phone[data-mode=landscape] .phone-tools select{width:106px;padding:0 24px 0 8px}}
+@media(max-width:700px){.stock-phone[data-mode=landscape] .phone-tools select{width:88px;padding:0 20px 0 6px}}
+.stock-phone[data-mode=landscape] .phone-tools select{min-height:40px;height:40px;padding:0 28px 0 10px;margin:0}
+.stock-phone[data-mode=landscape] .phone-quote{display:flex;gap:16px;height:22px}
+.stock-phone[data-mode=landscape] .phone-page{padding-bottom:0}
+
+/* The pages of tables. */
+.stock-phone .phone-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;flex-wrap:nowrap;gap:0;margin:0 -12px 14px;border-bottom:1px solid var(--n-34b)}
+.stock-phone .phone-tabs.is-long{display:flex;position:sticky;top:0;z-index:5;padding:0 6px;background:var(--n-19);overflow-x:auto;scrollbar-width:none}
+.stock-phone .phone-tabs button{flex:none;padding:0 10px;border:0;border-radius:0;background:transparent;color:var(--n-72b);font-size:14px;white-space:nowrap}
+.stock-phone .phone-tabs button.active{background:transparent;color:var(--gold-84b);font-weight:650;box-shadow:inset 0 -2px var(--gold-84b)}
+.phone-flow{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+.phone-flow caption{padding:0 0 8px;text-align:left;font-size:12px;color:var(--n-71b)}
+.phone-flow th,.phone-flow td{height:52px;padding:0 6px;border-bottom:1px solid var(--n-29);text-align:right;background:none;letter-spacing:0}
+.phone-flow thead th{height:36px;font-size:13px;font-weight:600;color:var(--n-78b)}
+.phone-flow tr>:first-child{width:92px;padding-left:0;text-align:left}
+.phone-flow tbody th{font-size:14px;font-weight:600;color:var(--n-86)}
+.phone-flow tbody th small{display:block;font-size:11px;font-weight:400;color:var(--n-69)}
+.phone-flow td b{display:block;font-size:16px;font-weight:650;line-height:1.3;overflow-wrap:anywhere}
+.phone-flow td small{display:block;font-size:11px;line-height:1.3;opacity:.85}
+.phone-flow .up{color:var(--red)}.phone-flow .down{color:var(--teal)}.phone-flow .muted{color:var(--n-72b)}
+.stock-phone .phone-flow td button{display:block;width:calc(100% + 6px);min-height:46px;margin-right:-6px;padding:2px 6px;border:1px solid var(--n-37b);border-radius:8px;background:var(--n-22b);text-align:right}
+.phone-how{margin-top:14px;border-top:1px solid var(--n-29)}
+.phone-how h3{margin:0;font-size:13px;color:var(--n-78b)}
+.phone-how section{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.stock-phone .side-chips-table{font-size:14px}
+.stock-phone .side-chips-table tbody th{font-size:14px}
+.stock-phone .side-chips-table th,.stock-phone .side-chips-table td{padding:11px 4px}
+.stock-phone .side-chips-notes{font-size:12px;line-height:1.7}
+.stock-phone .side-chips-head{font-size:15px}
+.stock-phone .basis-tabs button,.stock-phone .direction-tabs button{font-size:14px}
+.stock-phone .broker-chips-controls select{min-width:104px}
+
+/* 策略: what the computer's page has in its column on the right. */
+.phone-page[data-page=strategy] h3{font-size:16px}
+/* The bar above picks the day. */
+.phone-page[data-page=strategy] .strategy-date{display:none}
+.phone-page[data-page=strategy]>section+h3{margin-top:26px;padding-top:20px;border-top:1px solid var(--n-29)}
+.phone-page[data-page=strategy] .indicator-grid{grid-template-columns:1fr 1fr}
+.phone-page[data-page=strategy] .institutional-indicators{padding:12px}
+.phone-page[data-page=strategy] .institutional-grid,.phone-page[data-page=strategy] .conditions{grid-template-columns:1fr}
+.phone-page[data-page=strategy] .strategy-date input,.phone-page[data-page=strategy] section>select{width:100%;box-sizing:border-box}
+
+/* 資料: what is asked in one row; the days of a range only when it is the member's own. */
+.stock-phone .data-controls{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;margin:0 0 8px;padding:0;border:0;background:none}
+.stock-phone .data-controls label{margin:0;min-width:0;font-size:12px}
+.stock-phone .data-controls select,.stock-phone .data-controls input{width:100%;min-width:0;box-sizing:border-box}
+.stock-phone .data-controls>label:nth-child(-n+2){grid-column:auto}
+.stock-phone .data-controls:not([data-range=custom])>label:nth-child(n+3){display:none}
+.stock-phone .stock-data-section{padding:0;margin:0;border:0}
+.stock-phone .data-view-heading{gap:10px}
+.stock-phone .data-view-heading label{flex:1 1 100%;margin:0}
+.stock-phone .data-view-heading input,.stock-phone .data-view-heading select{width:100%;box-sizing:border-box}
+.stock-phone .table-scroll{overscroll-behavior-x:contain}
+.stock-phone label.checkbox{min-height:44px;display:flex;align-items:center;gap:10px}
+/* Long names, which are to be read. */
+.stock-phone .data-controls[data-section=more]>label:first-child{grid-column:1/-1}
+
+/* What comes up from the bottom. */
+.phone-sheet{width:100vw;max-width:100vw;max-height:88dvh;margin:auto 0 0;padding:0;border:0;border-radius:16px 16px 0 0;background:var(--n-22b);color:var(--n-92b);overflow:hidden;overscroll-behavior:contain}
+.phone-sheet[open]{display:flex}
+.phone-sheet::backdrop{background:var(--shade-13-a72)}
+.phone-sheet.is-full{height:100vh;height:100dvh;max-height:none;border-radius:0}
+.phone-sheet-surface{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0}
+.phone-sheet-surface>header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 8px 6px 18px;border-bottom:1px solid var(--n-34b)}
+.phone-sheet-surface>header h2{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px}
+.phone-sheet-surface>header button{border:0;background:transparent;color:var(--gold-84b);font-size:16px;font-weight:650}
+.phone-sheet-body{flex:1;min-height:0;padding:16px 18px calc(24px + env(safe-area-inset-bottom));overflow:hidden auto;overscroll-behavior:contain}
+.phone-sheet-body>section+section{margin-top:22px;padding-top:18px;border-top:1px solid var(--n-29)}
+.phone-sheet h3{margin:0 0 10px;font-size:14px;color:var(--n-78b)}
+.phone-sheet label{margin:16px 0 0;font-size:13px}
+.phone-sheet label>input:not([type=checkbox]):not([type=range]),.phone-sheet label>select{display:block;width:100%;box-sizing:border-box;margin-top:7px}
+.phone-sheet .analysis-date-status{margin:12px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.phone-capital{margin:0 0 14px;font-size:13px;color:var(--n-72b)}
+.phone-menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.phone-sheet .phone-menu button{min-height:50px;justify-content:center;font-size:15px}
+.phone-chips{display:flex;flex-wrap:wrap;gap:8px}
+.phone-sheet .phone-chips button{display:inline-flex;align-items:center;gap:8px;padding:0 14px;border:1px solid var(--n-37b);border-radius:22px;background:transparent;color:var(--n-72b);font-size:14px}
+.phone-sheet .phone-chips button[aria-pressed=true]{border-color:var(--gold-73b);color:var(--n-94);background:var(--n-31c)}
+.phone-chips i{width:14px;height:3px;border-radius:2px}
+.phone-jump{display:flex;gap:8px}
+.phone-jump input{flex:1;min-width:0;margin:0}
+.phone-sheet .technical-controls{margin:0;padding:0;border:0}
+.phone-sheet .technical-toggles{display:grid;gap:0}
+.phone-sheet .technical-toggles label,.phone-layout label{display:flex;align-items:center;gap:12px;min-height:46px;margin:0;border-bottom:1px solid var(--n-29);font-size:15px;color:var(--n-86)}
+/* A word explained would be behind the sheet: a tap on it is the switch's. */
+.phone-sheet .term{pointer-events:none;text-decoration:none}
+.phone-layout label button{margin-left:auto}
+.phone-layout input[type=range]{flex:1;min-width:0;height:44px}
+.phone-stocks{display:flex;flex-direction:column}
+.phone-stocks h3{display:none}
+.phone-stocks>input{width:100%;box-sizing:border-box;margin:0}
+.phone-stocks>label.checkbox{display:flex;align-items:center;gap:12px;min-height:48px;margin:4px 0}
+.phone-sheet .phone-stocks>button{display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:0 4px;border:0;border-bottom:1px solid var(--n-29);border-radius:0;background:transparent;font-size:16px;font-variant-numeric:tabular-nums}
+.phone-sheet .phone-stocks>button.selected{color:var(--gold-84b);font-weight:650}
+.phone-sheet .broker-ranking-evidence{font-size:13px}
+.phone-sheet .broker-ranking-evidence h4{margin:0 0 8px;font-size:14px}

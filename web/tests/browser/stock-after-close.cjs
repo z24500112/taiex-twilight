@@ -2,6 +2,7 @@
 // TestSitePreview: node tests/browser/stock-after-close.cjs [screenshot dir]
 // Every view reads today from the live feed and takes the official day over by
 // itself; a stock without a trade today, and the session itself, stay as they were.
+// A phone has a page of its own (stock-phone.cjs): 700 is the computer's at its narrowest.
 const {chromium} = require('playwright')
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
@@ -138,7 +139,7 @@ async function widths(browser, width) {
       unchanged(browser, {session: {open: true, closed: false}}, 'in the session'),
       unchanged(browser, {session: {open: false, closed: false}}, 'before the session'),
     ])
-    await Promise.all([390, 768, 1024, 1440, 1920].map(width => widths(browser, width)))
+    await Promise.all([700, 768, 1024, 1440, 1920].map(width => widths(browser, width)))
     console.log('PASS')
   } finally { await browser.close() }
 })().catch(e => { console.error(e); process.exit(1) })

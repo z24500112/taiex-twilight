@@ -1,3 +1,4 @@
+// A phone has a page of its own (stock-phone.cjs): 700 is the computer's at its narrowest.
 const {ctrlWheel}=require('./ctrl-wheel.cjs')
 const {chromium}=require('playwright');const assert=require('node:assert/strict');const fs=require('node:fs');
 (async()=>{
@@ -52,8 +53,8 @@ const {chromium}=require('playwright');const assert=require('node:assert/strict'
   await page.getByRole('button',{name:'6M',exact:true}).click();
   await page.getByTestId('candle-plot').scrollIntoViewIfNeeded();await page.screenshot({path:'reports/20261112-volume-label-day-desktop.png'});
   report.day={initialLastBarTone:'down',visibleLastBarTone:await bars.last().getAttribute('data-tone'),labels:beforeLabels,brushed,requests:priceCalls};
-  for(const width of [1440,390]){
-   await page.setViewportSize({width,height:width===390?844:1050});
+  for(const width of [1440,700]){
+   await page.setViewportSize({width,height:width===700?844:1050});
    await page.getByRole('button',{name:'分時／分鐘 K',exact:true}).click();
    report['minutes'+width]=[];
    for(const interval of [1,5,10,15,30,60]){

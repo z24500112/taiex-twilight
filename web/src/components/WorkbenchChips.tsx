@@ -34,7 +34,7 @@ export function WorkbenchSide({symbol, date, company = false, onValuationCharts,
   </>
 }
 
-function ChipTables({symbol, date, view}: {symbol: string; date: string; view: 'holders' | 'margin'}) {
+export function ChipTables({symbol, date, view}: {symbol: string; date: string; view: 'holders' | 'margin'}) {
   const data = useResource(date ? `/indicators/${symbol}/ownership?${new URLSearchParams({start: date, end: date})}` : null, 30000)
   const point: Row | undefined = data.data?.items?.[0]
   const ratio = useResource(date && view === 'margin' ? `/indicators/${symbol}/margin-ratio?${new URLSearchParams({start: date, end: date})}` : null, 30000)

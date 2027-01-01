@@ -12,6 +12,12 @@ export function zoomWindow(view: NavigationWindow, fraction: number, delta: numb
   const count = Math.min(view.total, Math.max(Math.min(10, view.total), Math.round(view.count * Math.exp(Math.max(-500, Math.min(500, delta)) * .002))))
   return navigationWindow(view.total, view.start + ratio * (view.count - count), count)
 }
+/** Two fingers: what was under the middle of them (from) stays there as it moves
+ *  (to), and as many fewer candles are shown as they were drawn apart. */
+export function pinchWindow(view: NavigationWindow, from: number, to: number, scale: number): NavigationWindow {
+  const count = Math.min(view.total, Math.max(Math.min(10, view.total), Math.round(view.count / Math.max(.05, scale))))
+  return navigationWindow(view.total, view.start + from * view.count - to * count, count)
+}
 export function horizontalDrag(dx: number, dy: number): boolean {
   return Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)
 }

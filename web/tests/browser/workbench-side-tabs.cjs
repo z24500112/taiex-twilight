@@ -3,6 +3,7 @@
 // node tests/browser/workbench-side-tabs.cjs [screenshot dir]
 // It also checks the daily K-line's 資券占股本比例 panel, the swing highs'
 // labels and the administrators' own 融資比例設定 page.
+// A phone has a page of its own (stock-phone.cjs): 700 is the computer's at its narrowest.
 const {chromium} = require('playwright')
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
@@ -25,7 +26,7 @@ async function shot(page, name) {
 }
 
 async function verify(browser, mobile) {
-  const context = await browser.newContext({viewport: mobile ? {width: 390, height: 844} : {width: 1440, height: 900}, hasTouch: mobile})
+  const context = await browser.newContext({viewport: mobile ? {width: 700, height: 844} : {width: 1440, height: 900}, hasTouch: mobile})
   const page = await context.newPage()
   const errors = []
   page.on('pageerror', e => errors.push(e.message))

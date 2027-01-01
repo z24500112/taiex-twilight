@@ -3,6 +3,7 @@
 // CHART_PREVIEW=1 CHART_PREVIEW_ADDR=127.0.0.1:8081 PREVIEW_WEB_DIR=<vite build>
 // go test -run '^TestChartNavigationPreview$' ./internal/httpapi, then from web/:
 // node tests/browser/interval-navigation.cjs
+// A phone has a page of its own (stock-phone.cjs): 700 is the computer's at its narrowest.
 const {ctrlWheel}=require('./ctrl-wheel.cjs')
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
@@ -84,10 +85,10 @@ const fs=require('node:fs');
     }
   }
   assert.equal(await page.locator('.chip-history-readout').count(),0);
-  await page.setViewportSize({width:390,height:844});await page.getByRole('button',{name:'日 K',exact:true}).click();await plot.waitFor();
+  await page.setViewportSize({width:700,height:844});await page.getByRole('button',{name:'日 K',exact:true}).click();await plot.waitFor();
   await page.waitForTimeout(300);await page.locator('.volume-strip').nth(1).scrollIntoViewIfNeeded();
   const layout=await page.evaluate(()=>({document:document.documentElement.scrollWidth,width:innerWidth,center:document.querySelector('.workbench-center').clientWidth,scroll:document.querySelector('.workbench-center').scrollWidth,columns:getComputedStyle(document.querySelector('.chip-window-grid')).gridTemplateColumns}));
-  assert.ok(layout.document<=390);assert.ok(layout.scroll<=layout.center+1);assert.equal(layout.columns.split(' ').length,2);
+  assert.ok(layout.document<=700);assert.ok(layout.scroll<=layout.center+1);assert.equal(layout.columns.split(' ').length,5);
   await page.screenshot({path:'reports/20261111-interval-chart-mobile.png'});
   report.mobile=layout;
   await page.getByRole('button',{name:'分時／分鐘 K',exact:true}).click();
@@ -100,12 +101,12 @@ const fs=require('node:fs');
   }
   await page.getByTestId('minute-navigation-controls').scrollIntoViewIfNeeded();await page.screenshot({path:'reports/20261111-chip-conditions-minute-mobile.png'});
   await page.getByRole('button',{name:'分時',exact:true}).click();assert.equal(await page.getByTestId('minute-navigation-controls').count(),0);
-  const phone=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true}),touch=await phone.newPage();
+  const phone=await browser.newContext({viewport:{width:700,height:844},isMobile:true,hasTouch:true}),touch=await phone.newPage();
   await touch.goto('http://127.0.0.1:8081/__qa/enter');const touchPlot=touch.getByTestId('candle-plot');await touchPlot.waitFor();await touchPlot.scrollIntoViewIfNeeded();
   const b=await touchPlot.boundingBox(),session=await phone.newCDPSession(touch);
   const touchEvent=(type,x,y)=>session.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y}]});
   const old=await touch.locator('.price-chart').getAttribute('data-visible-from');
-  await touchEvent('touchStart',b.x+110,b.y+130);for(let i=1;i<=8;i++){await touchEvent('touchMove',b.x+110+i*12,b.y+130);await touch.waitForTimeout(20)}await touchEvent('touchEnd');await touch.waitForTimeout(250);
+  await touchEvent('touchStart',b.x+b.width*.3,b.y+130);for(let i=1;i<=8;i++){await touchEvent('touchMove',b.x+b.width*.3+i*12,b.y+130);await touch.waitForTimeout(20)}await touchEvent('touchEnd');await touch.waitForTimeout(250);
   const moved=await touch.locator('.price-chart').getAttribute('data-visible-from');assert.ok(Date.parse(moved)-Date.parse(old)>20*86400000,'mobile brush must continue after capture transfers from SVG');
   const scrollBefore=await touch.locator('.workbench-center').evaluate(el=>el.scrollTop);
   await touchEvent('touchStart',b.x+150,b.y+200);for(let i=1;i<=8;i++){await touchEvent('touchMove',b.x+150,b.y+200-i*16);await touch.waitForTimeout(20)}await touchEvent('touchEnd');await touch.waitForTimeout(350);

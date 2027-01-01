@@ -1,3 +1,4 @@
+// A phone has a page of its own (stock-phone.cjs): 700 is the computer's at its narrowest.
 const {chromium}=require('playwright');const assert=require('node:assert/strict');const fs=require('node:fs');
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'});
@@ -26,7 +27,7 @@ const {chromium}=require('playwright');const assert=require('node:assert/strict'
   const pinned=await page.locator('.candle-info').getAttribute('data-selected-date');
   await trust.getByRole('button',{name:'每日整張累計',exact:true}).click();await expectValue(trust,'−5 張');assert.equal(await page.locator('.candle-info').getAttribute('data-selected-date'),pinned);
   await broker.scrollIntoViewIfNeeded();await page.screenshot({path:'reports/20261112-chip-rounding-desktop.png'});
-  await page.setViewportSize({width:390,height:844});await broker.scrollIntoViewIfNeeded();await page.screenshot({path:'reports/20261112-chip-rounding-mobile.png'});
+  await page.setViewportSize({width:700,height:844});await broker.scrollIntoViewIfNeeded();await page.screenshot({path:'reports/20261112-chip-rounding-mobile.png'});
   const overflow=await page.evaluate(()=>[...document.querySelectorAll('.workbench,.workbench-center,.chip-history-readout')].some(e=>e.scrollWidth>e.clientWidth+2));assert.equal(overflow,false);
   const before=calls;await plot.scrollIntoViewIfNeeded();const small=await plot.boundingBox();for(const x of [.3,.5,.7])await page.mouse.move(small.x+small.width*x,small.y+small.height*.3);await page.waitForTimeout(200);assert.equal(calls,before);
   assert.deepEqual(errors,[]);fs.writeFileSync('reports/20261112-chip-rounding-ui.json',JSON.stringify({institutionDefault:'exact',brokerDefault:'daily_lots',period:5,foreign:await value(foreign).innerText(),trust:await value(trust).innerText(),broker:await value(broker).innerText(),pinned,overflow,calls,errors},null,2));

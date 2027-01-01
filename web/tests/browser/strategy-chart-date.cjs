@@ -1,4 +1,5 @@
 // Run against TestChartNavigationPreview's disposable database and fixture identity.
+// A phone has a page of its own (stock-phone.cjs): 700 is the computer's at its narrowest.
 const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
 const base='http://127.0.0.1:8081'
@@ -12,7 +13,7 @@ function previousTradingDay(day) {
   return day
 }
 async function verify(browser,mobile) {
-  const context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1500,height:1000},hasTouch:mobile})
+  const context=await browser.newContext({viewport:mobile?{width:700,height:844}:{width:1500,height:1000},hasTouch:mobile})
   try {
     const page=await context.newPage()
     const errors=[]

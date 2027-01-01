@@ -30,7 +30,9 @@ export function useReportPage(key: string, onClose: () => void): (to?: string) =
     const restoring = history.scrollRestoration
     history.scrollRestoration = 'manual'
     history.pushState({ ...history.state, report: true }, '')
-    const back = () => close.current()
+    // A page opened over the report (a stock, on a phone) has its own place in
+    // the history, and coming back from it leads here.
+    const back = (e: PopStateEvent) => { if (!e.state?.report) close.current() }
     window.addEventListener('popstate', back)
     return () => { window.removeEventListener('popstate', back); history.scrollRestoration = restoring }
   }, [open])

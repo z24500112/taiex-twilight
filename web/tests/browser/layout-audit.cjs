@@ -389,6 +389,8 @@ const scenes = [
         await settle(page)
         for (const scene of scenes) {
           if (only && !only.some(o => scene.name.startsWith(o))) continue
+          // A phone has a stock page of its own, which stock-phone.cjs goes through.
+          if (width <= 680 && /openStock|openTagged/.test(String(scene.open))) continue
           const name = `${theme}-${width}-${scene.name.replace(/[／\s]/g, '_')}`
           let target = page, signedOut
           try {

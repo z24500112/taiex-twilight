@@ -1,3 +1,4 @@
+// A phone has a page of its own (stock-phone.cjs): 700 is the computer's at its narrowest.
 const {chromium}=require('playwright');const assert=require('node:assert/strict');const fs=require('node:fs');
 (async()=>{
  const b=await chromium.launch({headless:true,executablePath:'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'}),p=await b.newPage({viewport:{width:1440,height:1000}});
@@ -22,7 +23,7 @@ const {chromium}=require('playwright');const assert=require('node:assert/strict'
   const out=process.env.CHART_QA_OUTPUT||'reports';
   const snapshot={foreign:await foreign.innerText(),trust:await trust.innerText(),selected};
   await foreign.scrollIntoViewIfNeeded();await p.screenshot({path:out+'/institution-rounding-desktop.png'});
-  await p.setViewportSize({width:390,height:844});await foreign.scrollIntoViewIfNeeded();await p.screenshot({path:out+'/institution-rounding-mobile.png'});
+  await p.setViewportSize({width:700,height:844});await foreign.scrollIntoViewIfNeeded();await p.screenshot({path:out+'/institution-rounding-mobile.png'});
   const overflow=await p.evaluate(()=>[...document.querySelectorAll('.workbench,.workbench-center,.chip-history-readout')].some(e=>e.scrollWidth>e.clientWidth+2));assert.equal(overflow,false);
   const before=calls;await plot.scrollIntoViewIfNeeded();const small=await plot.boundingBox();for(const k of [.3,.5,.7])await p.mouse.move(small.x+small.width*k,small.y+small.height*.3);
   await p.waitForTimeout(300);assert.equal(calls,before);assert.deepEqual(errors,[]);

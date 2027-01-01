@@ -2,11 +2,12 @@ import {tone,toneTheme} from '../theme-colors'
 import {dateAdjustment,useStrategyChartDate,type StrategyChartLink} from './StrategyChartDate'
 import {chartHorizontalBounds} from '../volume'
 import {VolumeReadout,VolumePlot,VolumeRatioOverlay,volumeTooltip} from './VolumeChart'
+import {volumeColors} from '../volume'
 import type {InstitutionRounding,InstitutionRoundingModes} from '../chip-history'
 import {attachHolderHistory} from "../holder-chart"
 import {attachMarginRatio,layoutHighLabels,type MarginChartLevels,type MarginHigh} from "../margin-ratio"
 import {useResource} from './DataHooks'
-import { usePanelLayout } from './WorkbenchTools'
+import { usePanelLayout, usePanelLayoutControls } from './WorkbenchTools'
 import { Term } from './Glossary'
 import { useEffect, useId, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react'
 import type { FormEvent, KeyboardEvent, MouseEvent, PointerEvent, UIEvent } from 'react'
@@ -17,6 +18,9 @@ import { BollingerLines, TechnicalPanels } from './TechnicalPanels'
 import { layoutExtrema, visibleExtrema } from '../chart-extrema'
 import { ExtremaMarks } from './ExtremaMarks'
 import { useChartNavigation } from './ChartNavigation'
+import { useChartTouch } from '../chart-touch'
+import { phoneHeights, phoneLots, phonePlot, usePhoneView } from '../phone'
+import { PhoneAverageChoices, PhoneAverages, PhonePanels, PhoneQuote, PhoneSettings } from './PhoneChart'
 import { SubchartTooltip, subchartPoint, type TooltipPoint } from './SubchartTooltip'
 import { bandwidthLevel, bandwidthOverLower, bandwidthText } from '../bandwidth'
 import { chipLineKey, chipLineModes, holdingLots, holdingRange, holdingRatio, runningSum, storedChipLine, trendPath, trendScale, type ChipLineMode } from '../chip-trend'
@@ -30,6 +34,7 @@ import { ChartTagBar, TagList, TagShapes, TagTexts, useChartTags, type TagRun } 
 // 2026-12-19: 主力買賣超的柱狀圖對比度不夠); at .85, 4.2–6.5:1 in both
 // themes. The line keeps apart from them by a halo of the page colour.
 const chipBarsUnderLine = .85
+type ChipField = 'volume'|'foreign_net'|'broker_net'|'broker_branch_counts'|'trust_net'|'dealer_net'
 import {
   candleAtPoint, candleAverages, candleSelectionReducer, emptySelection, finiteNumber,
   formatLots, formatNetLots, formatInstitutionLots, formatPrice, formatSigned, MOVING_AVERAGES, placeTooltip, plottableCandles, quoteFields, selectedCandleIndex,
@@ -127,7 +132,10 @@ interface InteractiveProps {
   chipsError?: string
 }
 function InteractivePriceChart({ tags,strategyLink,holdingByDate = new Map(),holderBasis = 'site',technical, marginHighs = [], marginLevels, settings, rows: allRows, averages, visibleCount, availableFrom, availableTo, total, rangeVersion = 0, onCustomRange, institutionRounding, onInstitutionRounding, brokerMethod, onBrokerMethod, brokerRounding, onBrokerRounding, chips, chipsLoading, chipsError }: InteractiveProps) {
- const panelLayout=usePanelLayout()
+ const panelLayout=usePanelLayout(),layoutControls=usePanelLayoutControls()
+  // A phone's page: the same chart and days, laid out to be seen at once.
+  const phone = usePhoneView(), heights = phone ? phoneHeights(phone.room, phone.mode, 'day') : null
+  const plotsRef = useRef<HTMLDivElement>(null)
   const [selection, dispatch] = useReducer(candleSelectionReducer, emptySelection)
   const [enabledAverages, setEnabledAverages] = useState<Set<number>>(() => new Set(MOVING_AVERAGES.map(ma => ma.period)))
   const [viewport, setViewport] = useState(() => latestViewport(allRows, visibleCount))
@@ -165,7 +173,7 @@ function InteractivePriceChart({ tags,strategyLink,holdingByDate = new Map(),hol
   const visibleAverages = useMemo(() => MOVING_AVERAGES.filter(ma => enabledAverages.has(ma.period)).map(ma => ({
     ...ma, values: rows.map(row => averages.get(ma.period)?.get(row.date) ?? null),
   })), [rows, averages, enabledAverages,toneTheme()])
-  const plot = { width, height: 300, ...chartHorizontalBounds(settings.value.showVolumeRatio), top: 20, bottom: 28 }
+  const plot = heights ? { width, height: heights.price, ...phonePlot, top: 12, bottom: 18 } : { width, height: 300, ...chartHorizontalBounds(settings.value.showVolumeRatio), top: 20, bottom: 28 }
   const selectedIndex = selectedCandleIndex(rows, selection)
   const selected = rows[selectedIndex]
   // The day's own candle is not judged before its official prices are in: until
@@ -189,17 +197,32 @@ function InteractivePriceChart({ tags,strategyLink,holdingByDate = new Map(),hol
     tone: level?.className, note: level?.note, title: level ? level.title + '；（上軌 − 下軌）÷ 下軌，依圖表的布林參數' : '布林通道資料不足或下軌小於等於 0' }]
   const step = Math.max(1, width - plot.left - plot.right) / rows.length
   const x = (i: number) => plot.left + step * (i + .5)
+  const navigate = (next: { start: number; count: number }, zoom: boolean) => {
+    userScrollPending.current = false
+    setViewport(viewportAtStart(allRows, next.count, next.start))
+    dispatch({ type: 'clear' }); setActivePanel(null); setMonthMessage('')
+    if (zoom) { setCustomRange(true); onCustomRange?.() }
+  }
   const navigation = useChartNavigation(canvasRef, {
+    touch: !phone,
     keys: allRows.map(r=>r.date), label: dateText,
     begin: () => { dispatch({type:'clear'}); setActivePanel(null) },
     view: { total: allRows.length, start: view.start, count: view.count },
     bounds: w => ({ left: plot.left, right: w - plot.right, top: plot.top, bottom: plot.height - plot.bottom }),
-    change: (next, zoom) => {
+    change: navigate,
+  })
+  useChartTouch(plotsRef, {
+    enabled: !!phone, view: { total: allRows.length, start: view.start, count: view.count },
+    bounds: w => ({ left: plot.left, right: w - plot.right }),
+    change: next => navigate(next, next.count !== view.count),
+    pick: at => {
+      const date = rows[Math.floor(at * rows.length)]?.date
+      if (!date || date === selection.pinnedDate) return
       userScrollPending.current = false
-      setViewport(viewportAtStart(allRows, next.count, next.start))
-      dispatch({ type: 'clear' }); setActivePanel(null); setMonthMessage('')
-      if (zoom) { setCustomRange(true); onCustomRange?.() }
+      setViewport(viewportAtStart(allRows, viewport.count, view.start, false))
+      dispatch({ type: 'focus', date })
     },
+    tap: at => { const row = rows[Math.floor(at * rows.length)]; if (row) togglePin(row.date) },
   })
   const bounds = useMemo(() => {
     const bands = settings.value.showBoll ? rows.flatMap(r => [technical.get(r.date)?.upper, technical.get(r.date)?.lower]).filter((v): v is number => v != null) : []
@@ -229,7 +252,7 @@ function InteractivePriceChart({ tags,strategyLink,holdingByDate = new Map(),hol
     if (!element) return
     const measure = () => {
       const next = element.getBoundingClientRect().width
-      const barWidth = scrollbarRef.current?.clientWidth ?? 0
+      const barWidth = scrollbarRef.current?.clientWidth ?? (phone ? next : 0)
       if (next > 0 && barWidth > 0 && (measuredGeometry.current.canvas !== next || measuredGeometry.current.scrollbar !== barWidth)) {
         measuredGeometry.current = { canvas: next, scrollbar: barWidth }
         layoutSyncPending.current = true
@@ -317,7 +340,7 @@ function InteractivePriceChart({ tags,strategyLink,holdingByDate = new Map(),hol
       <ExtremaMarks anchors={anchors} plot={inner}/>
       {[...new Set([0, Math.floor(rows.length / 2), rows.length - 1])].map(i => <text key={i} x={x(i)} y={chartHeight - 5} textAnchor={i === 0 ? 'start' : i === rows.length - 1 ? 'end' : 'middle'} fill={tone('#7e8da2')} fontSize="11">{dateText(rows[i].date)}</text>)}
     </>
-  }, [rows, width, bounds, visibleAverages, technical, settings.value.showBoll, settings.value.showVolumeRatio, extrema, marginHighs, rowIndex, visibleTags, allRows, view.start, toneTheme()])
+  }, [rows, width, bounds, visibleAverages, technical, settings.value.showBoll, settings.value.showVolumeRatio, extrema, marginHighs, rowIndex, visibleTags, allRows, view.start, plot.height, toneTheme()])
 
   function clearSelection() {
     userScrollPending.current = false
@@ -431,6 +454,153 @@ function InteractivePriceChart({ tags,strategyLink,holdingByDate = new Map(),hol
   const tipPosition = placeTooltip(pinned ? { x: x(selectedIndex), y: y(selected.close) } : pointer, plot, tipSize)
   const crossY = pinned ? y(selected.close) : Math.max(plot.top, Math.min(plot.height - plot.bottom, pointer.y))
   const visibleRange = dateText(rows[0].date) + ' — ' + dateText(rows.at(-1)!.date)
+  const chipFields: readonly ChipField[] = [
+      ...(panelLayout.volume ? ['volume'] as const : []),
+      ...(panelLayout.institutional ? ['foreign_net','broker_net'] as const : []),
+      ...(panelLayout.brokerBranchCounts ? ['broker_branch_counts'] as const : []),
+      ...(panelLayout.institutional ? ['trust_net','dealer_net'] as const : []),
+    ]
+  function chipPanel(field: ChipField) {
+      const isCount = field === 'broker_branch_counts'
+      const label = {volume:'成交量',foreign_net:'外資買賣超',broker_net:'主力買賣超',trust_net:'投信買賣超',dealer_net:'自營商買賣超',broker_branch_counts:'買賣家數差'}[field]
+      const counts = chipDates.get(selected.date)?.broker_branch_counts
+      const valueAt = (row: PlottableCandle) => field === 'broker_branch_counts'
+        ? chipDates.get(row.date)?.broker_branch_counts?.difference ?? null
+        : field === 'dealer_net' ? finiteNumber(holdingByDate.get(row.date)?.dealer_net as NullableNumber)
+        : finiteNumber(row[field])
+      const v = valueAt(selected), max = Math.max(1,...rows.map(r=>Math.abs(valueAt(r)??0))), h=heights?Math.max(44,heights.panel-22):60, base=h/2
+      // Hovered, a chip panel reads the day as its 近1日 card counts it (籌碼K線's rounding); the bars keep the raw values.
+      const shown = field === 'broker_branch_counts' || field === 'volume' || field === 'dealer_net' ? v : chipDayNet(field, v, chipDates.get(selected.date), selected.provisional)
+      const quantity = isCount ? v == null ? '—' : (v>0?'+':'')+v : field === 'volume' ? formatLots(v) : field === 'broker_net' ? formatNetLots(shown) : formatInstitutionLots(shown)
+      const unit = isCount ? '家' : '張'
+      // 外資／投信／自營商: the holdings (庫存) on a scale of their own spanning
+      // the days on screen; 主力: the running sum from the first day on
+      // screen, sharing the bars' zero (red above, green below). As 籌碼K線
+      // counts it (user, 2026-12-19, 2313: 9,261 over 11/09–12/18, not the
+      // raw 9,277.75), each day is its 近1日 card's figure and the readout
+      // leads with the total over the days on screen, its 統計區間.
+      const lineOn = !isCount && lineMode === 'on'
+      const holdingKey = field === 'foreign_net' ? 'foreign' : field === 'trust_net' ? 'trust' : field === 'dealer_net' ? 'dealer' : null
+      const holdingLine = lineOn && holdingKey ? rows.map(r => finiteNumber(holdingByDate.get(r.date)?.[holdingKey] as NullableNumber)) : []
+      const holdingSpan = holdingRange(holdingLine)
+      const holdingY = (n: number) => holdingSpan ? 4 + (holdingSpan.high - n) / (holdingSpan.high - holdingSpan.low) * (h - 8) : base
+      const holdingValues = holdingLine.filter((n): n is number => n != null)
+      const sum = lineOn && field === 'broker_net' ? runningSum(allRows.map(r => chipDayNet('broker_net', finiteNumber(r.broker_net), chipDates.get(r.date), r.provisional)), view.start, view.end) : []
+      let sumTotal: number | null = null
+      for (let i = sum.length - 1; i >= 0 && sumTotal == null; i--) sumTotal = sum[i]
+      const sumMax = trendScale(sum), sumY = (n: number) => base - n / sumMax * (base - 5)
+      const held = holdingKey ? holdingByDate.get(selected.date) : undefined
+      const heldLots = holdingKey ? finiteNumber(held?.[holdingKey] as NullableNumber) : null
+      const heldRatio = holdingKey === 'foreign' ? (held?.foreign_ratio == null ? null : Number(held.foreign_ratio) * 100)
+        : holdingRatio(heldLots, finiteNumber((holderBasis === 'app' ? held?.app_issued : held?.issued) as NullableNumber))
+      const sumNow = lineOn && field === 'broker_net' ? sum[selectedIndex] ?? null : null
+      const lineText = !lineOn ? '' : holdingKey ? `庫存 ${holdingLots(heldLots)} 張${heldRatio == null ? '' : `（${heldRatio.toFixed(2)}%）`}${holdingKey === 'foreign' ? '' : ' 估'}`
+        // Until the 近1日 figures arrive the sum would be the raw shares, which
+        // 籌碼K線 never shows: say it is coming instead.
+        : chipsLoading ? '區間累計 讀取籌碼資料中…'
+        : `區間累計 ${formatNetLots(sumTotal)} 張（${dateText(rows[0]?.date)}–${dateText(rows[rows.length - 1]?.date)}）`
+          + (selectedIndex === rows.length - 1 ? '' : `，至 ${dateText(selected.date)} ${formatNetLots(sumNow)} 張`)
+      const dealerSplit = field === 'dealer_net' ? `自行買賣 ${formatInstitutionLots(held?.dealer_self as NullableNumber)} · 避險 ${formatInstitutionLots(held?.dealer_hedge as NullableNumber)}` : ''
+      const lineClip = plotId.replace(/[^a-zA-Z0-9_-]/g, '') + '-' + field
+      const detail = isCount ? `買家數 ${counts?.buyers??'—'} 家 · 賣家數 ${counts?.sellers??'—'} 家` : ''
+      let reason = ''
+      if (v == null) {
+        if (!isCount) reason = '該日資料缺漏'
+        else if (chipsLoading) reason = '載入分點資料中'
+        else if (chipsError) reason = '分點資料讀取失敗'
+        else if (selected.provisional || selected.date===today()) reason = '尚未取得當日盤後分點資料'
+        else reason = '缺少完整分點日明細'
+      }
+      const at=(e:PointerEvent<SVGSVGElement>|MouseEvent<SVGSVGElement>)=>{const r=e.currentTarget.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*width;return px<plot.left||px>=width-plot.right?null:Math.min(rows.length-1,Math.floor((px-plot.left)/step))}
+      function hoverSubchart(event: PointerEvent<SVGSVGElement>) {
+        const index = at(event)
+        const rect = event.currentTarget.getBoundingClientRect()
+        const yInPlot = (event.clientY - rect.top) / rect.height * panelLayout.height
+        if (index == null || event.pointerType === 'touch' || (field === 'volume' && (yInPlot < 12 || yInPlot >= panelLayout.height - 20))) {
+          setActivePanel(null)
+          return
+        }
+        setActivePanel(field)
+        setSubPointer(subchartPoint(event))
+        if (!pinned) {
+          setPointer({ x: x(index), y: y(rows[index].close) })
+          dispatch({ type: 'hover', date: rows[index].date })
+        }
+      }
+      if(field==='volume')return phone ? null : <section className="volume-strip combined-volume" key={field} data-selected-date={selected.date}>
+        <div className="volume-readout"><b>成交量（張）</b><time>{dateText(selected.date)}</time></div><VolumeReadout point={technical.get(selected.date)}/>
+        <VolumePlot keys={rows.map(r=>r.date)} points={technical} selectedKey={selected.date} width={width} height={panelLayout.height} left={plot.left} right={plot.right} inspecting={inspecting}
+          onHover={hoverSubchart} onLeave={()=>setActivePanel(null)}
+          onPin={e=>{const i=at(e);if(i!=null){e.currentTarget.focus({preventScroll:true});togglePin(rows[i].date)}}} onKeyboard={keyboard}/>
+        {activePanel===field&&<SubchartTooltip point={subPointer}>{dateText(selected.date)} · {volumeTooltip(technical.get(selected.date))}</SubchartTooltip>}
+      </section>
+      const bars = <svg viewBox={`0 0 ${width} ${h}`} style={heights ? { height: h } : undefined} role="img" aria-label={label+'，與K線同步'} tabIndex={0} onPointerMove={hoverSubchart} onPointerLeave={()=>setActivePanel(null)} onClick={e=>{const i=at(e);if(i!=null){e.currentTarget.focus({preventScroll:true});togglePin(rows[i].date)}}} onKeyDown={keyboard}>
+      {rows.map((r,i)=>{const n=valueAt(r);if(n==null)return null;if(isCount && n===0)return <line key={r.date} x1={x(i)-step*.325} x2={x(i)+step*.325} y1={base} y2={base} stroke={tone('#91a6be')} strokeWidth="2"/>;const bh=Math.abs(n)/max*(base-5);return <rect key={r.date} x={x(i)-step*.325} y={n>=0?base-bh:base} width={Math.max(.5,step*.65)} height={bh} fill={n>=0?tone('#ee7f87'):tone('#62c7aa')} fillOpacity={lineOn?chipBarsUnderLine:1}/>})}<line x1={plot.left} x2={width-plot.right} y1={base} y2={base} stroke={tone('#243044')}/>{lineOn&&holdingKey&&holdingSpan&&<g className="chip-line" data-line="holding"><path className="chip-line-halo" d={trendPath(holdingLine,x,holdingY)} fill="none" stroke={tone('#121a25')} strokeWidth="4" strokeLinejoin="round"/><path data-holding={holdingKey} d={trendPath(holdingLine,x,holdingY)} fill="none" stroke={tone('#f2a541')} strokeWidth="1.6" strokeLinejoin="round"/>
+        <text x={width-plot.right+6} y={9} fontSize="9" fill={tone('#c99a4a')}>{holdingLots(Math.max(...holdingValues))}</text><text x={width-plot.right+6} y={h-2} fontSize="9" fill={tone('#c99a4a')}>{holdingLots(Math.min(...holdingValues))}</text></g>}
+        {lineOn&&field==='broker_net'&&<g className="chip-line" data-line="sum"><defs><clipPath id={lineClip+'-up'}><rect x={0} y={0} width={width} height={base}/></clipPath><clipPath id={lineClip+'-down'}><rect x={0} y={base} width={width} height={h-base}/></clipPath></defs>
+        <path className="chip-line-halo" d={trendPath(sum,x,sumY)} fill="none" stroke={tone('#121a25')} strokeWidth="4" strokeLinejoin="round"/>
+        <path data-trend="up" d={trendPath(sum,x,sumY)} fill="none" stroke={tone('#ee7f87')} strokeWidth="1.6" strokeLinejoin="round" clipPath={`url(#${lineClip}-up)`}/>
+        <path data-trend="down" d={trendPath(sum,x,sumY)} fill="none" stroke={tone('#62c7aa')} strokeWidth="1.6" strokeLinejoin="round" clipPath={`url(#${lineClip}-down)`}/>
+        {sum.some(t=>t!=null)&&<><text x={width-plot.right+6} y={9} fontSize="9" fill={tone('#8da1bb')}>+{formatLots(sumMax)}</text><text x={width-plot.right+6} y={h-2} fontSize="9" fill={tone('#8da1bb')}>−{formatLots(sumMax)}</text></>}</g>}{inspecting&&<line x1={x(selectedIndex)} x2={x(selectedIndex)} y1="0" y2={h} stroke={tone('#91a6be')} strokeDasharray="3 4"/>}</svg>
+      if (phone) {
+        const said = isCount ? detail : field === 'broker_net' ? lineOn && !chipsLoading ? `區間累計 ${formatNetLots(sumTotal)} 張` : '' : [lineText, dealerSplit].filter(Boolean).join(' · ')
+        return <section className="phone-panel" key={field} data-panel={field} data-selected-date={selected.date}>
+          <p className="phone-panel-head"><b>{label}</b><strong className={shown == null || shown === 0 ? 'muted' : shown > 0 ? 'up' : 'down'}>{quantity} {unit}</strong><span>{reason || said}</span></p>{bars}</section>
+      }
+      return <section className="volume-strip" key={field} data-panel={field} data-selected-date={selected.date}><div className="volume-readout"><b>{label}（{unit}）</b><time>{dateText(selected.date)}</time><strong className={shown==null||shown===0?'muted':shown>0?'up':'down'}>{quantity}{isCount?' 家':''}</strong>{detail&&<span>{detail}</span>}{reason&&<small>{reason}</small>}{lineOn&&<span className={'trend-readout '+(holdingKey?'holding':sumTotal==null||sumTotal===0?'muted':sumTotal>0?'up':'down')}>{lineText}</span>}{dealerSplit&&<span className="dealer-split">{dealerSplit}</span>}{!isCount&&<div className="segmented small chip-trend-toggle" role="group" aria-label={label+(holdingKey?'庫存線':'累計線')}>{chipLineModes.map(([mode,text])=><button key={mode} type="button" className={lineMode===mode?'selected':''} aria-pressed={lineMode===mode} onClick={()=>setLineMode(mode)}>{text}</button>)}</div>}</div>{!isCount&&field!=='dealer_net'&&<ChipReadout rounding={field==='broker_net'?(brokerMethod==='interval'?brokerRounding:'exact'):field==='foreign_net'?institutionRounding?.foreign:institutionRounding?.trust} onRounding={field==='broker_net'?(brokerMethod==='interval'?onBrokerRounding:undefined):onInstitutionRounding?(mode)=>onInstitutionRounding(field==='foreign_net'?'foreign':'trust',mode):undefined} symbol={chips?.symbol} method={brokerMethod} onMethod={onBrokerMethod} point={chipDates.get(selected.date)} participant={field==='foreign_net'?'foreign':field==='trust_net'?'trust':'broker'} provisional={selected.provisional} loading={chipsLoading} error={chipsError} kind={chips?.kind}/>}{bars}{activePanel===field&&<SubchartTooltip point={subPointer}>{dateText(selected.date)} · {label} {quantity} {unit}{detail&&' · '+detail}{reason&&' · '+reason}{lineOn&&' · '+lineText}{dealerSplit&&' · '+dealerSplit}</SubchartTooltip>}</section>
+  }
+  // Held, hovered or the newest: the line through the candles.
+  const crosshair = inspecting && <g className="candle-crosshair" pointerEvents="none">
+    <line x1={x(selectedIndex)} x2={x(selectedIndex)} y1={plot.top} y2={plot.height - plot.bottom} stroke={tone('#91a6be')} strokeDasharray="3 4"/>
+    <line x1={plot.left} x2={width - plot.right} y1={crossY} y2={crossY} stroke={tone('#91a6be')} strokeDasharray="3 4" opacity=".55"/>
+    <circle cx={x(selectedIndex)} cy={y(selected.close)} r="3" fill={tone('#dec18c')} stroke={tone('#121a25')}/>
+  </g>
+  const averageItems = MOVING_AVERAGES.map(ma => ({ period: ma.period, color: ma.color, on: enabledAverages.has(ma.period), value: formatPrice(averages.get(ma.period)?.get(selected.date)) }))
+  const turnAverage = (period: number) => setEnabledAverages(previous => { const next = new Set(previous); if (next.has(period)) next.delete(period); else next.add(period); return next })
+  const tagList = <TagList run={tags} current={pinned ? globalSelectedIndex : undefined} onPick={showCandle} candle={index => {
+    const row = allRows[index], change = finiteNumber(row?.change), before = row && change != null ? row.close - change : 0
+    return { when: dateText(row?.date), close: formatPrice(row?.close), change: before > 0 ? formatSigned(change! / before * 100) + '%' : undefined, tone: !change ? 'muted' : change > 0 ? 'up' : 'down' }
+  }}/>
+  if (phone && heights) {
+    const panel = phone.panel, point = technical.get(selected.date), chip = (['foreign_net','broker_net','trust_net','dealer_net','broker_branch_counts'] as const).find(field => field === panel)
+    const technicals = (only?: typeof panel) => <TechnicalPanels compact only={only} height={Math.max(58, heights.panel - 22)} marginLevels={marginLevels} onHornLookbackChange={settings.setHornLookback} plotLeft={plot.left} plotRight={plot.right}
+      keys={rows.map(r => r.date)} points={technical} settings={settings.value} selectedKey={selected.date} inspecting={inspecting} onHover={() => {}} onLeave={() => {}} onPin={togglePin} onKeyboard={keyboard}/>
+    return <div className="price-chart phone-chart" data-plot-left={plot.left} data-plot-right={plot.right} data-visible-from={rows[0].date} data-visible-to={rows.at(-1)!.date} data-selected-date={selected.date}>
+      <PhoneQuote when={dateText(selected.date)} fields={fields.map(f => f.key === 'volume' ? { ...f, value: phoneLots(finiteNumber(selected.volume)) } : f)} state={pinned ? '已選取' : view.end < allRows.length ? '' : selected.provisional ? '即時' : '最新'}
+        onClear={pinned ? clearSelection : undefined} onLatest={view.end < allRows.length ? latest : undefined}/>
+      {phone.mode === 'portrait' && <PhoneAverages items={averageItems}/>}
+      <div className="phone-plots" ref={plotsRef}>
+        <div className="chart-canvas" ref={canvasRef} style={{ height: plot.height }}>
+          <svg id={plotId} viewBox={'0 0 ' + width + ' ' + plot.height} style={{ height: plot.height }} role="img" tabIndex={0} data-testid="candle-plot"
+            aria-label="互動 K 線圖：左右滑看歷史，兩指縮放，點一下或長按選日期" onPointerMove={move} onPointerLeave={() => setActivePanel(null)} onClick={pin} onKeyDown={keyboard}>{drawing}{crosshair}</svg>
+        </div>
+        {heights.volume > 0 && <section className="phone-panel phone-volume" data-panel="volume">
+          <p className="phone-panel-head"><b>成交量</b><strong>{phoneLots(point?.volume)} 張</strong><span><small style={{ color: volumeColors.mean5 }}>均5 {phoneLots(point?.volumeMean)}</small><small style={{ color: volumeColors.mean20 }}>均20 {phoneLots(point?.volumeMean20)}</small><small style={{ color: volumeColors.ratio }}>五期均量 {formatPrice(point?.volumeRatio)}{point?.volumeRatio == null ? '' : '%'}</small></span></p>
+          <VolumePlot compact keys={rows.map(r => r.date)} points={technical} selectedKey={selected.date} width={width} height={Math.max(34, heights.volume - 20)} left={plot.left} right={plot.right} inspecting={inspecting}
+            onHover={() => {}} onLeave={() => {}} onPin={e => { const r = e.currentTarget.getBoundingClientRect(), i = Math.floor(((e.clientX - r.left) / r.width * width - plot.left) / step); if (rows[i]) togglePin(rows[i].date) }} onKeyboard={keyboard}/>
+        </section>}
+        <PhonePanels/>
+        {panel === 'all' ? <>{chipFields.map(chipPanel)}{technicals()}</> : chip ? chipPanel(chip) : technicals(panel)}
+      </div>
+      {phone.mode === 'portrait' && <div className="phone-below">
+        {pinned && <TagTexts marks={tags.on(globalSelectedIndex)} title={dateText(selected.date) + ' 的 K 線標籤'}/>}
+        <ChartTagBar run={tags}/>
+        <TechnicalReadout point={point} settings={settings.value}/>
+        <p className="small-note">畫面上 {visibleRange}，{fmt(view.count)} 根日 K。已載入 {dateText(availableFrom)} — {dateText(availableTo)}，共 {fmt(total)} 筆。價格未還原，紅漲綠跌；均線使用完整歷史，不足計算天數時顯示「—」。</p>
+        {selected.market === 'emerging' && <p className="small-note">興櫃無開盤價；前日均價獨立列示。</p>}
+        <p className="small-note">左右滑看歷史，兩指縮放，點一下或長按後移動可以選日期；「籌碼」與「策略」會跟著換到那一天。</p>
+      </div>}
+      {tagList}
+      <PhoneSettings>
+        <section><h3>移到某個月</h3><form className="phone-jump" onSubmit={e => { jump(e); phone.setSettings(false) }}><input aria-label="跳至年月" type="month" value={month} min={availableFrom?.slice(0, 7)} max={availableTo?.slice(0, 7)} required onChange={event => setMonth(event.target.value)}/><button type="submit">跳轉</button><button type="button" onClick={() => { latest(); phone.setSettings(false) }}>最新</button></form></section>
+        <PhoneAverageChoices items={averageItems} onTurn={turnAverage}/>
+        <section><h3>技術指標</h3><TechnicalControls settings={settings}/></section>
+        <section><h3>籌碼副圖的庫存與累計線</h3><div className="phone-chips">{chipLineModes.map(([mode, text]) => <button key={mode} type="button" aria-pressed={lineMode === mode} onClick={() => setLineMode(mode)}>{text}</button>)}</div></section>
+        <section className="phone-layout"><h3>「全部展開」的副圖</h3>{layoutControls}</section>
+      </PhoneSettings>
+      {monthMessage && <p className="history-message" role="status">{monthMessage}</p>}
+    </div>
+  }
   return <div onPointerLeave={()=>{dispatch({type:"leave"});setActivePanel(null)}} className="price-chart" data-plot-left={plot.left} data-plot-right={plot.right} data-visible-from={rows[0].date} data-visible-to={rows.at(-1)!.date}>
     <div className="history-navigation">
       <form className="history-month-jump" onSubmit={jump}>
@@ -500,94 +670,7 @@ function InteractivePriceChart({ tags,strategyLink,holdingByDate = new Map(),hol
       <button type="button" disabled={view.end === allRows.length} onClick={() => shift(1)} aria-label="查看較近行情">較近 →</button>
     </div>
     <div className="history-loaded-range"><button disabled={!navigation.canBack} onClick={navigation.back}>返回上一範圍</button><span>已載入 {dateText(availableFrom)} — {dateText(availableTo)}</span><span>{fmt(total)} 筆{view.maxStart === 0 ? ' · 已顯示全部可用 K 棒' : ''}</span></div>
-    {([
-      ...(panelLayout.volume ? ['volume'] as const : []),
-      ...(panelLayout.institutional ? ['foreign_net','broker_net'] as const : []),
-      ...(panelLayout.brokerBranchCounts ? ['broker_branch_counts'] as const : []),
-      ...(panelLayout.institutional ? ['trust_net','dealer_net'] as const : []),
-    ]).map(field=>{
-      const isCount = field === 'broker_branch_counts'
-      const label = {volume:'成交量',foreign_net:'外資買賣超',broker_net:'主力買賣超',trust_net:'投信買賣超',dealer_net:'自營商買賣超',broker_branch_counts:'買賣家數差'}[field]
-      const counts = chipDates.get(selected.date)?.broker_branch_counts
-      const valueAt = (row: PlottableCandle) => field === 'broker_branch_counts'
-        ? chipDates.get(row.date)?.broker_branch_counts?.difference ?? null
-        : field === 'dealer_net' ? finiteNumber(holdingByDate.get(row.date)?.dealer_net as NullableNumber)
-        : finiteNumber(row[field])
-      const v = valueAt(selected), max = Math.max(1,...rows.map(r=>Math.abs(valueAt(r)??0))), h=60, base=30
-      // Hovered, a chip panel reads the day as its 近1日 card counts it (籌碼K線's rounding); the bars keep the raw values.
-      const shown = field === 'broker_branch_counts' || field === 'volume' || field === 'dealer_net' ? v : chipDayNet(field, v, chipDates.get(selected.date), selected.provisional)
-      const quantity = isCount ? v == null ? '—' : (v>0?'+':'')+v : field === 'volume' ? formatLots(v) : field === 'broker_net' ? formatNetLots(shown) : formatInstitutionLots(shown)
-      const unit = isCount ? '家' : '張'
-      // 外資／投信／自營商: the holdings (庫存) on a scale of their own spanning
-      // the days on screen; 主力: the running sum from the first day on
-      // screen, sharing the bars' zero (red above, green below). As 籌碼K線
-      // counts it (user, 2026-12-19, 2313: 9,261 over 11/09–12/18, not the
-      // raw 9,277.75), each day is its 近1日 card's figure and the readout
-      // leads with the total over the days on screen, its 統計區間.
-      const lineOn = !isCount && lineMode === 'on'
-      const holdingKey = field === 'foreign_net' ? 'foreign' : field === 'trust_net' ? 'trust' : field === 'dealer_net' ? 'dealer' : null
-      const holdingLine = lineOn && holdingKey ? rows.map(r => finiteNumber(holdingByDate.get(r.date)?.[holdingKey] as NullableNumber)) : []
-      const holdingSpan = holdingRange(holdingLine)
-      const holdingY = (n: number) => holdingSpan ? 4 + (holdingSpan.high - n) / (holdingSpan.high - holdingSpan.low) * (h - 8) : base
-      const holdingValues = holdingLine.filter((n): n is number => n != null)
-      const sum = lineOn && field === 'broker_net' ? runningSum(allRows.map(r => chipDayNet('broker_net', finiteNumber(r.broker_net), chipDates.get(r.date), r.provisional)), view.start, view.end) : []
-      let sumTotal: number | null = null
-      for (let i = sum.length - 1; i >= 0 && sumTotal == null; i--) sumTotal = sum[i]
-      const sumMax = trendScale(sum), sumY = (n: number) => base - n / sumMax * 25
-      const held = holdingKey ? holdingByDate.get(selected.date) : undefined
-      const heldLots = holdingKey ? finiteNumber(held?.[holdingKey] as NullableNumber) : null
-      const heldRatio = holdingKey === 'foreign' ? (held?.foreign_ratio == null ? null : Number(held.foreign_ratio) * 100)
-        : holdingRatio(heldLots, finiteNumber((holderBasis === 'app' ? held?.app_issued : held?.issued) as NullableNumber))
-      const sumNow = lineOn && field === 'broker_net' ? sum[selectedIndex] ?? null : null
-      const lineText = !lineOn ? '' : holdingKey ? `庫存 ${holdingLots(heldLots)} 張${heldRatio == null ? '' : `（${heldRatio.toFixed(2)}%）`}${holdingKey === 'foreign' ? '' : ' 估'}`
-        // Until the 近1日 figures arrive the sum would be the raw shares, which
-        // 籌碼K線 never shows: say it is coming instead.
-        : chipsLoading ? '區間累計 讀取籌碼資料中…'
-        : `區間累計 ${formatNetLots(sumTotal)} 張（${dateText(rows[0]?.date)}–${dateText(rows[rows.length - 1]?.date)}）`
-          + (selectedIndex === rows.length - 1 ? '' : `，至 ${dateText(selected.date)} ${formatNetLots(sumNow)} 張`)
-      const dealerSplit = field === 'dealer_net' ? `自行買賣 ${formatInstitutionLots(held?.dealer_self as NullableNumber)} · 避險 ${formatInstitutionLots(held?.dealer_hedge as NullableNumber)}` : ''
-      const lineClip = plotId.replace(/[^a-zA-Z0-9_-]/g, '') + '-' + field
-      const detail = isCount ? `買家數 ${counts?.buyers??'—'} 家 · 賣家數 ${counts?.sellers??'—'} 家` : ''
-      let reason = ''
-      if (v == null) {
-        if (!isCount) reason = '該日資料缺漏'
-        else if (chipsLoading) reason = '載入分點資料中'
-        else if (chipsError) reason = '分點資料讀取失敗'
-        else if (selected.provisional || selected.date===today()) reason = '尚未取得當日盤後分點資料'
-        else reason = '缺少完整分點日明細'
-      }
-      const at=(e:PointerEvent<SVGSVGElement>|MouseEvent<SVGSVGElement>)=>{const r=e.currentTarget.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*width;return px<plot.left||px>=width-plot.right?null:Math.min(rows.length-1,Math.floor((px-plot.left)/step))}
-      function hoverSubchart(event: PointerEvent<SVGSVGElement>) {
-        const index = at(event)
-        const rect = event.currentTarget.getBoundingClientRect()
-        const yInPlot = (event.clientY - rect.top) / rect.height * panelLayout.height
-        if (index == null || event.pointerType === 'touch' || (field === 'volume' && (yInPlot < 12 || yInPlot >= panelLayout.height - 20))) {
-          setActivePanel(null)
-          return
-        }
-        setActivePanel(field)
-        setSubPointer(subchartPoint(event))
-        if (!pinned) {
-          setPointer({ x: x(index), y: y(rows[index].close) })
-          dispatch({ type: 'hover', date: rows[index].date })
-        }
-      }
-      if(field==='volume')return <section className="volume-strip combined-volume" key={field} data-selected-date={selected.date}>
-        <div className="volume-readout"><b>成交量（張）</b><time>{dateText(selected.date)}</time></div><VolumeReadout point={technical.get(selected.date)}/>
-        <VolumePlot keys={rows.map(r=>r.date)} points={technical} selectedKey={selected.date} width={width} height={panelLayout.height} left={plot.left} right={plot.right} inspecting={inspecting}
-          onHover={hoverSubchart} onLeave={()=>setActivePanel(null)}
-          onPin={e=>{const i=at(e);if(i!=null){e.currentTarget.focus({preventScroll:true});togglePin(rows[i].date)}}} onKeyboard={keyboard}/>
-        {activePanel===field&&<SubchartTooltip point={subPointer}>{dateText(selected.date)} · {volumeTooltip(technical.get(selected.date))}</SubchartTooltip>}
-      </section>
-      return <section className="volume-strip" key={field} data-panel={field} data-selected-date={selected.date}><div className="volume-readout"><b>{label}（{unit}）</b><time>{dateText(selected.date)}</time><strong className={shown==null||shown===0?'muted':shown>0?'up':'down'}>{quantity}{isCount?' 家':''}</strong>{detail&&<span>{detail}</span>}{reason&&<small>{reason}</small>}{lineOn&&<span className={'trend-readout '+(holdingKey?'holding':sumTotal==null||sumTotal===0?'muted':sumTotal>0?'up':'down')}>{lineText}</span>}{dealerSplit&&<span className="dealer-split">{dealerSplit}</span>}{!isCount&&<div className="segmented small chip-trend-toggle" role="group" aria-label={label+(holdingKey?'庫存線':'累計線')}>{chipLineModes.map(([mode,text])=><button key={mode} type="button" className={lineMode===mode?'selected':''} aria-pressed={lineMode===mode} onClick={()=>setLineMode(mode)}>{text}</button>)}</div>}</div>{!isCount&&field!=='dealer_net'&&<ChipReadout rounding={field==='broker_net'?(brokerMethod==='interval'?brokerRounding:'exact'):field==='foreign_net'?institutionRounding?.foreign:institutionRounding?.trust} onRounding={field==='broker_net'?(brokerMethod==='interval'?onBrokerRounding:undefined):onInstitutionRounding?(mode)=>onInstitutionRounding(field==='foreign_net'?'foreign':'trust',mode):undefined} symbol={chips?.symbol} method={brokerMethod} onMethod={onBrokerMethod} point={chipDates.get(selected.date)} participant={field==='foreign_net'?'foreign':field==='trust_net'?'trust':'broker'} provisional={selected.provisional} loading={chipsLoading} error={chipsError} kind={chips?.kind}/>}<svg viewBox={`0 0 ${width} ${h}`} role="img" aria-label={label+'，與K線同步'} tabIndex={0} onPointerMove={hoverSubchart} onPointerLeave={()=>setActivePanel(null)} onClick={e=>{const i=at(e);if(i!=null){e.currentTarget.focus({preventScroll:true});togglePin(rows[i].date)}}} onKeyDown={keyboard}>
-      {rows.map((r,i)=>{const n=valueAt(r);if(n==null)return null;if(isCount && n===0)return <line key={r.date} x1={x(i)-step*.325} x2={x(i)+step*.325} y1={base} y2={base} stroke={tone('#91a6be')} strokeWidth="2"/>;const bh=Math.abs(n)/max*25;return <rect key={r.date} x={x(i)-step*.325} y={n>=0?base-bh:base} width={Math.max(.5,step*.65)} height={bh} fill={n>=0?tone('#ee7f87'):tone('#62c7aa')} fillOpacity={lineOn?chipBarsUnderLine:1}/>})}<line x1={plot.left} x2={width-plot.right} y1={base} y2={base} stroke={tone('#243044')}/>{lineOn&&holdingKey&&holdingSpan&&<g className="chip-line" data-line="holding"><path className="chip-line-halo" d={trendPath(holdingLine,x,holdingY)} fill="none" stroke={tone('#121a25')} strokeWidth="4" strokeLinejoin="round"/><path data-holding={holdingKey} d={trendPath(holdingLine,x,holdingY)} fill="none" stroke={tone('#f2a541')} strokeWidth="1.6" strokeLinejoin="round"/>
-        <text x={width-plot.right+6} y={9} fontSize="9" fill={tone('#c99a4a')}>{holdingLots(Math.max(...holdingValues))}</text><text x={width-plot.right+6} y={h-2} fontSize="9" fill={tone('#c99a4a')}>{holdingLots(Math.min(...holdingValues))}</text></g>}
-        {lineOn&&field==='broker_net'&&<g className="chip-line" data-line="sum"><defs><clipPath id={lineClip+'-up'}><rect x={0} y={0} width={width} height={base}/></clipPath><clipPath id={lineClip+'-down'}><rect x={0} y={base} width={width} height={h-base}/></clipPath></defs>
-        <path className="chip-line-halo" d={trendPath(sum,x,sumY)} fill="none" stroke={tone('#121a25')} strokeWidth="4" strokeLinejoin="round"/>
-        <path data-trend="up" d={trendPath(sum,x,sumY)} fill="none" stroke={tone('#ee7f87')} strokeWidth="1.6" strokeLinejoin="round" clipPath={`url(#${lineClip}-up)`}/>
-        <path data-trend="down" d={trendPath(sum,x,sumY)} fill="none" stroke={tone('#62c7aa')} strokeWidth="1.6" strokeLinejoin="round" clipPath={`url(#${lineClip}-down)`}/>
-        {sum.some(t=>t!=null)&&<><text x={width-plot.right+6} y={9} fontSize="9" fill={tone('#8da1bb')}>+{formatLots(sumMax)}</text><text x={width-plot.right+6} y={h-2} fontSize="9" fill={tone('#8da1bb')}>−{formatLots(sumMax)}</text></>}</g>}{inspecting&&<line x1={x(selectedIndex)} x2={x(selectedIndex)} y1="0" y2={h} stroke={tone('#91a6be')} strokeDasharray="3 4"/>}</svg>{activePanel===field&&<SubchartTooltip point={subPointer}>{dateText(selected.date)} · {label} {quantity} {unit}{detail&&' · '+detail}{reason&&' · '+reason}{lineOn&&' · '+lineText}{dealerSplit&&' · '+dealerSplit}</SubchartTooltip>}</section>
-    })}
+    {chipFields.map(chipPanel)}
     <TechnicalPanels marginLevels={marginLevels} onHornLookbackChange={settings.setHornLookback} plotLeft={plot.left} plotRight={plot.right} keys={rows.map(r=>r.date)} points={technical} settings={settings.value} selectedKey={selected.date} inspecting={inspecting} onHover={date=>{setActivePanel("technical");const index=rows.findIndex(r=>r.date===date);if(index>=0&&!pinned)setPointer({x:x(index),y:y(rows[index].close)});dispatch({type:"hover",date})}} onLeave={()=>setActivePanel(null)} onPin={togglePin} onKeyboard={keyboard}/>
     <p id={helpId} className="candle-help">按住 K 線水平拖曳框選時間；Escape 取消框選。按住 Ctrl 並向上滾動可放大，向下滾動可縮小。單獨滾動可捲動頁面。點擊固定日期。近 N 日籌碼以選取日期為截止日；主力累計為畫面上這段期間的合計（與籌碼K線的統計區間相同），點選日期時另外顯示到該日為止的累計。均線使用完整歷史。固定日期後，右側 SOP 會顯示該日的分析。</p>
   </div>
