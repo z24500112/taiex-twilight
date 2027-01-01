@@ -6,6 +6,8 @@ import {heatColor} from '../intraday'
 import {currentQuotes} from '../realtime'
 import {useResource,useTaipeiDate} from './DataHooks'
 import {LiveStatus} from './Realtime'
+import {useBackCloses,usePhone} from '../phone'
+import {PhoneFind,PhonePick} from './PhoneList'
 import {useStoredChoice,type Tabs} from './TabList'
 import './Heatmap.css'
 
@@ -34,6 +36,7 @@ export function HeatmapPage({openStock}:{openStock:(symbol:string)=>void}) {
   const [basis,setBasis]=useStoredChoice('twstock:heat-basis',bases,'amount'),[range,setRange]=useStoredChoice('twstock:heat-range',ranges,'5')
   const [limit,setLimit]=useStoredChoice('twstock:heat-limit',limits,'300'),[rank,setRank]=useStoredChoice('twstock:heat-rank',ranks,'up')
   const [watch,setWatch]=useState(false),[search,setSearch]=useState(''),[industry,setIndustry]=useState(''),[full,setFull]=useState(false)
+  const phone=usePhone();useBackCloses(!!phone&&!!industry,()=>setIndustry(''))
   // '' is the newest day: today once something has traded, until then the
   // trading day before (user, 2026-12-24). The nineteen before it stay as they are.
   const [asked,setAsked]=useState(''),[pace,setPace]=useState(10000)
@@ -63,13 +66,13 @@ export function HeatmapPage({openStock}:{openStock:(symbol:string)=>void}) {
     const node=box.current
     if (!node) return
     const measure=()=>{
-      const width=Math.round(node.clientWidth), height=full?Math.max(360,window.innerHeight-Math.round(node.getBoundingClientRect().top)-24):width<640?540:Math.min(900,Math.max(520,window.innerHeight-250))
+      const width=Math.round(node.clientWidth), height=phone?Math.max(220,window.innerHeight-(phone==='landscape'?100:236)):full?Math.max(360,window.innerHeight-Math.round(node.getBoundingClientRect().top)-24):width<640?540:Math.min(900,Math.max(520,window.innerHeight-250))
       setSize(old=>old.width===width&&old.height===height?old:{width,height})
     }
     measure()
     const watcher=new ResizeObserver(measure);watcher.observe(node);window.addEventListener('resize',measure)
     return ()=>{watcher.disconnect();window.removeEventListener('resize',measure)}
-  },[full,rows.length>0]) // eslint-disable-line react-hooks/exhaustive-deps
+  },[full,phone,rows.length>0]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(()=>{
     if (!full&&!industry) return
     const back=(e:KeyboardEvent)=>{if(e.key==='Escape'&&!document.querySelector('dialog[open],[role="dialog"]'))industry?setIndustry(''):setFull(false)}
@@ -84,15 +87,56 @@ export function HeatmapPage({openStock}:{openStock:(symbol:string)=>void}) {
     :[...groups].sort((a,b)=>rank==='size'?b.value-a.value:((rank==='up'?-1:1)*((a.change??0)-(b.change??0)))||b.value-a.value)
   const most=Math.max(1,...ranked.map(x=>Math.abs(('change_rate' in x?x.change_rate:x.change)??0)))
   const counted=summary.up+summary.flat+summary.down
+  const breadth=<div className="heat-breadth">
+        <div className="heat-breadth-bar" aria-hidden><i className="up" style={{flexGrow:summary.up}}/><i className="flat" style={{flexGrow:summary.flat}}/><i className="down" style={{flexGrow:summary.down}}/></div>
+        <p><b className="up">上漲 {fmt(summary.up)}</b>{summary.limitUp>0&&<span className="up">（漲停 {summary.limitUp}）</span>}<span>平盤 {fmt(summary.flat)}</span><b className="down">下跌 {fmt(summary.down)}</b>{summary.limitDown>0&&<span className="down">（跌停 {summary.limitDown}）</span>}
+          <span>成交 {inYi(summary.amount)}</span><span>{fmt(counted)} 檔</span></p>
+      </div>
+  const legend=<div className="heat-legend" role="group" aria-label="顏色範圍"><span className="heat-gradient" aria-hidden>{[-1,-.66,-.33,0,.33,.66,1].map(n=><i key={n} style={{background:heatColor(n*scale,scale)}}/>)}</span>
+              {ranges.map(([id,text])=><button key={id} type="button" aria-pressed={range===id} className={range===id?'active':''} title={`漲跌 ${id}% 以上用最深的顏色`} onClick={()=>setRange(id)}>{text}</button>)}</div>
+  const tiles=<HeatTiles blocks={blocks} height={size.height} scale={scale} basis={basis} total={open?open.value:total} found={query?found:null}
+            label={(open?`${open.name}的`:'依產業分組的台股')+(live?'即時':dateText(shown))+'熱力圖'} onStock={openStock} onIndustry={setIndustry}/>
+  const ranking=<aside className="heat-rank" aria-label={open?`${open.name}個股排行`:'產業排行'}>
+          <div className="heat-rank-head"><h3>{open?'個股排行':'產業排行'}</h3><div role="group" aria-label="排行方式">{ranks.map(([id,text])=><button key={id} type="button" aria-pressed={rank===id} className={rank===id?'active':''} onClick={()=>setRank(id)}>{text}</button>)}</div></div>
+          <ol style={{maxHeight:size.width<640?undefined:size.height-6}}>{ranked.map(x=>{
+            const stock='symbol' in x, change=stock?x.change_rate:x.change
+            return <li key={stock?x.symbol:x.name}><button type="button" onClick={()=>stock?openStock(x.symbol):setIndustry(x.name)}>
+              <span className="heat-rank-name">{stock?<>{x.name}<small>{x.symbol}</small></>:x.name}</span><b className={direction(change)}>{signed(change)}</b>
+              <span className="heat-rank-bar" aria-hidden><i className={direction(change)} style={{width:Math.abs(change??0)/most*50+'%'}}/></span>
+              <small className="heat-rank-more">{stock?`${fmt(x.close,2)} 元 · ${inYi(x.total_amount??0)}`:`漲 ${x.up} 跌 ${x.down} · 占 ${fmt(share(x.value),1)}%`}</small>
+            </button></li>})}</ol>
+        </aside>
+  const nothing=<div className="empty heatmap-empty"><h3>{data.loading?'讀取行情…':watch&&current.length?'自選股這一天沒有行情':'這一天沒有行情'}</h3>
+      <p>{watch&&current.length?'把股票加入自選股後，會在這裡看到它們。':'請選擇其他日期或市場。'}</p></div>
+  const note=<p className="source-note">產業漲跌是各股依面積大小加權的平均。{basis==='market_value'?'市值採最新已公布的數字。':''}缺少{basis==='amount'?'成交金額':'市值'}而未畫出 {fmt(data.data?.missing||0)} 檔{live?`，已排除不是今天的行情 ${fmt(data.data?.excluded_count||0)} 檔`:'；過去的日期用正式收盤資料，含盤後交易'}。產業依交易所分類，同時列在兩類的取較細的一類。</p>
+  const dayPicker=<><button type="button" disabled={at>=days.length-1} onClick={()=>pick(at+1)}>‹ 前一天</button>
+        <select aria-label="熱力圖日期" value={days[at]||''} onChange={e=>pick(days.indexOf(e.target.value))}>
+          {days.map(d=><option key={d} value={d}>{dateText(d)}（週{weekday(d)}）{d===today?'今天':''}</option>)}</select>
+        <button type="button" disabled={at<=0} onClick={()=>pick(at-1)}>後一天 ›</button></>
+  const whereNow=open?<nav aria-label="目前位置"><button type="button" onClick={()=>setIndustry('')}>← 全部產業</button><b>{open.name}</b><span className={direction(open.change)}>{signed(open.change)}</span><small>{open.count} 檔 · 占 {fmt(share(open.value),1)}%</small></nav>:null
+  if (phone) {
+    const set=[market!=='listed',kind!=='stock',basis!=='amount',limit!=='300',watch].filter(Boolean).length
+    return <><LiveStatus/><section className="heat-panel phone-heat" aria-label="台股產業熱力圖">
+      <PhoneFind search={search} onSearch={setSearch} label="在熱力圖中找股票" placeholder="標出股票：代號或名稱" title="設定" count={set} onReset={()=>{setMarket('listed');setKind('stock');setBasis('amount');setLimit('300');setWatch(false);setIndustry('')}} filters={<>
+        <PhonePick label="市場" tabs={markets} value={market} onPick={v=>{setMarket(v);setIndustry('')}}/>
+        <PhonePick label="標的" tabs={kinds} value={kind} onPick={v=>{setKind(v);setIndustry('')}}/>
+        <PhonePick label="面積代表" tabs={bases} value={basis} onPick={setBasis}/>
+        <PhonePick label="單獨畫出" tabs={limits} value={limit} onPick={setLimit}/>
+        <PhonePick label="漲跌多少用最深的顏色" tabs={ranges} value={range} onPick={setRange}/>
+        <label className="checkbox"><input type="checkbox" checked={watch} onChange={e=>setWatch(e.target.checked)}/>只看自選股</label></>}/>
+      <div className="heat-day" role="group" aria-label="顯示哪一天">{dayPicker}</div>
+      {query&&<p className="small-note" role="status">{matches?`標出 ${matches} 檔`:'沒有符合的股票'}</p>}
+      {data.error&&<p className="notice error">{data.error}</p>}
+      {rows.length?<>{breadth}<div className="heat-bar">{whereNow??<small>點一下產業放大，再點股票看個股{live&&summary.at?`・${timeText(summary.at).split(' ').at(-1)}`:''}</small>}</div><div ref={box}>{tiles}</div>{ranking}</>:nothing}
+      <details className="phone-note"><summary>這張圖怎麼看</summary><p>面積是{basis==='amount'?'當天的成交金額':'市值'}，顏色是當天的漲跌幅：紅漲、綠跌，越深幅度越大。</p>{note}</details>
+    </section></>
+  }
   return <><LiveStatus/><section className={'panel heat-panel'+(full?' heat-full':'')} aria-label="台股產業熱力圖">
     <div className="heat-top">
       <div><h2>台股產業熱力圖</h2><p>{live&&summary.at?`行情時間 ${timeText(summary.at)}`:shown?`${dateText(shown)}（週${weekday(shown)}）正式收盤`:'—'} · 面積是{basis==='amount'?'當天的成交金額':'市值'}，顏色是當天的漲跌幅</p>
         {!live&&!asked&&!!shown&&<p className="heat-note" role="status">今天還沒有成交，先顯示最近一個交易日；開盤有成交後會自動換成今天。</p>}</div>
       <div className="heat-day" role="group" aria-label="顯示哪一天">
-        <button type="button" disabled={at>=days.length-1} onClick={()=>pick(at+1)}>‹ 前一天</button>
-        <select aria-label="熱力圖日期" value={days[at]||''} onChange={e=>pick(days.indexOf(e.target.value))}>
-          {days.map(d=><option key={d} value={d}>{dateText(d)}（週{weekday(d)}）{d===today?'今天':''}</option>)}</select>
-        <button type="button" disabled={at<=0} onClick={()=>pick(at-1)}>後一天 ›</button>
+        {dayPicker}
       </div>
       <button type="button" className="heat-expand" aria-pressed={full} onClick={()=>setFull(!full)}>{full?'離開全螢幕':'全螢幕'}</button>
     </div>
@@ -107,36 +151,20 @@ export function HeatmapPage({openStock}:{openStock:(symbol:string)=>void}) {
     </div>
     {data.error&&<p className="notice error">{data.error}</p>}
     {rows.length?<>
-      <div className="heat-breadth">
-        <div className="heat-breadth-bar" aria-hidden><i className="up" style={{flexGrow:summary.up}}/><i className="flat" style={{flexGrow:summary.flat}}/><i className="down" style={{flexGrow:summary.down}}/></div>
-        <p><b className="up">上漲 {fmt(summary.up)}</b>{summary.limitUp>0&&<span className="up">（漲停 {summary.limitUp}）</span>}<span>平盤 {fmt(summary.flat)}</span><b className="down">下跌 {fmt(summary.down)}</b>{summary.limitDown>0&&<span className="down">（跌停 {summary.limitDown}）</span>}
-          <span>成交 {inYi(summary.amount)}</span><span>{fmt(counted)} 檔</span></p>
-      </div>
+      {breadth}
       <div className="heat-layout">
         <div className="heat-map">
           <div className="heat-bar">
-            {open?<nav aria-label="目前位置"><button type="button" onClick={()=>setIndustry('')}>← 全部產業</button><b>{open.name}</b><span className={direction(open.change)}>{signed(open.change)}</span><small>{open.count} 檔 · 占 {fmt(share(open.value),1)}%</small></nav>
+            {open?whereNow
               :<small>點產業名稱放大，點股票看個股</small>}
-            <div className="heat-legend" role="group" aria-label="顏色範圍"><span className="heat-gradient" aria-hidden>{[-1,-.66,-.33,0,.33,.66,1].map(n=><i key={n} style={{background:heatColor(n*scale,scale)}}/>)}</span>
-              {ranges.map(([id,text])=><button key={id} type="button" aria-pressed={range===id} className={range===id?'active':''} title={`漲跌 ${id}% 以上用最深的顏色`} onClick={()=>setRange(id)}>{text}</button>)}</div>
+            {legend}
           </div>
-          <div ref={box}><HeatTiles blocks={blocks} height={size.height} scale={scale} basis={basis} total={open?open.value:total} found={query?found:null}
-            label={(open?`${open.name}的`:'依產業分組的台股')+(live?'即時':dateText(shown))+'熱力圖'} onStock={openStock} onIndustry={setIndustry}/></div>
+          <div ref={box}>{tiles}</div>
         </div>
-        <aside className="heat-rank" aria-label={open?`${open.name}個股排行`:'產業排行'}>
-          <div className="heat-rank-head"><h3>{open?'個股排行':'產業排行'}</h3><div role="group" aria-label="排行方式">{ranks.map(([id,text])=><button key={id} type="button" aria-pressed={rank===id} className={rank===id?'active':''} onClick={()=>setRank(id)}>{text}</button>)}</div></div>
-          <ol style={{maxHeight:size.width<640?undefined:size.height-6}}>{ranked.map(x=>{
-            const stock='symbol' in x, change=stock?x.change_rate:x.change
-            return <li key={stock?x.symbol:x.name}><button type="button" onClick={()=>stock?openStock(x.symbol):setIndustry(x.name)}>
-              <span className="heat-rank-name">{stock?<>{x.name}<small>{x.symbol}</small></>:x.name}</span><b className={direction(change)}>{signed(change)}</b>
-              <span className="heat-rank-bar" aria-hidden><i className={direction(change)} style={{width:Math.abs(change??0)/most*50+'%'}}/></span>
-              <small className="heat-rank-more">{stock?`${fmt(x.close,2)} 元 · ${inYi(x.total_amount??0)}`:`漲 ${x.up} 跌 ${x.down} · 占 ${fmt(share(x.value),1)}%`}</small>
-            </button></li>})}</ol>
-        </aside>
+        {ranking}
       </div>
-    </>:<div className="empty heatmap-empty"><h3>{data.loading?'讀取行情…':watch&&current.length?'自選股這一天沒有行情':'這一天沒有行情'}</h3>
-      <p>{watch&&current.length?'把股票加入自選股後，會在這裡看到它們。':'請選擇其他日期或市場。'}</p></div>}
-    <p className="source-note">產業漲跌是各股依面積大小加權的平均。{basis==='market_value'?'市值採最新已公布的數字。':''}缺少{basis==='amount'?'成交金額':'市值'}而未畫出 {fmt(data.data?.missing||0)} 檔{live?`，已排除不是今天的行情 ${fmt(data.data?.excluded_count||0)} 檔`:'；過去的日期用正式收盤資料，含盤後交易'}。產業依交易所分類，同時列在兩類的取較細的一類。</p>
+    </>:nothing}
+    {note}
   </section></>
 }
 
@@ -144,7 +172,7 @@ export function HeatmapPage({openStock}:{openStock:(symbol:string)=>void}) {
  *  ranking beside it gives the same to a keyboard and a screen reader. */
 const HeatTiles=memo(function HeatTiles({blocks,height,scale,basis,total,found,label,onStock,onIndustry}:{blocks:Block[];height:number;scale:number;basis:string;total:number
   found:((r:HeatRow)=>boolean)|null;label:string;onStock:(symbol:string)=>void;onIndustry:(name:string)=>void}) {
-  const [over,setOver]=useState<{tile:Tile;block:Block}|null>(null), map=useRef<HTMLDivElement>(null)
+  const [over,setOver]=useState<{tile:Tile;block:Block}|null>(null), map=useRef<HTMLDivElement>(null), phone=usePhone()
   // The card follows the tile's own figures as they refresh.
   const tile=over&&blocks.find(b=>b.group.name===over.block.group.name)?.tiles.find(t=>t.row?t.row.symbol===over.tile.row?.symbol:!over.tile.row)
   const card=over&&tile?place(over.block.x+tile.x,over.block.y+tile.y,tile,map.current?.clientWidth??0,height):null
@@ -156,8 +184,8 @@ const HeatTiles=memo(function HeatTiles({blocks,height,scale,basis,total,found,l
         const change=t.row?t.row.change_rate:t.rest!.change, hit=!!t.row&&!!found?.(t.row)
         return <button key={t.row?.symbol??'rest'} type="button" tabIndex={-1} data-symbol={t.row?.symbol} className={'heat-tile'+(t.rest?' rest':'')+(found?hit?' hit':' dim':'')}
           aria-label={t.row?`${t.row.symbol} ${t.row.name} ${signed(change)}`:`${b.group.name}其他 ${t.rest!.count} 檔 ${signed(change)}`}
-          style={{left:t.x,top:t.y,width:t.width,height:t.height,background:heatColor(change,scale)}} onMouseEnter={()=>setOver({tile:t,block:b})}
-          onClick={()=>t.row?onStock(t.row.symbol):onIndustry(b.group.name)}>
+          style={{left:t.x,top:t.y,width:t.width,height:t.height,background:heatColor(change,scale)}} onMouseEnter={()=>{if(!phone)setOver({tile:t,block:b})}}
+          onClick={()=>t.row&&(!phone||blocks.length===1||t.width>=44&&t.height>=34)?onStock(t.row.symbol):onIndustry(b.group.name)}>
           {t.font>0&&<span style={{fontSize:t.font}}>{t.row?t.row.name:`其他 ${t.rest!.count} 檔`}</span>}{t.change&&<small style={{fontSize:Math.max(10,t.font*0.82)}}>{signed(change)}</small>}</button>})}
     </div>)}
     {card&&tile&&<div className="heat-card" style={card} aria-hidden>{tile.row?<StockCard row={tile.row} share={tile.row.value/total*100} basis={basis}/>

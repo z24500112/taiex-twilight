@@ -15,12 +15,23 @@ export const phoneMode=(upright:boolean,onItsSide:boolean):PhoneMode|null=>onIts
 
 const queries=()=>typeof matchMedia==='function'?[matchMedia(phoneQueries.portrait),matchMedia(phoneQueries.landscape)]:[]
 const now=():PhoneMode|null=>{const [upright,side]=queries();return phoneMode(!!upright?.matches,!!side?.matches)}
+// The page is laid out as it was opened. A phone is turned at once; a window
+// drawn narrower than a phone keeps the computer's frame until another page is
+// opened, because what is being written on this one would go with the frame.
+let shown:PhoneMode|null|undefined
+const told=new Set<()=>void>()
+export const phoneTurns=(from:PhoneMode|null,to:PhoneMode|null)=>from!==to&&!!from===!!to
+const mode=()=>shown===undefined?shown=now():shown
+const turn=(always:boolean)=>{const from=mode(),to=now();if(always?from!==to:phoneTurns(from,to)){shown=to;for(const tell of [...told])tell()}}
+/** Another page is opened: the frame is what the window is now. */
+export const settlePhone=()=>turn(true)
+let watching=false
 function watch(tell:()=>void) {
-  const all=queries()
-  for (const q of all) q.addEventListener('change',tell)
-  return ()=>{for (const q of all) q.removeEventListener('change',tell)}
+  if (!watching) {watching=true;for(const q of queries())q.addEventListener('change',()=>turn(false))}
+  told.add(tell)
+  return ()=>{told.delete(tell)}
 }
-export const usePhone=()=>useSyncExternalStore(watch,now,()=>null)
+export const usePhone=()=>useSyncExternalStore(watch,mode,()=>null)
 
 /** The panels under the candles, one at a time; 'all' has every one below the other. */
 export const phonePanels = [['foreign_net','外資'],['broker_net','主力'],['trust_net','投信'],['dealer_net','自營商'],['broker_branch_counts','家數差'],
@@ -68,15 +79,13 @@ function back() {
   if (leaving>0) {leaving--;if(clean)history.replaceState(history.state,'',clean);clean='';return}
   layers.pop()?.close()
 }
-export function useBackCloses(open:boolean,onClose:()=>void) {
-  const close=useRef(onClose);close.current=onClose
-  useEffect(()=>{
-    if (!open) return
-    if (!listening) {listening=true;window.addEventListener('popstate',back)}
-    const layer={close:()=>close.current()}
-    layers.push(layer)
-    history.pushState({...history.state,layer:layers.length},'')
-    return ()=>{
+/** Gives what was just opened a place in the browser's history; returns what takes it away again. */
+export function openLayer(close:()=>void):()=>void {
+  if (!listening) {listening=true;window.addEventListener('popstate',back)}
+  const layer={close}
+  layers.push(layer)
+  history.pushState({...history.state,layer:layers.length},'')
+  return ()=>{
       const at=layers.indexOf(layer)
       if (at<0) return
       // Closed on the page: its place in the browser's history goes as well, and
@@ -85,9 +94,36 @@ export function useBackCloses(open:boolean,onClose:()=>void) {
       // Several closed together are one way back, once the page has written what
       // closing them changed in the address.
       if (++gone===1) queueMicrotask(()=>{const n=gone;gone=0;leaving++;clean=location.href;history.go(-n)})
-    }
-  },[open])
+  }
 }
+export function useBackCloses(open:boolean,onClose:()=>void) {
+  const close=useRef(onClose);close.current=onClose
+  useEffect(()=>open?openLayer(()=>close.current()):undefined,[open])
+}
+/** The site's own dialogs close by the way back as well, as by their Esc. A
+ *  sheet of the phone's (.phone-sheet) sees to itself. */
+export function watchDialogs():()=>void {
+  const open=new Map<HTMLDialogElement,()=>void>()
+  const look=()=>{
+    const now=new Set([...document.querySelectorAll<HTMLDialogElement>('dialog[open]:not(.phone-sheet)')])
+    for (const [dialog,gone] of open) if (!now.has(dialog)) {open.delete(dialog);gone()}
+    for (const dialog of now) if (!open.has(dialog)) open.set(dialog,openLayer(()=>{
+      open.delete(dialog)
+      if (dialog.open&&dialog.dispatchEvent(new Event('cancel',{cancelable:true}))) dialog.close()
+      // One that stays open all the same (work is under way) keeps its place.
+      setTimeout(look)
+    }))
+  }
+  const o=new MutationObserver(look)
+  o.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open']});look()
+  return ()=>{o.disconnect();for(const gone of open.values())gone()}
+}
+/** Marks the page, for phone.css: its rules are a phone's alone. */
+export function markPhone() {
+  const mark=()=>{const is=mode();if(is)document.documentElement.dataset.phone=is;else delete document.documentElement.dataset.phone}
+  mark();watch(mark)
+}
+
 
 // The minutes of 分K the member looked at last, to come back to.
 const intervalKey='twstock:phone-interval'

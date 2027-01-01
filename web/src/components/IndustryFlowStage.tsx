@@ -2,6 +2,7 @@ import {useLayoutEffect,useMemo,useRef,useState,type RefObject} from 'react'
 import {heatColor} from '../intraday'
 import {flowBlocks,flowColor,flowMeasures,flowNumber,frameLabel,measured,mixRect,pointsAt,ranked,rowScales,type FlowMeasure,type FlowPoint,type FlowScale,type PlayFrame} from '../industry-flow'
 import type {Rect} from '../heatmap'
+import {usePhone} from '../phone'
 
 // 資金流向's pictures. Each draws the place of the play head by itself, sixty
 // times a second while it plays, on nodes React made once.
@@ -132,8 +133,9 @@ export function FlowTiles({stage,at,frames,names,measure,scale,picked,onPick}:Dr
 
 /** Who took the most and who lost the most, changing places as it plays. */
 export function FlowRank({stage,at,frames,names,measure,scale,picked,onPick}:Drawn) {
+  const phone=usePhone()
   const [all,setAll]=useState(false), rows=useRef<(HTMLLIElement|null)[]>([]), spots=useRef(new Map<number,number>()), list=useRef<HTMLOListElement>(null)
-  const step=31, ends=8, space=22
+  const step=phone?44:31, ends=8, space=22
   usePaint(stage,at,(place,snap)=>{
     const points=pointsAt(frames,place), order=ranked(points,measure), goal=new Map<number,number>(), split=!all&&order.length>ends*2
     order.forEach(([i],n)=>{
@@ -154,7 +156,7 @@ export function FlowRank({stage,at,frames,names,measure,scale,picked,onPick}:Dra
       Object.assign(bar.style,{left:(v>=0?50:50-half)+'%',width:half+'%',background:moveColor(p!.move)})
       value.textContent=flowNumber(v,digits(measure));value.className=direction(v)
     })
-  },[frames,measure,scale,names,all])
+  },[frames,measure,scale,names,all,step])
   return <aside className="flow-rank" aria-label="流入流出排行"><div className="flow-rank-head"><h3>流入／流出排行</h3><button type="button" aria-pressed={all} onClick={()=>setAll(!all)}>{all?'只看前後 8 名':'全部產業'}</button></div>
     <p>{flowMeasures[measure].name}（{flowMeasures[measure].unit}），長條的顏色是漲跌</p>
     <ol ref={list}>{names.map((n,i)=><li key={n} ref={e=>{rows.current[i]=e}}><button type="button" className={i===picked?'picked':''} data-industry={n} onClick={()=>onPick(i)}><span>{n}</span><em aria-hidden><i/></em><b/></button></li>)}</ol></aside>

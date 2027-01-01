@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { phoneHeights, phoneLots, phoneMode, phonePanels, minutePanels, phoneQueries } from '../src/phone.ts'
+import { readFileSync } from 'node:fs'
+import { phoneHeights, phoneLots, phoneMode, phonePanels, minutePanels, phoneQueries, phoneTurns } from '../src/phone.ts'
 import { pinchWindow } from '../src/chart-navigation.ts'
 import { phoneIntradayLayout } from '../src/intraday-layout.ts'
 
@@ -58,4 +59,21 @@ test('lots to the share only where there are few', () => {
 test('the minute candles have the panels they can have', () => {
   assert.deepEqual(minutePanels.map(([id]) => id), ['bandwidth', 'kd', 'macd', 'all'])
   assert.equal(new Set(phonePanels.map(([id]) => id)).size, 12)
+})
+
+test('a phone is turned at once; a window drawn narrow waits for the next page', () => {
+  assert.equal(phoneTurns('portrait', 'landscape'), true)
+  assert.equal(phoneTurns('landscape', 'portrait'), true)
+  assert.equal(phoneTurns(null, 'portrait'), false)
+  assert.equal(phoneTurns('portrait', null), false)
+  assert.equal(phoneTurns('portrait', 'portrait'), false)
+})
+
+test("the phone's rules are a phone's alone: the computer's pages have none of them", () => {
+  const css = readFileSync(new URL('../src/phone.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+  // The classes only the phone's own parts have.
+  const own = /^(:root\[data-phone\]|\.phone-|\.stock-card|\.stock-cards)/
+  const selectors = [...css.matchAll(/([^{}]+)\{[^{}]*\}/g)].flatMap(([, s]) => { const out = []; let depth = 0, at = ''; for (const c of s) { if (c === '(') depth++; if (c === ')') depth--; if (c === ',' && !depth) { out.push(at); at = '' } else at += c } return [...out, at] }).map(s => s.trim()).filter(Boolean)
+  assert.ok(selectors.length > 150)
+  for (const s of selectors) assert.match(s, own)
 })

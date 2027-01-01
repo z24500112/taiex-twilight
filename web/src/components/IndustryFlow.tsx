@@ -4,6 +4,9 @@ import {advance,flowMeasures,flowNumber,flowScale,frameLabel,measured,playFrames
 import {useResource} from './DataHooks'
 import {FlowGrid,FlowMap,FlowRank,FlowTiles,digits,direction,type Paint} from './IndustryFlowStage'
 import {useStoredChoice,type Tabs} from './TabList'
+import {usePhone} from '../phone'
+import {PhoneChoices} from './PhoneChart'
+import {PhoneFind,PhonePick,StockCard} from './PhoneList'
 import './IndustryFlow.css'
 
 const units:Tabs<FlowUnit> = [['week','天（近 5 天合計）'],['day','天（只看當天）'],['month','月']]
@@ -27,6 +30,7 @@ export function IndustryFlowPage({openStock,openHeatmap}:{openStock:(symbol:stri
   const [dayRange,setDayRange]=useStoredChoice('twstock:flow-days',dayRanges,'60'),[monthRange,setMonthRange]=useStoredChoice('twstock:flow-months',monthRanges,'240')
   const [view,setView]=useStoredChoice('twstock:flow-view',views,'map'),[speed,setSpeed]=useStoredChoice('twstock:flow-speed',speeds,'1')
   const [loop,setLoop]=useState(false),[playing,setPlaying]=useState(false),[chosen,setChosen]=useState('')
+  const phone=usePhone()
   const month=unit==='month', range=Number(month?monthRange:dayRange)
   const data=useResource<Flow>('/industry-flow?unit='+(month?'month':'day'),600000)
   const [pace,setPace]=useState(300000)
@@ -93,8 +97,41 @@ export function IndustryFlowPage({openStock,openHeatmap}:{openStock:(symbol:stri
   const word=([i,v]:[number,number])=>`${names[i]} ${flowNumber(v,digits(measure))}`
   const pick=(i:number)=>setChosen(names[i]===chosen?'':names[i])
   const drawn={stage,at,frames,names,measure,scale,picked,onPick:pick}
+  const exporting=<FlowExport query={{unit,range:String(range),measure,date:frame.date,...(picked>=0&&{industry:chosen})}} label={frameLabel(frame.date)} playing={playing}/>
+  const say=<p className="flow-say">{measure!=='share'&&!order.length?<>{frameLabel(frame.date)}的{measure==='broker'?'主力':'法人'}資料還沒有公布：法人約 20:12、主力約 20:33 到齊。</>:<>
+      <b>{frameLabel(frame.date)}{frame.live?' 盤中':''}</b>　流入最多：<b className="up">{order.slice(0,3).filter(x=>x[1]>0).map(word).join('、')||'無'}</b>　流出最多：<b className="down">{order.slice(-3).reverse().filter(x=>x[1]<0).map(word).join('、')||'無'}</b> {flowMeasures[measure].unit}
+      {frame.partial&&measure!=='share'&&<small>（最後一天的法人或主力還沒有公布，先算已公布的日子）</small>}</>}</p>
+  const keys=<div className="flow-keys"><button type="button" aria-label="上一格" disabled={now<=0} onClick={()=>go(now-1)}>‹</button>
+        <button type="button" className="primary" aria-pressed={playing} onClick={()=>setPlaying(!playing)}>{playing?'❚❚ 暫停':'▶ 播放'}</button>
+        <button type="button" aria-label="下一格" disabled={now>=count-1} onClick={()=>go(now+1)}>›</button></div>
+  const timeline=<div className="flow-time"><div><span>{frames[0].date.replaceAll('-','/')}</span><b>{frameLabel(frame.date)}{frame.live?' 盤中':''}</b><span>{frames[count-1].date.replaceAll('-','/')}</span></div>
+        <input ref={seek} type="range" aria-label="時間軸" aria-valuetext={frameLabel(frame.date)} min={0} max={count-1} step="any" defaultValue={count-1}
+          onInput={e=>{setPlaying(false);follow.current=false;show(Number(e.currentTarget.value),true)}}
+          onKeyDown={e=>{const by=({ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1} as Record<string,number>)[e.key];if(by){e.preventDefault();go(now+by)}}}
+          onPointerUp={()=>go(Math.round(at.current))}/></div>
+  const grid=<FlowGrid {...drawn} onGo={(n,i)=>{go(n);setChosen(names[i])}}/>
+  const note=<p className="source-note">成交占比變化是這個產業占全市場成交金額的比例，減去前{month?' 3 個月':' 20 天'}的平均；它說明交易往哪裡集中，不是淨流入的現金，每筆成交都有買方和賣方。法人與主力金額是買賣超股數乘以當日均價的估算，和交易所公布的金額會有出入；法人是外資、投信、自營商合計，主力是買賣超前 15 大分點。漲跌以市值加權。產業用目前的分類回推過去。</p>
+  const how=<p>{view==='map'?`橫軸是${flowMeasures[measure].name}（${measure==='share'?'和前'+(month?' 3 個月':' 20 天')+'平均比，百分點':'億'}），越右邊流入越多；縱軸是漲跌。泡泡越大成交越多，尾巴是最近 3 ${month?'個月':'天'}的路徑。`:'面積是平均每天的成交金額，顏色是漲跌，最下面的數字是'+flowMeasures[measure].name+'。'}點一下看是哪些股票。</p>
+  const stocks=picked>=0&&<FlowStocks key={chosen} industry={chosen} frame={frame} unit={unit} playing={playing} point={frame.points[picked]} days={streak(frames,now,picked,measure)} measure={measure} openStock={openStock} openHeatmap={openHeatmap} onClose={()=>setChosen('')}/>
+  if (phone) {
+    const set=[unit!=='week',month?monthRange!=='240':dayRange!=='60',speed!=='1',loop].filter(Boolean).length
+    return <section className="flow-panel phone-money" aria-label="產業資金流向">
+      <div className="phone-money-top"><div className="phone-scroll"><PhoneChoices label="看什麼" items={measures} value={measure} onPick={setMeasure}/></div>
+        <PhoneFind title="設定" count={set} onReset={()=>{setUnit('week');setDayRange('60');setMonthRange('240');setSpeed('1');setLoop(false)}} filters={<>
+          <PhonePick label="每一格" tabs={units} value={unit} onPick={setUnit}/>
+          {month?<PhonePick label="範圍" tabs={monthRanges} value={monthRange} onPick={setMonthRange}/>:<PhonePick label="範圍" tabs={dayRanges} value={dayRange} onPick={setDayRange}/>}
+          <PhonePick label="播放速度" tabs={speeds} value={speed} onPick={setSpeed}/>
+          <label className="checkbox"><input type="checkbox" checked={loop} onChange={e=>setLoop(e.target.checked)}/>播完從頭再播</label>{exporting}</>}/></div>
+      {say}
+      <PhoneChoices label="畫面" items={views} value={view} onPick={setView}/>
+      {view==='map'?<FlowMap {...drawn}/>:<FlowTiles {...drawn}/>}
+      <div className="flow-player" role="group" aria-label="播放">{keys}{timeline}</div>
+      {stocks}<FlowRank {...drawn}/>{grid}
+      <details className="phone-note"><summary>這張圖怎麼看</summary>{how}{note}</details>
+    </section>
+  }
   return <section className="panel flow-panel" aria-label="產業資金流向">
-    <div className="flow-top"><h2>產業資金流向</h2><FlowExport query={{unit,range:String(range),measure,date:frame.date,...(picked>=0&&{industry:chosen})}} label={frameLabel(frame.date)} playing={playing}/>
+    <div className="flow-top"><h2>產業資金流向</h2>{exporting}
       <p>上市＋上櫃股票，依交易所產業分類。{unit==='week'?'每一格是到那一天為止的 5 個交易日。':month?'每一格是一個月。':'每一格是一個交易日。'}{frame.live&&`今天盤中，行情時間 ${timeText(today.data?.frame?.time??undefined)}。`}</p></div>
     <div className="flow-controls">
       <Choice label="播放單位" tabs={units} value={unit} onChange={setUnit}/>
@@ -102,30 +139,22 @@ export function IndustryFlowPage({openStock,openHeatmap}:{openStock:(symbol:stri
       <Choice label="看什麼" tabs={measures} value={measure} onChange={setMeasure}/>
       <Choice label="畫面" tabs={views} value={view} onChange={setView}/>
     </div>
-    <p className="flow-say">{measure!=='share'&&!order.length?<>{frameLabel(frame.date)}的{measure==='broker'?'主力':'法人'}資料還沒有公布：法人約 20:12、主力約 20:33 到齊。</>:<>
-      <b>{frameLabel(frame.date)}{frame.live?' 盤中':''}</b>　流入最多：<b className="up">{order.slice(0,3).filter(x=>x[1]>0).map(word).join('、')||'無'}</b>　流出最多：<b className="down">{order.slice(-3).reverse().filter(x=>x[1]<0).map(word).join('、')||'無'}</b> {flowMeasures[measure].unit}
-      {frame.partial&&measure!=='share'&&<small>（最後一天的法人或主力還沒有公布，先算已公布的日子）</small>}</>}</p>
+    {say}
     <div className="flow-stage">
       <div className="flow-main"><h3>{view==='map'?'輪動圖':'產業方塊圖'}</h3>
-        <p>{view==='map'?`橫軸是${flowMeasures[measure].name}（${measure==='share'?'和前'+(month?' 3 個月':' 20 天')+'平均比，百分點':'億'}），越右邊流入越多；縱軸是漲跌。泡泡越大成交越多，尾巴是最近 3 ${month?'個月':'天'}的路徑。`:'面積是平均每天的成交金額，顏色是漲跌，最下面的數字是'+flowMeasures[measure].name+'。'}點一下看是哪些股票。</p>
+        {how}
         {view==='map'?<FlowMap {...drawn}/>:<FlowTiles {...drawn}/>}
       </div>
       <FlowRank {...drawn}/>
     </div>
     <div className="flow-player" role="group" aria-label="播放">
-      <div className="flow-keys"><button type="button" aria-label="上一格" disabled={now<=0} onClick={()=>go(now-1)}>‹</button>
-        <button type="button" className="primary" aria-pressed={playing} onClick={()=>setPlaying(!playing)}>{playing?'❚❚ 暫停':'▶ 播放'}</button>
-        <button type="button" aria-label="下一格" disabled={now>=count-1} onClick={()=>go(now+1)}>›</button></div>
-      <div className="flow-time"><div><span>{frames[0].date.replaceAll('-','/')}</span><b>{frameLabel(frame.date)}{frame.live?' 盤中':''}</b><span>{frames[count-1].date.replaceAll('-','/')}</span></div>
-        <input ref={seek} type="range" aria-label="時間軸" aria-valuetext={frameLabel(frame.date)} min={0} max={count-1} step="any" defaultValue={count-1}
-          onInput={e=>{setPlaying(false);follow.current=false;show(Number(e.currentTarget.value),true)}}
-          onKeyDown={e=>{const by=({ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1} as Record<string,number>)[e.key];if(by){e.preventDefault();go(now+by)}}}
-          onPointerUp={()=>go(Math.round(at.current))}/></div>
+      {keys}
+      {timeline}
       <div className="flow-more"><Choice label="速度" tabs={speeds} value={speed} onChange={setSpeed}/><label><input type="checkbox" checked={loop} onChange={e=>setLoop(e.target.checked)}/>循環</label></div>
     </div>
-    {picked>=0&&<FlowStocks key={chosen} industry={chosen} frame={frame} unit={unit} playing={playing} point={frame.points[picked]} days={streak(frames,now,picked,measure)} measure={measure} openStock={openStock} openHeatmap={openHeatmap} onClose={()=>setChosen('')}/>}
-    <FlowGrid {...drawn} onGo={(n,i)=>{go(n);setChosen(names[i])}}/>
-    <p className="source-note">成交占比變化是這個產業占全市場成交金額的比例，減去前{month?' 3 個月':' 20 天'}的平均；它說明交易往哪裡集中，不是淨流入的現金，每筆成交都有買方和賣方。法人與主力金額是買賣超股數乘以當日均價的估算，和交易所公布的金額會有出入；法人是外資、投信、自營商合計，主力是買賣超前 15 大分點。漲跌以市值加權。產業用目前的分類回推過去。</p>
+    {stocks}
+    {grid}
+    {note}
   </section>
 }
 
@@ -162,6 +191,7 @@ function FlowStocks({industry,frame,unit,playing,point,days,measure,openStock,op
   const [asked,setAsked]=useState(frame),[more,setMore]=useState(false), section=useRef<HTMLElement>(null)
   useEffect(()=>{if(!playing)setAsked(frame)},[playing,frame])
   useEffect(()=>{section.current?.scrollIntoView({block:'nearest',behavior:'smooth'})},[])
+  const phone=usePhone()
   const list=useResource<{stocks:StockRow[];live:boolean;watched:string[]}>('/industry-flow/stocks?'+new URLSearchParams({industry,from:asked.from,to:asked.to,before:unit==='month'?'60':'20'}),asked.live?20000:0)
   const rows=list.data?.stocks??[], shown=more?rows:rows.slice(0,15), way=measured(point,measure)
   const money=(v:number|null)=><td className={'num '+direction(v)}>{v===null?'—':flowNumber(v/100)}</td>
@@ -172,13 +202,16 @@ function FlowStocks({industry,frame,unit,playing,point,days,measure,openStock,op
       <p>{frameLabel(asked.date)}{asked.live?' 盤中':''}{unit==='week'?`（${dayOf(asked.from)}～${dayOf(asked.to)}）`:''}，{flowMeasures[measure].name} <b className={direction(way)}>{flowNumber(way,digits(measure))}</b> {flowMeasures[measure].unit}{note}。依成交金額和平常的差距排序。</p></div>
       <div className="flow-stocks-tools"><button type="button" onClick={openHeatmap}>看熱力圖</button><button type="button" onClick={onClose}>關閉</button></div></header>
     {list.error?<p className="notice error">{list.error}</p>:!list.data?<p className="loading-row" role="status">載入{industry}的股票…</p>:!rows.length?<p className="small-note">這一格沒有這個產業的成交。</p>:<>
-      <div className="table-scroll"><table><thead><tr><th>股票</th><th className="num">收盤</th><th className="num">漲跌</th><th className="num">日均成交（億）</th><th className="num">和平常比（億）</th><th className="num">外資（億）</th><th className="num">投信（億）</th><th className="num">主力（億）</th></tr></thead>
+      {phone?<div className="stock-cards">{shown.map(s=>{const gap=(s.amount??0)-(s.base??0),yi=(v:number|null)=>v===null?'—':flowNumber(v/100)
+        return <StockCard key={s.symbol} symbol={s.symbol} name={s.name} note={list.data!.watched.includes(s.symbol)?<small className="flow-mine">自選</small>:undefined} price={fmt(s.close,2)} change={s.move===null?'—':flowNumber(s.move)+'%'} tone={direction(s.move)} onOpen={()=>openStock(s.symbol,asked.to>todayIs()?todayIs():asked.to)}
+          facts={[{label:'日均成交（億）',value:fmt((s.amount??0)/100,2)},{label:'和平常比（億）',value:flowNumber(gap/100),tone:direction(gap)},{label:'外資（億）',value:yi(s.foreign),tone:direction(s.foreign)},{label:'投信（億）',value:yi(s.trust),tone:direction(s.trust)},{label:'主力（億）',value:yi(s.broker),tone:direction(s.broker)}]}/>})}</div>
+      :<div className="table-scroll"><table><thead><tr><th>股票</th><th className="num">收盤</th><th className="num">漲跌</th><th className="num">日均成交（億）</th><th className="num">和平常比（億）</th><th className="num">外資（億）</th><th className="num">投信（億）</th><th className="num">主力（億）</th></tr></thead>
         <tbody>{shown.map(s=>{
           const gap=(s.amount??0)-(s.base??0), times=s.base?(s.amount??0)/s.base:null
           return <tr key={s.symbol}><td><button type="button" className="link" onClick={()=>openStock(s.symbol,asked.to>todayIs()?todayIs():asked.to)}>{s.symbol} {s.name}</button>{list.data!.watched.includes(s.symbol)&&<small className="flow-mine">自選</small>}</td>
             <td className="num">{fmt(s.close,2)}</td><td className={'num '+direction(s.move)}>{s.move===null?'—':flowNumber(s.move)+'%'}</td><td className="num">{fmt((s.amount??0)/100,2)}</td>
             <td className={'num '+direction(gap)}>{flowNumber(gap/100)}{times!==null&&<small>（{times.toFixed(1)} 倍）</small>}</td>{money(s.foreign)}{money(s.trust)}{money(s.broker)}</tr>
-        })}</tbody></table></div>
+        })}</tbody></table></div>}
       {rows.length>15&&<button type="button" className="flow-stocks-more" onClick={()=>setMore(!more)}>{more?'只看前 15 檔':`看全部 ${rows.length} 檔`}</button>}</>}
   </section>
 }

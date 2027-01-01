@@ -74,9 +74,9 @@ async function look(page, name, {sizes = upright} = {}) {
   const page = await context.newPage(), errors = [], issues = []
   page.setDefaultTimeout(10000); // WebKit says this of what was still being read when the test goes to another page.
   page.on('pageerror', e => { if (!/due to access control checks/.test(e.message)) errors.push(e.message) })
-  await page.goto(base + '/__qa/enter'); await page.locator('.topbar').waitFor()
+  await page.goto(base + '/__qa/enter'); await page.locator('.phone-app').waitFor()
   // The member's own choice of colours, as made with the switch.
-  await page.locator('.topbar .theme-more').click(); await page.getByRole('menuitemradio', {name: theme === 'light' ? '明亮' : '深色'}).click()
+  await page.locator('.phone-nav button').last().click(); await page.locator('dialog.phone-sheet').getByRole('button', exact(theme === 'light' ? '明亮' : '深色')).click()
   await page.waitForFunction(t => document.documentElement.dataset.theme === t, theme)
   await page.evaluate(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('twstock:phone')) localStorage.removeItem(k) })
   await page.goto(base + '/?symbol=2330&mode=daily')
@@ -263,17 +263,14 @@ async function look(page, name, {sizes = upright} = {}) {
   await nav('籌碼').click(); await page.waitForTimeout(500); issues.push(...await measure(page, 'fund'))
 
   // Opened from a list, the way back leads to the list; so does the button.
-  await page.goto(base + '/'); await page.locator('.topbar').waitFor()
   for (const how of ['back', 'button']) {
-    await page.goto(base + '/?view=daytrade'); await page.locator('.topbar').waitFor()
-    await page.evaluate(() => { const rail = document.querySelector('aside.sidebar [aria-label*="展開"]'); rail?.click() }); await page.waitForTimeout(200)
-    for (let i = 0; i < 5; i++) { const g = page.locator('aside.sidebar [aria-expanded="false"]').first(); if (!await g.count()) break; await g.click().catch(() => {}) }
-    await page.locator('aside.sidebar').getByRole('button', exact('市場篩選')).first().click(); await page.keyboard.press('Escape'); await page.waitForTimeout(700)
-    await page.locator('.stock-table tbody tr').first().locator('td').nth(1).click(); await page.locator('.stock-phone').waitFor()
+    await page.goto(base + '/'); await page.locator('.phone-app').waitFor()
+    await page.locator('.phone-nav button').last().click(); await page.locator('.phone-group button[data-view=market]').click()
+    await page.locator('.stock-card-open').nth(1).click(); await page.locator('.stock-phone').waitFor()
     if (how === 'back') await page.goBack(); else await page.getByRole('button', exact('返回')).click()
     await page.locator('.stock-phone').waitFor({state: 'detached'}); await page.waitForTimeout(300)
     assert.ok(!/symbol=/.test(page.url()), how + ' ' + page.url())
-    assert.equal(await page.locator('.topbar').isVisible(), true)
+    assert.equal(await page.locator('.phone-app[data-view=market]').isVisible(), true)
   }
   await browser.close()
   assert.deepEqual(errors, [])
