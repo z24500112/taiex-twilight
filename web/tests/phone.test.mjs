@@ -73,7 +73,7 @@ test('a phone is turned at once; a window drawn narrow waits for the next page',
 test("the phone's rules are a phone's alone: the computer's pages have none of them", () => {
   const css = readFileSync(new URL('../src/phone.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
   // The classes only the phone's own parts have.
-  const own = /^(:root\[data-phone\]|:where\(:root\[data-phone\] |\.phone-|\.stock-card|\.screener-step-toggle)/
+  const own = /^(:root\[data-phone\]|:where\(:root\[data-phone\] |\.phone-|\.pine-phone-|\.stock-card|\.screener-step-toggle)/
   const selectors = [...css.matchAll(/([^{}]+)\{[^{}]*\}/g)].flatMap(([, s]) => { const out = []; let depth = 0, at = ''; for (const c of s) { if (c === '(') depth++; if (c === ')') depth--; if (c === ',' && !depth) { out.push(at); at = '' } else at += c } return [...out, at] }).map(s => s.trim()).filter(Boolean)
   assert.ok(selectors.length > 150)
   for (const s of selectors) assert.match(s, own)

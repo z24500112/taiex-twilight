@@ -363,10 +363,14 @@ func TestPasskeyRefusals(t *testing.T) {
 	k.count = 9
 
 	// Who may not come in with the password may not with a passkey.
-	for status, want := range map[string]int{"suspended": 403, "pending": 403, "rejected": 403, "active": 200} {
-		f.sql(`UPDATE users SET status=$1 WHERE username='keys_member'`, status)
+	// The member is let in again last: what follows is asked of a member in good standing.
+	for _, c := range []struct {
+		status string
+		want   int
+	}{{"suspended", 403}, {"pending", 403}, {"rejected", 403}, {"active", 200}} {
+		f.sql(`UPDATE users SET status=$1 WHERE username='keys_member'`, c.status)
 		k.count++
-		f.signIn(want, k)
+		f.signIn(c.want, k)
 	}
 	f.sql(`UPDATE users SET email='x@example.com',email_verification_required=true WHERE username='keys_member'`)
 	k.count++
