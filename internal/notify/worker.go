@@ -191,6 +191,9 @@ func (w *Worker) watchTasks(ctx context.Context) {
 			if err := w.IndustryStreaks(ctx, w.now(), deliver); err != nil && ctx.Err() == nil {
 				log.Printf("notify: 產業連續流入: %v", err)
 			}
+			if err := w.Backups(ctx, w.now(), deliver); err != nil && ctx.Err() == nil {
+				log.Printf("notify: 資料庫備份: %v", err)
+			}
 		}
 		select {
 		case <-ctx.Done():
@@ -221,6 +224,9 @@ func Prune(ctx context.Context, s *store.Store) error {
 		return err
 	}
 	if _, err := s.DB.Exec(ctx, `DELETE FROM industry_flow_notices WHERE date < current_date - 30`); err != nil {
+		return err
+	}
+	if _, err := s.DB.Exec(ctx, `DELETE FROM backup_runs r WHERE started_at < now() - interval '1 year' AND EXISTS(SELECT 1 FROM backup_runs n WHERE n.kind=r.kind AND n.state='done' AND n.id>r.id)`); err != nil {
 		return err
 	}
 	// Longer than a task can still be found (taskWindow).

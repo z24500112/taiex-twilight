@@ -181,6 +181,33 @@ services:
       api:
         condition: service_healthy
     restart: unless-stopped
+  # 自動備份 (docs/backup.md): every night what cannot be had again, every
+  # Sunday the whole database, in a folder of another disk. The image is the
+  # database's own: its pg_dump is of the server's version.
+  backup:
+    image: postgres:18-bookworm
+    pull_policy: never
+    init: true
+    entrypoint: ["/bin/bash", "/app/backup.sh"]
+    command: []
+    environment:
+      PGHOST: postgres
+      PGUSER: twstock
+      PGDATABASE: twstock
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      BACKUP_KEEP_DAILY: ${BACKUP_KEEP_DAILY:-14}
+      BACKUP_KEEP_WEEKLY: ${BACKUP_KEEP_WEEKLY:-3}
+    cpus: 4
+    mem_limit: 2g
+    volumes:
+      - ./scripts/backup/backup.sh:/app/backup.sh:ro
+      - app_secrets:/secrets:ro
+      - ./.env:/config/.env:ro
+      - ${BACKUP_DIR:-D:/twstock-backup}:/backup
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
   test:
     profiles: ["test"]
     build:

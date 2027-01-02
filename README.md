@@ -169,16 +169,19 @@ G = 5 日主力淨買超 / 當日有效發行股數
 
 ## 備份、報告與還原
 
+每天與每週自動備份到另一顆硬碟，位置、時間與還原方法在 [docs/backup.md](docs/backup.md)。手動備份一次：
+
 ~~~powershell
-.\scripts\backup.ps1
+.\scripts\backup.ps1            # 會員、策略、腳本與設定
+.\scripts\backup.ps1 -Whole     # 整個資料庫
 .\scripts\report.ps1
 ~~~
 
-備份包含 PostgreSQL dump、master.key 與 .env，三者需一起保留。金鑰檔是用來解密 FinMind Token 的必要檔案，備份不應提交 Git 或分享。
+每份備份包含資料庫、master.key 與 .env，三者需一起保留。金鑰檔是用來解密 FinMind Token 的必要檔案，備份不應提交 Git 或分享。
 
 報告輸出至 `reports/initial-import.json`，包含產生時間、工作進度、實際資料筆數、來源覆蓋與缺口。工作尚未結束時明確記錄為進行中。
 
-還原至本機既有專案會覆寫資料，先另做備份。將備份目錄路徑交給還原腳本：
+2026 年 `backups` 資料夾裡的舊格式（`database.dump` 是整個資料庫）用 `.\scripts\restore.ps1` 還原，會覆寫資料，先另做備份：
 
 ~~~powershell
 .\scripts\restore.ps1 -BackupPath '.\backups\YYYYMMDD-HHMMSS' -ReplaceExisting
