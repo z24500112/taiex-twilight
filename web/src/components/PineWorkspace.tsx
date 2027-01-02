@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {usePhone} from '../phone'
 import {PhoneSheet} from './PhoneChart'
+import {DrawingHeld, DrawingSheet} from './PinePhoneDraw'
 import { registerLocale, Vela, type IndicatorHandle, type ScriptRun } from '@luxalgo/vela'
 import zhHant from '@luxalgo/vela/locales/zh-Hant'
 import { applyTheme, createTheme, ensureUIHost } from '@luxalgo/vela/ui'
@@ -85,7 +86,7 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
   // The editor can be hidden to give the chart the full width; the choice is
   // remembered on this device.
   // On a phone the chart has the page; the editor is a page of its own, when asked for.
-  const phone = usePhone(), [phoneSheet, setPhoneSheet] = useState<'' | 'tools' | 'studies'>('')
+  const phone = usePhone(), [phoneSheet, setPhoneSheet] = useState<'' | 'tools' | 'studies' | 'draw'>('')
   const [editorOpen, setEditorOpen] = useState(() => { if (phone) return false; try { return localStorage.getItem('pine-editor-hidden') !== '1' } catch { return true } })
   const toggleEditor = () => {
     const open = !editorOpen
@@ -202,6 +203,8 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
     const instance = new Vela(chartHost.current!, {
       symbol, timeframe: initialTimeframe, bars: 32000, live: live && date === today(),
       theme: themeNow.current, locale: 'zh-Hant', upColor: '#e48284', downColor: '#69bea5',
+      // A phone has the drawing tools by name, behind 畫圖.
+      ...(phone && {drawings: {toolbar: false}}),
     }, { dataFeed: feed, engines: [engine] })
     chart.current = instance
     // Vela's NOTICE allows turning its logomark off only with an equivalent
@@ -363,6 +366,7 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
           <span role="status">{replay.active && replay.cursorTime !== null ? `回放至 ${new Date(replay.cursorTime + 8 * 3600_000).toISOString().slice(0, 10)}，尚有 ${replay.remaining} 根` : picking ? '請在 K 線圖上點選起點' : '只回放歷史 K 棒，不下單'}</span>
         </div>}
         <div ref={chartFrame} className="pine-chart"><div ref={chartHost} className="pine-canvas" aria-label={symbol + ' 進階 K 線'}/>
+          {phone && !dataStatus && <DrawingHeld chart={chart.current}/>}
           {dataStatus && <span className="pine-data-status" role="status">{dataStatus}</span>}</div>
         {!phone && handles.length > 0 && studyList}
         {Object.values(runs).filter(run => run.kind === 'strategy').map(run => <StrategyTester key={run.id} run={run} handle={handles.find(item => item.id === run.id)}
@@ -395,8 +399,10 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
     {phone && <nav className="pine-phone-nav" aria-label="進階分析的功能">
       <button type="button" aria-haspopup="dialog" onClick={() => setLibraryOpen('templates')}>範本</button>
       <button type="button" aria-haspopup="dialog" onClick={() => setLibraryOpen('mine')}>我的腳本</button>
+      <button type="button" aria-haspopup="dialog" disabled={!!dataStatus} onClick={() => { setEditorOpen(false); setPhoneSheet('draw') }}>畫圖</button>
       <button type="button" aria-haspopup="dialog" disabled={!handles.length} onClick={() => setPhoneSheet('studies')}>參數{handles.length > 0 && `（${handles.length}）`}</button>
       <button type="button" aria-pressed={editorOpen} aria-controls="pine-editor" onClick={toggleEditor}>{editorOpen ? '看圖' : '編輯器'}</button></nav>}
+    {phoneSheet === 'draw' && chart.current && <DrawingSheet chart={chart.current} onClose={() => setPhoneSheet('')}/>}
     {phoneSheet === 'tools' && <PhoneSheet title="工具" onClose={() => setPhoneSheet('')}>
       <div className="phone-filters">{marketChoices}</div>
       <div className="pine-phone-tools" onClick={e => { if ((e.target as Element).closest('button')) setPhoneSheet('') }}>{chartActions}</div>
