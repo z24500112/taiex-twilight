@@ -475,6 +475,8 @@
 
 /* 進階分析, 畫圖: the chart's own buttons look as it drew them, and its tools are in a sheet by name. */
 :root[data-phone] .pine-workspace .pine-chart button[class*=vela-]{all:revert-layer}
+/* Back to the latest bar, large enough for a finger. */
+:root[data-phone] .pine-workspace .pine-canvas button:not([class]){width:40px!important;height:40px!important;min-height:0}
 .pine-phone-held{position:absolute;left:8px;top:8px;z-index:6;display:flex;align-items:center;gap:10px;max-width:calc(100% - 80px);padding:4px 4px 4px 14px;border:1px solid var(--gold-73b);border-radius:24px;background:var(--n-26b);color:var(--n-92b);font-size:14px;box-shadow:0 6px 20px var(--shade-00-a40)}
 .pine-phone-held button{min-height:40px;padding:0 14px;border:0;border-radius:20px;background:var(--n-35);color:var(--gold-84b);font-size:14px}
 .pine-phone-draw{display:grid;gap:16px}
@@ -494,3 +496,19 @@
 :root[data-phone] .pine-workspace .pine-chart .vela-dpop{height:auto}
 :root[data-phone] .pine-workspace .pine-chart .vela-dpop button.vela-dpop-btn{height:42px;min-width:34px}
 :root[data-phone] .pine-workspace .pine-chart :is(input,textarea,[contenteditable=true]){font-size:16px!important}
+
+/* 進階分析, 表格: a script's tables, small enough on the chart to be seen whole and here in letters to read. */
+.pine-phone-tables-open{position:absolute;top:0;z-index:4;min-height:44px;padding:0 6px;border:0;background:transparent;color:var(--gold-84b);font-size:13px}
+.pine-phone-tables-open span{display:flex;align-items:center;gap:5px;height:28px;padding:0 10px;border:1px solid var(--n-37b);border-radius:14px;background:var(--n-26b)}
+.pine-phone-tables{display:grid;gap:14px}
+.pine-phone-tables section{margin:0;padding:0;border:0;min-width:0}
+.pine-phone-tables h3{margin:0 0 8px;font-size:14px;color:var(--gold-82)}
+.pine-phone-table{--letters:16px;margin-inline:-12px;overflow:auto hidden;overscroll-behavior-x:contain;border-radius:8px;font-size:var(--letters);line-height:1.4}
+.pine-phone-table table{width:100%;border-collapse:collapse;font-size:inherit}
+.pine-phone-table td{height:2.5em;padding:5px 6px;border:0;white-space:normal;word-break:keep-all;overflow-wrap:break-word;font-variant-numeric:tabular-nums}
+.pine-phone-table td.is-long,.pine-phone-table.is-tight td{word-break:normal}
+.pine-phone-table.is-tight td{padding-inline:3px}
+.pine-phone-table td.is-label{white-space:nowrap}
+.pine-phone-table td>span,.pine-phone-table td>button>span{display:block}
+.pine-phone-table td>button{width:100%;min-height:44px;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+.pine-phone-table-tip{margin:8px 0 0;padding:10px 12px;border:1px solid var(--n-34b);border-radius:10px;font-size:14px;line-height:1.6;white-space:pre-wrap}

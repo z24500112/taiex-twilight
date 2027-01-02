@@ -83,6 +83,8 @@ const inPage = `(${layoutIssues})({theme: '${theme}', only: [...([...document.qu
   assert.equal(await page.locator('.phone-indices button').count(), 2)
   await page.getByRole('button', {name: '櫃買指數，查看圖表'}).click(); await page.locator('.market-overlay').waitFor()
   assert.match(await page.locator('.market-overlay .phone-index-name').textContent(), /櫃買/)
+  // It has its place in the history a few milliseconds after it is seen; a script can be faster.
+  await page.waitForFunction(() => history.state?.layer === 2)
   await page.goBack(); await page.locator('.market-overlay').waitFor({state: 'detached'}); await on('realtime')
   await page.goBack(); await on('overview')
 

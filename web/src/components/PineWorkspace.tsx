@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import {usePhone} from '../phone'
 import {PhoneSheet} from './PhoneChart'
 import {DrawingHeld, DrawingSheet} from './PinePhoneDraw'
+import {TablesButton, TablesSheet} from './PinePhoneTables'
 import { registerLocale, Vela, type IndicatorHandle, type ScriptRun } from '@luxalgo/vela'
 import zhHant from '@luxalgo/vela/locales/zh-Hant'
 import { applyTheme, createTheme, ensureUIHost } from '@luxalgo/vela/ui'
@@ -86,7 +87,7 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
   // The editor can be hidden to give the chart the full width; the choice is
   // remembered on this device.
   // On a phone the chart has the page; the editor is a page of its own, when asked for.
-  const phone = usePhone(), [phoneSheet, setPhoneSheet] = useState<'' | 'tools' | 'studies' | 'draw'>('')
+  const phone = usePhone(), [phoneSheet, setPhoneSheet] = useState<'' | 'tools' | 'studies' | 'draw' | 'tables'>('')
   const [editorOpen, setEditorOpen] = useState(() => { if (phone) return false; try { return localStorage.getItem('pine-editor-hidden') !== '1' } catch { return true } })
   const toggleEditor = () => {
     const open = !editorOpen
@@ -134,6 +135,16 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
     return () => host?.removeEventListener('pine-tables', note)
   }, [])
   useEffect(() => { chart.current?.renderer.set('stockTables', showTables) }, [showTables, hasTables])
+  // On a phone they are made small enough to be seen whole, under the legend's line,
+  // and a touch on one opens them in letters to read.
+  useEffect(() => { chart.current?.renderer.set('stockTableFit', phone ? {top: 42} : null) }, [phone, hasTables])
+  useEffect(() => {
+    const host = chartHost.current
+    if (!phone || !host) return
+    const open = (e: Event) => { if (pickingReplay.current) return; e.preventDefault(); setPhoneSheet('tables') }
+    host.addEventListener('pine-table-touch', open)
+    return () => host.removeEventListener('pine-table-touch', open)
+  }, [phone])
   const [target, setTarget] = useState('')
   const [running, setRunning] = useState(false)
   const [logs, setLogs] = useState<Record<string, PineLog[]>>({})
@@ -214,6 +225,9 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
     // Vela shows times in UTC by default; Taiwan stocks trade on Taipei time,
     // which TradingView's chart shows for TWSE and TPEx symbols.
     instance.renderer.set('timezone', 'Asia/Taipei')
+    // The chart's own manners for a finger: its legend folded behind a button, its
+    // dialogs as large as the page, and a way back to the latest bar always in sight.
+    if (phone) instance.renderer.setLayoutMode('mobile')
     const panel = new DataWindow(chartFrame.current!, instance.i18n)
     applyTheme(panel.el, pineThemes[themeNow.current])
     panel.el.id = 'pine-data-window'
@@ -366,6 +380,7 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
           <span role="status">{replay.active && replay.cursorTime !== null ? `回放至 ${new Date(replay.cursorTime + 8 * 3600_000).toISOString().slice(0, 10)}，尚有 ${replay.remaining} 根` : picking ? '請在 K 線圖上點選起點' : '只回放歷史 K 棒，不下單'}</span>
         </div>}
         <div ref={chartFrame} className="pine-chart"><div ref={chartHost} className="pine-canvas" aria-label={symbol + ' 進階 K 線'}/>
+          {phone && hasTables && !dataStatus && <TablesButton host={chartHost} onOpen={() => setPhoneSheet('tables')}/>}
           {phone && !dataStatus && <DrawingHeld chart={chart.current}/>}
           {dataStatus && <span className="pine-data-status" role="status">{dataStatus}</span>}</div>
         {!phone && handles.length > 0 && studyList}
@@ -403,6 +418,8 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
       <button type="button" aria-haspopup="dialog" disabled={!handles.length} onClick={() => setPhoneSheet('studies')}>參數{handles.length > 0 && `（${handles.length}）`}</button>
       <button type="button" aria-pressed={editorOpen} aria-controls="pine-editor" onClick={toggleEditor}>{editorOpen ? '看圖' : '編輯器'}</button></nav>}
     {phoneSheet === 'draw' && chart.current && <DrawingSheet chart={chart.current} onClose={() => setPhoneSheet('')}/>}
+    {phoneSheet === 'tables' && chart.current && <TablesSheet chart={chart.current} nameOf={id => runs[id]?.title ?? handles.find(item => item.id === id)?.title ?? '腳本'}
+      shown={showTables} onShow={setShowTables} onClose={() => setPhoneSheet('')}/>}
     {phoneSheet === 'tools' && <PhoneSheet title="工具" onClose={() => setPhoneSheet('')}>
       <div className="phone-filters">{marketChoices}</div>
       <div className="pine-phone-tools" onClick={e => { if ((e.target as Element).closest('button')) setPhoneSheet('') }}>{chartActions}</div>
