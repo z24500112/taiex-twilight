@@ -64,6 +64,14 @@ through='
 put() { perl -e "$through" put "$1"; }
 get() { perl -e "$through" get "$1"; }
 
+# feed <file> <command…>: a file into what restores it. That is done when it has
+# the last of what it was asked for, which may be long before the file's end.
+feed() {
+  local file="$1" ends; shift
+  get "$file" | "$@"; ends=("${PIPESTATUS[@]}")
+  [ "${ends[1]}" = 0 ] && { [ "${ends[0]}" = 0 ] || [ "${ends[0]}" = 141 ]; }
+}
+
 # Whether a folder's dump can be read from its first byte to its last.
 readable() { get "$1/database.dump" | pg_restore -f /dev/null; }
 
@@ -174,13 +182,13 @@ restore() {
   local into=(pg_restore --no-owner --exit-on-error -d "$to")
   if [ -z "$night" ]; then
     say "還原 $1 到 $to"
-    get "$week/database.dump" | "${into[@]}" --section=pre-data --section=data || return 1
+    feed "$week/database.dump" "${into[@]}" --section=pre-data --section=data || return 1
     say '建立索引'
     "${into[@]}" -j "$jobs" --section=post-data "$week/database.dump" && sql -d "$to" -c 'ANALYZE' && say "還原完成：$to"
     return
   fi
   say "還原 $2（資料表結構與小的資料表）到 $to"
-  get "$night/database.dump" | "${into[@]}" --section=pre-data --section=data || return 1
+  feed "$night/database.dump" "${into[@]}" --section=pre-data --section=data || return 1
   say "還原 $1 裡的大型資料表"
   # Of those, the ones the night has the table of and no rows.
   sql -d "$to" -c "SELECT c.relname FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND c.relkind='r'" | sort >/tmp/restore.there
@@ -189,7 +197,7 @@ restore() {
     t="$(sed -n 's/.* TABLE DATA public \([^ ]*\) .*/\1/p' <<<"$line")"
     grep -qxF -- "$t" /tmp/restore.there && ! grep -qxF -- "$t" /tmp/restore.night && echo "$line"
   done >"$list"
-  get "$week/database.dump" | "${into[@]}" --data-only -L "$list" || return 1
+  feed "$week/database.dump" "${into[@]}" --data-only -L "$list" || return 1
   say '建立索引'
   pg_restore --list --section=post-data "$night/database.dump" | grep -v '^;' >/tmp/restore.post
   grep -v ' FK CONSTRAINT ' /tmp/restore.post >"$list"; "${into[@]}" -j "$jobs" -L "$list" "$night/database.dump" || return 1

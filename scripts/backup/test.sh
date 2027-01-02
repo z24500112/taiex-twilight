@@ -21,6 +21,8 @@ INSERT INTO instruments(symbol,name,market,kind) VALUES('2330','台積電','twse
 INSERT INTO users(username,password_hash,role,status) SELECT 'u'||n,'x','member','active' FROM generate_series(1,5) n;
 CREATE TABLE sampled_minutes_20300101 PARTITION OF sampled_minutes FOR VALUES FROM ('2030-01-01') TO ('2030-01-02');
 INSERT INTO sampled_minutes(date,symbol,minute,session,open,high,low,close,first_at,last_at) VALUES('2030-01-01','2330','2030-01-01 09:00+08','regular',1,1,1,1,now(),now());
+-- Far more than a pipe holds, behind the last of the large tables.
+CREATE TABLE zz_tail(t text); INSERT INTO zz_tail SELECT md5(random()::text)||md5(random()::text) FROM generate_series(1,200000);
 INSERT INTO jobs(kind,state) SELECT 'datasets','completed' FROM generate_series(1,4);
 INSERT INTO job_items(job_id,dataset,start_date,end_date) SELECT id,'a','2026-12-30','2026-12-30' FROM jobs;
 SQL
