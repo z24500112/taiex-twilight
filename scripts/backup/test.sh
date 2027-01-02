@@ -67,7 +67,7 @@ docker exec -e RESTORE_DATABASE=whole $box bash /app/backup.sh restore weekly/$t
 want '只用每週備份也能還原' "$(db -d whole -c 'SELECT (SELECT count(*) FROM users)||$$ $$||(SELECT count(*) FROM job_items)')" '5 4'
 
 # A damaged file is found.
-box "f=\$(ls -S /backup/weekly/$today/database/*.dat.zst | head -1); head -c 20 \$f >/tmp/x; cat /tmp/x >\$f"
+box "f=/backup/weekly/$today/database.dump; cp \$f /tmp/whole; head -c \$(( \$(stat -c %s \$f) * 2 / 3 )) /tmp/whole >\$f"
 want '壞掉的備份檔查得出來' "$(run check weekly/$today 2>&1 | grep -c 有問題)" 1
 
 # What is kept, and what is no backup of ours.

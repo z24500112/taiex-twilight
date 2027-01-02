@@ -10,7 +10,7 @@
 set -uo pipefail
 export TZ=Asia/Taipei PGHOST="${PGHOST:-postgres}" PGUSER="${PGUSER:-twstock}" PGDATABASE="${PGDATABASE:-twstock}"
 root="${BACKUP_ROOT:-/backup}" secrets="${BACKUP_SECRETS:-/secrets}" config="${BACKUP_CONFIG:-/config}"
-keep_daily="${BACKUP_KEEP_DAILY:-14}" keep_weekly="${BACKUP_KEEP_WEEKLY:-3}" jobs="${BACKUP_JOBS:-3}"
+keep_daily="${BACKUP_KEEP_DAILY:-14}" keep_weekly="${BACKUP_KEEP_WEEKLY:-3}" jobs="${BACKUP_JOBS:-4}"
 # Without this file the disk is not there: what would be written would go into
 # the virtual machine's own disk.
 mark="$root/.twstock-backup"
@@ -42,18 +42,30 @@ finish() { # id state path bytes error
 
 free_gb() { echo $(( $(df -k --output=avail "$root" | tail -1) / 1048576 )); }
 
+# put <file>: what comes in, into a file; get <file>: a file, out again. The way
+# from the container to a disk of Windows now and then has no memory for a piece
+# (ENOMEM), and has it a moment later: pg_dump itself gives up at the first, as on
+# the first Sunday (2027-01-03).
+through='
+  use strict; use warnings; use Errno; use IO::Handle;
+  my ($way, $path) = @ARGV; my ($again, $piece) = (0, "");
+  sub retry { my $n = shift; die "$path: $!\n" unless ($!{ENOMEM} || $!{EINTR} || $!{EAGAIN}) && $n < 1200; $again++; select undef, undef, undef, $n < 20 ? 0.02 : 0.5 }
+  open my $file, $way eq "put" ? ">:raw" : "<:raw", $path or die "$path: $!\n";
+  my ($in, $out) = $way eq "put" ? (\*STDIN, $file) : ($file, \*STDOUT); binmode $_ for $in, $out;
+  while (1) {
+    my ($n, $tries, $at) = (undef, 0, 0);
+    until (defined($n = sysread $in, $piece, 131072)) { retry($tries++) }
+    last unless $n;
+    for ($tries = 0; $at < $n;) { my $w = syswrite $out, $piece, $n - $at, $at; if (defined $w) { $at += $w; $tries = 0 } else { retry($tries++) } }
+  }
+  if ($way eq "put") { my $tries = 0; until ($file->sync) { retry($tries++) } close $file or die "$path: $!\n" }
+  print STDERR "$way: tried again $again times\n" if $again;
+'
+put() { perl -e "$through" put "$1"; }
+get() { perl -e "$through" get "$1"; }
+
 # Whether a folder's dump can be read from its first byte to its last.
-readable() {
-  local dir="$1" tables
-  if [ -d "$dir/database" ]; then
-    find "$dir/database" -name '*.zst' -print0 | xargs -0 -r -P 4 -n 4 zstd -tq || return 1
-    tables="$(pg_restore --list "$dir/database" | grep -c ' TABLE DATA ')" || return 1
-    # Each table's rows are a file of their own.
-    [ "$tables" -gt 0 ] && [ "$(find "$dir/database" -name '*.dat.zst' | wc -l)" -ge "$tables" ]
-  else
-    pg_restore -f /dev/null "$dir/database.dump"
-  fi
-}
+readable() { get "$1/database.dump" | pg_restore -f /dev/null; }
 
 prune() {
   local kind="$1" keep="$2" day
@@ -91,11 +103,11 @@ backup() {
     if [ "$kind" = daily ]; then
       for t in "${large[@]}"; do args+=(--exclude-table-data="public.$t"); done
       for t in "${parted[@]}"; do args+=(--exclude-table-data-and-children="public.$t"); done
-      timeout 3600 nice -n 19 pg_dump "${args[@]}" -Fc -Z zstd:6 -f "$part/database.dump" 2>"$log" || why='匯出資料庫失敗'
+      timeout 3600 nice -n 19 pg_dump "${args[@]}" -Fc -Z zstd:6 2>"$log" | put "$part/database.dump" 2>>"$log" || why='匯出資料庫失敗'
     else
       # Done before the market opens, or not today.
       until=$(( $(date -d "$day 08:00" +%s) - $(date +%s) )); [ "$until" -gt 600 ] || until=14400
-      timeout "$until" nice -n 19 pg_dump "${args[@]}" -Fd -j "$jobs" -Z zstd:3 -f "$part/database" 2>"$log" || why='匯出資料庫失敗'
+      timeout "$until" nice -n 19 pg_dump "${args[@]}" -Fc -Z zstd:3 2>"$log" | put "$part/database.dump" 2>>"$log" || why='匯出資料庫失敗'
     fi
   fi
   if [ -z "$why" ]; then readable "$part" 2>>"$log" || why='備份檔讀回來檢查時有錯'; fi
@@ -153,27 +165,31 @@ clock() {
 # tables are the week's.
 restore() {
   local week="$root/$1" night="${2:+$root/$2}" to="${RESTORE_DATABASE:-twstock_restored}" list=/tmp/restore.list
-  [ -d "$week/database" ] || { say "找不到每週備份 $1"; return 1; }
+  [ -f "$week/database.dump" ] || { say "找不到每週備份 $1"; return 1; }
   [ -z "$night" ] || [ -f "$night/database.dump" ] || { say "找不到每日備份 $2"; return 1; }
   [ -z "$(sql -d postgres -v to="$to" <<<"SELECT 1 FROM pg_database WHERE datname=:'to'")" ] || { say "資料庫 $to 已經存在，請換一個名稱（RESTORE_DATABASE）"; return 1; }
   sql -d postgres -v to="$to" <<<'CREATE DATABASE :"to"' || return 1
+  # The rows go in one after another as they are in the file; the indexes, which
+  # take nothing from it, several at once.
   local into=(pg_restore --no-owner --exit-on-error -d "$to")
   if [ -z "$night" ]; then
     say "還原 $1 到 $to"
-    "${into[@]}" -j "$jobs" "$week/database" && say "還原完成：$to"
+    get "$week/database.dump" | "${into[@]}" --section=pre-data --section=data || return 1
+    say '建立索引'
+    "${into[@]}" -j "$jobs" --section=post-data "$week/database.dump" && sql -d "$to" -c 'ANALYZE' && say "還原完成：$to"
     return
   fi
   say "還原 $2（資料表結構與小的資料表）到 $to"
-  "${into[@]}" --section=pre-data "$night/database.dump" && "${into[@]}" --section=data "$night/database.dump" || return 1
+  get "$night/database.dump" | "${into[@]}" --section=pre-data --section=data || return 1
   say "還原 $1 裡的大型資料表"
   # Of those, the ones the night has the table of and no rows.
   sql -d "$to" -c "SELECT c.relname FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND c.relkind='r'" | sort >/tmp/restore.there
   pg_restore --list "$night/database.dump" | sed -n 's/.* TABLE DATA public \([^ ]*\) .*/\1/p' | sort >/tmp/restore.night
-  pg_restore --list "$week/database" | grep ' TABLE DATA public ' | while read -r line; do
+  pg_restore --list "$week/database.dump" | grep ' TABLE DATA public ' | while read -r line; do
     t="$(sed -n 's/.* TABLE DATA public \([^ ]*\) .*/\1/p' <<<"$line")"
     grep -qxF -- "$t" /tmp/restore.there && ! grep -qxF -- "$t" /tmp/restore.night && echo "$line"
   done >"$list"
-  "${into[@]}" -j "$jobs" --data-only -L "$list" "$week/database" || return 1
+  get "$week/database.dump" | "${into[@]}" --data-only -L "$list" || return 1
   say '建立索引'
   pg_restore --list --section=post-data "$night/database.dump" | grep -v '^;' >/tmp/restore.post
   grep -v ' FK CONSTRAINT ' /tmp/restore.post >"$list"; "${into[@]}" -j "$jobs" -L "$list" "$night/database.dump" || return 1
